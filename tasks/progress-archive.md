@@ -4,6 +4,110 @@
 > courant et les deux précédents), déplacés tels quels par `/progress`, du plus
 > récent au plus ancien. Lecture à la demande seulement — jamais au `/catchup`.
 
+## Checkpoint précédent — 2026-10-14 12:01
+Session : e8a211f1-b4e7-4c9e-85c2-fde9927c8923
+
+## Tâches complétées
+
+- **Étude des mods Claude Code** (veille du 12/10, skill bundled
+  `plugin-authoring`, types `claude-code.d.ts` lus sur deux builds — 2.1.296
+  le 13/10, 2.1.299 le 14/10 après mise à jour automatique nocturne, +556
+  lignes) : anatomie, chargement, modèle d'événements, outillage
+  (`validate`, `tsc`, `test`), fail-open, limites de dessin. Sept candidats
+  évalués avec la grille I/C/R/déclencheur de `TODO.md`, scores valeur /
+  complexité 1-10. Ce que les mods voient et contrôlent du contexte
+  (`session.append`, `session.measure`, `$.session.usage({ breakdown })`,
+  `session.compact`, `turn.step`) et trois limites (pas de fenêtrage par
+  requête, compaction maison vs preserved thinking non prouvé, estimations).
+  Livrable : **`tasks/mods-2026-10/synthese.md`** (8 sections, spec v0 du
+  registre en §8).
+- Brainstorming hors mods (structured outputs, idées de projets, deep
+  research Jev) mené puis **non conservé** à la demande de Greg : deux notes
+  `tasks/` supprimées avant commit.
+- Rien écrit dans `~/.claude/dev-mods/` ; aucune question de hot-reload
+  posée malgré deux chargements de `plugin-authoring`.
+- `~/dotfiles` sur `main`, propre après commit de la synthèse et de ce
+  checkpoint.
+
+## En cours
+
+- **Chantier mods ouvert** : premier mod = **registre de contexte**
+  (observe-only, JSONL par session + script d'analyse pour `/insights`),
+  mené sous `/coach-pedagogique` avec l'appropriation des mods comme
+  objectif explicite. Aucun code écrit ; spec v0 dans la synthèse §8.
+
+## Prochaines étapes
+
+1. **Branche `feat/context-ledger-mod`** pour le code (docs déjà commitées
+   sur `main`).
+2. **Session suivante** : `/catchup` → lire `tasks/mods-2026-10/synthese.md`
+   (§8) → optionnel : 30 min de `code-mentor` sur `examples/tool-call.ts` de
+   la skill bundled `plugin-authoring` → `/coach-pedagogique` avec le registre
+   comme artefact. Premier tour du coach : formuler l'objectif d'apprentissage
+   (le modèle événements / `$` / `next` / pinned / fail-open, pas les noms de
+   champs, périssables) et calibrer le niveau de scaffolding selon
+   l'aisance en TypeScript (si bases TS à acquérir : `/teach` court avant).
+3. L'étape 1-2 du coach produit **`tasks/mods-2026-10/plan.md`** (paliers
+   M0–M6 de la spec v0, un critère de vérification par palier) **avant** tout
+   fichier dans `claude/mods/`. Décisions à y prendre : mécanisme de
+   chargement définitif (dossier de skills auto-chargé, `CLAUDE_CODE_PLUGIN_DIRS`,
+   marketplace dossier — candidat ADR si 4ᵉ famille dans `install.sh` /
+   README), emplacement du script d'analyse, chemin du JSONL (à côté de
+   `~/.claude/usage-data/session-meta/` ?). Dev loop : `claude --plugin-dir
+   ~/dotfiles/claude/mods/context-ledger`, pas le dossier `dev-mods`.
+4. Rituel : `claude plugin test` + un run réel vérifié contre le JSONL ;
+   `/code-review` sur le diff avant PR ; checklist multi-fichiers (famille
+   `**Mods**` à créer dans les deux README).
+5. **Second mod, une autre semaine** : rédaction des secrets dans les
+   résultats d'outils (incident 2026-10-11, `session.append` porte
+   `tool-result`, `$.env.get`), spec dans la synthèse §5.
+6. **Autre machine** : `git pull`, `install.sh` (purge des trois liens morts),
+   `~/.zshrc.local` (mode 600) avec `export TECH_WATCH_MCP_TOKEN=…`, valeur
+   lue dans un terminal de la machine actuelle — jamais via le chat ni
+   `gcloud … describe`.
+7. **Points tech-watch pour Greg**, laissés en suspens par décision du 13/10
+   (`plan.md` §5 Phase 4) : dates sans année, égalités sans signal
+   d'engagement, `Owner domains` sans propriétaire ; budget de 10 pages à
+   mesurer sur deux ou trois sujets avant de toucher au seuil.
+8. **Purge des logs fuités** (`YOUTUBE_API_KEY` ancienne, révisions ≤ `00008`)
+   : effective au plus tard le 2026-11-08 ; vérification facultative après.
+9. Cycle `/insights` du 2026-10-26 (`tasks/insights-actions.md`) : remesurer
+   le ratio méta/produit **avec le chantier mods déclaré ouvert**.
+
+## Écarts vs PRD
+
+- Aucun (pas de PRD, repo dotfiles).
+
+## Décisions prises
+
+- Track léger, sans ADR — session 2026-10-13/14 :
+  - **Greg** : premier mod = registre de contexte, malgré une valeur
+    estimée 3/10 aujourd'hui (6 si runs longs autonomes ; complexité 5) —
+    choix assumé comme véhicule d'appropriation des mods et prérequis de
+    toute automatisation de contexte ; déclencheur assumé = le premier run
+    long planifié, pas une friction.
+  - **Greg** : approche pédagogique (implémenter en s'appropriant) plutôt
+    que livraison directe ; **Claude, acceptée** : instrument =
+    `/coach-pedagogique` (niche « livraison d'un vrai artefact par
+    scaffolding ») et non `/teach`.
+  - **Greg** : brainstorming hors mods non conservé ; **Claude** : les deux
+    notes supprimées, leur part mods reversée dans la synthèse.
+  - **Claude, signalées** : mods de contrôle (taille des résultats
+    d'outils, compaction maison) **seulement armés par une mesure du
+    registre** ; règle de conception pour toute automatisation future
+    « un run = un contexte, état transmis par fichier ou sortie structurée »
+    à consigner dans un CLAUDE.md ou un plan, pas dans un mod ; dérive d'API
+    constatée (bump nocturne) → `validate` + `tsc` à chaque bump.
+  - Déclencheurs de réouverture (synthèse §7) : 2ᵉ oubli de `/progress`
+    avant `/clear` → mod `command.run` ; sortie de l'early access → migration
+    des guards réévaluée ; première friction de contexte → mods de contrôle.
+
+## Blocages
+
+- Aucun.
+
+---
+
 ## Checkpoint précédent — 2026-10-12 15:39
 Session : 0a5fa4bd-f832-46dc-af93-22fcefa3c3d6
 
