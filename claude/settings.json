@@ -1,6 +1,10 @@
 {
   "syncClaudeAiSkills": false,
-  "attribution": false,
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "permissions": {
     "allow": [
       "mcp__dbt-enveloppe__dbt_parse",
@@ -18,7 +22,7 @@
     ],
     "defaultMode": "default"
   },
-  "model": "Fable",
+  "model": "fable",
   "hooks": {
     "PreToolUse": [
       {
@@ -82,8 +86,14 @@
   },
   "alwaysThinkingEnabled": false,
   "effortLevel": "xhigh",
+  "modelSettings": {
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    }
+  },
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
+  "skipWorkflowUsageWarning": true,
   "theme": "dark-daltonized",
   "agentPushNotifEnabled": true
 }
