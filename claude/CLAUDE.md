@@ -9,6 +9,7 @@
 - All code, comments, docstrings, commits: English
 
 ## Response Style
+- User's last message first: the first line of the reply addresses it directly — the answer to a direct question, each remark made after an interruption, or the result of a check the user asked for. The plan in progress, checkpoint blocks and commentary come after, never before. (adopted 2026-11-29, /insights)
 - Lead with a short summary (a few bullets or a small table); ask before expanding into a long explanation.
 - Graduated autonomy: when an explicit pass/fail criterion covers the path (failing test, eval, expected diff, verifying command), chain the steps and report against the criterion; without one, advance one logical step per turn and validate before continuing.
 - Long artifacts (code, docs, audits) belong in files written incrementally, not in a single oversized chat message.

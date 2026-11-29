@@ -49,12 +49,22 @@ mono-population).
 
 ---
 
-## [INSIGHTS 2026-10-26] attribution-setting
+## [INSIGHTS 2026-10-26] [VALIDÉ] attribution-setting
 
 - **Problème observé** : trailer `Co-Authored-By` ajouté aux commits malgré la règle mémoire « No Co-Authored-By » — rejeté par Greg 2 fois dans la fenêtre (`48015dd2` 05/10 ; incident dotfiles du 11/10, amend + push forcé), 4 fois depuis septembre (`949d9450` 07/09, `f6285148` 22/09). Friction la plus répétée du rapport du 2026-10-26. Prose et mémoire ont échoué quatre fois : le harness injecte à chaque session une consigne d'attribution que le modèle suit par intermittence.
 - **Action engagée** : `"attribution": false` dans `claude/settings.json` (→ `~/.claude/settings.json` par lien `install.sh`), clé documentée dans la référence des settings (≥ 2.1.281 ; installé 2.1.310) ; masque trailer de commit, pied de PR et lien de session. Vérification A/B le jour même en bac à sable (`claude -p`, repo temporaire, consigne sans mention d'attribution) : **A sans setting → `Co-Authored-By: Claude Fable 5.1` présent ; B avec setting → message nu.** Observé en prime : la consigne injectée dans la session courante a basculé à chaud en « do not add attribution lines », donc le setting agit sur l'instruction, pas seulement sur le texte écrit — point que la doc ne précise pas. Hook F1 (PreToolUse sur `Co-Authored-By`) non ajouté : deux mécanismes pour une règle.
 - **Critère de succès vérifiable** : au prochain /insights (≈2026-11-26), zéro rejet par l'utilisateur d'un commit ou d'une PR pour trailer ou pied d'attribution dans les facets de la fenêtre ; contrôle de non-vacuité : `git log` des repos actifs montre des commits faits par Claude dans la fenêtre, aucun ne porte `Co-Authored-By` ni `Claude-Session`.
 - **Date de revue** : 2026-11-26
+- **Verdict (2026-11-29, revue tardive — cycle exécuté le 29/11)** : ✅ atteint — rapport du 2026-11-29 (fenêtre 2026-10-28 → 2026-11-29, 24 sessions analysées sur 26) : zéro mention d'attribution ou de trailer dans les 24 facets. Non-vacuité : 70 commits depuis le 26/10 dans les 4 dépôts actifs (`compare-assets` 59, `explain` 4, `learning-dlt` 4, `dotfiles` 3), aucun ne porte `Co-Authored-By` ni `Claude-Session` ; 3 sessions de la fenêtre où Claude lance `git commit -m` (`compare-assets` ×2, `dotfiles` ×1). Les 4 transcripts mentionnant `Co-Authored-By` sont des lectures de fichiers (index mémoire, CLAUDE.md d'`explain`, cette fiche). Note : la clé a pris la forme objet (`commit` / `pr` vides, `sessionUrl: false`) le 25/11, non commitée au moment de la revue ; effet inchangé.
+
+---
+
+## [INSIGHTS 2026-11-26] user-message-first
+
+- **Problème observé** : friction n°1 du rapport du 2026-11-29 (`misunderstood_request`, 6 occurrences sur 24 facets) — dans trois sessions, le dernier message de l'utilisateur n'a pas été traité en premier : implémentation poursuivie après interruption et remarques sautées (`f4dd726e`), réponse à « suis-je sur la bonne voie ? » enfouie sous un bloc de checkpoint (`aa0b781f`), commentaire propre avant la vérification demandée (`3aeb99fc`).
+- **Action engagée** : une règle en tête de `## Response Style` du CLAUDE.md global — la première ligne de la réponse traite le dernier message (réponse à la question directe, chaque remarque après interruption, résultat de la vérification demandée) ; plan en cours, blocs de checkpoint et commentaires viennent après. Les quatre règles du rapport resserrées en une seule, prescrite comme forme (un emplacement vérifiable) plutôt que comme prohibition. Hors périmètre, explicitement : pronoms ambigus et vocabulaire imprécis en français (`3aeb99fc`, `e8c8fe85`, `e2aecdf4`), en observation.
+- **Critère de succès vérifiable** : au prochain /insights (≈2026-12-26), zéro session de la fenêtre où l'utilisateur doit reposer une question ou répéter une remarque déjà faite ; contrôle de non-vacuité : la fenêtre contient au moins une interruption utilisateur et une question directe en cours de tâche.
+- **Date de revue** : 2026-12-26
 
 ---
 
