@@ -1,5 +1,158 @@
 ## Dernière mise à jour
-Date : 2026-10-30 14:07
+Date : 2026-11-29 14:49
+Session : 3842b1e2-8978-4d71-82bf-06944021e2d5 (ouverte le 2026-10-30, reprise le 2026-11-29)
+
+## Tâches complétées
+
+- **Revue de l'article Anthropic « When to fold subagents into your main agent
+  loop » (2026-10-22)**, le 30/10 : aucun impact sur la configuration (les
+  agents `dbt` et `tech-watch` entrent dans les cas légitimes) ; **R1 amendé
+  « fold-first »** dans `~/claude-audit-notes/adoption-roadmap.md` (§3.B et §6)
+  et dans la mémoire `project_aidd_framework_review`.
+- **Cycle /insights du 2026-11-26 exécuté le 29/11, clos, issue #8 fermée.**
+  Détail dans `tasks/insights-actions.md` (fiches et « Ordre du jour
+  reconduit », bullet « Cycle 2026-11-26, fait le 29/11 ») :
+  - fiche `attribution-setting` **validée** (158 commits sur 6 dépôts, zéro
+    trailer, zéro mention dans 24 facets) ;
+  - **action unique C3 resserrée** : règle « User's last message first » en
+    tête de `## Response Style` du CLAUDE.md global, fiche
+    `user-message-first`, revue le 2026-12-26 ;
+  - leçon « forme > prohibition » non reversée (zéro leçon Go), déclencheur
+    élargi à toute leçon `/teach`, dernière reconduction ;
+  - ratio méta/produit **1 %** des tokens de sortie (46 % au cycle précédent) ;
+  - `TODO.md` : hook `/clear` clos par renvoi à la synthèse mods ; skill `/pr`
+    et audit « mettre de l'ordre » clos, chacun avec déclencheur de
+    réouverture ; `dmi: true` sur les commands rituelles rejeté ; S10 effort
+    clos.
+- **Réglages commités** (`e973a00`) : effort `high` sur Fable 5.2, clé
+  `attribution` en forme objet, `skipWorkflowUsageWarning`.
+- **Quatre commits poussés** sur `main` : `124411e` (checkpoint du 30/10, resté
+  local un mois), `0088721` (action insights, `Closes #8`), `e973a00`,
+  `369c18d` (fin de cycle).
+- **Dossier de sources « évolution des modèles et workflow »** :
+  `tasks/model-evolution-2026-11/sources.md` — 18 documents officiels Anthropic
+  recensés sur deux axes (prompting des modèles actuels ; choix du modèle et de
+  l'effort), niveau de lecture marqué par source, 8 points d'accroche factuels
+  sans verdict, contradictions entre sources listées.
+- Mémoire : `feedback_insights_protocol` commence désormais par la lecture du
+  corps de l'issue de rappel.
+
+## En cours
+
+- **Chantier « audit du workflow » ouvert, aucune modification faite.** But
+  fixé par Greg : audit méticuleux et exhaustif pour aligner la pratique sur
+  les best practices Anthropic. Matière première : `sources.md` ci-dessus.
+  Chantier méta : il comptera dans le ratio du cycle du 26/12.
+- Chantier mods toujours en suspens, aucun code écrit (prérequis : autonomie
+  TypeScript de Greg, autoformation). Spec v0 et déclencheurs dans
+  `tasks/mods-2026-10/synthese.md` §7-8.
+- `zsh/.zshrc` : une ligne `export LC_MESSAGES=en_US.UTF-8` non commitée
+  depuis le 09/11, à la main de Greg.
+
+## Prochaines étapes
+
+1. **Audit du workflow — commencer par un mode plan.** La tâche est
+   d'envergure (CLAUDE.md global, 8 skills, 7 commands, 2 agents, 5 hooks,
+   `settings.json`, 15 mémoires, `tasks/lessons-inbox.md`,
+   `docs/methodology/`) : pas de modification avant un plan écrit et validé.
+   Livrable du mode plan : **`tasks/model-evolution-2026-11/plan.md`**,
+   consigné et reprenable sur plusieurs sessions, qui fixe :
+   - le **périmètre** (dotfiles seuls, ou aussi les CLAUDE.md de projets et la
+     mémoire des autres projets) et le **modèle cible** de l'audit ;
+   - l'**inventaire** de la surface, fichier par fichier, avec un statut
+     (à auditer / audité / modifié / laissé tel quel) ;
+   - la **méthode** : grille de `shared/prompt-audit.md` (skill `claude-api`),
+     constats au format localisation / texte cité / pattern / raison /
+     confiance ; rapport d'audit séparé du diff proposé ; un retrait est une
+     hypothèse, testée sur les evals existants avant d'être gardée ;
+   - le **découpage en lots** (par exemple : réglages et modèles épinglés ;
+     CLAUDE.md global ; commands et skills ; agents ; mémoire et inbox ;
+     prose vers hook), un critère de vérification par lot ;
+   - les **sources restant à lire** avant de conclure (pages résumées ou
+     tronquées de `sources.md` §2, guides Opus 5.5 / Sonnet 5.5 / Haiku 5.5,
+     memory guide, sub-agents).
+2. **Hiérarchiser les modifications avant d'en appliquer une seule.** Les plus
+   impactantes d'abord. Quand le compromis n'est pas évident, tableau de
+   départage soumis à Greg, grille du cycle /insights (Impact / Coût / Risque
+   de régression, 1-3, sans score composite) augmentée de deux colonnes :
+   **Preuve** (documenté et mesuré par Anthropic / documenté / heuristique)
+   et **Vérifiable par** (eval existante, commande, ou rien). Verdicts un
+   point par tour.
+3. **Points d'accroche déjà relevés**, à instruire dans l'audit
+   (`sources.md` §5) : effort global `xhigh` contre défaut `medium` ; Fable
+   par défaut contre Opus 5.5 recommandé comme point de départ ; modèles
+   épinglés sans effort fixé ; mentions d'historique dans le CLAUDE.md
+   global ; procédures d'interview longues ; règles en prose candidates à un
+   hook. Deux outils non testés : `/claude-api prompt-audit` et
+   `/doctor prompt-audit`.
+4. **Chantier mods, à la reprise** (quand Greg se déclare prêt en
+   TypeScript) : branche `feat/context-ledger-mod`, puis `/coach-pedagogique`
+   avec le registre de contexte comme artefact ; premier tour sur l'objectif
+   d'apprentissage (modèle événements / `$` / `next` / pinned / fail-open) et
+   le calibrage du scaffolding. L'étape 1-2 du coach produit
+   `tasks/mods-2026-10/plan.md` (paliers M0–M6, un critère par palier)
+   **avant** tout fichier dans `claude/mods/` ; décisions à y prendre :
+   mécanisme de chargement (dossier de skills auto-chargé,
+   `CLAUDE_CODE_PLUGIN_DIRS`, marketplace dossier — candidat ADR si 4ᵉ famille
+   dans `install.sh` / README), emplacement du script d'analyse, chemin du
+   JSONL. Dev loop : `claude --plugin-dir ~/dotfiles/claude/mods/context-ledger`.
+   Rituel : `claude plugin test` + un run réel vérifié contre le JSONL ;
+   `/code-review` avant PR ; famille `**Mods**` dans les deux README ;
+   `validate` + `tsc` à chaque bump de Claude Code. Second mod ensuite :
+   rédaction des secrets dans les résultats d'outils (synthèse §5).
+5. **Autre machine** : `git pull` (dotfiles **et** explain), `install.sh`
+   (purge des trois liens morts), `~/.zshrc.local` (mode 600) avec
+   `export TECH_WATCH_MCP_TOKEN=…`, valeur lue dans un terminal de la machine
+   actuelle — jamais via le chat ni `gcloud … describe`. Le pull apporte la
+   règle `user-message-first` et les réglages du 29/11.
+6. **Petits restes `~/explain`** (sans urgence) : `origine` de
+   `concepts/shell/env-et-shebang.md` ; `/progress` à lancer dans `~/explain`
+   (son `progress.md` date du 2026-10-04) ; lien mort
+   `cloud-run-job-command-passing.md` (écrire la fiche ou retirer les
+   mentions).
+7. **`datatalent`, hors périmètre** : `CLAUDE.md` local non versionné encore
+   aligné sur l'ancienne doctrine `~/explain/` (l. 54, 129, 168-204, 228,
+   266-267) — à purger ou laisser mourir (projet clos).
+8. Points tech-watch pour Greg (`tasks/tech-watch-2026-10/plan.md` §5
+   Phase 4) : dates sans année, égalités sans signal d'engagement,
+   `Owner domains` sans propriétaire ; budget de 10 pages à mesurer sur deux
+   ou trois sujets avant de toucher au seuil.
+9. Purge des logs fuités (`YOUTUBE_API_KEY` ancienne, révisions ≤ `00008`) :
+   échéance du 2026-11-08 passée ; vérification facultative non faite.
+10. Cycle `/insights` du 2026-12-26 et items dormants : voir
+    `tasks/insights-actions.md` (« Ordre du jour reconduit »).
+
+## Écarts vs PRD
+
+- Aucun (pas de PRD, repo dotfiles).
+
+## Décisions prises
+
+- Track léger, sans ADR — session du 2026-10-30 au 2026-11-29 :
+  - **Greg** : R1 amendé « fold-first » (30/10).
+  - **Greg** (cycle insights, un point par tour) : `attribution-setting`
+    validée ; C3 retenue comme action unique ; leçon « forme > prohibition »
+    reconduite une dernière fois ; ligne de ratio ajoutée ; hook `/clear`,
+    skill `/pr` et audit workflow clos ; `dmi: true` rejeté ; S10 clos et
+    réglages commités ; push après la fin de l'ordre du jour.
+  - **Greg** : prochain chantier = audit du workflow, mode plan d'abord,
+    modifications hiérarchisées, tableau de départage quand le compromis
+    n'est pas évident.
+  - **Claude, signalées** : C3 resserrée de quatre règles à une seule,
+    prescrite comme forme ; déclencheur de la leçon élargi à toute leçon
+    `/teach` ; grille de départage de l'audit augmentée des colonnes Preuve
+    et Vérifiable par (proposition, à confirmer dans le plan).
+  - **Claude, erreurs corrigées** : cycle entamé sans lire le corps de
+    l'issue #8 (mémoire du protocole amendée) ; premier décompte des commits
+    à 70, corrigé à 158 (dépôts sous `~/Documents/de/` omis).
+
+## Blocages
+
+- Aucun.
+
+---
+
+## Checkpoint précédent — 2026-10-30 14:07
 Session : f435921f-3079-4cba-9c2a-90cf46dc08b1
 
 ## Tâches complétées
@@ -190,118 +343,6 @@ Session : e093589c-f287-4a54-ad93-367c84504061
     que celui d'explain n'est pas chargé quand le CWD est un autre repo.
   - **Claude, erreur corrigée** : commit direct sur `main` protégé de
     `datatalent` (aucune exemption déclarée là-bas) → branche + PR #99.
-
-## Blocages
-
-- Aucun.
-
----
-
-## Checkpoint précédent — 2026-10-26 08:57
-Session : b905eafa-527b-4718-be1e-80446a0a5fd1
-
-## Tâches complétées
-
-- **Cycle /insights 2026-10-26 fait** (rapport
-  `~/.claude/usage-data/report-2026-10-26-075720.html`, 48 sessions
-  analysées sur 64, fenêtre 25/09 → 26/10), protocole v3, un point par
-  tour :
-  - fiche `check-before-delivery` **validée à n = 1** (une seule session
-    `/teach` après le fix, Go leçon 0001 du 21/10, ligne `Checked:` présente
-    avec 4 corrections, zéro correction utilisateur, leçon non encore
-    exercée) ; `/immunize` de « forme > prohibition » reporté au 26/11 ;
-  - roadmap hors repo : §6 P4 « archivé, n = 0 », T3 et ligne §3 alignées ;
-  - option `candide-*` (~1,7 $) retirée de l'agenda → event-driven ; règle 7
-    actée à n = 1 dans le seul README de `claude-md-skill` ;
-  - ratio méta/produit : **46 % des tokens de sortie** (vs 28 %), signal muet
-    car un chantier méta ouvert à chaque cycle ; condition conservée telle
-    quelle ;
-  - scoring 3 axes de 10 candidats, règle « une seule action » contestée
-    (trois candidats à coût 1) puis confirmée ; **action unique S1** :
-    `"attribution": false` dans `claude/settings.json`, test A/B en bac à
-    sable concluant (trailer présent sans setting, absent avec ; l'instruction
-    injectée bascule à chaud). Fiche `attribution-setting`, revue le
-    2026-11-26.
-  - Issue #7 fermée.
-- **Cinq commits poussés** sur `main` (`131e073` → `fb00606`) : synthèse
-  mods et checkpoint du 14/10 jamais poussés, setting d'attribution, cycle
-  /insights, leçon inbox ADR-0008 venue de learning-dlt.
-- Mémoire : `feedback_no_coauthor` pointe vers le setting ; mémoire roadmap
-  et index mis à jour (§6 corrigé).
-
-## En cours
-
-- **Chantier mods ouvert, aucun code écrit** : premier mod = registre de
-  contexte (observe-only, JSONL par session + script d'analyse pour
-  `/insights`), sous `/coach-pedagogique`. Spec v0 dans
-  `tasks/mods-2026-10/synthese.md` §8.
-- `tasks/lessons-inbox.md` : une entrée à n = 1 (ADR-0008 ne couvre pas le
-  workspace teach en CWD, dérogation learning-dlt), à trier au prochain
-  `/immunize`.
-
-## Prochaines étapes
-
-1. **Branche `feat/context-ledger-mod`**, puis `/coach-pedagogique` avec le
-   registre comme artefact. Premier tour du coach : objectif d'apprentissage
-   (modèle événements / `$` / `next` / pinned / fail-open, pas les noms de
-   champs) et calibrage du scaffolding selon l'aisance TypeScript (si bases à
-   acquérir : `/teach` court avant). Optionnel avant : 30 min de
-   `code-mentor` sur `examples/tool-call.ts` de la skill bundled
-   `plugin-authoring`.
-2. L'étape 1-2 du coach produit **`tasks/mods-2026-10/plan.md`** (paliers
-   M0–M6, un critère de vérification par palier) **avant** tout fichier dans
-   `claude/mods/`. Décisions à y prendre : mécanisme de chargement définitif
-   (dossier de skills auto-chargé, `CLAUDE_CODE_PLUGIN_DIRS`, marketplace
-   dossier — candidat ADR si 4ᵉ famille dans `install.sh` / README),
-   emplacement du script d'analyse, chemin du JSONL (à côté de
-   `~/.claude/usage-data/session-meta/` ?). Dev loop : `claude --plugin-dir
-   ~/dotfiles/claude/mods/context-ledger`, pas le dossier `dev-mods`.
-3. Rituel : `claude plugin test` + un run réel vérifié contre le JSONL ;
-   `/code-review` sur le diff avant PR ; checklist multi-fichiers (famille
-   `**Mods**` à créer dans les deux README) ; `validate` + `tsc` à chaque bump
-   nocturne de Claude Code.
-4. **Second mod, une autre semaine** : rédaction des secrets dans les
-   résultats d'outils (incident 2026-10-11), spec dans la synthèse §5.
-5. **Autre machine** : `git pull`, `install.sh` (purge des trois liens morts),
-   `~/.zshrc.local` (mode 600) avec `export TECH_WATCH_MCP_TOKEN=…`, valeur
-   lue dans un terminal de la machine actuelle — jamais via le chat ni
-   `gcloud … describe`. Le setting `attribution: false` y arrive par le pull.
-6. **Points tech-watch pour Greg** (`plan.md` §5 Phase 4) : dates sans année,
-   égalités sans signal d'engagement, `Owner domains` sans propriétaire ;
-   budget de 10 pages à mesurer sur deux ou trois sujets avant de toucher au
-   seuil.
-7. **Purge des logs fuités** (`YOUTUBE_API_KEY` ancienne, révisions ≤ `00008`)
-   : effective au plus tard le 2026-11-08 ; vérification facultative après.
-8. Cycle `/insights` du 2026-11-26 : item 1 de l'ordre du jour reconduit dans
-   `tasks/insights-actions.md` (revue `attribution-setting`, `/immunize`
-   « forme > prohibition » après deux ou trois leçons Go, constat 1 de
-   `TODO.md` à fermer par renvoi au déclencheur mods, ratio à remesurer).
-
-## Écarts vs PRD
-
-- Aucun (pas de PRD, repo dotfiles).
-
-## Décisions prises
-
-- Track léger, sans ADR — cycle /insights du 2026-10-26 :
-  - **Greg** : `check-before-delivery` validée à n = 1 avec réserve,
-    `/immunize` reporté au 26/11 ; condition du signal méta/produit laissée
-    telle quelle (compte de chantiers par cycle proposé, non retenu).
-  - **Greg** : option `candide-*` non dépensée → event-driven ; règle 7 actée
-    sans généralisation ; ligne §3 de la roadmap rayée.
-  - **Greg** : règle « une seule action » maintenue après contestation ;
-    **Claude** : l'amendement « une comportementale + une mécanique
-    vérifiable le jour même » formulé, non adopté faute de cas (B1 et D ne
-    tenaient pas au scoring : impact surnoté).
-  - **Greg** : S1 setting plutôt que hook F1 (supprimer la cause, pas
-    intercepter l'effet ; un seul mécanisme par règle). G (`/review-fix`) et
-    H (rejeu headless) non retenus : boucle déjà encodée trois fois / chantier
-    fermé, coût 3 ; conservés en event-driven avec déclencheur nommé.
-  - **Claude, signalée** : facets et session-meta de `~/.claude/usage-data/`
-    conservent des sessions de septembre dont les transcripts sont purgés ;
-    la revue d'une fiche ne peut s'appuyer que sur les transcripts encore
-    présents. Les 16 sessions `dbt-agent-testbed` sont des micro-tests
-    (0,02 M tokens) : la lecture en tokens du ratio est la fiable.
 
 ## Blocages
 
