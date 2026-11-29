@@ -46,6 +46,7 @@ mono-population).
 - **Critère de succès vérifiable** : au prochain /insights (≈2026-10-26), zéro session `/teach` de la fenêtre où l'utilisateur corrige lui-même un compte, un terme ou une dépendance d'étape dans une leçon livrée ; contrôle de non-vacuité : la ligne `Checked:` est présente dans les transcripts des leçons livrées et aucun `0 corrections` n'est contredit par une correction utilisateur sur la même leçon.
 - **Date de revue** : 2026-10-26
 - **Verdict (2026-10-26)** : ✅ atteint, **n = 1** — rapport du 2026-10-26 (fenêtre 2026-09-25 → 2026-10-26, 48 sessions) : une seule session `/teach` postérieure au fix (`2c16815c`, Go leçon 0001, 21/10), zéro correction utilisateur ; ligne `Checked: 9 steps, 11 terms — 4 corrections` présente et non contredite (trois termes glosés, référence de date remplacée, commande d'export Anki ajoutée, hash rendu générique). Réserve : la leçon n'avait pas encore été exercée (début fixé au 26/10) ; les autres sessions `/teach` des facets (3 → 20/09) sont antérieures au fix. **Reversement de la leçon « forme > prohibition » par `/immunize` reporté au cycle du 2026-11-26**, après deux ou trois leçons Go passées.
+- **Observation (2026-11-29, verdict non rouvert)** : aucune leçon Go dans la fenêtre du 28/10 → 29/11. Une leçon PostgreSQL 0001 (`e6a1bfd7`, 09/11) porte `Checked: 8 steps, 20 terms — 12 corrections`, et deux défauts atteignent quand même l'utilisateur : sortie attendue de `\conninfo` fausse (classe exclue par conception, la checklist n'exécute pas les commandes) et `PGDATA` présenté comme variable d'environnement définie (origine non vérifiée : fichier de leçon ou explication en conversation). Second point de mesure mitigé ; reversement « forme > prohibition » reconduit au 2026-12-26.
 
 ---
 
@@ -55,7 +56,7 @@ mono-population).
 - **Action engagée** : `"attribution": false` dans `claude/settings.json` (→ `~/.claude/settings.json` par lien `install.sh`), clé documentée dans la référence des settings (≥ 2.1.281 ; installé 2.1.310) ; masque trailer de commit, pied de PR et lien de session. Vérification A/B le jour même en bac à sable (`claude -p`, repo temporaire, consigne sans mention d'attribution) : **A sans setting → `Co-Authored-By: Claude Fable 5.1` présent ; B avec setting → message nu.** Observé en prime : la consigne injectée dans la session courante a basculé à chaud en « do not add attribution lines », donc le setting agit sur l'instruction, pas seulement sur le texte écrit — point que la doc ne précise pas. Hook F1 (PreToolUse sur `Co-Authored-By`) non ajouté : deux mécanismes pour une règle.
 - **Critère de succès vérifiable** : au prochain /insights (≈2026-11-26), zéro rejet par l'utilisateur d'un commit ou d'une PR pour trailer ou pied d'attribution dans les facets de la fenêtre ; contrôle de non-vacuité : `git log` des repos actifs montre des commits faits par Claude dans la fenêtre, aucun ne porte `Co-Authored-By` ni `Claude-Session`.
 - **Date de revue** : 2026-11-26
-- **Verdict (2026-11-29, revue tardive — cycle exécuté le 29/11)** : ✅ atteint — rapport du 2026-11-29 (fenêtre 2026-10-28 → 2026-11-29, 24 sessions analysées sur 26) : zéro mention d'attribution ou de trailer dans les 24 facets. Non-vacuité : 70 commits depuis le 26/10 dans les 4 dépôts actifs (`compare-assets` 59, `explain` 4, `learning-dlt` 4, `dotfiles` 3), aucun ne porte `Co-Authored-By` ni `Claude-Session` ; 3 sessions de la fenêtre où Claude lance `git commit -m` (`compare-assets` ×2, `dotfiles` ×1). Les 4 transcripts mentionnant `Co-Authored-By` sont des lectures de fichiers (index mémoire, CLAUDE.md d'`explain`, cette fiche). Note : la clé a pris la forme objet (`commit` / `pr` vides, `sessionUrl: false`) le 25/11, non commitée au moment de la revue ; effet inchangé.
+- **Verdict (2026-11-29, revue tardive — cycle exécuté le 29/11)** : ✅ atteint — rapport du 2026-11-29 (fenêtre 2026-10-28 → 2026-11-29, 24 sessions analysées sur 26) : zéro mention d'attribution ou de trailer dans les 24 facets. Non-vacuité : 158 commits depuis le 26/10 dans les 6 dépôts actifs (`hudson_cab_gouvernance` 87, `compare-assets` 59, `explain` 4, `learning-dlt` 4, `dotfiles` 3, `datatalent` 1 — premier décompte à 70 corrigé le jour même, il omettait `~/Documents/de/`), aucun ne porte `Co-Authored-By` ni `Claude-Session` ; 3 sessions de la fenêtre où Claude lance `git commit -m` (`compare-assets` ×2, `dotfiles` ×1). Les 4 transcripts mentionnant `Co-Authored-By` sont des lectures de fichiers (index mémoire, CLAUDE.md d'`explain`, cette fiche). Note : la clé a pris la forme objet (`commit` / `pr` vides, `sessionUrl: false`) le 25/11, non commitée au moment de la revue ; effet inchangé.
 
 ---
 
@@ -76,19 +77,43 @@ depuis `progress.md` le 2026-10-04 (dernier état complet : checkpoint du
 ne les reporte plus par référence. Chaque item est daté ; en retirer un demande
 un verdict, pas un oubli.
 
-1. **Cycle /insights 2026-11-26** :
-   - revue de la fiche `attribution-setting` (critère : zéro rejet de trailer,
-     non-vacuité par `git log`) ;
+1. **Cycle /insights 2026-12-26** :
+   - **lire d'abord le corps de l'issue de rappel** (`gh issue view <N>`) :
+     elle porte le gabarit de fiche et le `Closes #N` du commit ;
+   - revue de la fiche `user-message-first` (critère : zéro question reposée
+     ou remarque répétée ; non-vacuité : au moins une interruption et une
+     question directe en cours de tâche dans la fenêtre) ;
    - **reverser la leçon « forme > prohibition »** par `/immunize "<leçon>"`
-     (n = 2) — déclencheur : deux ou trois leçons Go exercées sans correction
-     de compte / terme / dépendance (fiche `check-before-delivery`, ✅ n = 1
-     le 26/10) ;
-   - à ta main, inchangés : constats `TODO.md` 2-3 (deadlock `/pr` ↔ audit ;
-     audit à re-scoper), `dmi: true` (R9/R10), S10 effort ; **constat 1
-     (hook `/clear`) à fermer par renvoi** au déclencheur de la synthèse mods
-     « 2ᵉ oubli de `/progress` avant `/clear` → mod `command.run` » ;
-   - remesurer le ratio méta/produit (chantier mods ouvert → signal muet ;
-     condition « sans chantier ouvert » conservée telle quelle le 26/10).
+     — déclencheur élargi le 2026-11-29 : deux leçons `/teach` exercées, tous
+     sujets (Go n'a pas avancé). **Troisième et dernière reconduction** : sans
+     cas le 26/12, retirer l'item plutôt que le reporter. État : n = 1 net
+     (Go 0001), plus un cas mitigé (PostgreSQL 0001, voir la fiche
+     `check-before-delivery`) ;
+   - remesurer le ratio méta/produit (1 % au cycle du 26/11 ; chantier mods
+     en suspens) ;
+   - en observation, à ressortir si répétés : pronoms ambigus et vocabulaire
+     imprécis en français (3 sessions le 26/11) ; question en suspens perdue
+     après `/clear` faute d'être dans le checkpoint (`3aeb99fc`, n = 1) ;
+     candidats scorés non retenus le 26/11 — C1 `/catchup` lit les fichiers
+     désignés par `progress.md` (2/2/2, n = 1), C2 commit du checkpoint
+     enchaîné dans `/progress` (1/1/2, n = 1).
+   - *Cycle 2026-11-26, fait le 29/11* : `attribution-setting` ✅ ; **action
+     unique C3 resserrée** (`user-message-first`, fiche ci-dessus) ; leçon
+     « forme > prohibition » non reversée (zéro leçon Go) ; ratio 1 % des
+     tokens de sortie ; `TODO.md` constat 1 (hook `/clear`) clos par renvoi à
+     la synthèse mods, constats 2-3 clos (skill `/pr` : besoin non démontré,
+     5 PR sans friction ; audit workflow : périmètre absorbé) ; **`dmi: true`
+     sur les commands rituelles rejeté** — casserait les checkpoints demandés
+     en langage naturel (13 chargements de `progress` par Claude contre 20
+     frappes sur la fenêtre, ordre de grandeur), aucune douleur observée ;
+     réouverture : une command rituelle exécutée par Claude sans demande ;
+     **S10 effort clos**, tranché par l'usage (`high` sur Fable 5.2, commité).
+     Scorés et non retenus : C4 (faits propres à un projet → CLAUDE.md du
+     projet), F1 hook `ruff format` (→ item 5, S6 : `819309d2` mentionne une
+     ligne reformatée, commit aborté ou non : non vérifié), F2 skill de fin de
+     branche (→ item 5, G : déclencheur non atteint), F3 agent relecteur
+     (couvert par `/code-review`). La section « horizon » du rapport (un
+     sous-agent par correctif) relève de P6+R1 amendé fold-first.
    - *Cycle 2026-10-26, fait* : `check-before-delivery` ✅ n = 1 ; §6 roadmap
      P4 archivé (T3 et ligne §3 alignées) ; `candide-*` → event-driven
      (reconduite deux fois sans déclencheur) et règle 7 actée à n = 1 ; ratio
@@ -149,3 +174,4 @@ chantier méta n'est ouvert (> 1/3 deux cycles de suite).
 |---|---|:---:|:---:|---|
 | 2026-09-26 | 60 sessions depuis le 31/07 | 19/60 = 32 % | 4,55 M / 16,29 M = 28 % | oui — evals Phases 1-3, 3 revues de repos, roadmap (baseline = plafond de période active) |
 | 2026-10-26 | 64 sessions depuis le 25/09 (48 analysées) | 23/64 = 36 % (21/48 = 44 % sur les analysées) | 5,74 M / 12,40 M = 46 % | oui — tech-watch Phases 0-3 + serveur MCP Cloud Run (26/09 → 12/10), outillage dbt (02 → 04/10), étude des mods (13-14/10), context-ledger déclaré ouvert le 14/10. Lecture : les 16 sessions `dbt-agent-testbed` sont des micro-tests de délégation (3-8 messages, 0,02 M tokens) qui gonflent le compte produit ; la lecture en tokens est la fiable. Signal « > 1/3 sans chantier ouvert » muet, car un chantier méta a été ouvert à chaque cycle. |
+| 2026-11-29 (cycle du 26/11) | 26 sessions depuis le 28/10 (24 analysées) | 2/26 = 8 % | 0,11 M / 7,98 M = 1 % | en suspens, zéro activité — chantier mods ouvert sur le papier (attente TypeScript), aucun token consommé. Mois de produit : `hudson_cab_gouvernance` 4,03 M et `compare-assets` 3,30 M portent 92 % des tokens de sortie. Les deux sessions méta sont `dotfiles` (30/10 et celle du cycle, en cours donc sous-comptée). Source : session-meta régénérés par `/insights` le 29/11 (`usage-data/` trouvé vide, daté du 25/11). Signal très en dessous du seuil. |

@@ -10,10 +10,10 @@ build-before-automating).
 
 | Item | Impact | Coût | Risque | Déclencheur atteint ? |
 |---|:---:|:---:|:---:|---|
-| Hook `/clear` → force `/progress` | 2 | 2 | 3 | ✅ atteint 2026-07-29 — 14 cycles depuis le scoring (32 au total) ; évaluation routée au cycle /insights 2026-08-26 |
+| Hook `/clear` → force `/progress` | 2 | 2 | 3 | ✅ atteint 2026-07-29 — 14 cycles depuis le scoring (32 au total) ; évaluation routée au cycle /insights 2026-08-26 ; **clos par renvoi le 2026-11-29** (voir revue des déclencheurs, point 1) |
 | Check de parité commands automatisé | 1 | 2 | 1 | ❌ pas de 3ᵉ récurrence malgré la checklist |
-| Migrer PR template + skill `/pr` | 2 | 3 | 2 | (a) ✅ fait 2026-07-22 / (b) bloqué (workflow non finalisé) |
-| Audit « mettre de l'ordre » workflow | 3 | 3 | 2 | ❌ stabilité du workflow non atteinte |
+| Migrer PR template + skill `/pr` | 2 | 3 | 2 | (a) ✅ fait 2026-07-22 / (b) **clos le 2026-11-29** — besoin non démontré (voir revue des déclencheurs, point 2) |
+| Audit « mettre de l'ordre » workflow | 3 | 3 | 2 | **clos le 2026-11-29** — périmètre absorbé (voir revue des déclencheurs, point 3) |
 | Run live Skill Creator → ADR-0009 | 2 | 3 | 2 | ✅ fait 2026-07-23 — besoin réel (corpus feynman-mentor), run concluant, ADR-0009 Accepted |
 
 **Verdict :** aucun item mûr à déclencher. Seul **(a)** de « Migrer PR template »
@@ -32,14 +32,32 @@ cette session, commit `595eef1`.
    doctrine « pas de hook tant que l'oubli n'est pas récurrent » (précédent du
    rituel `/code-review`, CLAUDE.md global) peut légitimement conclure « pas de
    hook ». Le déclencheur ouvre l'évaluation, pas l'implémentation.
+   **Clos le 2026-11-29 (cycle /insights du 26/11) par renvoi** : l'item vit
+   désormais dans `tasks/mods-2026-10/synthese.md` (tableau des candidats,
+   ligne « `/clear` → forcer `/progress` », et déclencheurs de réouverture :
+   « 2ᵉ oubli de `/progress` avant `/clear` observé par `/insights` → mod
+   `command.run` »). Compteur au 29/11 : zéro oubli observé ; l'incident
+   `3aeb99fc` (question en suspens perdue après `/clear`) est un défaut de
+   contenu du checkpoint, pas un oubli.
 2. **Circularité `/pr` (b) ↔ audit workflow** : (b) attend « la structure du
    template finalisée — voir audit workflow à venir » ; l'audit attend « PR
    template, ADR, skill `/pr` […] finalisés ». Chacun bloque l'autre — deadlock
    à trancher à la main avant tout déclenchement de l'un ou de l'autre.
+   **Dissous le 2026-11-29 (cycle /insights du 26/11, verdict Greg)** : (b)
+   clos, besoin non démontré — 5 PR mergées depuis le 26/10
+   (`hudson_cab_gouvernance` 4, `compare-assets` 1), ouvertes par Claude dans
+   3 sessions, zéro friction sur le corps ou le gabarit de PR dans les 24
+   facets. Réouverture : première correction par Greg du corps d'une PR créée
+   par Claude.
 3. **Audit « mettre de l'ordre »** : scope partiellement absorbé depuis le
    scoring — matrice consolidée (incohérences 7.1/7.2/7.3 résolues),
    `workflow-overview.md` écrit, ADR-0013/0014 actés, audit CLAUDE.md global
    P1/P2 exécuté par evals. Candidat à re-scoping, voire clôture partielle.
+   **Clos le 2026-11-29 (verdict Greg)** : périmètre absorbé par les éléments
+   ci-dessus ; la matrice
+   (`docs/methodology/responsibility-matrix.md`) est le repère d'aiguillage
+   que l'audit devait produire. Réouverture : une décision qui ne trouve pas
+   sa place dans la matrice.
 
 ---
 
