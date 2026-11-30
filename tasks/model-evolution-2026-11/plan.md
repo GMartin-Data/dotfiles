@@ -1,0 +1,289 @@
+# Audit du workflow — plan
+
+> Ouvert le 2026-11-29. **Statut : plan validé le 2026-11-29 (D1 à D5
+> tranchées). Phase 1 en cours, lot L0.**
+> Aucune modification de configuration avant la phase 3.
+> Matière première : `sources.md` (même dossier). But fixé par Greg : audit
+> méticuleux et exhaustif pour aligner la pratique sur les best practices
+> Anthropic.
+
+## 0. Décisions de cadrage
+
+Un point par tour. Le plan n'est « validé » que lorsque D1 à D5 portent un
+verdict.
+
+| # | Décision | Statut | Verdict |
+|---|---|---|---|
+| D1 | Périmètre de l'audit | **tranché** (Greg, 2026-11-29) | **A — dotfiles seuls** |
+| D2 | Modèle cible | **tranché** (Greg, 2026-11-29) | **A — modèle lecteur de chaque fichier** |
+| D3 | Grille de départage (colonnes Preuve et Vérifiable par) | **tranché** (Greg, 2026-11-29) | **A — cinq colonnes + règle par défaut** |
+| D4 | Découpage en lots et ordre | **tranché** (Greg, 2026-11-29) | **A — trois phases, lots L0 à L7 (§5)** |
+| D5 | Sources à lire avant de conclure | **tranché** (Greg, 2026-11-29) | **A — huit lectures en L0, le reste à la demande (§7)** |
+
+## 0 bis. Branche et PR
+
+Décision de Greg du 2026-11-30 : l'audit vit sur une **branche dédiée,
+soumise à PR**, par dérogation ponctuelle à l'exemption « direct sur
+`main` » du `CLAUDE.md` du projet (qui prévoit ce cas : branche ad hoc, à
+l'initiative de l'humain). Motifs : durée de l'audit mal maîtrisée, travail
+possible sur `main` dans l'intervalle, traçabilité.
+
+- Branche : `chore/workflow-audit-2026-11`, créée depuis `main` à `89e5c48`.
+- Tout ce que l'audit produit ou modifie est commité sur cette branche ;
+  rien de l'audit ne va sur `main` avant la fusion de la PR.
+- Avant la PR : rituel `/code-review` sur le diff de la branche (règle
+  globale).
+- `zsh/.zshrc` (ligne `LC_MESSAGES` non commitée, à la main de Greg) n'entre
+  dans aucun commit de l'audit.
+
+**Point à trancher avant la phase 3.** `~/.claude/CLAUDE.md` et
+`~/.claude/settings.json` sont des liens vers `~/dotfiles/claude/` (vérifié
+le 2026-11-30). La configuration active de toutes les sessions est donc celle
+de la branche extraite dans `~/dotfiles`. Tant que l'audit n'écrit que sous
+`tasks/model-evolution-2026-11/` (phases 1 et 2), changer de branche est sans
+effet sur la configuration. En phase 3, une modification commitée sur la
+branche d'audit devient active dès que cette branche est extraite, et
+redevient inactive au retour sur `main`.
+
+## 1. Périmètre (D1)
+
+Options :
+
+- **A — dotfiles seuls** : payload `claude/` (CLAUDE.md global, skills,
+  commands, agents, hooks, `settings.json`), mémoire du projet dotfiles,
+  `tasks/lessons-inbox.md`, `docs/methodology/`.
+- **B — A + CLAUDE.md des projets** (hors dotfiles).
+- **C — B + mémoires des autres projets**.
+
+**Verdict : A** (Greg, 2026-11-29). Motif : les CLAUDE.md de projets ont leur
+propre outil, la skill `claude-md`, qui les rédige au scope projet ; elle est
+elle-même dans le périmètre de l'audit (lot L3). B et C sont hors périmètre.
+
+## 2. Modèle cible (D2)
+
+**Verdict : A** (Greg, 2026-11-29). Un fichier d'instructions s'audite pour le
+modèle qui le lit. Deux cas :
+
+- fichiers sans modèle épinglé (CLAUDE.md global, mémoire, la plupart des
+  skills) : **Fable 5.2 et Opus 5.5**, les deux tiers sur lesquels ces
+  surfaces tournent selon l'état des crédits (mémoire
+  `user-model-tier-strategy`). Un constat valable pour un seul des deux est
+  étiqueté comme tel ;
+- fichiers épinglés (`opus`, `sonnet`, `haiku`, relevé §3.3 et §3.4) :
+  modèle épinglé.
+
+Conséquence d'ordre : le choix du modèle de session par défaut (Fable 5.2
+contre Opus 5.5, `sources.md` §5.3) et la revue des épinglages se tranchent
+**avant** l'audit de la prose, sinon la cible bouge en cours de route.
+
+## 3. Inventaire de la surface
+
+Relevé du 2026-11-29 (`git ls-files`, `wc -l`, frontmatter, `jq` sur
+`settings.json`). Contenus non lus. Le décompte de `progress.md` est confirmé
+(8 skills, 7 commands, 2 agents, 5 hooks, 15 mémoires) ; six surfaces n'y
+figuraient pas (§3.6).
+
+Statuts : à auditer / audité / modifié / laissé tel quel. Tout est « à
+auditer » à ce stade. « Evals » = nombre de fichiers suivis dans le dossier
+d'evals ; « — » = aucun dossier trouvé.
+
+### 3.1 Réglages (L1)
+
+| Fichier | Relevé |
+|---|---|
+| `claude/settings.json` | `model: fable` ; `effortLevel: xhigh` ; `modelSettings.claude-fable-5-2.effortLevel: high` ; hooks : 4 `PreToolUse`, 1 `PostToolUse` ; permissions : 7 `deny`, 3 `allow` |
+
+### 3.2 CLAUDE.md global (L2)
+
+| Fichier | Lignes | Modèle lecteur | Evals |
+|---|---|---|---|
+| `claude/CLAUDE.md` | 65 | session | `claude/evals/claude-md/` (12) — rattachement indiqué par la mémoire `user-model-tier-strategy`, à confirmer |
+
+### 3.3 Commands et skills (L3)
+
+| Fichier | Lignes | `model` | `effort` | Evals |
+|---|---|---|---|---|
+| `commands/prd.md` | 345 | opus | — | `commands/prd/evals/` (4) |
+| `commands/planning.md` | 259 | opus | — | `commands/planning/evals/` (3) |
+| `commands/grill.md` | 201 | opus | — | `commands/grill/evals/` (8) |
+| `commands/immunize.md` | 197 | sonnet | — | `evals/immunize/` (12) |
+| `commands/adr.md` | 189 | opus | — | `commands/adr/evals/` (3) |
+| `commands/progress.md` | 58 | sonnet | — | — |
+| `commands/catchup.md` | 24 | haiku | — | — |
+| `skills/claude-md/SKILL.md` + 3 références | 314 + 295 | sonnet | — | `evals/claude-md-skill/` (11) |
+| `skills/code-review/SKILL.md` | 205 | session | high | `evals/code-review/` (14) |
+| `skills/teach/SKILL.md` + 4 formats | 199 + 157 | session | — | — |
+| `skills/feynman-mentor/SKILL.md` + 1 référence | 159 + 70 | session | — | `evals/feynman-mentor/` (20) |
+| `skills/dp-coach/SKILL.md` + 2 références | 150 + 174 | session | — | — |
+| `skills/code-mentor/SKILL.md` + 2 références + 1 script | 148 + 169 | session | — | — |
+| `skills/tech-watch/SKILL.md` + 3 références | 126 + 350 | fork vers l'agent `tech-watch` | — | `evals/tech-watch/` (12) |
+| `skills/coach-pedagogique/SKILL.md` + 5 références | 115 + 117 | session | — | — |
+
+`disable-model-invocation: true` sur `code-review` et `teach` seulement.
+Harnais commun : `claude/evals/drive-session.py`.
+
+### 3.4 Agents (L4)
+
+| Fichier | Lignes | `model` | `effort` | Evals |
+|---|---|---|---|---|
+| `agents/dbt.md` | 135 | opus | high | — pour le prompt (le serveur `mcp/dbt-enveloppe` a ses tests) |
+| `agents/tech-watch.md` | 27 | opus | — | `evals/tech-watch/` (partagé avec la skill) |
+
+### 3.5 Mémoire, inbox, hooks (L5, L6)
+
+| Surface | Relevé |
+|---|---|
+| Mémoire du projet dotfiles | 15 fichiers + `MEMORY.md`, 429 lignes |
+| `tasks/lessons-inbox.md` | 14 lignes |
+| `claude/hooks/` | 5 fichiers, 356 lignes : `block-dbt.sh`, `block-force-push.sh`, `block-rm-rf.sh`, `protect_env.py`, `ruff-check.sh` |
+
+### 3.6 Surfaces absentes du décompte initial — lot à attribuer (D4)
+
+| Surface | Relevé | Chargée par le modèle ? |
+|---|---|---|
+| `claude/rules/` | 3 fichiers à `paths:` (`dbt-sql`, `python`, `terraform`), 34 lignes | oui, selon le fichier ouvert |
+| `claude/templates/` | 4 fichiers, 120 lignes | à vérifier (gabarits de CLAUDE.md projet ?) |
+| `docs/methodology/` | 4 fichiers, 1 127 lignes + `conventions/` (2 fichiers, 318 lignes) | à la demande, pointés par le CLAUDE.md global |
+| `claude/mcp/dbt-enveloppe/` | 18 fichiers | descriptions d'outils lues par l'agent `dbt` |
+| `claude/README.md`, `claude/agent-memory/README.md` | 220 et 46 lignes | non, sauf lecture explicite |
+| `claude/.claude-plugin/plugin.json` | 1 fichier | non |
+
+### 3.7 Écarts relevés en passant (à instruire, sans verdict)
+
+- **Un audit de prompts antérieur existe** : `tasks/prompt-audit-2026-08-07.md`,
+  cité par la mémoire `user-model-tier-strategy`. Non relu. À lire au lot 0
+  pour ne pas refaire ses constats.
+- **Mémoire `user-model-tier-strategy` datée** (2026-10-08) : elle cite un
+  agent `tech-watch-scorer` épinglé sur `sonnet` ; le repo porte un agent
+  `tech-watch` sur `opus`.
+- **Skill `code-review` maison et `/code-review` intégré portent le même
+  nom** : la description servie en session est celle de la version intégrée.
+  Laquelle s'exécute est à vérifier au lot L3.
+- **Sept surfaces sans evals** : `catchup`, `progress`, `teach`, `dp-coach`,
+  `code-mentor`, `coach-pedagogique`, agent `dbt`. La règle « un retrait est
+  testé sur les evals existantes » n'y a pas de support.
+
+## 4. Méthode
+
+- **Grille** : `shared/prompt-audit.md` de la skill `claude-api` (résumée dans
+  `sources.md` §3.2 et §3.3, keep-list comprise). À relire en entier au lot 0.
+- **Format d'un constat** : localisation / texte cité / pattern / raison /
+  confiance.
+- **Deux livrables séparés par lot** : le rapport d'audit, puis le diff
+  proposé. Jamais fusionnés.
+- **Un retrait est une hypothèse** : testé sur les evals existantes avant
+  d'être gardé, un changement à la fois.
+- **Un ajout se justifie par un comportement observé**, pas par la seule
+  existence d'un texte correctif dans les guides (`sources.md` §3.3).
+- Outils à essayer au lot 0, sans s'y fier avant comparaison :
+  `/claude-api prompt-audit`, `/doctor prompt-audit`.
+
+## 5. Lots (D4, tranché : A)
+
+### 5.1 Trois phases
+
+Découle de la décision de Greg du 29/11 : hiérarchiser toutes les
+modifications avant d'en appliquer une seule.
+
+1. **Phase 1 — audit** : un rapport de constats par lot, dans l'ordre L0 à
+   L6. Aucun fichier de configuration modifié.
+2. **Phase 2 — hiérarchisation** : une seule liste, tous lots confondus, les
+   plus impactantes d'abord ; tableau de départage (§6) pour les cas non
+   évidents.
+3. **Phase 3 — application** : dans l'ordre de la liste, un changement à la
+   fois, chacun avec sa vérification. Lot L7 en clôture.
+
+Cas de L1 : ses **verdicts** (modèle par défaut, épinglages, effort) se
+rendent en phase 1, parce qu'ils fixent le modèle lecteur des lots suivants ;
+leur **application** attend la phase 3 comme le reste.
+
+### 5.2 Lots
+
+| Lot | Contenu | Critère de fin de phase 1 | Vérification en phase 3 |
+|---|---|---|---|
+| L0 | Lectures préalables (§7), audit du 2026-08-07, essai de `/claude-api prompt-audit` et `/doctor prompt-audit` | Chaque source de §7 lue en entier ou écartée avec motif ; chiffres de `sources.md` §4.3 et §4.4 relus à la source | — (aucune modification) |
+| L1 | Réglages et modèles : `settings.json`, modèle par défaut, épinglages `model` / `effort` des 7 commands, 8 skills et 2 agents | Chaque couple modèle/effort porte un verdict et sa justification sourcée | `settings.json` valide ; evals des surfaces touchées vertes |
+| L2 | `claude/CLAUDE.md` et `claude/rules/` (3 fichiers) | Chaque règle classée dans le rapport | Evals `claude/evals/claude-md/` sans régression, sur Fable et Opus |
+| L3 | 7 commands, 8 skills et leurs références ; `claude/templates/` si la skill `claude-md` les consomme | Un rapport par fichier | Evals du fichier vertes avant et après ; sans evals, règle par défaut de §6 |
+| L4 | Agents `dbt` et `tech-watch` ; descriptions d'outils de `mcp/dbt-enveloppe` | Un rapport par agent | Un run réel de contrôle par agent ; tests du serveur MCP verts |
+| L5 | Mémoire du projet (15 fichiers + index) et `tasks/lessons-inbox.md` | Chaque entrée classée garder / réécrire / retirer | Relecture de l'index après modification |
+| L6 | Prose vers hook, et hooks existants (5) relus dans l'autre sens : simple préférence ou vraie contrainte | Liste des règles candidates, avec le nombre de corrections déjà subies | Chaque hook ajouté a un test ; la ligne de prose est retirée |
+| L7 | Synchronisation documentaire : `docs/methodology/`, `claude/README.md`, `claude/agent-memory/README.md` | — (phase 3 seulement) | Aucune mention d'une règle ou d'un réglage retiré ne subsiste (`grep`) |
+
+**Prérequis du run de contrôle de l'agent `dbt` (L4, phase 3)** — consigne de
+Greg du 2026-11-29 : le compte Snowflake sur lequel l'agent agit serait un
+compte d'essai sorti de sa période d'essai (non vérifié). Le run de contrôle
+se fait sur un **compte d'essai nouvellement créé**, pour éviter les échecs de
+connexion et toute facturation non voulue. À faire **le moment venu
+seulement** : rien à créer ni à reconfigurer avant la phase 3 de L4, et aucun
+appel `mcp__dbt-enveloppe__*` ni délégation à l'agent `dbt` d'ici là. La phase
+1 de L4 est une lecture de fichiers, elle n'a pas besoin de Snowflake.
+
+Hors audit : `claude/.claude-plugin/plugin.json` (métadonnées, aucun texte
+d'instruction). `docs/methodology/` n'est pas audité avec la grille de
+prompts : ce sont des documents de référence, tenus à jour par L7.
+
+## 6. Hiérarchisation des modifications
+
+Aucune modification appliquée avant que toutes soient hiérarchisées, les plus
+impactantes d'abord. Quand le compromis n'est pas évident, tableau de
+départage soumis à Greg (D3) :
+
+| Modification | Impact (1-3) | Coût (1-3) | Risque de régression (1-3) | Preuve | Vérifiable par |
+|---|---|---|---|---|---|
+
+- **Preuve** : documenté et mesuré par Anthropic / documenté / heuristique.
+- **Vérifiable par** : eval existante, commande, ou rien.
+- Pas de score composite. Verdicts un point par tour.
+- **Règle par défaut** (D3) : une modification dont la preuve est
+  « heuristique » et qui n'est vérifiable par « rien » n'est pas appliquée ;
+  le fichier est laissé tel quel et le constat reste au rapport. Greg peut
+  lever la règle sur un cas précis.
+
+## 7. Sources restant à lire (D5)
+
+Niveaux de lecture repris de `sources.md` §2. Verdict D5 : A.
+
+**À lire en entier au lot L0**
+
+| Source | État au 29/11 | Nécessaire pour |
+|---|---|---|
+| `tasks/prompt-audit-2026-08-07.md` (audit antérieur, hors `sources.md`) | non relu | Tous les lots : ne pas refaire ses constats |
+| A4 `prompt-audit.md` | intégral dans une session antérieure | Tous les lots de prose : c'est la grille |
+| A6 guides Opus 5.5, Sonnet 5.5, Haiku 5.5 | non lu | L1 ; fichiers épinglés de L3 et L4 (D2) |
+| A8 Memory guide | non lu | L2, L5 |
+| B10 Sub-agents | non lu | L1, L4 |
+| B3 Model configuration | résumé, tronqué | L1 : ordre de résolution de l'effort, cas d'Opus 5.5 |
+| B2 Coût et intelligence | résumé, tronqué | L1 : chiffres de coût par tâche résolue |
+| A3 Best practices Claude Code | partiel (≈ 65 %) | L2, L6 |
+
+**À compléter à la demande**, quand un lot s'appuie dessus : A2, A5, B4, B5
+(partiels) ; B8 et B9 si B3 ne tranche pas une question d'effort.
+
+**Écartées, avec motif** : A6 guide Fable 5.1 (modèle non utilisé) ; A7
+(instruit le 2026-10-30) ; B6 (antérieur à Opus 5.5 et Fable 5.2, heuristique
+déjà relevée) ; B7 (habitudes de coût de session, hors objet de l'audit).
+
+**Méthode de lecture** : pour les pages résumées ou tronquées, lire le texte
+brut plutôt qu'un résumé de l'outil de fetch ; aucun chiffre repris d'un
+résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
+
+## 8. Journal
+
+- 2026-11-29 — squelette écrit ; D1 soumise à Greg.
+- 2026-11-29 — D1 tranchée : A. Inventaire relevé (§3), contenus non lus.
+  D2 soumise à Greg.
+- 2026-11-29 — D2 tranchée : A. D3 soumise à Greg.
+- 2026-11-29 — D3 tranchée : A. Proposition de découpage écrite en §5 ; D4
+  soumise à Greg.
+- 2026-11-29 — D4 tranchée : A. Consigne Snowflake de Greg consignée en §5.2
+  (run de contrôle `dbt` sur un compte d'essai neuf, le moment venu
+  seulement). Proposition de lectures écrite en §7 ; D5 soumise à Greg.
+- 2026-11-29 — D5 tranchée : A. **Plan validé.** Lot L0 ouvert.
+- 2026-11-29 — L0 en cours : audit antérieur, A4, A6, A8 et A3 lus en entier ;
+  B3 lu sur ses sections d'effort et de modèle (lignes 1 à 830). Restent B3
+  (fin), B10, B2 et l'essai d'outil. Notes dans `L0-lectures.md`. Relevé à
+  reporter en §7 : `/doctor prompt-audit` et `/claude-api prompt-audit` sont
+  un seul et même audit.
+- 2026-11-30 — Branche `chore/workflow-audit-2026-11` créée à la demande de
+  Greg (§0 bis) ; plan et notes L0 commités dessus.
