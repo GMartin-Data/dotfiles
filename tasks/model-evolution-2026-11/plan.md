@@ -1,7 +1,9 @@
 # Audit du workflow — plan
 
 > Ouvert le 2026-11-29. **Statut : plan validé le 2026-11-29 (D1 à D5
-> tranchées). Phase 1 en cours, lot L0.**
+> tranchées). Phase 1 en cours : L0 clos côté lectures (essai d'outil en
+> attente de Greg), L1 entamé par l'effort (`L1-effort.md`).** PR #9 en
+> brouillon.
 > Aucune modification de configuration avant la phase 3.
 > Matière première : `sources.md` (même dossier). But fixé par Greg : audit
 > méticuleux et exhaustif pour aligner la pratique sur les best practices
@@ -29,6 +31,7 @@ l'initiative de l'humain). Motifs : durée de l'audit mal maîtrisée, travail
 possible sur `main` dans l'intervalle, traçabilité.
 
 - Branche : `chore/workflow-audit-2026-11`, créée depuis `main` à `89e5c48`.
+- PR en brouillon ouverte le 2026-11-30 : #9.
 - Tout ce que l'audit produit ou modifie est commité sur cette branche ;
   rien de l'audit ne va sur `main` avant la fusion de la PR.
 - Avant la PR : rituel `/code-review` sur le diff de la branche (règle
@@ -175,8 +178,9 @@ Harnais commun : `claude/evals/drive-session.py`.
   d'être gardé, un changement à la fois.
 - **Un ajout se justifie par un comportement observé**, pas par la seule
   existence d'un texte correctif dans les guides (`sources.md` §3.3).
-- Outils à essayer au lot 0, sans s'y fier avant comparaison :
-  `/claude-api prompt-audit`, `/doctor prompt-audit`.
+- Outil à essayer, sans s'y fier avant comparaison : `/doctor prompt-audit`
+  (même audit que `/claude-api prompt-audit`), à lancer par Greg sur une
+  cible étroite.
 
 ## 5. Lots (D4, tranché : A)
 
@@ -287,3 +291,10 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   un seul et même audit.
 - 2026-11-30 — Branche `chore/workflow-audit-2026-11` créée à la demande de
   Greg (§0 bis) ; plan et notes L0 commités dessus.
+- 2026-11-30 — Branche poussée, PR #9 ouverte en brouillon. L0 clos côté
+  lectures (`L0-lectures.md` §12) ; reste l'essai de `/doctor prompt-audit`,
+  à lancer par Greg. Correction du plan : `/doctor prompt-audit` et
+  `/claude-api prompt-audit` sont un seul audit, donc un seul essai. Note
+  d'effort rédigée à la demande de Greg : `L1-effort.md` (six
+  recommandations R1 à R6, mémo de changement temporaire). Aucune n'est
+  appliquée.
