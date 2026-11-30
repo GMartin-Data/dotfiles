@@ -1,5 +1,123 @@
 ## Dernière mise à jour
-Date : 2026-11-29 14:49
+Date : 2026-11-30 08:31
+Session : 6c37f90b-3df1-44c6-bbc3-ad485db9ee7f (ouverte le 2026-11-29, reprise le 2026-11-30)
+
+## Tâches complétées
+
+- **Audit du workflow : plan validé** (`tasks/model-evolution-2026-11/plan.md`).
+  Décisions de cadrage D1 à D5 tranchées par Greg : périmètre dotfiles seuls ;
+  chaque fichier audité pour le modèle qui le lit (Fable 5.2 et Opus 5.5 pour le
+  non épinglé) ; grille de départage à cinq colonnes avec règle par défaut
+  (« heuristique + vérifiable par rien » = fichier laissé tel quel) ; trois
+  phases (audit, hiérarchisation, application) et lots L0 à L7 ; liste de
+  lectures.
+- **Branche dédiée et PR** : `chore/workflow-audit-2026-11`, PR #9 en brouillon
+  (https://github.com/GMartin-Data/dotfiles/pull/9), 5 commits poussés. Dérogation
+  ponctuelle à l'exemption « direct sur `main` », décidée par Greg pour la
+  traçabilité et pour éviter toute interférence.
+- **Lot L0 clos côté lectures** (`L0-lectures.md`) : audit du 2026-08-07, grille
+  `prompt-audit.md`, guides Opus 5.5 / Sonnet 5.5 / Haiku 5.5, Memory guide,
+  Best practices, Model configuration (en entier), Effort, Sub-agents et Coût
+  et intelligence (sections utiles, reste écarté avec motif). Chiffres de coût
+  de `sources.md` confirmés à la source ; colonne « Lu » mise à jour.
+- **Réglage de l'effort** (`L1-effort.md`, rédigé à la demande de Greg) : état
+  relevé, six recommandations R1 à R6 avec tableau de départage, et un mémo pour
+  changer l'effort temporairement (`ultrathink`, `--effort`, touche `s`,
+  `/effort auto`). Aucune n'est appliquée.
+- **Constats à retenir** : `effortLevel: xhigh` de premier niveau ne s'applique
+  vraisemblablement à aucun des quatre modèles en service (documenté pour Opus
+  5.5, probable pour Sonnet 5.5, Haiku 5.5 et Fable 5.2) ;
+  `/doctor prompt-audit` et `/claude-api prompt-audit` sont un seul audit ; le
+  hook `block-dbt.sh` a un faux positif (bloque une commande qui contient le mot
+  sans exécuter dbt).
+
+## En cours
+
+- **Audit, phase 1.** L0 : reste l'essai de `/doctor prompt-audit`, à lancer par
+  Greg. L1 : l'effort est rédigé (`L1-effort.md`) ; restent le modèle par défaut
+  et les épinglages `model` / `effort` des commands, skills et agents. L2 à L7 :
+  non commencés. **Aucune configuration modifiée.**
+- `zsh/.zshrc` : une ligne `export LC_MESSAGES=en_US.UTF-8` non commitée depuis le
+  09/11, à la main de Greg, hors de tout commit de l'audit.
+
+## Prochaines étapes
+
+1. **Greg, quatre relevés** : pour `fable`, `opus`, `sonnet`, `haiku`, dans une
+   session, `/model` → choisir le modèle avec la touche `s` (session seulement) →
+   `/effort status`. Si Sonnet ou Haiku affichent `xhigh`, R1 devient un vrai
+   changement et non un nettoyage.
+2. **Greg, essai d'outil** : `/doctor prompt-audit claude/skills/code-mentor`,
+   pour comparer à l'audit manuel.
+3. **Trancher R1 à R6 un par un** (`L1-effort.md` §4). Verdicts en phase 1,
+   application en phase 3. R2 (Fable 5.2 à `high` ou `medium`) se tranche par un
+   balayage sur les evals existantes, pas par la documentation.
+4. **Finir L1** : modèle par défaut (Fable ou Opus 5.5, `plan.md` §5.2) et
+   épinglages, puis L2 à L6 dans l'ordre de `plan.md` §5.2, un rapport par lot.
+   Ensuite la hiérarchisation (phase 2), l'application un changement à la fois
+   (phase 3) et L7 en clôture.
+5. **Avant la phase 3** : trancher la question des liens `~/.claude/CLAUDE.md` et
+   `~/.claude/settings.json` vers `~/dotfiles/claude/` (la configuration active
+   suit la branche extraite ; `plan.md` §0 bis). Avant de sortir la PR du
+   brouillon : `/code-review` sur le diff de la branche.
+6. **Prérequis du run de contrôle de l'agent `dbt`** (L4, phase 3) : compte
+   Snowflake d'essai neuf, car l'actuel serait hors essai. À faire le moment venu
+   seulement ; aucun appel `dbt` d'ici là.
+7. **Dans le repo, sur cette branche** : si Greg travaille sur autre chose, repasser
+   d'abord sur `main` (`git switch main`) ; un `/progress` fait sur `main` entrerait
+   en conflit avec celui-ci à la fusion.
+8. **Chantier mods** (en suspens, aucun code écrit ; prérequis : autonomie
+   TypeScript de Greg, autoformation) : spec v0 et déclencheurs dans
+   `tasks/mods-2026-10/synthese.md` §7-8 ; à la reprise, branche
+   `feat/context-ledger-mod` puis `/coach-pedagogique`.
+9. **Autre machine** : `git pull` (dotfiles **et** explain), `install.sh` (purge des
+   trois liens morts), `~/.zshrc.local` (mode 600) avec
+   `export TECH_WATCH_MCP_TOKEN=…`, valeur lue dans un terminal de la machine
+   actuelle, jamais via le chat.
+10. **Petits restes `~/explain`** : `origine` de `concepts/shell/env-et-shebang.md` ;
+    `/progress` à lancer dans `~/explain` (son `progress.md` date du 2026-10-04) ;
+    lien mort `cloud-run-job-command-passing.md` (écrire la fiche ou retirer les
+    mentions).
+11. **`datatalent`, hors périmètre** : son `CLAUDE.md` local non versionné décrit
+    encore l'ancienne doctrine `~/explain/` (projet clos) ; à purger ou laisser
+    mourir.
+12. **Points tech-watch** (`tasks/tech-watch-2026-10/plan.md` §5 Phase 4) : dates sans
+    année, égalités sans signal d'engagement, `Owner domains` sans propriétaire ;
+    budget de 10 pages à mesurer sur deux ou trois sujets avant de toucher au seuil.
+13. **Purge des logs fuités** (`YOUTUBE_API_KEY` ancienne, révisions ≤ `00008`) :
+    échéance du 2026-11-08 passée, vérification facultative non faite.
+14. **Cycle `/insights` du 2026-12-26** et items dormants : voir
+    `tasks/insights-actions.md` (« Ordre du jour reconduit »). L'audit compte comme
+    chantier méta dans le ratio de ce cycle.
+
+## Écarts vs PRD
+
+- Aucun (pas de PRD, repo dotfiles).
+
+## Décisions prises
+
+- Track léger, sans ADR — session du 2026-11-29 au 2026-11-30. Détail dans
+  `tasks/model-evolution-2026-11/plan.md` §0 et §0 bis.
+  - **Greg** : D1 périmètre A (dotfiles seuls ; la skill `claude-md` couvre les
+    CLAUDE.md de projets) ; D2 modèle cible A (modèle lecteur) ; D3 grille A
+    (cinq colonnes + règle par défaut) ; D4 découpage A (trois phases, L0 à L7) ;
+    D5 lectures A. Branche dédiée soumise à PR, PR en brouillon dès maintenant.
+    Consigne Snowflake (compte d'essai neuf, le moment venu seulement).
+  - **Claude, signalées** : pas de mode plan du harness (le livrable est un fichier
+    du repo, que ce mode interdit d'écrire) ; L1 avant la prose, ses verdicts en
+    phase 1 et leur application en phase 3 ; `docs/methodology/` non audité avec la
+    grille de prompts, seulement resynchronisé par L7 ; `plugin.json` hors audit ;
+    R2 renvoyée à une mesure plutôt que tranchée par la documentation.
+  - **Claude, erreur corrigée** : le plan et `sources.md` §3.5 présentaient deux
+    outils d'audit ; ce n'en est qu'un (`/doctor prompt-audit` passe par
+    `/claude-api`).
+
+## Blocages
+
+- Aucun.
+
+---
+
+## Checkpoint précédent — 2026-11-29 14:49
 Session : 3842b1e2-8978-4d71-82bf-06944021e2d5 (ouverte le 2026-10-30, reprise le 2026-11-29)
 
 ## Tâches complétées
@@ -241,109 +359,3 @@ Session : f435921f-3079-4cba-9c2a-90cf46dc08b1
 ## Blocages
 
 - Aucun. Le chantier mods est en attente volontaire, pas bloqué.
-
----
-
-## Checkpoint précédent — 2026-10-29 12:42
-Session : e093589c-f287-4a54-ad93-367c84504061
-
-## Tâches complétées
-
-- **Chantier annexe « métadonnées pour `~/explain` » bouclé de bout en bout**
-  (déclenché par un tutoriel Claude.ai « frontmatter typé + index DuckDB »).
-  Avis rédigé dans `~/explain/tasks/avis-metadonnees-2026-10-29.md` (mesures :
-  54 `.md`, 0 frontmatter, 0 appel Grep/Glob vers `~/explain` en 30 jours ;
-  tutoriel jugé sur-dimensionné), puis un point par tour :
-  - **A retenue** : frontmatter minimal `origine` / `date` / `verifie`, sans
-    index. Backfill de **44/44 fiches** (`date` 44/44, `origine` 43/44 —
-    absente sur `concepts/shell/env-et-shebang.md`, source introuvable, champ
-    omis plutôt que deviné ; `verifie` sur 8 fiches rejouées).
-  - **B armée** : déclencheur nommé dans `~/explain/CLAUDE.md` (≥ 3 commandes
-    pour localiser une fiche, question fraîcheur/provenance sans réponse en une
-    commande, ou > ~200 fiches). Aucun code d'index.
-  - **Racine rangée** : 9 fichiers de pilotage DataTalent → `archive/datatalent/`
-    (`git mv`), 33 références absolues + 2 relatives réécrites. Liens cassés : 2
-    avant, 2 après (fiche `cloud-run-job-command-passing.md` jamais écrite).
-  - `~/explain/CLAUDE.md` créé ; une ligne ajoutée au CLAUDE.md global
-    (section Documentary Methodology) ; mémoire `explain-learning-folder`
-    (projet sf_airflow) mise à jour.
-- **Cinq commits, tous poussés** : `~/explain` `0fa6903`, `ea991ac`, `458df55` ;
-  `~/dotfiles` `db8cc87` ; `datatalent` `017f867` via **PR #99 mergée**
-  (`main` protégé : mon premier commit direct sur `main` était une erreur,
-  rattrapée par branche + PR).
-- `CLAUDE.md` local non versionné de `datatalent` : deux pointeurs
-  (`decisions-terraform.md`, `roadmap-terraform.md`) corrigés.
-
-## En cours
-
-- Rien d'ouvert sur ce chantier. Chantier mods inchangé : aucun code écrit.
-
-## Prochaines étapes
-
-1. **Branche `feat/context-ledger-mod`**, puis `/coach-pedagogique` avec le
-   registre comme artefact. Spec v0 dans `tasks/mods-2026-10/synthese.md` §8.
-   Premier tour du coach : objectif d'apprentissage (modèle événements / `$` /
-   `next` / pinned / fail-open, pas les noms de champs) et calibrage du
-   scaffolding selon l'aisance TypeScript (si bases à acquérir : `/teach` court
-   avant). Optionnel avant : 30 min de `code-mentor` sur `examples/tool-call.ts`
-   de la skill bundled `plugin-authoring`.
-2. L'étape 1-2 du coach produit **`tasks/mods-2026-10/plan.md`** (paliers
-   M0–M6, un critère de vérification par palier) **avant** tout fichier dans
-   `claude/mods/`. Décisions à y prendre : mécanisme de chargement définitif
-   (dossier de skills auto-chargé, `CLAUDE_CODE_PLUGIN_DIRS`, marketplace
-   dossier — candidat ADR si 4ᵉ famille dans `install.sh` / README), emplacement
-   du script d'analyse, chemin du JSONL. Dev loop : `claude --plugin-dir
-   ~/dotfiles/claude/mods/context-ledger`.
-3. Rituel du chantier mods : `claude plugin test` + un run réel vérifié contre
-   le JSONL ; `/code-review` sur le diff avant PR ; checklist multi-fichiers
-   (famille `**Mods**` dans les deux README) ; `validate` + `tsc` à chaque bump
-   nocturne de Claude Code.
-4. **Petits restes `~/explain`** (sans urgence) : renseigner l'`origine` de
-   `env-et-shebang.md` si Greg s'en souvient ; `/progress` à lancer dans
-   `~/explain` (son `progress.md` date du 2026-10-04 et ne mentionne rien de
-   cette session) ; lien mort `cloud-run-job-command-passing.md` toujours à
-   trancher (écrire la fiche ou retirer les mentions).
-5. **`datatalent`, hors périmètre** : son `CLAUDE.md` local (non versionné)
-   décrit encore `~/explain/` comme espace propre au projet, avec `journal.md`
-   et `rétro-todo.md` à la racine (l. 54, 129, 168-204, 228, 266-267) — doctrine
-   périmée depuis le rangement du 18/09, à purger ou laisser mourir (projet clos).
-6. Second mod, une autre semaine : rédaction des secrets dans les résultats
-   d'outils (incident 2026-10-11), spec dans la synthèse §5.
-7. **Autre machine** : `git pull` (dotfiles **et** explain), `install.sh`
-   (purge des trois liens morts), `~/.zshrc.local` (mode 600) avec `export
-   TECH_WATCH_MCP_TOKEN=…`, valeur lue dans un terminal de la machine actuelle —
-   jamais via le chat ni `gcloud … describe`.
-8. Points tech-watch pour Greg (`plan.md` §5 Phase 4) : dates sans année,
-   égalités sans signal d'engagement, `Owner domains` sans propriétaire ;
-   budget de 10 pages à mesurer sur deux ou trois sujets avant de toucher au
-   seuil.
-9. Purge des logs fuités (`YOUTUBE_API_KEY` ancienne, révisions ≤ `00008`) :
-   effective au plus tard le 2026-11-08 ; vérification facultative après.
-10. Items dormants et cycle `/insights` du 2026-11-26 : voir
-    `tasks/insights-actions.md` (« Ordre du jour reconduit »). Le chantier
-    `~/explain` ajoute un chantier méta de plus à compter dans le ratio
-    méta/produit (46 % au cycle du 26/10).
-
-## Écarts vs PRD
-
-- Aucun (pas de PRD, repo dotfiles).
-
-## Décisions prises
-
-- Track léger, sans ADR — chantier `~/explain` du 2026-10-29. Source :
-  `~/explain/tasks/avis-metadonnees-2026-10-29.md` (sections « Décision » et
-  « Exécution »).
-  - **Greg** : A retenue ; B armée via le CLAUDE.md d'explain uniquement ;
-    racine → `archive/datatalent/`.
-  - **Claude, signalées** : slugs `origine` = nom du dossier projet sans
-    `brief_` (`explain` pour l'étude autonome) ; dates backfillées depuis le
-    contexte des fiches puis le journal DataTalent, premier commit en dernier
-    recours ; `progress.md` d'explain laissé tel quel (checkpoints datés citant
-    les anciens noms) ; règle frontmatter répétée dans le CLAUDE.md global parce
-    que celui d'explain n'est pas chargé quand le CWD est un autre repo.
-  - **Claude, erreur corrigée** : commit direct sur `main` protégé de
-    `datatalent` (aucune exemption déclarée là-bas) → branche + PR #99.
-
-## Blocages
-
-- Aucun.
