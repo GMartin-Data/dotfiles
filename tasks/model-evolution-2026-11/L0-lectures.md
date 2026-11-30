@@ -13,16 +13,19 @@
 | A6 guides Opus 5.5, Sonnet 5.5, Haiku 5.5 | 2026-11-29 | texte brut `.md` de platform.claude.com, 169 + 179 + 142 lignes |
 | A8 Memory guide | 2026-11-29 | texte brut `.md` de code.claude.com, 667 lignes |
 | A3 Best practices Claude Code | 2026-11-29 | texte brut `.md` de code.claude.com, 633 lignes |
-| B10 Sub-agents | — | texte brut téléchargé (1 510 lignes), non lu |
-| B3 Model configuration | **partiel** le 2026-11-29 : lignes 1 à 830 sur 1 186 | texte brut `.md`. Lu : alias, Fable, choix du modèle, restrictions, repli, **effort en entier**, réflexion. Non lu : contexte étendu, auto-compaction, variables d'environnement, épinglage chez les fournisseurs tiers, configuration du cache, historique des versions |
-| B2 Coût et intelligence | — | texte brut téléchargé (1 155 lignes, non tronqué), non lu |
+| B3 Model configuration | 2026-11-30, en entier | texte brut `.md`, 1 186 lignes |
+| B10 Sub-agents | **partiel** le 2026-11-30 : lignes 347 à 440 et 1 067 à 1 150 sur 1 510 | texte brut `.md`. Lu : choix du modèle, effort, sous-agent ou conversation principale, imbrication, ce qui se charge au démarrage. Écarté pour L0, à lire au lot L4 : frontmatter complet, outils et permissions, mémoire persistante, hooks, arrière-plan, forks, exemples |
+| B2 Coût et intelligence | **partiel** le 2026-11-30 : lignes 1 à 50 et 290 à 626 sur 1 155 | texte brut `.md`. Lu : tableau d'entrée, audit de prompts, coût par tâche, mise à niveau, effort, relance des échecs, budgets, temps écoulé, combinaison de modèles. Écarté avec motif : cache, tri des tokens, batch, méthode de mesure et notes de benchmark, qui concernent une application appelant l'API |
+| B8 Effort (ajout, demandé par Greg) | **partiel** le 2026-11-30 : lignes 241 à 460 sur 509 | texte brut `.md`. Écarté : exemples de code par langage, disponibilité par plateforme |
+| Skills et Settings reference (ajout) | extraits ciblés le 2026-11-30 | lignes `model` et `effort` du frontmatter des skills ; entrées `effortLevel`, `maxEffortLevel`, `modelSettings` |
 
 Les textes bruts sont dans le scratchpad de la session du 2026-11-29
 (éphémère) ; à re-télécharger en ajoutant `.md` à l'URL de `sources.md` §2.
 
 Essai d'outil : **`/doctor prompt-audit` et `/claude-api prompt-audit` sont
 le même audit** (A8 : « The audit runs through the bundled `/claude-api`
-skill »). Un seul essai suffit, à faire.
+skill »). Un seul essai suffit ; c'est une commande du CLI, à lancer par
+Greg.
 
 ## 1. Audit antérieur du 2026-08-07
 
@@ -432,14 +435,145 @@ setting* » ; A4 (§1b) classe la prose qui pilote la profondeur de réflexion
 comme échafaudage à remplacer par l'effort. Lecture compatible : la prose
 module à l'intérieur du niveau, l'effort fixe le niveau.
 
-## 7. Reste du lot L0
+## 7. B3 — fin de la page, et extraits Skills / Settings reference
 
-| Reste | État |
+- **`model` dans le frontmatter d'une skill ou d'une command** : c'est le
+  modèle **du tour**, quand tu la lances par `/nom`. « *When Claude runs the
+  skill, the session keeps its model. The same can happen in plan mode, in
+  auto mode, or under model restrictions.* » Un épinglage peut donc ne pas
+  s'appliquer quand c'est Claude qui déclenche la skill, ou en mode auto. À
+  observer au lot L1 pour la skill `claude-md`, invocable par le modèle.
+  Observé dans la session du 2026-11-29 : `/catchup` tapé par Greg a bien
+  tourné sur Haiku 5.5 pour son tour, puis la session est revenue à Fable.
+- **`effort` omis dans une skill** : le niveau vient de l'ordre de
+  résolution. Ferme la question ouverte de §3.5 : une command épinglée sans
+  `effort` tourne au niveau que les réglages donnent à **son** modèle, donc
+  au défaut de ce modèle tant qu'aucun niveau n'est enregistré pour lui.
+- **`effortLevel`** (Settings reference) : « défaut pour les modèles sans
+  niveau enregistré ». Depuis 2.1.251, `/effort` écrit sous `modelSettings`
+  et non plus dans cette clé.
+- **`modelSettings`** : entre fichiers, chaque modèle est résolu séparément
+  par le fichier de plus haute priorité qui fixe un niveau pour lui.
+  `/effort auto` efface le niveau enregistré du modèle actif.
+- **`maxEffortLevel`** : plafond qui s'applique aussi à `/effort`,
+  `--effort`, la variable d'environnement, le frontmatter et le défaut du
+  modèle ; réglable par modèle.
+- **Historique des alias** (fin de B3) : `opus` → Opus 5.5 en 2.1.280 ;
+  `sonnet` → Sonnet 5.5 en 2.1.284 ; `haiku` → Haiku 5.5 en 2.1.293 ;
+  `fable` → Fable 5.2 en 2.1.321. Appuie la lecture « sortis après Opus
+  5.5 » de §6, sans la prouver.
+- Fenêtre de 1M tokens par défaut sur les quatre modèles ; compaction
+  automatique vers 967K. Haiku 5.5 coûte plus cher par token au-delà de 100K
+  de prompt.
+- Le reste de la page (fournisseurs tiers, passerelles, épinglage par
+  variable d'environnement) est sans objet ici.
+
+## 8. B8 — Effort (page API)
+
+- Défauts API : `high` partout sauf Opus 5.5 et Haiku 5.5 (`medium`).
+  Confirme `sources.md` §4.3.
+- **Fable 5.2** : « *Start with `high`. Most of the gain in capability is
+  already present at `high`* » ; `xhigh` pour le travail long le plus dur,
+  sur gain mesuré ; `medium` ou `low` là où les evals montrent que la qualité
+  tient ; `max` pour mesurer le plafond. L'effort change à peine la longueur
+  des réponses : la longueur se règle par le prompt.
+- **Opus 5.5** : `medium` ; refaire un balayage plutôt que reporter l'ancien
+  réglage.
+- **Sonnet 5.5** : `high` sauf travail agentique ou sensible à la latence ;
+  agentique : `medium` si bien spécifié, `high` si dur ou long.
+- **Haiku 5.5** : `medium` ; `low` pour le simple et le volumineux ; `high`
+  pour le suivi strict d'instructions.
+- L'effort agit sur **tous** les tokens de sortie, appels d'outils compris :
+  à bas niveau, moins d'appels et moins de préambule ; à haut niveau, plus
+  d'appels, un plan annoncé, des résumés détaillés.
+- « *Effort is a behavioral signal, not a strict token budget.* »
+- Tenir l'effort constant dans une conversation qui s'appuie sur le cache ;
+  le changement par message préserve le cache.
+
+## 9. B2 — Coût et intelligence (sections de compromis)
+
+Les chiffres de `sources.md` §4.4 sont **confirmés à la source**. Précisions
+que le résumé ne portait pas :
+
+- Les pourcentages de la table §4.4 mélangent deux bases : les 478 problèmes
+  du sous-ensemble et les 463 qui passent sans réseau. D'où les fourchettes
+  (92,8 % et 93,1 % pour Opus 5.5 `medium`).
+- Les mesures sont internes et « directionnelles, pas des garanties ».
+- **Audit de prompts** (section dédiée) : classé « gain gratuit ». Mesuré sur
+  une évaluation de support : des prompts écrits pour l'ancien modèle
+  coûtent plus cher sur le nouveau à exactitude égale ; audités, ils coûtent
+  moins et sont plus exacts. Deux familles de texte périmé : les consignes
+  trop obéies (« vérifie deux fois », « sois exhaustif ») **coûtent de
+  l'argent** ; le texte qui ne colle plus au modèle (règles contradictoires,
+  brouillon de raisonnement imposé) **coûte de l'exactitude**. C'est la
+  preuve mesurée la plus directe en faveur des lots L2 à L4.
+- **Point de départ** : Opus 5.5 à `medium` ; Fable 5.2 quand les evals sur
+  Opus à effort plus élevé restent insuffisantes. Sur les problèmes sans
+  réseau, Opus 5.5 `xhigh` égale Fable 5.2 `high` pour un peu plus de la
+  moitié du coût.
+- **Effort** : balayer deux ou trois niveaux, chacun dans une session
+  séparée. Sonnet 5.5 perd environ 7 points de `high` à `medium` sur
+  SWE-bench Pro, et passe de 77,8 % à 62,7 % sur un benchmark interne.
+- **Relancer les échecs à effort plus haut** : `low` puis `high` sur les
+  seuls échecs donne ≈ 97 % pour 0,17 $ contre 95,3 % pour 0,29 $ tout à
+  `high`. Exige un signal d'échec fiable.
+- **Format de réponse** : à exactitude égale, une réponse d'une ligne a
+  coûté 0,49 $ par exécution, un mémo à six sections 1,40 $. « *Ask for the
+  answer you will read, not the one that looks thorough.* » Concerne les
+  gabarits de sortie des commands (lot L3).
+- **Combiner des modèles** : régler un seul modèle d'abord. La délégation
+  n'a gagné que pour le travail routinier à longue traîne de coût et pour le
+  travail plus grand qu'une fenêtre de contexte. Sous-agents Haiku sur Opus
+  5.5 `medium` : −32 % de coût, −4 points, soit ce qu'un effort plus bas
+  aurait donné.
+
+## 10. B10 — Sub-agents (sections modèle, effort, contexte)
+
+- **Modèle** : ordre de résolution = paramètre d'invocation → champ `model`
+  de la définition → `CLAUDE_CODE_SUBAGENT_MODEL` → modèle de la
+  conversation. Si la session tourne déjà sur un Opus, un agent `model:
+  opus` prend **cette version** d'Opus.
+- **Effort sans champ `effort`** : variable d'environnement → effort du
+  sous-agent parent ou niveau fixé pour le tour (par exemple le `effort`
+  d'une skill) → `CLAUDE_CODE_SUBAGENT_EFFORT` → niveau de session si même
+  modèle. Sur un autre modèle, le niveau de session ne s'applique pas.
+- **Ce qu'un sous-agent charge** : son propre prompt système (pas celui de
+  Claude Code), le message de délégation, **toute la hiérarchie CLAUDE.md, y
+  compris `~/.claude/CLAUDE.md`**, le statut git, les skills préchargées.
+  Pas l'historique, pas la mémoire automatique. Le champ `omitClaudeMd:
+  true` retire les CLAUDE.md. Les deux agents du repo lisent donc le
+  CLAUDE.md global en plus de leur prompt : à examiner au lot L4 (règles de
+  style de réponse et de reconnaissance écrites pour une session
+  interactive).
+- « *The main conversation still has your full CLAUDE.md when it reads
+  these subagents' results, so most rules don't need to reach the subagent
+  itself.* »
+- **Conversation principale ou sous-agent** : conversation principale quand
+  la tâche demande des allers-retours, quand les phases partagent du
+  contexte, ou quand la latence compte ; sous-agent quand la sortie est
+  volumineuse, quand on veut restreindre les outils, ou quand le travail est
+  autonome et résumable.
+- `/tasks` affiche le modèle et l'effort d'un sous-agent en cours.
+
+## 11. Relevé en passant, pour le lot L6
+
+Le hook `claude/hooks/block-dbt.sh` a bloqué, le 2026-11-30, une commande
+Bash qui **n'exécutait pas dbt** : un script de mise à jour de ces notes dont
+le texte contenait le nom de l'agent. Le hook réagit donc à la présence du
+mot dans la ligne de commande, pas à l'invocation du binaire. A3 prévient que
+« chaque hook se déclenche parfois à tort » ; ce cas est à instruire au lot
+L6 (resserrer le motif, ou accepter le faux positif).
+
+## 12. Clôture du lot L0
+
+Critère de fin (`plan.md` §5.2) au 2026-11-30 :
+
+| Élément | État |
 |---|---|
-| B3, lignes 831 à 1 186 | non lu ; sections sans lien apparent avec L1, à parcourir pour clore |
-| B10 Sub-agents | non lu (1 510 lignes) |
-| B2 Coût et intelligence | non lu (1 155 lignes) ; les chiffres de `sources.md` §4.4 viennent toujours d'un résumé |
-| Essai de `/doctor prompt-audit` sur une cible étroite | non fait |
-| Mise à jour de la colonne « Lu » de `sources.md` §2 | à faire en clôture de L0 |
+| Huit lectures de `plan.md` §7 | six en entier ; B2 et B10 lues sur les sections utiles à l'audit, le reste écarté avec motif (tableau d'état en tête de fichier) |
+| Chiffres de `sources.md` §4.3 et §4.4 relus à la source | fait, confirmés |
+| Lectures ajoutées | B8 Effort, extraits Skills et Settings reference |
+| Essai de `/doctor prompt-audit` | **en attente de Greg** : commande du CLI, à lancer sur une cible étroite, par exemple `/doctor prompt-audit claude/skills/code-mentor` |
+| Colonne « Lu » de `sources.md` §2 | mise à jour |
 
-Critère de fin de L0 (`plan.md` §5.2) : **non atteint**.
+L0 est clos côté lectures. L'essai d'outil reste ouvert et ne bloque pas L1.
