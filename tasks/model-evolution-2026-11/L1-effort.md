@@ -46,24 +46,33 @@ Deux règles de la documentation changent la lecture du tableau ci-dessus :
   5.1 et aux modèles antérieurs, mais « *Opus 5.5 and models released after
   it start at their own default* ».
 
-| Modèle | Niveau effectif attendu | Certitude |
+| Modèle | Niveau effectif | Certitude |
 |---|---|---|
-| Fable 5.2 (sessions) | `high` | établi : `modelSettings` le fixe |
-| Opus 5.5 (`prd`, `planning`, `grill`, `adr`, agent `tech-watch`, sessions de repli) | `medium`, son défaut | établi : la doc nomme Opus 5.5 |
-| Sonnet 5.5 (`immunize`, `progress`, skill `claude-md`) | `medium`, son défaut | **probable** : suppose que Sonnet 5.5 compte parmi les modèles « sortis après » Opus 5.5 (alias basculé en 2.1.284, après 2.1.280) |
-| Haiku 5.5 (`catchup`) | `medium`, son défaut | **probable**, même raisonnement (2.1.293) |
-| Opus 5, Fable 5.1, Opus 4.8 et antérieurs | `xhigh` | établi : la clé de premier niveau s'y applique encore |
+| Fable 5.2 (sessions) | `high` | **relevé** : `modelSettings` le fixe |
+| Opus 5.5 (`prd`, `planning`, `grill`, `adr`, agent `tech-watch`, sessions de repli) | `medium`, son défaut | **relevé** ; la doc nomme Opus 5.5 |
+| Sonnet 5.5 (`immunize`, `progress`, skill `claude-md`) | `medium`, son défaut | **relevé** ; confirme que Sonnet 5.5 compte parmi les modèles « sortis après » Opus 5.5 |
+| Haiku 5.5 (`catchup`) | `medium`, son défaut | **relevé** |
+| Opus 5, Fable 5.1, Opus 4.8 et antérieurs | `xhigh` | documenté, non relevé : la clé de premier niveau s'y applique encore |
 
-**Conséquence** : `effortLevel: xhigh` ne gouverne vraisemblablement plus
-aucun des quatre modèles en service. Il ne reste actif que sur des modèles
-anciens, que tu n'utilises que si tu les sélectionnes à la main.
+**Relevé de Greg du 2026-11-30** : une session par modèle, lancée avec
+`claude --model <alias>` (rien n'est enregistré), puis `/effort status`.
 
-**Vérification à faire par Greg** (commande du CLI, hors de portée de
-l'assistant) : dans une session, pour chaque modèle, `/model` → choisir le
-modèle avec la touche **`s`** (session seulement, voir §5) → `/effort
-status`. Quatre relevés : `fable`, `opus`, `sonnet`, `haiku`. Si Sonnet ou
-Haiku affichent `xhigh`, la ligne « probable » est fausse et R1 devient
-urgente au lieu de cosmétique.
+| Modèle | Sortie de `/effort status` |
+|---|---|
+| `fable` | `Current effort level: high (Comprehensive implementation with extensive testing and documentation)` |
+| `opus` | `Effort level: auto (currently medium)` |
+| `sonnet` | `Effort level: auto (currently medium)` |
+| `haiku` | `Effort level: auto (currently medium)` |
+
+« auto » : aucun niveau enregistré pour ce modèle ; « currently medium » : le
+défaut du modèle s'applique.
+
+**Conséquence, désormais établie** : `effortLevel: xhigh` ne gouverne aucun
+des quatre modèles en service. Il ne reste actif que sur des modèles anciens,
+que tu n'utilises que si tu les sélectionnes à la main. Le point d'accroche
+« effort global `xhigh` » de `sources.md` §5.1 portait sur une clé sans
+effet : ta configuration tourne déjà aux défauts recommandés, sauf Fable 5.2
+que tu as monté à `high`.
 
 ## 3. Ce que disent les sources, modèle par modèle
 
@@ -128,11 +137,11 @@ latent sur les modèles anciens, niveau que toutes les sources réservent aux
 gains mesurés. La retirer rend le fichier fidèle à ce qui se passe : chaque
 modèle à son défaut, sauf niveau enregistré.
 
-- Preuve : documenté (B3, citation en §2).
-- Vérifiable par : `/effort status` sous chaque modèle, avant et après.
-- Condition : faire d'abord le relevé de §2. Si Sonnet ou Haiku tournent en
-  réalité à `xhigh`, le retrait change leur comportement — dans le bon sens
-  d'après A6, mais c'est alors un changement à suivre, pas un nettoyage.
+- Preuve : documenté (B3, citation en §2) et relevé (§2, 2026-11-30).
+- Vérifiable par : `/effort status` sous chaque modèle après le retrait ; les
+  quatre sorties doivent être identiques à celles du relevé.
+- Le relevé a levé la condition : c'est un nettoyage, sans changement de
+  comportement sur les modèles en service.
 
 ### R2 — Garder Fable 5.2 à `high` par défaut, et trancher par une mesure
 
@@ -219,7 +228,7 @@ se coupe pas (B3). Nettoyage, à ranger avec R1.
 
 | # | Impact | Coût | Risque de régression | Preuve | Vérifiable par |
 |---|---|---|---|---|---|
-| R1 | 1 (3 si Sonnet ou Haiku sont à `xhigh`) | 1 | 1 | documenté | commande |
+| R1 | 1 | 1 | 1 | documenté et relevé | commande |
 | R2 | 3 | 2 | 2 | documenté, sources divergentes | eval existante |
 | R3 | 2 | 1 | 1 | documenté et mesuré | commande |
 | R4 | 2 | 1 | 1 | documenté et mesuré | commande |
