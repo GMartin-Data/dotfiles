@@ -1,9 +1,8 @@
 # Audit du workflow — plan
 
 > Ouvert le 2026-11-29. **Statut : plan validé le 2026-11-29 (D1 à D5
-> tranchées). Phase 1 en cours : L0 clos côté lectures (essai d'outil en
-> attente de Greg), L1 entamé par l'effort (`L1-effort.md`).** PR #9 en
-> brouillon.
+> tranchées). Phase 1 en cours : L0 clos le 2026-12-03, L1 entamé par
+> l'effort (`L1-effort.md`).** PR #9 en brouillon.
 > Aucune modification de configuration avant la phase 3.
 > Matière première : `sources.md` (même dossier). But fixé par Greg : audit
 > méticuleux et exhaustif pour aligner la pratique sur les best practices
@@ -180,7 +179,10 @@ Harnais commun : `claude/evals/drive-session.py`.
   existence d'un texte correctif dans les guides (`sources.md` §3.3).
 - Outil à essayer, sans s'y fier avant comparaison : `/doctor prompt-audit`
   (même audit que `/claude-api prompt-audit`), à lancer par Greg sur une
-  cible étroite.
+  cible étroite. **Essayé le 2026-12-03** sur `claude/skills/code-mentor`
+  (`L0-lectures.md` §13) : cinq points relevés sur un dossier où l'audit
+  d'août, mené sur toute la surface, n'en avait relevé qu'un autre. Grain
+  d'audit (dossier par dossier, deux cibles nommées) à trancher avant L2.
 
 ## 5. Lots (D4, tranché : A)
 
@@ -298,3 +300,11 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   d'effort rédigée à la demande de Greg : `L1-effort.md` (six
   recommandations R1 à R6, mémo de changement temporaire). Aucune n'est
   appliquée.
+- 2026-11-30 — Relevé de Greg : `/effort status` sur les quatre modèles.
+  `effortLevel: xhigh` ne s'applique à aucun ; Fable 5.2 à `high`, les trois
+  autres à `medium` (`L1-effort.md` §2). R1 devient un nettoyage.
+- 2026-12-03 — Essai de `/doctor prompt-audit` fait par Greg sur
+  `claude/skills/code-mentor` ; rapport brut dans
+  `essai-doctor-prompt-audit.md`, dépouillé en `L0-lectures.md` §13. **L0
+  clos.** F1 d'août vérifié appliqué (`890a1cc`). Reste à trancher avant L2 :
+  le grain d'audit.

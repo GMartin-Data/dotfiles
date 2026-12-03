@@ -25,7 +25,8 @@ Les textes bruts sont dans le scratchpad de la session du 2026-11-29
 Essai d'outil : **`/doctor prompt-audit` et `/claude-api prompt-audit` sont
 le même audit** (A8 : « The audit runs through the bundled `/claude-api`
 skill »). Un seul essai suffit ; c'est une commande du CLI, à lancer par
-Greg.
+Greg. **Essai fait le 2026-12-03** : rapport brut dans
+`essai-doctor-prompt-audit.md`, lecture et comparaison en §13.
 
 ## 1. Audit antérieur du 2026-08-07
 
@@ -35,7 +36,7 @@ pour l'épinglé. Verdict : « surface propre », un seul hunk proposé.
 
 | Constat | Objet | Issue connue |
 |---|---|---|
-| F1 | `skills/code-mentor/SKILL.md:68`, règle de fin de session énoncée trois fois ; retrait de la ligne « Important … JAMAIS » proposé | **Application non vérifiée** — à contrôler au lot L3 |
+| F1 | `skills/code-mentor/SKILL.md:68`, règle de fin de session énoncée trois fois ; retrait de la ligne « Important … JAMAIS » proposé | Appliqué : commit `890a1cc` du 2026-08-07 (deux lignes retirées de `SKILL.md`), vérifié le 2026-12-03 |
 | F2 | Défaut `model: Fable` contre stratégie documentée | Résolu : la config était juste (mémoire `user-model-tier-strategy`) |
 | F3 | `code-review` non épinglée, donc lue par Fable ; A/B sans échafaudage demandé | Résolu le 2026-08-07 : variante B′ dé-prescrite adoptée (`tasks/code-review-fable-eval-2026-08.md`) |
 | F4 | Liste dbt de `code-review` contre `rules/dbt-sql.md` (style SQL) | Toujours en délibération (mémoire `project_f4_sql_style_pending`) |
@@ -573,7 +574,87 @@ Critère de fin (`plan.md` §5.2) au 2026-11-30 :
 | Huit lectures de `plan.md` §7 | six en entier ; B2 et B10 lues sur les sections utiles à l'audit, le reste écarté avec motif (tableau d'état en tête de fichier) |
 | Chiffres de `sources.md` §4.3 et §4.4 relus à la source | fait, confirmés |
 | Lectures ajoutées | B8 Effort, extraits Skills et Settings reference |
-| Essai de `/doctor prompt-audit` | **en attente de Greg** : commande du CLI, à lancer sur une cible étroite, par exemple `/doctor prompt-audit claude/skills/code-mentor` |
+| Essai de `/doctor prompt-audit` | fait par Greg le 2026-12-03 sur `claude/skills/code-mentor` ; voir §13 |
 | Colonne « Lu » de `sources.md` §2 | mise à jour |
 
-L0 est clos côté lectures. L'essai d'outil reste ouvert et ne bloque pas L1.
+**L0 est clos le 2026-12-03** : lectures faites le 2026-11-30, essai d'outil
+fait et dépouillé le 2026-12-03.
+
+## 13. Essai de `/doctor prompt-audit` (2026-12-03)
+
+Lancé par Greg dans une session à part, sur `claude/skills/code-mentor`.
+Rapport brut, non retouché : `essai-doctor-prompt-audit.md` (210 lignes).
+Aucune édition appliquée : après l'essai, `git status` ne montre que le
+rapport et la ligne en attente de `zsh/.zshrc`.
+
+### 13.1 Ce que l'outil a produit
+
+- Un cadrage : 4 fichiers, cible Fable 5.2, datation des lignes, absence de
+  corpus d'eval.
+- Trois corrections proposées, toutes de confiance moyenne : **C1** cadrage
+  scripté sous « TOUJOURS » (`SKILL.md:21-24`), **C2** formule Context7 écrite
+  pour un humain (`SKILL.md:115`), **C3** troisième énoncé de la règle du
+  buffer (`references/flashcard-capture.md:81-83`).
+- Deux signalements sans édition : **S1** item ambigu du récapitulatif
+  (`SKILL.md:142`), **S2** types `trace` et `missing` écrits `basic` dans
+  l'exemple d'export.
+- Une liste « examinés et conservés », un diff séparé du rapport, et une
+  sonde de vérification par hunk, proposée et non exécutée.
+
+Le format est celui de la grille (localisation, texte, pattern, raison,
+confiance, action ; rapport et diff séparés).
+
+### 13.2 Contrôle du rapport
+
+Vérifié le 2026-12-03 :
+
+- Les cinq textes cités sont aux lignes annoncées.
+- `git blame` : C1, C2 et S1 viennent de `3a7faab` (2026-03-06) ; C3 et S2 de
+  `05785c5` (2026-04-20).
+- Le commit `890a1cc` existe et retire deux lignes de `SKILL.md` (F1 d'août).
+- `claude/evals/` ne contient pas de corpus pour `code-mentor`.
+
+Non vérifié : le `git apply --check` du diff proposé, la présence des six
+chemins cités, et la lecture de `scripts/anki-export.py` sur laquelle repose
+« aucun échec » en S2.
+
+### 13.3 Comparaison avec l'audit du 2026-08-07
+
+| | Audit du 2026-08-07 | Essai du 2026-12-03 |
+|---|---|---|
+| Périmètre | toute la surface `claude/` | un dossier, 4 fichiers |
+| Méthode | greps de signaux, puis lecture | lecture du dossier entier |
+| Modèle cible | Fable 5 | Fable 5.2 |
+| Constats sur `code-mentor` | 1 (F1) | 3 corrections, 2 signalements |
+
+**Fait central** : les cinq textes relevés par l'essai existaient déjà le
+2026-08-07, et l'audit d'alors n'en a relevé aucun.
+
+Trois explications possibles, non départagées :
+
+- le grain : un dossier lu en entier contre une surface entière balayée ;
+- le modèle, à la fois cible et exécutant ;
+- la version de la grille (copie actuelle du 2026-11-16 ; celle d'août n'est
+  pas connue).
+
+L'essai ne montre donc pas qu'un outil bat un audit manuel : les deux
+appliquent la même grille. Il montre qu'un audit de toute la surface en une
+passe a laissé passer cinq points sur un seul dossier.
+
+### 13.4 Limites constatées
+
+- **Une seule cible.** Sans modèle nommé dans la demande, l'outil vise le
+  modèle qui l'exécute, ici Fable 5.2. D2 demande Fable 5.2 **et** Opus 5.5
+  pour le non épinglé : il faut nommer les cibles dans la demande.
+- **Pas de preuve mesurée.** Faute d'evals, les trois corrections sont en
+  preuve « heuristique ». Elles restent vérifiables par une sonde manuelle,
+  donc la règle par défaut de D3 ne les écarte pas d'office.
+- **Coût de l'essai non mesuré** (durée, jetons).
+
+### 13.5 Suites
+
+- C1, C2, C3, S1 et S2 entrent au lot L3 comme matière, sans verdict.
+- F1 d'août : application vérifiée, §1 mis à jour.
+- **Proposition de méthode, à trancher par Greg avant L2** : auditer dossier
+  par dossier plutôt que par surface entière, en nommant les deux cibles, et
+  contrôler chaque rapport comme en §13.2.
