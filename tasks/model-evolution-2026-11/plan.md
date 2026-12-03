@@ -21,6 +21,16 @@ verdict.
 | D4 | Découpage en lots et ordre | **tranché** (Greg, 2026-11-29) | **A — trois phases, lots L0 à L7 (§5)** |
 | D5 | Sources à lire avant de conclure | **tranché** (Greg, 2026-11-29) | **A — huit lectures en L0, le reste à la demande (§7)** |
 | D6 | Grain d'audit de la prose (ajoutée après l'essai d'outil) | **tranché** (Greg, 2026-12-03) | **A — dossier par dossier, cibles Fable 5.2 et Opus 5.5 nommées, chaque rapport contrôlé** |
+| D7 | Politique d'évaluation pour arbitrer modèle, effort et workflow | **tranché** (Greg, 2026-12-03) | **A — version bornée, livrée dans L1 ; corpus de travail délégué reporté, avec déclencheur** |
+
+D7, portée : le régime de vérification de la prose reste celui de D3 (evals
+existantes rejouées avant et après ; sonde manuelle sans corpus ; sinon pas
+d'application). D7 ajoute un protocole d'une page pour les choix de modèle
+et d'effort : mesures (réussite sur les corpus existants, coût via
+`/usage`), comparaisons, règles de décision fixées avant le lancement. La
+valeur de la délégation et le comportement sur un travail long sans Greg
+restent **documentaires et révisables** : un corpus fidèle suppose une
+pratique de délégation qui n'existe pas encore.
 
 D6 repose sur une **hypothèse non démontrée** : un grain plus fin donne une
 lecture plus attentive. L'essai du 2026-12-03 est compatible avec elle sans
@@ -338,3 +348,5 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   (Opus 5.5 à `high` et non `medium`) ; la mémoire « stratégie de tiers »
   s'inverse ; `immunize.md:177` prescrit un rejeu du corpus `claude-md` à
   tout changement de modèle par défaut.
+- 2026-12-03 — D7 tranchée : A (§0). Protocole d'évaluation à rédiger dans
+  L1 ; il porte les verdicts « modèle par défaut », R2 et R4.
