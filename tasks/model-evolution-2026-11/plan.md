@@ -328,3 +328,13 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   ne pas s'appliquer quand c'est le modèle qui la déclenche
   (`L0-lectures.md` §7) ; celui d'un sous-agent est dans l'ordre de
   résolution documenté (§10).
+- 2026-12-03 — **Orientation de Greg, pas encore un verdict** : Opus 5.5
+  comme modèle par défaut plutôt que Fable 5.2, tous deux à `high`. Motifs :
+  la délégation automatique peut être contre-productive, et les crédits.
+  Appui mesuré (`sources.md` §4.4, SWE-bench Pro) : Fable 5.2 `high` 96,3 %
+  pour 1,39 $, Opus 5.5 `high` 95,3 % à 95,5 % pour 0,29 $ à 0,30 $. Greg
+  demande qu'une **politique d'évaluation** arbitre ce choix et le workflow.
+  Effets à instruire dans L1 : R2 perd son enjeu de défaut ; R4 se rouvre
+  (Opus 5.5 à `high` et non `medium`) ; la mémoire « stratégie de tiers »
+  s'inverse ; `immunize.md:177` prescrit un rejeu du corpus `claude-md` à
+  tout changement de modèle par défaut.
