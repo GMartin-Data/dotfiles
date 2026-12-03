@@ -318,3 +318,13 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   le grain d'audit.
 - 2026-12-03 — D6 tranchée : A, dossier par dossier (§0, §4). Greg note que
   le bénéfice du grain fin est une hypothèse, et s'y aligne.
+- 2026-12-03 — R1 acceptée (`L1-effort.md` §4.8). **Cadre d'usage visé,
+  énoncé par Greg, à prendre comme donnée d'entrée de L1** : déléguer
+  davantage et n'être consulté que sur le stratégique ; un agent principal
+  orchestrateur de sous-agents ; des skills épinglées en modèle et en effort.
+  Conséquences à instruire : R2 (le balayage sur corpus courts ne juge pas un
+  travail délégué), R4, R5, et le verdict « modèle par défaut », qui reste à
+  rendre dans L1. Point de vigilance : l'épinglage `model` d'une skill peut
+  ne pas s'appliquer quand c'est le modèle qui la déclenche
+  (`L0-lectures.md` §7) ; celui d'un sous-agent est dans l'ordre de
+  résolution documenté (§10).
