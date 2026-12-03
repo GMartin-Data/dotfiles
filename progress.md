@@ -1,6 +1,6 @@
 ## Dernière mise à jour
-Date : 2026-11-30 08:31
-Session : 6c37f90b-3df1-44c6-bbc3-ad485db9ee7f (ouverte le 2026-11-29, reprise le 2026-11-30)
+Date : 2026-11-30 08:31, amendé le 2026-12-03 (relevés de Greg intégrés, L0 clos)
+Session : 6c37f90b-3df1-44c6-bbc3-ad485db9ee7f (ouverte le 2026-11-29, reprise le 2026-11-30 et le 2026-12-03)
 
 ## Tâches complétées
 
@@ -12,29 +12,34 @@ Session : 6c37f90b-3df1-44c6-bbc3-ad485db9ee7f (ouverte le 2026-11-29, reprise l
   phases (audit, hiérarchisation, application) et lots L0 à L7 ; liste de
   lectures.
 - **Branche dédiée et PR** : `chore/workflow-audit-2026-11`, PR #9 en brouillon
-  (https://github.com/GMartin-Data/dotfiles/pull/9), 5 commits poussés. Dérogation
+  (https://github.com/GMartin-Data/dotfiles/pull/9). Dérogation
   ponctuelle à l'exemption « direct sur `main` », décidée par Greg pour la
   traçabilité et pour éviter toute interférence.
-- **Lot L0 clos côté lectures** (`L0-lectures.md`) : audit du 2026-08-07, grille
+- **Lot L0 clos le 2026-12-03** (`L0-lectures.md`) : audit du 2026-08-07, grille
   `prompt-audit.md`, guides Opus 5.5 / Sonnet 5.5 / Haiku 5.5, Memory guide,
   Best practices, Model configuration (en entier), Effort, Sub-agents et Coût
   et intelligence (sections utiles, reste écarté avec motif). Chiffres de coût
-  de `sources.md` confirmés à la source ; colonne « Lu » mise à jour.
+  de `sources.md` confirmés à la source ; colonne « Lu » mise à jour. Essai de
+  `/doctor prompt-audit` fait par Greg sur `claude/skills/code-mentor` (rapport
+  brut : `essai-doctor-prompt-audit.md` ; dépouillement : `L0-lectures.md` §13).
 - **Réglage de l'effort** (`L1-effort.md`, rédigé à la demande de Greg) : état
   relevé, six recommandations R1 à R6 avec tableau de départage, et un mémo pour
   changer l'effort temporairement (`ultrathink`, `--effort`, touche `s`,
   `/effort auto`). Aucune n'est appliquée.
 - **Constats à retenir** : `effortLevel: xhigh` de premier niveau ne s'applique
-  vraisemblablement à aucun des quatre modèles en service (documenté pour Opus
-  5.5, probable pour Sonnet 5.5, Haiku 5.5 et Fable 5.2) ;
+  à aucun des quatre modèles en service (relevé de Greg du 2026-11-30 : Fable
+  5.2 à `high`, Opus 5.5, Sonnet 5.5 et Haiku 5.5 à `medium` ; `L1-effort.md`
+  §2), donc R1 est un nettoyage ; l'essai d'outil relève cinq points sur
+  `code-mentor`, tous présents lors de l'audit d'août qui n'en avait relevé
+  aucun ;
   `/doctor prompt-audit` et `/claude-api prompt-audit` sont un seul audit ; le
   hook `block-dbt.sh` a un faux positif (bloque une commande qui contient le mot
   sans exécuter dbt).
 
 ## En cours
 
-- **Audit, phase 1.** L0 : reste l'essai de `/doctor prompt-audit`, à lancer par
-  Greg. L1 : l'effort est rédigé (`L1-effort.md`) ; restent le modèle par défaut
+- **Audit, phase 1.** L0 : clos. L1 : l'effort est rédigé (`L1-effort.md`),
+  verdicts R1 à R6 à rendre ; restent le modèle par défaut
   et les épinglages `model` / `effort` des commands, skills et agents. L2 à L7 :
   non commencés. **Aucune configuration modifiée.**
 - `zsh/.zshrc` : une ligne `export LC_MESSAGES=en_US.UTF-8` non commitée depuis le
@@ -42,12 +47,11 @@ Session : 6c37f90b-3df1-44c6-bbc3-ad485db9ee7f (ouverte le 2026-11-29, reprise l
 
 ## Prochaines étapes
 
-1. **Greg, quatre relevés** : pour `fable`, `opus`, `sonnet`, `haiku`, dans une
-   session, `/model` → choisir le modèle avec la touche `s` (session seulement) →
-   `/effort status`. Si Sonnet ou Haiku affichent `xhigh`, R1 devient un vrai
-   changement et non un nettoyage.
-2. **Greg, essai d'outil** : `/doctor prompt-audit claude/skills/code-mentor`,
-   pour comparer à l'audit manuel.
+1. **Trancher le grain d'audit avant L2** (`L0-lectures.md` §13.5) : dossier par
+   dossier plutôt que surface entière, les deux cibles nommées (Fable 5.2 et
+   Opus 5.5), chaque rapport contrôlé.
+2. **Matière versée au lot L3, sans verdict** : les constats C1, C2, C3, S1 et S2
+   de `essai-doctor-prompt-audit.md` sur `code-mentor`.
 3. **Trancher R1 à R6 un par un** (`L1-effort.md` §4). Verdicts en phase 1,
    application en phase 3. R2 (Fable 5.2 à `high` ou `medium`) se tranche par un
    balayage sur les evals existantes, pas par la documentation.
