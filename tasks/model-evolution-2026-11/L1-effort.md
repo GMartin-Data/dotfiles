@@ -240,6 +240,20 @@ aussi à `ultrathink`, à `--effort` et au champ `effort` des skills et des
 agents ; il retirerait la possibilité de monter ponctuellement, qui est
 précisément ce que tu veux garder.
 
+### 4.8 Verdicts de Greg
+
+Un point par tour. Un verdict « accepté » inscrit le changement dans la liste
+de phase 2 ; rien n'est appliqué avant la phase 3.
+
+| # | Verdict | Date |
+|---|---|---|
+| R1 | **accepté** — retirer la clé `effortLevel: xhigh` de premier niveau | 2026-12-03 |
+| R2 | à trancher | |
+| R3 | à trancher | |
+| R4 | à trancher | |
+| R5 | à trancher | |
+| R6 | à trancher | |
+
 ## 5. Mémo — changer l'effort temporairement
 
 Le piège à connaître d'abord : **`/effort <niveau>` et `Entrée` enregistrent
