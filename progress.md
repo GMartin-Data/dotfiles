@@ -47,9 +47,9 @@ Session : 6c37f90b-3df1-44c6-bbc3-ad485db9ee7f (ouverte le 2026-11-29, reprise l
 
 ## Prochaines étapes
 
-1. **Trancher le grain d'audit avant L2** (`L0-lectures.md` §13.5) : dossier par
-   dossier plutôt que surface entière, les deux cibles nommées (Fable 5.2 et
-   Opus 5.5), chaque rapport contrôlé.
+1. **Grain d'audit tranché par Greg le 2026-12-03** (`plan.md` D6) : dossier par
+   dossier, les deux cibles nommées (Fable 5.2 et Opus 5.5), chaque rapport
+   contrôlé. À appliquer dès L2.
 2. **Matière versée au lot L3, sans verdict** : les constats C1, C2, C3, S1 et S2
    de `essai-doctor-prompt-audit.md` sur `code-mentor`.
 3. **Trancher R1 à R6 un par un** (`L1-effort.md` §4). Verdicts en phase 1,

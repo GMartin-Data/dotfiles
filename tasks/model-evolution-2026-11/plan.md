@@ -20,6 +20,12 @@ verdict.
 | D3 | Grille de départage (colonnes Preuve et Vérifiable par) | **tranché** (Greg, 2026-11-29) | **A — cinq colonnes + règle par défaut** |
 | D4 | Découpage en lots et ordre | **tranché** (Greg, 2026-11-29) | **A — trois phases, lots L0 à L7 (§5)** |
 | D5 | Sources à lire avant de conclure | **tranché** (Greg, 2026-11-29) | **A — huit lectures en L0, le reste à la demande (§7)** |
+| D6 | Grain d'audit de la prose (ajoutée après l'essai d'outil) | **tranché** (Greg, 2026-12-03) | **A — dossier par dossier, cibles Fable 5.2 et Opus 5.5 nommées, chaque rapport contrôlé** |
+
+D6 repose sur une **hypothèse non démontrée** : un grain plus fin donne une
+lecture plus attentive. L'essai du 2026-12-03 est compatible avec elle sans
+la prouver (`L0-lectures.md` §13.3 : trois explications non départagées).
+Greg s'y aligne parce qu'elle est vraisemblable.
 
 ## 0 bis. Branche et PR
 
@@ -181,8 +187,10 @@ Harnais commun : `claude/evals/drive-session.py`.
   (même audit que `/claude-api prompt-audit`), à lancer par Greg sur une
   cible étroite. **Essayé le 2026-12-03** sur `claude/skills/code-mentor`
   (`L0-lectures.md` §13) : cinq points relevés sur un dossier où l'audit
-  d'août, mené sur toute la surface, n'en avait relevé qu'un autre. Grain
-  d'audit (dossier par dossier, deux cibles nommées) à trancher avant L2.
+  d'août, mené sur toute la surface, n'en avait relevé qu'un autre.
+- **Grain (D6)** : un dossier à la fois, lu en entier, pour les deux cibles
+  nommées ; chaque rapport est contrôlé (citations aux lignes annoncées,
+  datation, affirmations de fait) avant d'entrer dans la liste de phase 2.
 
 ## 5. Lots (D4, tranché : A)
 
@@ -308,3 +316,5 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   `essai-doctor-prompt-audit.md`, dépouillé en `L0-lectures.md` §13. **L0
   clos.** F1 d'août vérifié appliqué (`890a1cc`). Reste à trancher avant L2 :
   le grain d'audit.
+- 2026-12-03 — D6 tranchée : A, dossier par dossier (§0, §4). Greg note que
+  le bénéfice du grain fin est une hypothèse, et s'y aligne.

@@ -655,6 +655,6 @@ passe a laissé passer cinq points sur un seul dossier.
 
 - C1, C2, C3, S1 et S2 entrent au lot L3 comme matière, sans verdict.
 - F1 d'août : application vérifiée, §1 mis à jour.
-- **Proposition de méthode, à trancher par Greg avant L2** : auditer dossier
-  par dossier plutôt que par surface entière, en nommant les deux cibles, et
-  contrôler chaque rapport comme en §13.2.
+- **Méthode, tranchée par Greg le 2026-12-03 (`plan.md` D6)** : auditer
+  dossier par dossier plutôt que par surface entière, en nommant les deux
+  cibles, et contrôler chaque rapport comme en §13.2.
