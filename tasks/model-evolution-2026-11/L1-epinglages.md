@@ -101,6 +101,51 @@ Conséquences :
   moyen est de lancer la session dessus : `claude --model <modèle> --effort
   <niveau>`.
 
+## 3 bis. Tenir un modèle sur toute une interview : trois moyens
+
+Question de Greg (2026-12-04) : un sous-agent orchestré par l'agent
+principal peut-il mener les interviews, pour que l'épinglage tienne ? But
+énoncé : la meilleure adéquation entre tâche et modèle, notamment pour la
+facturation.
+
+Référence des sous-agents, relue le 2026-12-04 :
+
+- **Un sous-agent ne peut pas questionner Greg directement.** « *The first
+  filter removes these tools, even when listed in the `tools` field: […]
+  `AskUserQuestion`* ». Sa seule sortie vers Greg est son compte rendu, que
+  l'agent principal relaie.
+- **Un sous-agent se reprend avec tout son historique.** « *Resumed
+  subagents retain their full conversation history* » ; reprise par
+  `SendMessage` ; le paramètre d'effort « *stays in effect when the subagent
+  is resumed* », et l'alias de modèle est gardé.
+- **Une session entière peut tourner comme un agent.** « *Pass `--agent
+  <name>` to start a session where the main thread itself takes on that
+  subagent's tool restrictions and model* » ; le champ `initialPrompt` est
+  soumis comme premier tour, commands et skills comprises.
+
+| Moyen | Épinglage tenu | Dialogue avec Greg | Coût de mise en place |
+|---|---|---|---|
+| **A. Session lancée sur le modèle voulu** : `claude --model opus --effort high`, puis `/prd` | toute la session | direct | nul |
+| **B. Session lancée comme agent** : `claude --agent <nom>` | toute la session (modèle documenté ; effort à vérifier par `/effort status`) | direct | un fichier d'agent par profil |
+| **C. Sous-agent relayé** : le sous-agent rend sa question, l'agent principal la transmet, puis le reprend avec la réponse | toute l'interview | indirect, par relais | réécriture des commands en agents, nouvelles evals |
+
+Limites de C, non mesurées ici :
+
+- chaque échange passe par deux modèles, et le relais peut reformuler la
+  question ou la réponse ;
+- le cache de prompt d'un sous-agent dure cinq minutes
+  (`L0-lectures.md` §5) : une interview avec des temps de réflexion le perd
+  à chaque tour ;
+- la doc range les tâches à allers-retours dans la conversation principale
+  (`L0-lectures.md` §10) ;
+- les interviews actuelles sont écrites et évaluées comme commands de la
+  conversation principale.
+
+Remarque sur la facturation, à vérifier par `/usage` : une interview échange
+peu de texte ; le volume, donc le coût, est dans le travail autonome
+(agents, skills en `context: fork`), là où l'épinglage tient déjà de bout en
+bout.
+
 ## 4. Propositions, à trancher une par une
 
 | # | Objet | Proposition |
