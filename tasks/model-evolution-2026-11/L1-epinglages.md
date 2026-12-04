@@ -221,7 +221,8 @@ Verdicts :
 | E3 | **accepté** — retirer `model: sonnet` de `progress`, garder `effort: medium` | 2026-12-04 |
 | E2 | **accepté** — `catchup` garde `model: haiku`, ajout de `effort: medium` | 2026-12-04 |
 | E4 | **accepté** — retirer `model: sonnet` de `immunize`, pas de ligne `effort` ; en phase 3, rejouer d'abord ses 12 evals sur le modèle par défaut | 2026-12-04 |
-| E5 à E9 | à trancher | |
+| E5 | **accepté** — retirer `model: opus` de `grill`, pas de ligne `effort` ; si Fable est retenu par défaut, rejouer d'abord ses 8 evals sur Fable | 2026-12-04 |
+| E6 à E9 | à trancher | |
 
 Vérification de E3 en phase 3 : au premier `/progress` sans épinglage, la
 première requête du tour doit lire le cache sur presque tout le contexte et
@@ -240,3 +241,32 @@ Conséquences de E1 à instruire avec E4 à E7 :
 - **Evals des commands** : elles rejouent une command sur un seul modèle de
   bout en bout. Sans épinglage, l'usage réel redevient conforme à ce
   qu'elles testent.
+
+## 5. Sur quel modèle rejouer les evals (question de Greg, 2026-12-04)
+
+Question : avec Opus par défaut et Fable en montée occasionnelle, les evals
+d'une skill ne devraient-elles pas suivre le modèle utilisé ?
+
+État du repo :
+
+- La règle existe déjà pour les surfaces non épinglées : Fable et Opus sont
+  tous deux « tiers frontière » (mémoire `user-model-tier-strategy` ; règle
+  de verdict du corpus `claude-md` ; règle 7 du README de `feynman-mentor`).
+- Les evals des commands, elles, nomment leur modèle en dur. Exemple :
+  `claude/commands/grill/evals/README.md:131` lance `--model opus
+  --settings '{"effortLevel":"high"}'`.
+- Relevé au passage : cette clé `effortLevel` de premier niveau ne
+  s'applique pas à Opus 5.5 (`L1-effort.md` §2). Ces evals tournent donc
+  vraisemblablement à `medium` et non à `high` ; à vérifier et à corriger
+  par `--effort high` (lot L3).
+
+Proposition E10, à trancher : **une surface s'évalue sur les modèles qui la
+lisent réellement.**
+
+- Par défaut : le modèle par défaut de la session.
+- En plus, sur Fable : seulement pour une surface que Greg compte lancer sur
+  Fable, et à chaque changement de son texte tant que c'est le cas.
+- À tout changement de modèle par défaut : rejeu sur le nouveau modèle
+  (déjà prescrit par `immunize.md:177`).
+- Moyen : le modèle et l'effort deviennent des paramètres des commandes
+  d'eval, au lieu d'être écrits en dur.
