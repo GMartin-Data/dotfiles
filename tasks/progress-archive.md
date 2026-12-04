@@ -4,6 +4,98 @@
 > courant et les deux précédents), déplacés tels quels par `/progress`, du plus
 > récent au plus ancien. Lecture à la demande seulement — jamais au `/catchup`.
 
+## Checkpoint précédent — 2026-10-30 14:07
+Session : f435921f-3079-4cba-9c2a-90cf46dc08b1
+
+## Tâches complétées
+
+- **Question « /teach TypeScript en dossier annexe ? » instruite** : réponse
+  oui au regard d'ADR-0007 (workspace teach = repo dédié hors dotfiles, motif
+  `~/learning-<sujet>`, 16 existants) et de la leçon inbox ADR-0008 (un
+  `~/learning-typescript` séparé de la branche du mod évite un second
+  workspace hybride coaching + teach). Prompt de lancement borné rédigé
+  (périmètre « lire `claude-code.d.ts`, écrire `register.ts` », 3 à 5 leçons,
+  critère de sortie binaire sur `examples/tool-call.ts`). **Non utilisé** :
+  Greg choisit d'apprendre TypeScript par ses propres moyens, hors outillage
+  learning. Aucun fichier créé, rien à committer.
+- Vérifié au passage : `examples/tool-call.ts` n'existe pas sur disque (skill
+  bundled) ; seule copie locale des types :
+  `~/.claude/plugins/marketplaces/claude-code-plugins/mods/types/claude-code.d.ts`.
+
+## En cours
+
+- **Chantier mods en suspens**, aucun code écrit. Prérequis déclaré :
+  autonomie TypeScript acquise par Greg hors session (autoformation, pas de
+  `/teach`). Spec v0 du registre de contexte dans
+  `tasks/mods-2026-10/synthese.md` §8 ; déclencheurs de réouverture en §7.
+
+## Prochaines étapes
+
+1. **Reprise du chantier mods, quand Greg se déclare prêt en TypeScript** :
+   branche `feat/context-ledger-mod`, puis `/coach-pedagogique` avec le
+   registre comme artefact. Premier tour du coach : objectif d'apprentissage
+   (modèle événements / `$` / `next` / pinned / fail-open, pas les noms de
+   champs) et calibrage du scaffolding, désormais sur une base TS acquise.
+   Optionnel avant : 30 min de `code-mentor` sur `examples/tool-call.ts` de la
+   skill bundled `plugin-authoring` (à charger via la skill, absent du disque).
+2. L'étape 1-2 du coach produit **`tasks/mods-2026-10/plan.md`** (paliers
+   M0–M6, un critère de vérification par palier) **avant** tout fichier dans
+   `claude/mods/`. Décisions à y prendre : mécanisme de chargement définitif
+   (dossier de skills auto-chargé, `CLAUDE_CODE_PLUGIN_DIRS`, marketplace
+   dossier — candidat ADR si 4ᵉ famille dans `install.sh` / README),
+   emplacement du script d'analyse, chemin du JSONL. Dev loop :
+   `claude --plugin-dir ~/dotfiles/claude/mods/context-ledger`.
+3. Rituel du chantier mods : `claude plugin test` + un run réel vérifié contre
+   le JSONL ; `/code-review` sur le diff avant PR ; checklist multi-fichiers
+   (famille `**Mods**` dans les deux README) ; `validate` + `tsc` à chaque
+   bump nocturne de Claude Code.
+4. **Petits restes `~/explain`** (sans urgence) : renseigner l'`origine` de
+   `concepts/shell/env-et-shebang.md` si Greg s'en souvient ; `/progress` à
+   lancer dans `~/explain` (son `progress.md` date du 2026-10-04) ; lien mort
+   `cloud-run-job-command-passing.md` à trancher (écrire la fiche ou retirer
+   les mentions).
+5. **`datatalent`, hors périmètre** : son `CLAUDE.md` local (non versionné)
+   décrit encore `~/explain/` comme espace propre au projet, avec `journal.md`
+   et `rétro-todo.md` à la racine (l. 54, 129, 168-204, 228, 266-267) —
+   doctrine périmée depuis le 18/09, à purger ou laisser mourir (projet clos).
+6. Second mod, après le premier : rédaction des secrets dans les résultats
+   d'outils (incident 2026-10-11), spec dans la synthèse §5.
+7. **Autre machine** : `git pull` (dotfiles **et** explain), `install.sh`
+   (purge des trois liens morts), `~/.zshrc.local` (mode 600) avec `export
+   TECH_WATCH_MCP_TOKEN=…`, valeur lue dans un terminal de la machine
+   actuelle — jamais via le chat ni `gcloud … describe`.
+8. Points tech-watch pour Greg (`plan.md` §5 Phase 4) : dates sans année,
+   égalités sans signal d'engagement, `Owner domains` sans propriétaire ;
+   budget de 10 pages à mesurer sur deux ou trois sujets avant de toucher au
+   seuil.
+9. Purge des logs fuités (`YOUTUBE_API_KEY` ancienne, révisions ≤ `00008`) :
+   effective au plus tard le 2026-11-08 ; vérification facultative après.
+10. Items dormants et cycle `/insights` du 2026-11-26 : voir
+    `tasks/insights-actions.md` (« Ordre du jour reconduit »). Le chantier
+    mods compte toujours comme chantier méta ouvert dans le ratio
+    méta/produit (46 % au cycle du 26/10), même en suspens.
+
+## Écarts vs PRD
+
+- Aucun (pas de PRD, repo dotfiles).
+
+## Décisions prises
+
+- Track léger, sans ADR — session 2026-10-30 :
+  - **Greg** : TypeScript s'apprend en autonomie, hors `/teach` et hors
+    workspace `~/learning-*` ; le chantier mods attend ce prérequis. Motif :
+    productivité future, sujet jugé trop large pour un `/teach` court.
+  - **Claude, signalée** : si l'autoformation est reprise plus tard via
+    `/teach`, le dossier est `~/learning-typescript` (ADR-0007), jamais la
+    branche du mod — un second workspace hybride déclencherait la refonte
+    d'ADR-0008 (leçon inbox du 2026-10-26).
+
+## Blocages
+
+- Aucun. Le chantier mods est en attente volontaire, pas bloqué.
+
+---
+
 ## Checkpoint précédent — 2026-10-29 12:42
 Session : e093589c-f287-4a54-ad93-367c84504061
 
