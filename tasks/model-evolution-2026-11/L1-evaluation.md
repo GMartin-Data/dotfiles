@@ -90,6 +90,8 @@ coûterait sans trancher.
 - **P2 — Effort.** Pas de balayage. Opus 5.5 à `high` sur base documentaire,
   noté révisable ; R2 est close par le même raisonnement (Fable reste à
   `high` pour les sessions où Greg le choisit exprès).
+  **Acceptée par Greg le 2026-12-03** ; R2 et R4 mises à jour dans
+  `L1-effort.md` §4.8.
 - **P3 — Plafond de coût.** Un montant fixé par Greg avant le lancement.
   Repère : la campagne `feynman-mentor` du 2026-09-23 a coûté 13,79 $ pour
   quatre passes sur deux tiers. `--max-cost-usd` l'impose au runner ; pour

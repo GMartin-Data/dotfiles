@@ -192,6 +192,14 @@ toute la gamme, +38 % de coût pour +2,5 points.
 - Preuve : documenté et mesuré (A6, B2).
 - Vérifiable par : `/effort status`.
 
+**Réécrite le 2026-12-03 (règle P2 de `L1-evaluation.md`, acceptée par
+Greg) : Opus 5.5 à `high` par défaut.** Motif : Greg vise un travail plus
+délégué, et un niveau plus élevé vérifie davantage et décide plus seul (§3).
+Aucun corpus existant ne mesure ce cas : la preuve est **documentaire**, le
+réglage est révisable. Coût connu : +38 % par tâche pour +2,5 points.
+Application en phase 3 : enregistrer `high` pour Opus 5.5 sous
+`modelSettings`. Vérifiable par : `/effort status` sous Opus.
+
 ### R5 — Fixer l'effort dans le frontmatter des commands épinglées, au cas par cas
 
 Une command épinglée sans `effort` prend le niveau que l'ordre de résolution
@@ -248,9 +256,9 @@ de phase 2 ; rien n'est appliqué avant la phase 3.
 | # | Verdict | Date |
 |---|---|---|
 | R1 | **accepté** — retirer la clé `effortLevel: xhigh` de premier niveau | 2026-12-03 |
-| R2 | à trancher | |
+| R2 | **close sans balayage** (P2) — Fable 5.2 reste à `high`, pour les sessions où Greg le choisit exprès | 2026-12-03 |
 | R3 | à trancher | |
-| R4 | à trancher | |
+| R4 | **réécrite et acceptée** (P2) — Opus 5.5 à `high` par défaut, preuve documentaire, révisable | 2026-12-03 |
 | R5 | à trancher | |
 | R6 | à trancher | |
 
