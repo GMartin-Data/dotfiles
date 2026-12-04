@@ -180,12 +180,11 @@ valide la mécanique.
 WS=~/.cache/dotfiles-evals/model-default-2026-12
 RUN=~/dotfiles/tasks/model-evolution-2026-11/run-comparison.sh
 
-# 0. Essai : un run, le moins cher (DN2 n'a pas de fixture), puis contrôle
-REPS=1 "$RUN" "$WS" claude-md claude-opus-5-5   # s'arrêter après DN2 au premier essai
+# 0. Essai : le plus petit lot (3 runs courts sur Opus), puis contrôle
+"$RUN" "$WS" claude-md      claude-opus-5-5
 "$RUN" "$WS" cost
 
-# 1. Bras Opus 5.5
-"$RUN" "$WS" claude-md      claude-opus-5-5
+# 1. Suite du bras Opus 5.5 (les 3 runs de l'essai sont gardés)
 "$RUN" "$WS" code-review    claude-opus-5-5
 "$RUN" "$WS" feynman-mentor claude-opus-5-5
 "$RUN" "$WS" cost
@@ -197,8 +196,8 @@ REPS=1 "$RUN" "$WS" claude-md claude-opus-5-5   # s'arrêter après DN2 au premi
 "$RUN" "$WS" cost
 ```
 
-Contrôles de l'essai (étape 0) : le run se termine, le transcript porte un
-coût, le modèle et l'effort annoncés sont ceux demandés. Si le coût manque
+Contrôles de l'essai (étape 0) : les trois runs se terminent, chaque
+transcript porte un coût, le modèle et l'effort annoncés sont ceux demandés. Si le coût manque
 au transcript, le plafond se tient par le nombre de runs et par
 `--max-budget-usd` (3 $ par run).
 
