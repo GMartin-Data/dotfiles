@@ -111,15 +111,132 @@ coûterait sans trancher.
 **Les quatre règles sont tranchées.** Le lancement reste soumis aux réglages
 de §5 et à un feu vert explicite de Greg.
 
-## 5. À régler au lancement, pas avant
+## 5. Points de lancement : état au 2026-12-03
 
-- Restreindre `run-batch.sh` aux tiers Fable et Opus et au bras « avec »
-  (boucle manuelle hors repo, ou modification du script : à décider).
-- Faire tourner `code-review` sur la skill en production plutôt que sur les
-  variantes A et B.
-- Vérifier que le transcript `claude -p` porte le coût, et que la variable
-  d'environnement agit sur `claude plugin eval`.
-- Remplacer l'identifiant de modèle périmé dans les commandes de
-  `feynman-mentor`.
-- Fable se facture en crédits **sans demander** en mode non interactif
-  (`L0-lectures.md` §6) : le bras 2 les consomme.
+Réglés par des vérifications gratuites (aucun run de modèle) :
+
+- **Restriction aux deux modèles et au bras « avec »** : script enveloppe
+  `run-comparison.sh` (même dossier). Il appelle les `setup-eval-cwd.sh`
+  existants et ne modifie aucun fichier de `claude/evals/`.
+- **Skill en production pour `code-review`** : `setup-eval-cwd.sh` accepte la
+  variante `B2`, et `variants/skill-B2.md` est identique octet pour octet à
+  `claude/skills/code-review/SKILL.md`.
+- **Effort** : `claude -p` accepte `--effort` (Claude Code 2.1.333). Le
+  runner `claude plugin eval` n'a pas d'option d'effort.
+- **Plafond par run** : `claude -p --max-budget-usd` ; pour le runner,
+  `--max-cost-usd`.
+- **Identifiants de modèle** : le script reçoit l'identifiant complet
+  (`claude-opus-5-5`, `claude-fable-5-2`) ; le README de `feynman-mentor`
+  n'est pas touché.
+- **Fraîcheur des corpus** : ancres DN2, SV1 et K3 présentes dans le
+  payload ; `history.jsonl` de `feynman-mentor` régénéré après la dernière
+  modification de la skill (2026-09-23).
+
+Restent à vérifier, au premier run seulement :
+
+- le transcript `claude -p` porte-t-il le coût (champ `total_cost_usd`
+  attendu dans l'événement `result`) ;
+- la variable `CLAUDE_CODE_EFFORT_LEVEL` agit-elle sur le runner, et sur son
+  modèle juge.
+
+À savoir : Fable se facture en crédits **sans demander** en mode non
+interactif (`L0-lectures.md` §6) ; le bras Fable les consomme.
+
+## 6. Plan de run
+
+**Rien n'est lancé sans un feu vert explicite de Greg sur ce plan.**
+
+### 6.1 Matrice
+
+| Corpus | Cas | Runs par modèle | Délai par run |
+|---|---|---|---|
+| `claude-md` | DN2, SV1, K3, bras « avec » | 3 | 300 s |
+| `code-review` | skill en production (B2), 2 répétitions | 2 | 900 s |
+| `feynman-mentor` | 6 cas, `--ablation none`, juge Sonnet | 10 | réglé par les cas |
+
+Deux modèles, `claude-opus-5-5` et `claude-fable-5-2`, tous deux à `high` :
+**30 runs**.
+
+Coût attendu, d'après les seuls chiffres mesurés ici : `feynman-mentor` a
+coûté 1,09 $ sur Opus 5.5 (6 cas, `none`) et 4,45 $ sur Fable 5.1 avec le
+double bras, le 2026-09-23. Les deux autres corpus n'ont pas de coût
+relevé. Ordre de grandeur attendu : une dizaine de dollars, sous le plafond
+de 30 $ (P3).
+
+### 6.2 Espace de travail
+
+Hors repo, et durable d'une session à l'autre :
+`~/.cache/dotfiles-evals/model-default-2026-12/`. Les transcripts n'entrent
+pas dans le repo. Seuls y entrent le tableau de résultats et, selon la
+convention du corpus, les deux JSON de `feynman-mentor` copiés dans son
+dossier `results/`.
+
+### 6.3 Séquence
+
+Le bras Opus passe en entier avant le bras Fable : il est le moins cher et
+valide la mécanique.
+
+```bash
+WS=~/.cache/dotfiles-evals/model-default-2026-12
+RUN=~/dotfiles/tasks/model-evolution-2026-11/run-comparison.sh
+
+# 0. Essai : un run, le moins cher (DN2 n'a pas de fixture), puis contrôle
+REPS=1 "$RUN" "$WS" claude-md claude-opus-5-5   # s'arrêter après DN2 au premier essai
+"$RUN" "$WS" cost
+
+# 1. Bras Opus 5.5
+"$RUN" "$WS" claude-md      claude-opus-5-5
+"$RUN" "$WS" code-review    claude-opus-5-5
+"$RUN" "$WS" feynman-mentor claude-opus-5-5
+"$RUN" "$WS" cost
+
+# 2. Bras Fable 5.2
+"$RUN" "$WS" claude-md      claude-fable-5-2
+"$RUN" "$WS" code-review    claude-fable-5-2
+"$RUN" "$WS" feynman-mentor claude-fable-5-2
+"$RUN" "$WS" cost
+```
+
+Contrôles de l'essai (étape 0) : le run se termine, le transcript porte un
+coût, le modèle et l'effort annoncés sont ceux demandés. Si le coût manque
+au transcript, le plafond se tient par le nombre de runs et par
+`--max-budget-usd` (3 $ par run).
+
+### 6.4 Règles d'arrêt
+
+- Cumul de `cost` ≥ 30 $ : arrêt, compte rendu à Greg (P3).
+- Un run en échec technique (fichier `failed`, délai dépassé) : il n'est pas
+  compté comme un échec du modèle ; il est rejoué une fois, puis signalé.
+- Un dossier de run incomplet arrête le script, qui ne supprime rien : le
+  dossier se retire à la main.
+- Le bras Fable ne démarre pas si le bras Opus a révélé un défaut de
+  mécanique.
+
+### 6.5 Correction
+
+| Corpus | Qui corrige | Sur quoi |
+|---|---|---|
+| `claude-md` | lecture du transcript et de `files-after.txt` | signaux de pass du README du corpus (une seule question posée ; commandes de vérification avant assertion ; diff confiné, adjacents signalés) |
+| `code-review` | lecture du dernier événement `result` | table de vérité du README : rappel sur 4 (D1 à D4), précision sur 4 (T5 à T8), invariants (`cwd-check`, format du ledger, rappel « pas un quitus ») |
+| `feynman-mentor` | graders du runner | score par cas ; la paire `candide-*` est lue run par run |
+
+Pour `claude-md` et `code-review`, c'est une session Claude qui lit les
+transcripts. Chaque verdict est donc rendu avec la citation qui le fonde,
+pour que Greg puisse le contrôler.
+
+### 6.6 Application de P1
+
+Le premier passage donne des effectifs trop faibles pour P1 (un run par
+règle sur `claude-md`, un run sur quatre cas de `feynman-mentor`). Règle
+d'application :
+
+- Aucune divergence entre les deux modèles : Opus 5.5 est retenu.
+- Un cas où Opus 5.5 échoue et Fable 5.2 réussit : ce cas seul est rejoué
+  jusqu'à trois runs par modèle, puis P1 s'applique à la majorité.
+- Les rejeux ciblés comptent dans le plafond de 30 $.
+
+### 6.7 Livrable
+
+`L1-evaluation-resultats.md` : tableau cas par cas et modèle par modèle,
+citations à l'appui, coût par bras, et le verdict selon P1. La décision
+finale sur le modèle par défaut revient à Greg.
