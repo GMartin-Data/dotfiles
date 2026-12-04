@@ -19,6 +19,12 @@ dev = ["pytest>=8.3"]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.uv]
+# Copy packages into .venv instead of hard-linking them from the uv cache:
+# `claude plugin eval` rejects a plugin root that contains hard-linked files,
+# and this .venv lives inside the plugin root (claude/).
+link-mode = "copy"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/dbt_enveloppe"]
 
