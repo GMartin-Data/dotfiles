@@ -158,6 +158,14 @@ un verdict, pas un oubli.
 6. Hors repo, à la main de Greg : pin `known-first-party` ; learning record
    `0004`.
 7. Revisites : Pocock ~2026-11/12 ; pstack ~2026-12/2027-01.
+8. **Corpus de travail délégué (2026-12-03)** : event-driven, décidé à
+   l'audit du workflow (`tasks/model-evolution-2026-11/L1-evaluation.md`,
+   règle P4). **Déclencheur : cinq tâches réellement déléguées de bout en
+   bout**, menées sans Greg hors des points stratégiques. À la cinquième, on
+   bâtit le corpus d'eval à partir d'elles. D'ici là, tout verdict de l'audit
+   sur la délégation porte la mention « documentaire ». Collecte, une ligne
+   par tâche (date, demande, résultat, ce qui a dû être rattrapé) :
+   - *(aucune tâche notée)*
 
 ---
 

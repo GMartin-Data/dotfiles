@@ -350,3 +350,9 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   tout changement de modèle par défaut.
 - 2026-12-03 — D7 tranchée : A (§0). Protocole d'évaluation à rédiger dans
   L1 ; il porte les verdicts « modèle par défaut », R2 et R4.
+- 2026-12-03 — Protocole rédigé (`L1-evaluation.md`) et ses quatre règles
+  tranchées par Greg : P1 Opus 5.5 par défaut sauf si Fable 5.2 réussit un
+  cas qu'Opus échoue en majorité ; P2 pas de balayage d'effort, `high` sur
+  base documentaire (R2 close, R4 réécrite) ; P3 plafond de 30 $ ; P4 corpus
+  de travail délégué après cinq tâches déléguées
+  (`tasks/insights-actions.md`, item 8). **Aucune eval lancée.**

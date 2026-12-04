@@ -104,6 +104,12 @@ coûterait sans trancher.
   tâches réellement déléguées de bout en bout, notées au fil de l'eau, on
   bâtit le corpus à partir d'elles. D'ici là, tout verdict sur la délégation
   porte la mention « documentaire ».
+  **Acceptée par Greg le 2026-12-03.** Collecte dans
+  `tasks/insights-actions.md`, « Ordre du jour reconduit », item 8, relu à
+  chaque cycle `/insights`.
+
+**Les quatre règles sont tranchées.** Le lancement reste soumis aux réglages
+de §5 et à un feu vert explicite de Greg.
 
 ## 5. À régler au lancement, pas avant
 
