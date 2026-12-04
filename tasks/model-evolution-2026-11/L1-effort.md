@@ -224,6 +224,17 @@ pendant son exécution ; les deux priment sur le niveau de session.
 - Vérifiable par : evals existantes pour `grill`, `immunize`, `claude-md`,
   `tech-watch`.
 
+**Révisée le 2026-12-03, principe accepté par Greg : écrire le champ
+`effort` dans chaque command et agent épinglé**, et non plus au cas par cas.
+Motif : une fois R4 appliquée, Opus 5.5 aura `high` enregistré, et toute
+surface épinglée sur Opus sans champ `effort` (`prd`, `planning`, `adr`,
+`grill`, agent `tech-watch`) passerait à `high` sans décision. Un champ
+explicite rend chaque surface indépendante du niveau enregistré pour son
+modèle, ce qui est aussi la cible énoncée par Greg (modèle et effort
+épinglés). Les valeurs se décident fichier par fichier à l'étape des
+épinglages de L1 ; points de départ : `high` pour `grill` et `immunize`,
+`medium` pour les autres.
+
 ### R6 — Retirer `alwaysThinkingEnabled: false`
 
 Sans effet sur Fable, Opus 5.5, Sonnet 5.5 et Haiku 5.5, où la réflexion ne
@@ -259,7 +270,7 @@ de phase 2 ; rien n'est appliqué avant la phase 3.
 | R2 | **close sans balayage** (P2) — Fable 5.2 reste à `high`, pour les sessions où Greg le choisit exprès | 2026-12-03 |
 | R3 | **accepté** — règle de conduite, aucun fichier à changer ; à inscrire dans la mémoire « stratégie de tiers » lors de sa réécriture | 2026-12-03 |
 | R4 | **réécrite et acceptée** (P2) — Opus 5.5 à `high` par défaut, preuve documentaire, révisable | 2026-12-03 |
-| R5 | à trancher | |
+| R5 | **révisée, principe accepté** — champ `effort` explicite sur chaque command et agent épinglé ; valeurs à décider fichier par fichier | 2026-12-03 |
 | R6 | à trancher | |
 
 ## 5. Mémo — changer l'effort temporairement
