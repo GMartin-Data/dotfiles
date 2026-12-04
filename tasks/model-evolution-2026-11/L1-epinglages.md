@@ -203,7 +203,7 @@ sur une conversation vide (`catchup`) ou pour un travail en sous-agent.
 
 | # | Objet | Proposition |
 |---|---|---|
-| E1 | Principe | Garder les épinglages comme réglage du tour d'ouverture ; ne pas chercher à les forcer sur plusieurs tours ; s'en remettre au modèle par défaut pour la suite |
+| E1 | Principe | **Reformulé le 2026-12-04 après §3 bis et §3 ter** : un modèle ne s'épingle que sur une command lancée sur une conversation vide ou sur un travail en sous-agent ; les interviews suivent le modèle de session ; pour une interview sur un modèle précis, on lance la session dessus (moyen A) ; pas de sous-agent relayé (moyen C) |
 | E2 | `catchup` | haiku, `effort: medium` écrit |
 | E3 | `progress` | **révisée le 2026-12-04 : retirer `model: sonnet`**, garder `effort: medium` (§3 ter : l'épinglage coûte de 0,40 $ à 1,06 $ par checkpoint entre 20 % et 40 % de contexte) |
 | E4 | `immunize` | sonnet, `effort: high` |
@@ -217,4 +217,9 @@ Verdicts :
 
 | # | Verdict | Date |
 |---|---|---|
-| E1 à E9 | à trancher | |
+| E3 | **accepté** — retirer `model: sonnet` de `progress`, garder `effort: medium` | 2026-12-04 |
+| E1, E2, E4 à E9 | à trancher | |
+
+Vérification de E3 en phase 3 : au premier `/progress` sans épinglage, la
+première requête du tour doit lire le cache sur presque tout le contexte et
+n'écrire que quelques milliers de tokens (champ `usage` du transcript).
