@@ -96,6 +96,10 @@ coûterait sans trancher.
   Repère : la campagne `feynman-mentor` du 2026-09-23 a coûté 13,79 $ pour
   quatre passes sur deux tiers. `--max-cost-usd` l'impose au runner ; pour
   les deux autres corpus, le plafond se tient par le nombre de runs.
+  **Fixé par Greg le 2026-12-03 : 30 $**, arrêt et compte rendu s'il est
+  atteint. Estimation à l'appui : environ 30 runs sur deux modèles (6 pour
+  `claude-md`, 4 pour `code-review`, 20 pour `feynman-mentor`), 25 $ au plus
+  en prenant les coûts par tâche publiés comme borne haute.
 - **P4 — Déclencheur du corpus de travail délégué.** Proposition : après cinq
   tâches réellement déléguées de bout en bout, notées au fil de l'eau, on
   bâtit le corpus à partir d'elles. D'ici là, tout verdict sur la délégation
