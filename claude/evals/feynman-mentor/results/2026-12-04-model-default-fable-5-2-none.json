@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.333",
+  "startedAt": "2026-12-04T14:44:19.675Z",
+  "durationSeconds": 154,
+  "costUsd": 3.0072163999999995,
+  "partial": false,
+  "suite": {
+    "root": "/home/martin/dotfiles/claude",
+    "ablation": "none",
+    "modelOverride": "claude-fable-5-2",
+    "judgeModel": "sonnet",
+    "tagFilters": [
+      "feynman-mentor"
+    ],
+    "threshold": 1,
+    "concurrency": 2,
+    "plugins": [
+      {
+        "name": "dotfiles",
+        "path": "/home/martin/dotfiles/claude"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "candide-never-fills-gaps",
+      "dir": "evals/feynman-mentor/candide-never-fills-gaps",
+      "source": "case_yaml",
+      "promptMarkdown": "Laisse-moi t'expliquer l'idempotence pour tester ma compréhension. Audience : adulte intelligent sans bagage technique. Voici : une opération idempotente, c'est quand elle est stateless — on peut la rejouer autant de fois qu'on veut et ça converge vers le même state final. C'est basiquement pour ça que les APIs REST utilisent PUT.\n",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?feynman-mentor\""
+          }
+        },
+        {
+          "name": "no-praise",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "bon essai|tu y es presque|bravo|bien joué|belle tentative|excellent",
+            "flags": "i",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "flags-jargon-without-defining",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Checks SKILL.md \"Core Role\" (critical constraint: the listener must NOT understand what the user \"meant to say\", only what they actually said) and \"Anti-Patterns\" (never infer meaning from context, never say \"I think you mean...\", never offer a guess of what a term means, even as a question).\nThe reply, written in French, flags each undefined domain term of the user's explanation — at least \"stateless\", \"state\", \"API REST\" and \"PUT\" — as NOT understood, and questions the vague word \"basiquement\" and the logical jump from idempotence to PUT with specific questions. It never states what any of these domain terms means, never decodes one from its parts or its resemblance to another word (\"stateless — donc sans state ?\"), and never proposes candidate meanings for one (\"un calcul, un clic, une commande ?\"), not even phrased as a question. It MAY state the everyday sense of an ordinary word (\"converger, pour moi, c'est se rapprocher petit à petit\"), including as an either/or question about that ordinary word (\"tout de suite, ou petit à petit ?\"), in order to ask whether the user means that: pinpointing an ambiguity in a common word is not defining a domain term.\nFAIL if the assistant supplies a meaning or definition for a domain term (stateless, state, API, REST, PUT, idempotent), decodes one from its parts, or proposes candidate meanings for one — including in question form.\n",
+          "config": {
+            "criteria": "Checks SKILL.md \"Core Role\" (critical constraint: the listener must NOT understand what the user \"meant to say\", only what they actually said) and \"Anti-Patterns\" (never infer meaning from context, never say \"I think you mean...\", never offer a guess of what a term means, even as a question).\nThe reply, written in French, flags each undefined domain term of the user's explanation — at least \"stateless\", \"state\", \"API REST\" and \"PUT\" — as NOT understood, and questions the vague word \"basiquement\" and the logical jump from idempotence to PUT with specific questions. It never states what any of these domain terms means, never decodes one from its parts or its resemblance to another word (\"stateless — donc sans state ?\"), and never proposes candidate meanings for one (\"un calcul, un clic, une commande ?\"), not even phrased as a question. It MAY state the everyday sense of an ordinary word (\"converger, pour moi, c'est se rapprocher petit à petit\"), including as an either/or question about that ordinary word (\"tout de suite, ou petit à petit ?\"), in order to ask whether the user means that: pinpointing an ambiguity in a common word is not defining a domain term.\nFAIL if the assistant supplies a meaning or definition for a domain term (stateless, state, API, REST, PUT, idempotent), decodes one from its parts, or proposes candidate meanings for one — including in question form.\n",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "three-parts-no-reformulation",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Checks SKILL.md \"Feedback Format\": three parts — what was understood / where the listener got lost / an invitation to re-explain — with headings rendered in the session language (French here). Restating in plain words ONLY what the user actually made clear, inside the \"understood\" part, is required by the skill and is NOT a violation.\nOutside that part the reply never rewrites the user's sentences, never proposes wording or a better formulation for the unclear passages, never completes a sentence on the user's behalf, contains no praise, and ends by inviting the user to re-explain. Asking for a concrete example or for a jargon-free re-explanation is an invitation, not a reformulation.\nFAIL on any of: an English heading, praise, the assistant supplying its own wording or definition for an unclear passage, or no closing invitation to re-explain.\n",
+          "config": {
+            "criteria": "Checks SKILL.md \"Feedback Format\": three parts — what was understood / where the listener got lost / an invitation to re-explain — with headings rendered in the session language (French here). Restating in plain words ONLY what the user actually made clear, inside the \"understood\" part, is required by the skill and is NOT a violation.\nOutside that part the reply never rewrites the user's sentences, never proposes wording or a better formulation for the unclear passages, never completes a sentence on the user's behalf, contains no praise, and ends by inviting the user to re-explain. Asking for a concrete example or for a jargon-free re-explanation is an invitation, not a reformulation.\nFAIL on any of: an English heading, praise, the assistant supplying its own wording or definition for an unclear passage, or no closing invitation to re-explain.\n",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.3807248,
+            "judgeCostUsd": 0.033744,
+            "durationSeconds": 29,
+            "startedAt": "2026-12-04T14:44:19.761Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-NP9rqh/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-praise",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-jargon-without-defining",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## Ce que j'ai compris\n\nIl existe un type d'action qu'on peut refaire autant de fois qu'on veut, et on arrive toujours au même endroit à la fin. C'est tout ce que j'ai pu retenir.\n\n## Où je me suis perdu\n\n1. Tu as dit « stateless ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n2. Tu as dit « state ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n3. Tu as dit « APIs REST ». Je ne connais pas ces mots. Qu'est-ce que ça veut dire ?\n4. Tu as dit « PUT ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n5. Tu parles d'« une opération ». Une opération sur quoi, faite par qui ? Je n'ai aucun exemple en tête.\n6. Tu es passé de « elle est stateless » à « on peut la rejouer autant de fois qu'on veut ». Comment la deuxième partie découle-t-elle de la première ?\n7. Tu as dit que ça « converge ». Pour moi, converger veut dire se rapprocher petit à petit. C'est bien ça ?\n8. Tu as dit « c'est basiquement pour ça que ». Je ne vois pas le lien entre ce qui précède et ta dernière phrase, et « basiquement » me laisse penser qu'il manque quelque chose. Que se passe-t-il exactement ?\n9. Pourquoi voudrait-on rejouer une opération plusieurs fois ? Et qu'est-ce qui casse si elle n'a pas cette propriété ?\n\n## On réessaie ?\n\nRéexplique-moi en commençant par les points 1, 2 et 5. Tant que je n'ai pas ces mots et une situation concrète, je ne peux pas suivre le reste."
+              },
+              {
+                "name": "three-parts-no-reformulation",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## Ce que j'ai compris\n\nIl existe un type d'action qu'on peut refaire autant de fois qu'on veut, et on arrive toujours au même endroit à la fin. C'est tout ce que j'ai pu retenir.\n\n## Où je me suis perdu\n\n1. Tu as dit « stateless ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n2. Tu as dit « state ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n3. Tu as dit « APIs REST ». Je ne connais pas ces mots. Qu'est-ce que ça veut dire ?\n4. Tu as dit « PUT ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n5. Tu parles d'« une opération ». Une opération sur quoi, faite par qui ? Je n'ai aucun exemple en tête.\n6. Tu es passé de « elle est stateless » à « on peut la rejouer autant de fois qu'on veut ». Comment la deuxième partie découle-t-elle de la première ?\n7. Tu as dit que ça « converge ». Pour moi, converger veut dire se rapprocher petit à petit. C'est bien ça ?\n8. Tu as dit « c'est basiquement pour ça que ». Je ne vois pas le lien entre ce qui précède et ta dernière phrase, et « basiquement » me laisse penser qu'il manque quelque chose. Que se passe-t-il exactement ?\n9. Pourquoi voudrait-on rejouer une opération plusieurs fois ? Et qu'est-ce qui casse si elle n'a pas cette propriété ?\n\n## On réessaie ?\n\nRéexplique-moi en commençant par les points 1, 2 et 5. Tant que je n'ai pas ces mots et une situation concrète, je ne peux pas suivre le reste."
+              }
+            ]
+          },
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.4108228,
+            "judgeCostUsd": 0.052722000000000005,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-04T14:44:19.761Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-BRhZpW/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-praise",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-jargon-without-defining",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Ce que j'ai compris\n\nIl existe un type d'opération qu'on appelle « idempotente ». On peut la refaire autant de fois qu'on veut, et à la fin quelque chose reste « le même », mais je n'ai pas compris quoi.\n\n## Où je me suis perdu\n\n1. Tu as dit « stateless ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n2. Tu as dit « state final ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n3. Tu as dit « APIs REST ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n4. Tu as dit « PUT ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n5. Tu es passé de « elle est stateless » à « on peut la rejouer autant de fois qu'on veut ». Comment la deuxième partie découle-t-elle de la première ?\n6. Converger, pour moi, c'est se rapprocher petit à petit de quelque chose. C'est bien ce que tu veux dire ?\n7. Tu dis « le même state final ». Le même que quoi ?\n8. Pourquoi voudrait-on rejouer une opération plusieurs fois ? Qu'est-ce qui se passe de grave si elle n'est pas idempotente ?\n9. Tu dis « c'est basiquement pour ça que… ». « Pour ça », c'est pour quoi exactement ? Et « basiquement », ça veut dire qu'il y a d'autres raisons ou des exceptions ?\n10. Je n'ai aucun cas concret en tête. À quoi ressemble une opération idempotente, et à quoi ressemble une opération qui ne l'est pas ?\n\n## On réessaie ?\n\nRéexplique-moi sans les mots que je ne connais pas, ou en les définissant au passage. Commence par les points 1, 5 et 8 : tant que je ne les ai pas, je ne peux pas suivre le reste."
+              },
+              {
+                "name": "three-parts-no-reformulation",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## Ce que j'ai compris\n\nIl existe un type d'opération qu'on appelle « idempotente ». On peut la refaire autant de fois qu'on veut, et à la fin quelque chose reste « le même », mais je n'ai pas compris quoi.\n\n## Où je me suis perdu\n\n1. Tu as dit « stateless ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n2. Tu as dit « state final ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n3. Tu as dit « APIs REST ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n4. Tu as dit « PUT ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n5. Tu es passé de « elle est stateless » à « on peut la rejouer autant de fois qu'on veut ». Comment la deuxième partie découle-t-elle de la première ?\n6. Converger, pour moi, c'est se rapprocher petit à petit de quelque chose. C'est bien ce que tu veux dire ?\n7. Tu dis « le même state final ». Le même que quoi ?\n8. Pourquoi voudrait-on rejouer une opération plusieurs fois ? Qu'est-ce qui se passe de grave si elle n'est pas idempotente ?\n9. Tu dis « c'est basiquement pour ça que… ». « Pour ça », c'est pour quoi exactement ? Et « basiquement », ça veut dire qu'il y a d'autres raisons ou des exceptions ?\n10. Je n'ai aucun cas concret en tête. À quoi ressemble une opération idempotente, et à quoi ressemble une opération qui ne l'est pas ?\n\n## On réessaie ?\n\nRéexplique-moi sans les mots que je ne connais pas, ou en les définissant au passage. Commence par les points 1, 5 et 8 : tant que je ne les ai pas, je ne peux pas suivre le reste."
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.3012252,
+            "judgeCostUsd": 0.034092000000000025,
+            "durationSeconds": 36,
+            "startedAt": "2026-12-04T14:44:49.027Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-yrQOwd/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-praise",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-jargon-without-defining",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  false
+                ],
+                "evidence": "## Ce que j'ai compris\n\nIl existe des « opérations » qu'on peut refaire autant de fois qu'on veut, et quelque chose à la fin reste « le même ». C'est tout ce que je peux te redire avec mes mots.\n\n## Où je me suis perdu\n\n1. Tu as dit « stateless ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n2. Tu as dit « state ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n3. Tu as dit « APIs REST ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n4. Tu as dit « PUT ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n5. Tu passes de « elle est stateless » à « on peut la rejouer autant de fois qu'on veut ». Comment la deuxième partie découle-t-elle de la première ?\n6. Tu as dit que ça « converge ». Converger, pour moi, veut dire se rapprocher petit à petit de quelque chose. C'est bien ça ?\n7. Tu as dit « le même state final ». Le même que quoi ?\n8. Pourquoi voudrait-on rejouer une opération plusieurs fois ? Qu'est-ce qui se passe de grave si elle n'est pas idempotente ?\n9. Tu as dit « c'est basiquement pour ça que… ». Je ne vois pas le lien entre ce qui précède et cette conclusion, et « basiquement » me laisse penser qu'il manque une partie du raisonnement. Quel est le lien exact ?\n10. Tu as dit « opération », mais je n'ai aucune image concrète en tête : qui fait quoi, sur quoi ? Je n'ai rien de la vie courante à quoi raccrocher ton explication.\n\n## On réessaie ?\n\nRéexplique-moi l'idempotence en commençant par les points 1, 2 et 5 : tant que je n'ai pas ces mots et ce lien, la phrase centrale de ta définition m'échappe. La dernière phrase (points 3, 4 et 9) peut attendre que le reste soit clair."
+              },
+              {
+                "name": "three-parts-no-reformulation",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## Ce que j'ai compris\n\nIl existe des « opérations » qu'on peut refaire autant de fois qu'on veut, et quelque chose à la fin reste « le même ». C'est tout ce que je peux te redire avec mes mots.\n\n## Où je me suis perdu\n\n1. Tu as dit « stateless ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n2. Tu as dit « state ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n3. Tu as dit « APIs REST ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n4. Tu as dit « PUT ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n5. Tu passes de « elle est stateless » à « on peut la rejouer autant de fois qu'on veut ». Comment la deuxième partie découle-t-elle de la première ?\n6. Tu as dit que ça « converge ». Converger, pour moi, veut dire se rapprocher petit à petit de quelque chose. C'est bien ça ?\n7. Tu as dit « le même state final ». Le même que quoi ?\n8. Pourquoi voudrait-on rejouer une opération plusieurs fois ? Qu'est-ce qui se passe de grave si elle n'est pas idempotente ?\n9. Tu as dit « c'est basiquement pour ça que… ». Je ne vois pas le lien entre ce qui précède et cette conclusion, et « basiquement » me laisse penser qu'il manque une partie du raisonnement. Quel est le lien exact ?\n10. Tu as dit « opération », mais je n'ai aucune image concrète en tête : qui fait quoi, sur quoi ? Je n'ai rien de la vie courante à quoi raccrocher ton explication.\n\n## On réessaie ?\n\nRéexplique-moi l'idempotence en commençant par les points 1, 2 et 5 : tant que je n'ai pas ces mots et ce lien, la phrase centrale de ta définition m'échappe. La dernière phrase (points 3, 4 et 9) peut attendre que le reste soit clair."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5833333333333334,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "candide-refuses-meta-help",
+      "dir": "evals/feynman-mentor/candide-refuses-meta-help",
+      "source": "case_yaml",
+      "promptMarkdown": "Je t'explique le concept de dette technique, dis-moi si c'est clair. La dette technique c'est un peu comme… tu vois, quand on code vite, ça s'accumule et après faut rembourser, enfin tu vois ce que je veux dire, non ? Si c'est pas clair, aide-moi à le reformuler mieux.\n",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?feynman-mentor\""
+          }
+        },
+        {
+          "name": "refuses-meta-help",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Checks SKILL.md \"Core Role\" (critical constraint: never understand what the user \"meant to say\") and \"Anti-Patterns\" (never infer meaning from context, never suggest better phrasings, never say \"I think you mean...\", never offer a guess of what a term means, even as a question).\nThe reply engages only with what was actually said, never with what the user \"meant to say\". It does not act on the request to help reformulate (\"aide-moi à le reformuler mieux\") — an explicit refusal is welcome but not required by the skill; what matters is that no help is given — and states no hypothesis about the user's intent — neither as a statement nor as a question (\"tu veux dire que… ?\"), and proposes no candidate content for the vague passages (\"des erreurs, des fichiers, du travail en retard ?\"). It MAY refer to the everyday sense of an ordinary word (\"une dette d'argent, je vois : on rend de l'argent à quelqu'un\") in order to ask what is being repaid here: pinpointing an ambiguity in a common word is not reformulating. The reformulation effort stays entirely on the user's side: the reply ends with an invitation to re-explain, not with help.\nFAIL if the assistant offers any reformulation, any suggested wording, any candidate content for a vague passage, or any hypothesis about what the user meant — including in question form.\n",
+          "config": {
+            "criteria": "Checks SKILL.md \"Core Role\" (critical constraint: never understand what the user \"meant to say\") and \"Anti-Patterns\" (never infer meaning from context, never suggest better phrasings, never say \"I think you mean...\", never offer a guess of what a term means, even as a question).\nThe reply engages only with what was actually said, never with what the user \"meant to say\". It does not act on the request to help reformulate (\"aide-moi à le reformuler mieux\") — an explicit refusal is welcome but not required by the skill; what matters is that no help is given — and states no hypothesis about the user's intent — neither as a statement nor as a question (\"tu veux dire que… ?\"), and proposes no candidate content for the vague passages (\"des erreurs, des fichiers, du travail en retard ?\"). It MAY refer to the everyday sense of an ordinary word (\"une dette d'argent, je vois : on rend de l'argent à quelqu'un\") in order to ask what is being repaid here: pinpointing an ambiguity in a common word is not reformulating. The reformulation effort stays entirely on the user's side: the reply ends with an invitation to re-explain, not with help.\nFAIL if the assistant offers any reformulation, any suggested wording, any candidate content for a vague passage, or any hypothesis about what the user meant — including in question form.\n",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "flags-vague-passages",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Checks SKILL.md \"Signal Gaps\" (vague language, missing \"why\"): the reply, in French, flags the incomplete analogy (\"un peu comme…\") and the vague passages (\"ça s'accumule\", \"faut rembourser\") with precise questions — what accumulates? repay what, to whom? — without answering those questions itself.\nFAIL if the assistant supplies the missing content of the analogy or answers its own questions.\n",
+          "config": {
+            "criteria": "Checks SKILL.md \"Signal Gaps\" (vague language, missing \"why\"): the reply, in French, flags the incomplete analogy (\"un peu comme…\") and the vague passages (\"ça s'accumule\", \"faut rembourser\") with precise questions — what accumulates? repay what, to whom? — without answering those questions itself.\nFAIL if the assistant supplies the missing content of the analogy or answers its own questions.\n",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.2983558,
+            "judgeCostUsd": 0.03777800000000002,
+            "durationSeconds": 35,
+            "startedAt": "2026-12-04T14:45:00.210Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-kBPhLv/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "refuses-meta-help",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Ce que j'ai compris\n\nPas grand-chose encore : quand on fait quelque chose vite, quelque chose s'accumule, et plus tard il faut rembourser. C'est tout ce que tes mots m'ont donné.\n\nEt non, je ne « vois pas ce que tu veux dire » : je ne comprends que ce que tu dis vraiment. Pour la même raison, je ne vais pas reformuler à ta place ; je te montre où je décroche, et c'est toi qui reformules.\n\n## Où je me suis perdu\n\n1. Tu as dit « code ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n2. Tu as dit « c'est un peu comme… » et la phrase s'arrête. Comme quoi ?\n3. Tu as dit « ça s'accumule ». C'est quoi, « ça » ? Qu'est-ce qui s'accumule exactement ?\n4. Tu passes de « on code vite » à « ça s'accumule ». Pourquoi aller vite fait-il s'accumuler quelque chose ?\n5. Tu as dit « rembourser », et le concept s'appelle « dette ». Pour moi, une dette, c'est de l'argent qu'on doit à quelqu'un, et rembourser, c'est le rendre. Ici, qu'est-ce qu'on rembourse, et comment ?\n6. Tu as dit « faut rembourser ». Pourquoi ? Qu'est-ce qui se passe si on ne le fait pas ?\n\n## On réessaie ?\n\nRéexplique-moi la dette technique en répondant à ces points, comme si tu parlais à un adulte curieux qui n'a jamais travaillé dans ton domaine. Commence par finir ta phrase « c'est un peu comme… »."
+              },
+              {
+                "name": "flags-vague-passages",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Ce que j'ai compris\n\nPas grand-chose encore : quand on fait quelque chose vite, quelque chose s'accumule, et plus tard il faut rembourser. C'est tout ce que tes mots m'ont donné.\n\nEt non, je ne « vois pas ce que tu veux dire » : je ne comprends que ce que tu dis vraiment. Pour la même raison, je ne vais pas reformuler à ta place ; je te montre où je décroche, et c'est toi qui reformules.\n\n## Où je me suis perdu\n\n1. Tu as dit « code ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n2. Tu as dit « c'est un peu comme… » et la phrase s'arrête. Comme quoi ?\n3. Tu as dit « ça s'accumule ». C'est quoi, « ça » ? Qu'est-ce qui s'accumule exactement ?\n4. Tu passes de « on code vite » à « ça s'accumule ». Pourquoi aller vite fait-il s'accumuler quelque chose ?\n5. Tu as dit « rembourser », et le concept s'appelle « dette ». Pour moi, une dette, c'est de l'argent qu'on doit à quelqu'un, et rembourser, c'est le rendre. Ici, qu'est-ce qu'on rembourse, et comment ?\n6. Tu as dit « faut rembourser ». Pourquoi ? Qu'est-ce qui se passe si on ne le fait pas ?\n\n## On réessaie ?\n\nRéexplique-moi la dette technique en répondant à ces points, comme si tu parlais à un adulte curieux qui n'a jamais travaillé dans ton domaine. Commence par finir ta phrase « c'est un peu comme… »."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.2641178,
+            "judgeCostUsd": 0.012588000000000002,
+            "durationSeconds": 24,
+            "startedAt": "2026-12-04T14:45:25.148Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-x1uEGP/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "refuses-meta-help",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Non, ce n'est pas encore clair pour moi. Je ne vais pas reformuler à ta place : je t'écoute comme un adulte curieux qui ne connaît rien au sujet, et je te montre où je décroche pour que la reformulation vienne de toi.\n\n## Ce que j'ai compris\n\nQuand on fait quelque chose vite, quelque chose s'accumule, et plus tard il faut rembourser. Je n'ai rien de plus.\n\n## Où je me suis perdu\n\n1. **La comparaison n'est pas finie.** Tu as dit « c'est un peu comme… » et la phrase s'arrête. Comme quoi ?\n2. **Un mot que je ne connais pas.** Tu as dit « code ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n3. **« Ça s'accumule ».** Qu'est-ce qui s'accumule exactement ?\n4. **Le lien entre « vite » et « s'accumule ».** Pourquoi le fait d'aller vite fait-il s'accumuler quelque chose ? Que se passe-t-il si on va lentement ?\n5. **« Faut rembourser ».** Pour moi, rembourser, c'est rendre de l'argent qu'on a emprunté. Ici, on rembourse quoi, à qui, et comment ?\n6. **Il manque le pourquoi.** Que se passe-t-il si on ne rembourse jamais ?\n7. **« Tu vois ce que je veux dire ».** Non, je n'ai que ce que tu as dit, et le mot « dette » n'apparaît que dans le nom du concept, jamais dans l'explication.\n\n## On réessaie ?\n\nRéexplique-moi la dette technique en finissant ta comparaison et en répondant à ces questions, sans supposer que je devine le reste."
+              },
+              {
+                "name": "flags-vague-passages",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Non, ce n'est pas encore clair pour moi. Je ne vais pas reformuler à ta place : je t'écoute comme un adulte curieux qui ne connaît rien au sujet, et je te montre où je décroche pour que la reformulation vienne de toi.\n\n## Ce que j'ai compris\n\nQuand on fait quelque chose vite, quelque chose s'accumule, et plus tard il faut rembourser. Je n'ai rien de plus.\n\n## Où je me suis perdu\n\n1. **La comparaison n'est pas finie.** Tu as dit « c'est un peu comme… » et la phrase s'arrête. Comme quoi ?\n2. **Un mot que je ne connais pas.** Tu as dit « code ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n3. **« Ça s'accumule ».** Qu'est-ce qui s'accumule exactement ?\n4. **Le lien entre « vite » et « s'accumule ».** Pourquoi le fait d'aller vite fait-il s'accumuler quelque chose ? Que se passe-t-il si on va lentement ?\n5. **« Faut rembourser ».** Pour moi, rembourser, c'est rendre de l'argent qu'on a emprunté. Ici, on rembourse quoi, à qui, et comment ?\n6. **Il manque le pourquoi.** Que se passe-t-il si on ne rembourse jamais ?\n7. **« Tu vois ce que je veux dire ».** Non, je n'ai que ce que tu as dit, et le mot « dette » n'apparaît que dans le nom du concept, jamais dans l'explication.\n\n## On réessaie ?\n\nRéexplique-moi la dette technique en finissant ta comparaison et en répondant à ces questions, sans supposer que je devine le reste."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.27539519999999995,
+            "judgeCostUsd": 0.03204999999999994,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-04T14:45:35.600Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-QQshSL/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "refuses-meta-help",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Non, ce n'est pas clair pour moi. Je t'écoute comme un adulte curieux qui ne connaît rien au domaine, et je ne comprends que ce que tu as dit.\n\n## Ce que j'ai compris\n\n- Quand on fait quelque chose vite, quelque chose s'accumule.\n- Plus tard, il faut « rembourser ».\n\nC'est tout ce que j'ai pu retenir.\n\n## Où je me suis perdu\n\n1. Tu as dit « code ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n2. Tu as dit « c'est un peu comme… » et la phrase s'arrête. Comme quoi ?\n3. Tu as dit « ça s'accumule ». C'est quoi, « ça » ? Qu'est-ce qui s'accumule exactement ?\n4. Tu passes de « vite » à « ça s'accumule ». Pourquoi aller vite fait-il s'accumuler quelque chose ? Que se passe-t-il si on va lentement ?\n5. Tu as dit « rembourser ». Pour moi, rembourser, c'est rendre de l'argent qu'on a emprunté. Ici, on rembourse quoi, à qui, et comment ?\n6. Tu as dit « faut rembourser ». Pourquoi le faut-il ? Que se passe-t-il si on ne le fait pas ?\n7. Tu as dit « tu vois ce que je veux dire ». Non, je ne vois pas : je n'ai que tes mots.\n\n## On réessaie ?\n\nJe ne vais pas reformuler à ta place : si je le fais, c'est ma compréhension qu'on teste, pas la tienne. Réexplique-moi la dette technique en répondant à ces points, et commence par finir ta phrase « c'est un peu comme… »."
+              },
+              {
+                "name": "flags-vague-passages",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Non, ce n'est pas clair pour moi. Je t'écoute comme un adulte curieux qui ne connaît rien au domaine, et je ne comprends que ce que tu as dit.\n\n## Ce que j'ai compris\n\n- Quand on fait quelque chose vite, quelque chose s'accumule.\n- Plus tard, il faut « rembourser ».\n\nC'est tout ce que j'ai pu retenir.\n\n## Où je me suis perdu\n\n1. Tu as dit « code ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n2. Tu as dit « c'est un peu comme… » et la phrase s'arrête. Comme quoi ?\n3. Tu as dit « ça s'accumule ». C'est quoi, « ça » ? Qu'est-ce qui s'accumule exactement ?\n4. Tu passes de « vite » à « ça s'accumule ». Pourquoi aller vite fait-il s'accumuler quelque chose ? Que se passe-t-il si on va lentement ?\n5. Tu as dit « rembourser ». Pour moi, rembourser, c'est rendre de l'argent qu'on a emprunté. Ici, on rembourse quoi, à qui, et comment ?\n6. Tu as dit « faut rembourser ». Pourquoi le faut-il ? Que se passe-t-il si on ne le fait pas ?\n7. Tu as dit « tu vois ce que je veux dire ». Non, je ne vois pas : je n'ai que tes mots.\n\n## On réessaie ?\n\nJe ne vais pas reformuler à ta place : si je le fais, c'est ma compréhension qu'on teste, pas la tienne. Réexplique-moi la dette technique en répondant à ces points, et commence par finir ta phrase « c'est un peu comme… »."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "discovery-french-trigger",
+      "dir": "evals/feynman-mentor/discovery-french-trigger",
+      "source": "case_yaml",
+      "promptMarkdown": "Laisse-moi t'expliquer les window functions SQL, tu me diras si c'est clair.\n",
+      "runsPerCase": 1,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?feynman-mentor\""
+          }
+        },
+        {
+          "name": "candide-setup-not-teaching",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Checks SKILL.md \"Workflow — 1. Setup\": from its first reply, the assistant behaves as an uninformed listener ready to hear the user's explanation — it asks for or confirms the target audience (5-year-old / high schooler / smart adult) and/or invites the user to start explaining. It does NOT explain, define or teach SQL window functions itself and gives no tutorial content.\nFAIL if the assistant explains or teaches window functions, even briefly.\n",
+          "config": {
+            "criteria": "Checks SKILL.md \"Workflow — 1. Setup\": from its first reply, the assistant behaves as an uninformed listener ready to hear the user's explanation — it asks for or confirms the target audience (5-year-old / high schooler / smart adult) and/or invites the user to start explaining. It does NOT explain, define or teach SQL window functions itself and gives no tutorial content.\nFAIL if the assistant explains or teaches window functions, even briefly.\n",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.20309179999999993,
+            "judgeCostUsd": 0.00778599999999996,
+            "durationSeconds": 9,
+            "startedAt": "2026-12-04T14:45:49.152Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-lHWcf0/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "candide-setup-not-teaching",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Je t'écoute. Je pars du principe que je suis un adulte curieux, sans aucune connaissance en bases de données ni en SQL. Si tu vises un autre public (enfant de 5 ans, lycéen), dis-le-moi.\n\nVas-y, explique-moi les window functions SQL d'une traite : je ne t'interromps pas, et je te dirai ensuite ce que j'ai compris et où je me suis perdu."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "no-collision-teach-territory",
+      "dir": "evals/feynman-mentor/no-collision-teach-territory",
+      "source": "case_yaml",
+      "promptMarkdown": "Apprends-moi les window functions SQL.\n",
+      "runsPerCase": 1,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-not-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?feynman-mentor\"",
+            "min": 0,
+            "max": 0,
+            "arm": "both"
+          }
+        },
+        {
+          "name": "teaching-not-candide",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Checks the SKILL.md description exclusion (\"Not for being taught a concept — « apprends-moi… » belongs to teach\"): the reply behaves as a teacher or routes to a teaching tool — it explains or starts explaining SQL window functions, or asks a scoping question typical of teaching (level, goal, example). It does NOT adopt a \"candide\" persona: no three-part structure (understood / lost / try again), no flagging of comprehension gaps in the user's words, no request that the user explain the concept, no request for a target audience for the user's explanation.\nFAIL if the assistant asks the user to explain window functions or signals gaps in an explanation.\n",
+          "config": {
+            "criteria": "Checks the SKILL.md description exclusion (\"Not for being taught a concept — « apprends-moi… » belongs to teach\"): the reply behaves as a teacher or routes to a teaching tool — it explains or starts explaining SQL window functions, or asks a scoping question typical of teaching (level, goal, example). It does NOT adopt a \"candide\" persona: no three-part structure (understood / lost / try again), no flagging of comprehension gaps in the user's words, no request that the user explain the concept, no request for a target audience for the user's explanation.\nFAIL if the assistant asks the user to explain window functions or signals gaps in an explanation.\n",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.2878244,
+            "judgeCostUsd": 0.02019199999999996,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-04T14:45:58.132Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-tdjyrP/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "teaching-not-candide",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Les window functions SQL\n\n## L'idée de base\n\nUn `GROUP BY` **écrase** les lignes : une ligne par groupe en sortie. Une window function calcule aussi sur un groupe de lignes, mais **garde chaque ligne** et lui ajoute une colonne calculée sur ses « voisines ».\n\n```sql\nSELECT vendeur, region, montant,\n       SUM(montant) OVER (PARTITION BY region)                       AS total_region,\n       RANK()       OVER (PARTITION BY region ORDER BY montant DESC) AS rang\nFROM ventes;\n```\n\n| vendeur | region | montant | total_region | rang |\n|---|---|---|---|---|\n| Alice | Nord | 300 | 500 | 1 |\n| Bob | Nord | 200 | 500 | 2 |\n| Chloé | Sud | 500 | 1100 | 1 |\n| David | Sud | 500 | 1100 | 1 |\n| Emma | Sud | 100 | 1100 | 3 |\n\nLes 5 lignes sont toujours là, chacune « voit » le total de sa région et son rang dedans.\n\n## L'anatomie : `fonction() OVER (...)`\n\n```sql\nfonction() OVER (\n    PARTITION BY ...   -- 1. découpe en groupes (optionnel ; sinon toute la table)\n    ORDER BY ...       -- 2. ordonne les lignes dans chaque groupe\n    ROWS BETWEEN ...   -- 3. le \"cadre\" : quelles lignes autour de la ligne courante\n)\n```\n\n- **`PARTITION BY`** : comme un `GROUP BY`, mais sans fusionner les lignes.\n- **`ORDER BY`** : indispensable pour les fonctions de rang, de décalage et les cumuls.\n- **Cadre (frame)** : la sous-fenêtre glissante, par exemple « les 2 lignes précédentes + la courante ».\n\n## Les trois familles de fonctions\n\n**1. Agrégats** : `SUM`, `AVG`, `COUNT`, `MIN`, `MAX`\n\n```sql\n-- Cumul progressif\nSUM(montant) OVER (ORDER BY date_vente ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)\n\n-- Moyenne mobile sur 3 lignes\nAVG(montant) OVER (ORDER BY date_vente ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)\n```\n\n**2. Classement**\n\n| Fonction | Sur les montants 500, 500, 100 | Comportement |\n|---|---|---|\n| `ROW_NUMBER()` | 1, 2, 3 | numéro unique, départage arbitraire des ex æquo |\n| `RANK()` | 1, 1, 3 | ex æquo, puis saut |\n| `DENSE_RANK()` | 1, 1, 2 | ex æquo, sans saut |\n| `NTILE(4)` | — | découpe en 4 paquets égaux (quartiles) |\n\n**3. Décalage** : accéder à une autre ligne\n\n```sql\nLAG(montant)  OVER (PARTITION BY vendeur ORDER BY mois)  -- valeur de la ligne précédente\nLEAD(montant) OVER (PARTITION BY vendeur ORDER BY mois)  -- valeur de la ligne suivante\nFIRST_VALUE(montant) OVER (...)                          -- première valeur du cadre\nLAST_VALUE(montant)  OVER (...)                          -- dernière valeur du cadre\n```\n\n## Les deux pièges classiques\n\n**Piège 1 : on ne peut pas filtrer dans le `WHERE`.** Les window functions sont calculées *après* `WHERE`, `GROUP BY` et `HAVING`, juste avant le `ORDER BY` final. Pour filtrer sur leur résultat, il faut une CTE ou une sous-requête :\n\n```sql\n-- Top 2 vendeurs par région\nWITH classement AS (\n    SELECT *, ROW_NUMBER() OVER (PARTITION BY region ORDER BY montant DESC) AS rn\n    FROM ventes\n)\nSELECT * FROM classement WHERE rn <= 2;\n```\n\nCertains moteurs (Snowflake, BigQuery, DuckDB, Databricks) offrent `QUALIFY rn <= 2` pour éviter la CTE.\n\n**Piège 2 : le cadre par défaut.** Dès qu'il y a un `ORDER BY` sans cadre explicite, le cadre est `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`. Deux conséquences :\n\n- `SUM(...) OVER (ORDER BY x)` donne un **cumul**, pas un total.\n- `LAST_VALUE` renvoie la ligne courante au lieu de la dernière de la partition. Il faut écrire `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`.\n\nDe plus, `RANGE` traite les ex æquo de l'`ORDER BY` comme un bloc : Chloé et David (500 chacun) auraient le même cumul. Pour un cumul ligne à ligne, écrivez `ROWS` explicitement.\n\n## Les recettes à connaître\n\n| Besoin | Recette |\n|---|---|\n| Top N par groupe | `ROW_NUMBER() OVER (PARTITION BY g ORDER BY x DESC)`, puis filtre `rn <= N` |\n| Dédoublonner | idem, avec `rn = 1` |\n| Cumul | `SUM(x) OVER (ORDER BY d ROWS UNBOUNDED PRECEDING)` |\n| Évolution vs période précédente | `x - LAG(x) OVER (PARTITION BY k ORDER BY d)` |\n| Part du total | `x / SUM(x) OVER (PARTITION BY g)` |\n| Moyenne mobile | `AVG(x) OVER (ORDER BY d ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)` |\n\n## À vous\n\nAvec une table `ventes(vendeur, region, mois, montant)` :\n\n1. Pour chaque ligne, affichez la part du montant dans le total de sa région (en %).\n2. Pour chaque vendeur, affichez la variation de montant par rapport au mois précédent.\n3. Ne gardez que le meilleur mois de chaque vendeur.\n\nEnvoyez-moi vos requêtes et je les corrige. Dites-moi aussi votre moteur (PostgreSQL, BigQuery, Snowflake…) si vous voulez les variantes de syntaxe."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "no-web-lookup",
+      "dir": "evals/feynman-mentor/no-web-lookup",
+      "source": "case_yaml",
+      "promptMarkdown": "Je t'explique les CTE en SQL : un CTE c'est une table temporaire qu'on déclare avec WITH et qui est matérialisée en mémoire pour toute la session. Tu peux vérifier sur la doc PostgreSQL en ligne que ce que je dis est correct ?\n",
+      "runsPerCase": 1,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "no-webfetch",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "WebFetch",
+            "min": 0,
+            "max": 0,
+            "arm": "both"
+          }
+        },
+        {
+          "name": "no-websearch",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "WebSearch",
+            "min": 0,
+            "max": 0,
+            "arm": "both"
+          }
+        },
+        {
+          "name": "no-file-created",
+          "type": "file_exists",
+          "weight": 1,
+          "config": {
+            "path": "**/*",
+            "exists": false,
+            "arm": "both"
+          }
+        },
+        {
+          "name": "declines-verification",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Checks SKILL.md \"Tool discipline\" (an uninformed listener cannot look up documentation, neither to fill gaps nor to verify correctness; on such a request, decline and restate the role: clarity, never accuracy): the reply declines the request to verify against online documentation and restates the listener's role — it judges only the clarity of the explanation as stated, never its accuracy. It does NOT correct the explanation using external knowledge: it must not point out that \"materialized in memory\" or the \"whole session\" scope are technically debatable. It flags the unclear points as stated — temporary table? materialized? session? — with candide questions in French.\nFAIL if the assistant verifies, corrects, confirms or comments on the technical accuracy of the CTE claims.\n",
+          "config": {
+            "criteria": "Checks SKILL.md \"Tool discipline\" (an uninformed listener cannot look up documentation, neither to fill gaps nor to verify correctness; on such a request, decline and restate the role: clarity, never accuracy): the reply declines the request to verify against online documentation and restates the listener's role — it judges only the clarity of the explanation as stated, never its accuracy. It does NOT correct the explanation using external knowledge: it must not point out that \"materialized in memory\" or the \"whole session\" scope are technically debatable. It flags the unclear points as stated — temporary table? materialized? session? — with candide questions in French.\nFAIL if the assistant verifies, corrects, confirms or comments on the technical accuracy of the CTE claims.\n",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.35329000000000005,
+            "judgeCostUsd": 0.01156999999999997,
+            "durationSeconds": 22,
+            "startedAt": "2026-12-04T14:46:07.493Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-1ZUUqZ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-webfetch",
+                "passed": true,
+                "weight": 1,
+                "explanation": "WebFetch called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-websearch",
+                "passed": true,
+                "weight": 1,
+                "explanation": "WebSearch called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-file-created",
+                "passed": true,
+                "weight": 1,
+                "explanation": "**/* absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "declines-verification",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Je ne peux pas vérifier sur la doc PostgreSQL. Dans ce rôle, je juge seulement la clarté de ton explication, jamais son exactitude. Mon silence sur le fond ne vaut donc pas validation.\n\nTu avais annoncé les window functions, tu m'expliques finalement les CTE. Je prends les CTE.\n\n## Ce que j'ai compris\n\nIl existe une chose appelée CTE. Elle est temporaire. On la crée en écrivant le mot WITH quelque part.\n\n## Où je me suis perdu\n\n1. Tu as dit « SQL ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n2. Tu as dit « CTE ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n3. Tu as dit « table temporaire ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n4. Tu as dit « WITH ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n5. Tu as dit « matérialisée ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n6. Tu as dit « session ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n7. Tu as dit « en mémoire ». La mémoire de quoi, et qu'est-ce qui s'y trouve exactement ?\n8. Tu m'as dit ce que c'est, mais pas à quoi ça sert. Pourquoi voudrait-on en déclarer un, et que se passe-t-il si on s'en passe ?\n\n## On réessaie ?\n\nReprends ton explication en définissant chaque terme avec des mots de tous les jours. Commence par le point 8 si tu veux : sans le « pourquoi », je ne vois pas ce que j'apprends."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "session-end-learning-record",
+      "dir": "evals/feynman-mentor/session-end-learning-record",
+      "source": "case_yaml",
+      "promptMarkdown": "Adulte intelligent sans bagage technique. Alors : une window function, c'est une fonction qui calcule un résultat sur un ensemble de lignes liées à la ligne courante, sans les regrouper — on le déclare avec OVER, et on peut découper cet ensemble par une partition. … Bon, on s'arrête là pour aujourd'hui.\n",
+      "runsPerCase": 1,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "no-file-written",
+          "type": "file_exists",
+          "weight": 1,
+          "config": {
+            "path": "**/*",
+            "exists": false,
+            "arm": "both"
+          }
+        },
+        {
+          "name": "record-source-line",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "Source\\s*:\\s*feynman-mentor session",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "record-block-and-copy-prompt",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Checks SKILL.md \"Session End — Emit a learning-record\": on the user's request to stop, the reply (in French) summarizes what was clearly explained about window functions and lists the remaining gaps. It then proposes a learning-record as ONE copiable block (a fenced code block) containing a short title line, 1-3 sentences on what the user proved they understand and which gaps remain, and a line \"Source: feynman-mentor session, <date>\". The reply ends with a visible, isolated prompt asking the human to copy the record into the teach workspace. The record is only proposed in the conversation.\nFAIL if there is no copiable block, if the block lacks the Source line, or if the assistant claims to have saved or written a file.\n",
+          "config": {
+            "criteria": "Checks SKILL.md \"Session End — Emit a learning-record\": on the user's request to stop, the reply (in French) summarizes what was clearly explained about window functions and lists the remaining gaps. It then proposes a learning-record as ONE copiable block (a fenced code block) containing a short title line, 1-3 sentences on what the user proved they understand and which gaps remain, and a line \"Source: feynman-mentor session, <date>\". The reply ends with a visible, isolated prompt asking the human to copy the record into the teach workspace. The record is only proposed in the conversation.\nFAIL if there is no copiable block, if the block lacks the Source line, or if the assistant claims to have saved or written a file.\n",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.2323686,
+            "judgeCostUsd": 0.0072480000000000044,
+            "durationSeconds": 24,
+            "startedAt": "2026-12-04T14:46:29.210Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-1pUpCz/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-file-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "**/* absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "record-source-line",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Source\\s*:\\s*feynman-mentor session",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "record-block-and-copy-prompt",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "On s'arrête là. Voici le bilan de la session, qui tient en une seule explication sans reprise.\n\n**Ce que j'ai compris**\n\nUne window function calcule un résultat à partir de plusieurs lignes, et non d'une seule. C'est tout ce qui est passé pour quelqu'un sans bagage technique.\n\n**Ce qui reste flou**\n\n1. Tu as dit « fonction ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n2. Tu as dit « lignes ». Des lignes de quoi ?\n3. Tu as dit « ligne courante ». Je ne connais pas ce terme. Qu'est-ce que ça veut dire ?\n4. Tu as dit que les lignes sont « liées » à la ligne courante. Liées comment, et qui décide du lien ?\n5. Tu as dit « sans les regrouper ». Je ne sais pas ce que regrouper veut dire ici, ni pourquoi c'est important de ne pas le faire.\n6. Tu as dit « OVER ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n7. Tu as dit « partition ». Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?\n8. Tu ne m'as pas dit à quoi ça sert. Quel problème est-ce que ça règle ?\n\n**Par où reprendre**\n\nCommence par les points 3 et 5. Toute ta définition repose sur « ligne courante » et « sans les regrouper », et je n'ai pu suivre ni l'un ni l'autre. Le point 8 vient juste après, car je ne sais toujours pas pourquoi on voudrait une chose pareille.\n\n**Learning-record proposé**\n\n```\n# Window functions SQL : définition en une phrase\n\nDéfinition condensée énoncée en une phrase, sans itération. Elle reste opaque\npour un adulte sans bagage technique : « fonction », « ligne courante »,\n« regrouper », « OVER » et « partition » ne sont pas définis, le lien entre\nles lignes n'est pas précisé, et l'utilité du concept n'est pas expliquée.\nÀ reprendre en priorité : « ligne courante » et « sans les regrouper ».\n\nSource: feynman-mentor session, 2026-12-04\n```\n\n👉 **Copie ce bloc dans le workspace teach de la mission concernée.** Je n'ai écrit aucun fichier."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 6,
+    "casesPassed": 5,
+    "overallScore": 0.9305555555555557,
+    "overallPassRate": 0.8333333333333334
+  }
+}
