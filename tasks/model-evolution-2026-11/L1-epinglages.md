@@ -174,7 +174,30 @@ Conséquence par command :
 
 Un épinglage sur un modèle moins cher peut donc coûter **plus** que de
 laisser la command sur le modèle de session, dès que l'historique est long.
-À chiffrer avant de trancher E3 : non mesuré ici.
+
+**Chiffré le 2026-12-04** à la demande de Greg. Note détaillée hors repo :
+`~/claude-audit-notes/progress-pin-cost-2026-12.md`. Montants en équivalent
+tarif API (tarifs relus à la source le même jour).
+
+- Mesure, `/progress` du 2026-11-30 (session Fable à 37 %, 376 500 tokens) :
+  le tour sur Sonnet a écrit 316 667 tokens en cache à froid et coûté
+  1,37 $ ; le même tour resté sur Fable, cache chaud, est estimé à 0,48 $.
+  Surcoût : +0,89 $.
+- Modèle calé sur cette mesure, à 40 % de contexte : +1,06 $ pour Sonnet sur
+  session Fable ; +2,61 $ pour Opus sur session Fable ; +1,24 $ pour Sonnet
+  sur session Opus.
+- Seuil de rentabilité de l'épinglage : 8 % de contexte (Sonnet sur Fable),
+  3 % (Opus sur Fable, Sonnet sur Opus). Gain maximal : 0,17 $.
+- Cause : le tour d'écriture revient toujours au modèle de session, donc le
+  tour épinglé s'ajoute comme un passage à froid ; et la lecture du cache de
+  Fable ne coûte que 0,20 $ par million de tokens.
+- Observation annexe : toutes les écritures de cache de cette session, Fable
+  compris, sont au tarif d'une heure. La réserve « cache de cinq minutes sur
+  crédits » ne s'est donc pas appliquée à la conversation principale ce
+  jour-là.
+
+**Règle qui s'en dégage** : n'épingler un modèle que pour une command lancée
+sur une conversation vide (`catchup`) ou pour un travail en sous-agent.
 
 ## 4. Propositions, à trancher une par une
 
@@ -182,7 +205,7 @@ laisser la command sur le modèle de session, dès que l'historique est long.
 |---|---|---|
 | E1 | Principe | Garder les épinglages comme réglage du tour d'ouverture ; ne pas chercher à les forcer sur plusieurs tours ; s'en remettre au modèle par défaut pour la suite |
 | E2 | `catchup` | haiku, `effort: medium` écrit |
-| E3 | `progress` | sonnet, `effort: medium` écrit |
+| E3 | `progress` | **révisée le 2026-12-04 : retirer `model: sonnet`**, garder `effort: medium` (§3 ter : l'épinglage coûte de 0,40 $ à 1,06 $ par checkpoint entre 20 % et 40 % de contexte) |
 | E4 | `immunize` | sonnet, `effort: high` |
 | E5 | `grill` | opus, `effort: high` |
 | E6 | `prd`, `planning`, `adr` | opus, `effort: medium` |
