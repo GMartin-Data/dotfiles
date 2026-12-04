@@ -226,7 +226,7 @@ Verdicts :
 | E6 | **accepté** — retirer `model: opus` de `prd`, `planning` et `adr`, pas de ligne `effort` ; si Fable est retenu par défaut, rejouer d'abord leurs evals sur Fable | 2026-12-04 |
 | E7 | **accepté** — retirer `model: sonnet` de la skill `claude-md`, pas de ligne `effort` ; en phase 3, rejouer d'abord ses evals sur le modèle par défaut (elles lancent aujourd'hui `claude-sonnet-5`, modèle qui n'est plus celui de l'alias) | 2026-12-04 |
 | E8 | **accepté** — agent `tech-watch` : garder `model: opus`, ajouter `effort: medium` ; agent `dbt` inchangé (`opus`, `high`). Piste non ouverte : essai de `tech-watch` sur Sonnet 5.5, mesurable par ses 12 evals, à part de l'audit | 2026-12-04 |
-| E9 | à trancher | |
+| E9 | **accepté** — skills non épinglées inchangées : les cinq skills pédagogiques sans `model` ni `effort` ; `code-review` garde `effort: high` | 2026-12-04 |
 
 Vérification de E3 en phase 3 : au premier `/progress` sans épinglage, la
 première requête du tour doit lire le cache sur presque tout le contexte et
@@ -274,3 +274,21 @@ lisent réellement.**
   (déjà prescrit par `immunize.md:177`).
 - Moyen : le modèle et l'effort deviennent des paramètres des commandes
   d'eval, au lieu d'être écrits en dur.
+
+## 6. Bilan pour la phase 3 (tous les verdicts sont rendus)
+
+| Fichier | Changement à appliquer |
+|---|---|
+| `commands/catchup.md` | ajouter `effort: medium` (garde `model: haiku`) |
+| `commands/progress.md` | retirer `model: sonnet`, ajouter `effort: medium` |
+| `commands/immunize.md` | retirer `model: sonnet` |
+| `commands/grill.md` | retirer `model: opus` |
+| `commands/prd.md`, `planning.md`, `adr.md` | retirer `model: opus` |
+| `skills/claude-md/SKILL.md` | retirer `model: sonnet` |
+| `agents/tech-watch.md` | ajouter `effort: medium` (garde `model: opus`) |
+| `agents/dbt.md`, `skills/code-review`, cinq skills pédagogiques | rien |
+
+Avant chaque retrait d'un `model`, rejouer les evals de la surface sur le
+modèle par défaut (E10), après correction du réglage d'effort sans effet
+(`plan.md` §3.7). `progress` et `catchup` n'ont pas d'evals : vérification
+par le transcript (`progress`) et par l'usage (`catchup`).

@@ -375,3 +375,17 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   conduite), R4 réécrite (Opus 5.5 à `high`), R5 révisée (champ `effort`
   explicite sur chaque surface épinglée). Restent dans L1 : la comparaison
   Opus 5.5 / Fable 5.2 du protocole, et les épinglages fichier par fichier.
+- 2026-12-04 — Plan de run de la comparaison validé par Greg
+  (`L1-evaluation.md` §6, script `run-comparison.sh`) ; lancement prévu à
+  la reprise, après `/progress`, `/clear` et `/catchup`.
+- 2026-12-04 — Épinglages tranchés, E1 à E10 (`L1-epinglages.md`). Constats
+  mesurés dans le transcript de la session : un épinglage `model` ne vaut
+  que pour le tour d'invocation ; il fait relire toute la conversation à
+  froid (`/progress` du 2026-11-30 : 1,37 $ sur Sonnet contre 0,48 $ estimé
+  sur Fable ; note hors repo
+  `~/claude-audit-notes/progress-pin-cost-2026-12.md`). Changer l'effort ne
+  coûte pas le cache. Verdicts : modèle épinglé seulement sur `catchup` et
+  sur les agents ; retrait des `model` de `progress`, `immunize`, `grill`,
+  `prd`, `planning`, `adr` et de la skill `claude-md` ; `effort` écrit sur
+  `catchup`, `progress` et l'agent `tech-watch` ; les evals suivent le
+  modèle qui lit la surface (E10). Reste dans L1 : la comparaison.
