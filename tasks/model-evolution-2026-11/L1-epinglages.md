@@ -47,12 +47,31 @@ modèle de session. Pour une command à plusieurs tours, **l'épinglage ne
 gouverne que l'ouverture** ; la suite tourne sur le modèle de session, à
 son niveau d'effort.
 
-Seconde limite, documentée et non mesurée ici : quand c'est le modèle qui
-déclenche une skill, la session peut garder son modèle (`L0-lectures.md`
-§7).
+Texte de la référence des skills, relu le 2026-12-04 (table du
+frontmatter) :
 
-Un agent, lui, garde son modèle et son effort pendant toute son exécution
-(`L0-lectures.md` §10).
+- `model` : « *Model for the turn when you run this skill with `/name`. […]
+  When Claude runs the skill, the session keeps its model. The same can
+  happen in plan mode, in auto mode, or under model restrictions. With
+  `context: fork`, the value is the forked subagent's per-invocation
+  model.* »
+- `effort` : « *Effort level for the rest of the current turn. Overrides the
+  session effort level, but not the `CLAUDE_CODE_EFFORT_LEVEL` environment
+  variable. With `context: fork`, the value sets the forked subagent's
+  effort level instead.* »
+
+Quatre cas en découlent :
+
+| Cas | Portée de `model` | Portée de `effort` | Échanges avec Greg |
+|---|---|---|---|
+| Skill ou command lancée par Greg (`/nom`), dans la conversation | le tour d'invocation (mesuré) | le tour d'invocation | oui |
+| Skill déclenchée par le modèle, dans la conversation | **aucune** : la session garde son modèle (documenté, non mesuré ici) | le reste du tour (documenté) | oui |
+| Skill avec `context: fork` | toute l'exécution du sous-agent | toute l'exécution | non : pas d'historique, pas d'allers-retours |
+| Agent | toute son exécution (`L0-lectures.md` §10) | toute son exécution | non |
+
+Un « tour » court jusqu'à ce que Claude rende la main : une skill qui fait
+tout son travail d'une traite (`catchup`, `code-review`) est couverte en
+entier, quel que soit le nombre d'appels d'outils.
 
 ## 3. Ce que cela change
 
