@@ -219,7 +219,8 @@ Verdicts :
 |---|---|---|
 | E1 | **accepté** (version reformulée) — modèle épinglé seulement sur conversation vide ou en sous-agent ; interviews sur le modèle de session ; moyen A ; pas de sous-agent relayé | 2026-12-04 |
 | E3 | **accepté** — retirer `model: sonnet` de `progress`, garder `effort: medium` | 2026-12-04 |
-| E2, E4 à E9 | à trancher | |
+| E2 | **accepté** — `catchup` garde `model: haiku`, ajout de `effort: medium` | 2026-12-04 |
+| E4 à E9 | à trancher | |
 
 Vérification de E3 en phase 3 : au premier `/progress` sans épinglage, la
 première requête du tour doit lire le cache sur presque tout le contexte et
