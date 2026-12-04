@@ -195,6 +195,17 @@ Harnais commun : `claude/evals/drive-session.py`.
   `--effort <niveau>`, avec le modèle, comme paramètres (E10 de
   `L1-epinglages.md`). À traiter au lot L3, avant tout rejeu de ces corpus.
 
+- **Mode de permission, à instruire dans L1 (question de Greg du
+  2026-12-04).** `claude/settings.json` fixe `permissions.defaultMode:
+  "default"` (mode manuel), alors que le mode auto est le mode de départ
+  intégré depuis Claude Code 2.1.283 (page « Choose a permission mode », lue
+  le 2026-12-04). Le mode auto est celui que vise un travail plus délégué ;
+  il a trois effets à peser : son classifieur bloque par défaut le lancement
+  d'une boucle d'agent avec `--dangerously-skip-permissions` (cas des rejeux
+  d'evals) ; l'épinglage `model` d'une skill peut ne pas s'y appliquer ; il
+  pousse Claude à continuer sans s'arrêter pour demander. Les hooks et les
+  règles `deny` valent dans tous les modes. Sans verdict à ce jour.
+
 ## 4. Méthode
 
 - **Grille** : `shared/prompt-audit.md` de la skill `claude-api` (résumée dans

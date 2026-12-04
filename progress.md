@@ -59,7 +59,10 @@ Tout est sur la branche `chore/workflow-audit-2026-11`, PR #9 en brouillon
    citant les transcripts (§6.5), appliquer P1 (§6.6), livrer
    `L1-evaluation-resultats.md`. Greg rend le verdict sur le modèle par défaut.
 2. **Après ce verdict** : réécrire la mémoire `user-model-tier-strategy`
-   (la stratégie s'inverse ; y inscrire R3). L1 est alors clos.
+   (la stratégie s'inverse ; y inscrire R3). Reste aussi à instruire dans L1 le
+   mode de permission par défaut (`defaultMode`, `plan.md` §3.7 : manuel
+   aujourd'hui, mode auto à peser pour un travail plus délégué). L1 est clos
+   ensuite.
 3. **L2** : `claude/CLAUDE.md` et `claude/rules/`, au grain D6. À instruire :
    Sonnet ne lit plus le CLAUDE.md global une fois E3, E4 et E7 appliqués.
 4. **L3** : commands, skills, templates. Y entrent les constats C1, C2, C3, S1
