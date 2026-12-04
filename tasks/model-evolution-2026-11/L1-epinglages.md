@@ -206,10 +206,10 @@ sur une conversation vide (`catchup`) ou pour un travail en sous-agent.
 | E1 | Principe | **Reformulé le 2026-12-04 après §3 bis et §3 ter** : un modèle ne s'épingle que sur une command lancée sur une conversation vide ou sur un travail en sous-agent ; les interviews suivent le modèle de session ; pour une interview sur un modèle précis, on lance la session dessus (moyen A) ; pas de sous-agent relayé (moyen C) |
 | E2 | `catchup` | haiku, `effort: medium` écrit |
 | E3 | `progress` | **révisée le 2026-12-04 : retirer `model: sonnet`**, garder `effort: medium` (§3 ter : l'épinglage coûte de 0,40 $ à 1,06 $ par checkpoint entre 20 % et 40 % de contexte) |
-| E4 | `immunize` | sonnet, `effort: high` |
-| E5 | `grill` | opus, `effort: high` |
-| E6 | `prd`, `planning`, `adr` | opus, `effort: medium` |
-| E7 | `claude-md` | sonnet, `effort: medium` |
+| E4 | `immunize` | **révisée (E1)** : retirer `model: sonnet` ; pas de ligne `effort`. Le mode ajout (`/immunize "<leçon>"`) se lance en cours de session : même coût de relecture que `progress` |
+| E5 | `grill` | **révisée (E1)** : retirer `model: opus` ; pas de ligne `effort` (la session décide) |
+| E6 | `prd`, `planning`, `adr` | **révisée (E1)** : retirer `model: opus` ; pas de ligne `effort` |
+| E7 | `claude-md` | **révisée (E1)** : retirer `model: sonnet` ; pas de ligne `effort` |
 | E8 | agent `tech-watch` | opus, `effort: medium` écrit ; agent `dbt` inchangé (opus, `high`) |
 | E9 | skills non épinglées | laisser sans `model` ; `code-review` garde `effort: high` |
 
@@ -217,9 +217,24 @@ Verdicts :
 
 | # | Verdict | Date |
 |---|---|---|
+| E1 | **accepté** (version reformulée) — modèle épinglé seulement sur conversation vide ou en sous-agent ; interviews sur le modèle de session ; moyen A ; pas de sous-agent relayé | 2026-12-04 |
 | E3 | **accepté** — retirer `model: sonnet` de `progress`, garder `effort: medium` | 2026-12-04 |
-| E1, E2, E4 à E9 | à trancher | |
+| E2, E4 à E9 | à trancher | |
 
 Vérification de E3 en phase 3 : au premier `/progress` sans épinglage, la
 première requête du tour doit lire le cache sur presque tout le contexte et
 n'écrire que quelques milliers de tokens (champ `usage` du transcript).
+
+Conséquences de E1 à instruire avec E4 à E7 :
+
+- **Champ `effort` des interviews** : il ne vaut que pour le premier tour.
+  Sans épinglage de modèle, une ligne `effort` n'y apporte presque rien ;
+  R5 (`L1-effort.md`) se réduit donc à `catchup`, `progress`,
+  `code-review` et aux agents.
+- **Tiers consommateurs du CLAUDE.md global** : si `progress`, `immunize` et
+  `claude-md` ne sont plus épinglés sur Sonnet, plus aucune surface ne fait
+  lire le CLAUDE.md global à Sonnet. Le corpus `claude-md` (lot L2) n'aurait
+  plus à couvrir Sonnet ; Haiku reste, par `catchup`.
+- **Evals des commands** : elles rejouent une command sur un seul modèle de
+  bout en bout. Sans épinglage, l'usage réel redevient conforme à ce
+  qu'elles testent.
