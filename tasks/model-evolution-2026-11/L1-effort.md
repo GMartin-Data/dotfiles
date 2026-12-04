@@ -320,13 +320,17 @@ Précisions :
 - **Annuler un enregistrement accidentel** : `/effort auto` efface le niveau
   enregistré pour le modèle actif. Dans ce repo, contrôler ensuite
   `git diff -- claude/settings.json` et restaurer si besoin.
-- **Cache de prompt** : la documentation API dit qu'un changement d'effort de
-  premier niveau entre deux requêtes peut invalider le cache, et recommande
-  de choisir le niveau en début de conversation. Les pages lues ne disent pas
-  quel mécanisme `/effort` et `ultrathink` utilisent dans Claude Code : je ne
-  sais pas si un changement en cours de session y coûte un cache. Par
-  prudence, préférer `--effort` au lancement pour une session entière, et
-  `ultrathink` pour un tour isolé.
+- **Cache de prompt** (question levée le 2026-12-04, page « How Claude Code
+  uses prompt caching ») : avec une clé d'API ou un abonnement Claude,
+  **changer l'effort en cours de session garde le cache** sur Fable 5.1 et
+  suivants, Opus 5.5, Sonnet 5.5 et Haiku 5.5 ; Claude Code applique le
+  nouveau niveau sans demander. Exceptions : Bedrock, Google Cloud, une
+  passerelle, `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`, une configuration
+  HIPAA. Le nouveau niveau vaut à partir du message suivant.
+  **Changer de modèle, en revanche, coûte le cache** : chaque modèle a le
+  sien, et la requête suivante relit tout l'historique sans cache. Cela vaut
+  aussi pour une command épinglée sur un autre modèle que la session
+  (`L1-epinglages.md` §3 ter).
 - **Ultracode** n'est pas un niveau d'effort : c'est un réglage distinct qui
   fait orchestrer des workflows multi-agents. `claude --effort ultracode`
   l'active et met l'effort à `xhigh`.

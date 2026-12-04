@@ -146,6 +146,36 @@ peu de texte ; le volume, donc le coût, est dans le travail autonome
 (agents, skills en `context: fork`), là où l'épinglage tient déjà de bout en
 bout.
 
+## 3 ter. Ce qu'un épinglage coûte en cache
+
+Page « How Claude Code uses prompt caching », lue le 2026-12-04 :
+
+- « *When a skill or command's `model` value applies and differs from the
+  session's current model, that turn is a model switch. The next request
+  reads the entire conversation history with no cache hits. The session
+  model resumes on your next prompt.* » Confirme la mesure de §2, et ajoute
+  un coût : la command épinglée relit tout l'historique au plein tarif
+  d'entrée de son modèle.
+- « *With `context: fork`, the value goes to a subagent with its own cache
+  instead.* » Un agent ou une skill en fork ne relit pas l'historique.
+- Changer l'effort ne coûte pas le cache sur les quatre modèles en service
+  (`L1-effort.md` §5).
+- Durée du cache : une heure pour la conversation principale sur
+  abonnement, dans l'usage inclus ; cinq minutes sur crédits d'usage, clé
+  d'API ou fournisseur cloud, et pour tout le reste.
+
+Conséquence par command :
+
+| Command | Historique au moment de l'appel | Coût de l'épinglage en cache |
+|---|---|---|
+| `catchup` (haiku) | presque vide, juste après `/clear` | négligeable |
+| `progress` (sonnet) | toute la session, souvent longue | **relecture complète sans cache**, sur Sonnet |
+| `prd`, `planning`, `grill`, `adr` (opus), `immunize`, `claude-md` (sonnet) | variable ; faible si lancées en début de session | faible en début de session, élevé en cours de session |
+
+Un épinglage sur un modèle moins cher peut donc coûter **plus** que de
+laisser la command sur le modèle de session, dès que l'historique est long.
+À chiffrer avant de trancher E3 : non mesuré ici.
+
 ## 4. Propositions, à trancher une par une
 
 | # | Objet | Proposition |
