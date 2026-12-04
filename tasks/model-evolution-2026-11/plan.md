@@ -181,6 +181,20 @@ Harnais commun : `claude/evals/drive-session.py`.
   `code-mentor`, `coach-pedagogique`, agent `dbt`. La règle « un retrait est
   testé sur les evals existantes » n'y a pas de support.
 
+- **À corriger, demande de Greg du 2026-12-04 : effort des evals réglé par
+  une clé sans effet.** Quatre corpus fixent l'effort par la clé de premier
+  niveau `effortLevel`, qui ne s'applique à aucun modèle en service
+  (`L1-effort.md` §2) : `claude/commands/grill/evals/README.md:131` et
+  `claude/commands/prd/evals/README.md:94` (`--settings
+  '{"effortLevel":"high"}'`), `claude/evals/immunize/README.md:72` et sa
+  fixture `triage-complet-interview-script.md:37` (même forme),
+  `claude/evals/code-review/setup-eval-cwd.sh:29` et son README
+  (`{"effortLevel":"xhigh"}`). Ces evals tournent donc vraisemblablement au
+  défaut du modèle (`medium`), sauf `code-review` dont le frontmatter fixe
+  `high`. Non vérifié sur un run. Correction : passer l'effort par
+  `--effort <niveau>`, avec le modèle, comme paramètres (E10 de
+  `L1-epinglages.md`). À traiter au lot L3, avant tout rejeu de ces corpus.
+
 ## 4. Méthode
 
 - **Grille** : `shared/prompt-audit.md` de la skill `claude-api` (résumée dans

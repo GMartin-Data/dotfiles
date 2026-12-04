@@ -222,6 +222,7 @@ Verdicts :
 | E2 | **accepté** — `catchup` garde `model: haiku`, ajout de `effort: medium` | 2026-12-04 |
 | E4 | **accepté** — retirer `model: sonnet` de `immunize`, pas de ligne `effort` ; en phase 3, rejouer d'abord ses 12 evals sur le modèle par défaut | 2026-12-04 |
 | E5 | **accepté** — retirer `model: opus` de `grill`, pas de ligne `effort` ; si Fable est retenu par défaut, rejouer d'abord ses 8 evals sur Fable | 2026-12-04 |
+| E10 | **accepté** — une surface s'évalue sur les modèles qui la lisent réellement ; modèle et effort deviennent des paramètres des commandes d'eval. Correction du réglage d'effort sans effet demandée par Greg : `plan.md` §3.7 | 2026-12-04 |
 | E6 à E9 | à trancher | |
 
 Vérification de E3 en phase 3 : au premier `/progress` sans épinglage, la
@@ -260,7 +261,7 @@ d'une skill ne devraient-elles pas suivre le modèle utilisé ?
   vraisemblablement à `medium` et non à `high` ; à vérifier et à corriger
   par `--effort high` (lot L3).
 
-Proposition E10, à trancher : **une surface s'évalue sur les modèles qui la
+Règle E10, acceptée par Greg le 2026-12-04 : **une surface s'évalue sur les modèles qui la
 lisent réellement.**
 
 - Par défaut : le modèle par défaut de la session.
