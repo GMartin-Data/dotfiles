@@ -224,7 +224,8 @@ Verdicts :
 | E5 | **accepté** — retirer `model: opus` de `grill`, pas de ligne `effort` ; si Fable est retenu par défaut, rejouer d'abord ses 8 evals sur Fable | 2026-12-04 |
 | E10 | **accepté** — une surface s'évalue sur les modèles qui la lisent réellement ; modèle et effort deviennent des paramètres des commandes d'eval. Correction du réglage d'effort sans effet demandée par Greg : `plan.md` §3.7 | 2026-12-04 |
 | E6 | **accepté** — retirer `model: opus` de `prd`, `planning` et `adr`, pas de ligne `effort` ; si Fable est retenu par défaut, rejouer d'abord leurs evals sur Fable | 2026-12-04 |
-| E7 à E9 | à trancher | |
+| E7 | **accepté** — retirer `model: sonnet` de la skill `claude-md`, pas de ligne `effort` ; en phase 3, rejouer d'abord ses evals sur le modèle par défaut (elles lancent aujourd'hui `claude-sonnet-5`, modèle qui n'est plus celui de l'alias) | 2026-12-04 |
+| E8, E9 | à trancher | |
 
 Vérification de E3 en phase 3 : au premier `/progress` sans épinglage, la
 première requête du tour doit lire le cache sur presque tout le contexte et
