@@ -1,8 +1,8 @@
 # L1 — Protocole d'évaluation (D7)
 
 > Rédigé le 2026-12-03, après lecture du harnais. **Proposition : aucune eval
-> n'est lancée, aucune règle n'est tranchée.** Les règles P1 à P4 (§4) se
-> décident une par une, avant tout lancement.
+> n'est lancée.** Les règles P1 à P4 (§4) se décident une par une, avant
+> tout lancement ; chaque verdict est noté sous sa règle.
 > Portée fixée par D7 (`plan.md` §0) : arbitrer le modèle par défaut et
 > l'effort avec les corpus existants. La valeur de la délégation et le
 > travail long sans Greg restent documentaires.
@@ -86,6 +86,7 @@ coûterait sans trancher.
   si Fable 5.2 réussit un cas qu'Opus 5.5 échoue sur la majorité des
   répétitions, hors paire instable de `feynman-mentor` (lue run par run). La
   charge de la preuve pèse sur Fable, quatre à cinq fois plus cher.
+  **Acceptée par Greg le 2026-12-03.**
 - **P2 — Effort.** Pas de balayage. Opus 5.5 à `high` sur base documentaire,
   noté révisable ; R2 est close par le même raisonnement (Fable reste à
   `high` pour les sessions où Greg le choisit exprès).
