@@ -271,7 +271,12 @@ de phase 2 ; rien n'est appliqué avant la phase 3.
 | R3 | **accepté** — règle de conduite, aucun fichier à changer ; à inscrire dans la mémoire « stratégie de tiers » lors de sa réécriture | 2026-12-03 |
 | R4 | **réécrite et acceptée** (P2) — Opus 5.5 à `high` par défaut, preuve documentaire, révisable | 2026-12-03 |
 | R5 | **révisée, principe accepté** — champ `effort` explicite sur chaque command et agent épinglé ; valeurs à décider fichier par fichier | 2026-12-03 |
-| R6 | à trancher | |
+| R6 | **accepté** — retirer `alwaysThinkingEnabled: false`, avec R1 ; preuve documentaire seulement, contrôle par relecture du fichier | 2026-12-03 |
+
+Les six recommandations portent un verdict. Bilan pour la phase 3 :
+retirer deux clés sans effet de `claude/settings.json` (R1, R6) ;
+enregistrer `high` pour Opus 5.5 (R4) ; écrire `effort` dans chaque surface
+épinglée (R5, valeurs à décider) ; rien à changer pour R2 et R3.
 
 ## 5. Mémo — changer l'effort temporairement
 

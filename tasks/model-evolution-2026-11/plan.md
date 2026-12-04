@@ -356,3 +356,8 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   base documentaire (R2 close, R4 réécrite) ; P3 plafond de 30 $ ; P4 corpus
   de travail délégué après cinq tâches déléguées
   (`tasks/insights-actions.md`, item 8). **Aucune eval lancée.**
+- 2026-12-03 — R1 à R6 toutes tranchées (`L1-effort.md` §4.8) : R1 et R6
+  acceptées (deux clés à retirer), R2 close, R3 acceptée (règle de
+  conduite), R4 réécrite (Opus 5.5 à `high`), R5 révisée (champ `effort`
+  explicite sur chaque surface épinglée). Restent dans L1 : la comparaison
+  Opus 5.5 / Fable 5.2 du protocole, et les épinglages fichier par fichier.
