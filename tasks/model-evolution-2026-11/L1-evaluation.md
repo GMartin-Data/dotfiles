@@ -90,13 +90,13 @@ coûterait sans trancher.
 - **P2 — Effort.** Pas de balayage. Opus 5.5 à `high` sur base documentaire,
   noté révisable ; R2 est close par le même raisonnement (Fable reste à
   `high` pour les sessions où Greg le choisit exprès).
-  **Acceptée par Greg le 2026-12-03** ; R2 et R4 mises à jour dans
+  **Acceptée par Greg le 2026-12-04** ; R2 et R4 mises à jour dans
   `L1-effort.md` §4.8.
 - **P3 — Plafond de coût.** Un montant fixé par Greg avant le lancement.
   Repère : la campagne `feynman-mentor` du 2026-09-23 a coûté 13,79 $ pour
   quatre passes sur deux tiers. `--max-cost-usd` l'impose au runner ; pour
   les deux autres corpus, le plafond se tient par le nombre de runs.
-  **Fixé par Greg le 2026-12-03 : 30 $**, arrêt et compte rendu s'il est
+  **Fixé par Greg le 2026-12-04 : 30 $**, arrêt et compte rendu s'il est
   atteint. Estimation à l'appui : environ 30 runs sur deux modèles (6 pour
   `claude-md`, 4 pour `code-review`, 20 pour `feynman-mentor`), 25 $ au plus
   en prenant les coûts par tâche publiés comme borne haute.
@@ -104,14 +104,14 @@ coûterait sans trancher.
   tâches réellement déléguées de bout en bout, notées au fil de l'eau, on
   bâtit le corpus à partir d'elles. D'ici là, tout verdict sur la délégation
   porte la mention « documentaire ».
-  **Acceptée par Greg le 2026-12-03.** Collecte dans
+  **Acceptée par Greg le 2026-12-04.** Collecte dans
   `tasks/insights-actions.md`, « Ordre du jour reconduit », item 8, relu à
   chaque cycle `/insights`.
 
 **Les quatre règles sont tranchées.** Le lancement reste soumis aux réglages
 de §5 et à un feu vert explicite de Greg.
 
-## 5. Points de lancement : état au 2026-12-03
+## 5. Points de lancement : état au 2026-12-04
 
 Réglés par des vérifications gratuites (aucun run de modèle) :
 
@@ -144,7 +144,9 @@ interactif (`L0-lectures.md` §6) ; le bras Fable les consomme.
 
 ## 6. Plan de run
 
-**Rien n'est lancé sans un feu vert explicite de Greg sur ce plan.**
+**Plan et emplacement de travail validés par Greg le 2026-12-04.** Ordre
+fixé par Greg : épinglages de L1, puis `/progress`, `/clear`, `/catchup`,
+et lancement dans la session reprise. Aucun run avant cette reprise.
 
 ### 6.1 Matrice
 

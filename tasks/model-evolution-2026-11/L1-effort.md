@@ -192,7 +192,7 @@ toute la gamme, +38 % de coût pour +2,5 points.
 - Preuve : documenté et mesuré (A6, B2).
 - Vérifiable par : `/effort status`.
 
-**Réécrite le 2026-12-03 (règle P2 de `L1-evaluation.md`, acceptée par
+**Réécrite le 2026-12-04 (règle P2 de `L1-evaluation.md`, acceptée par
 Greg) : Opus 5.5 à `high` par défaut.** Motif : Greg vise un travail plus
 délégué, et un niveau plus élevé vérifie davantage et décide plus seul (§3).
 Aucun corpus existant ne mesure ce cas : la preuve est **documentaire**, le
@@ -224,7 +224,7 @@ pendant son exécution ; les deux priment sur le niveau de session.
 - Vérifiable par : evals existantes pour `grill`, `immunize`, `claude-md`,
   `tech-watch`.
 
-**Révisée le 2026-12-03, principe accepté par Greg : écrire le champ
+**Révisée le 2026-12-04, principe accepté par Greg : écrire le champ
 `effort` dans chaque command et agent épinglé**, et non plus au cas par cas.
 Motif : une fois R4 appliquée, Opus 5.5 aura `high` enregistré, et toute
 surface épinglée sur Opus sans champ `effort` (`prd`, `planning`, `adr`,
@@ -267,11 +267,11 @@ de phase 2 ; rien n'est appliqué avant la phase 3.
 | # | Verdict | Date |
 |---|---|---|
 | R1 | **accepté** — retirer la clé `effortLevel: xhigh` de premier niveau | 2026-12-03 |
-| R2 | **close sans balayage** (P2) — Fable 5.2 reste à `high`, pour les sessions où Greg le choisit exprès | 2026-12-03 |
-| R3 | **accepté** — règle de conduite, aucun fichier à changer ; à inscrire dans la mémoire « stratégie de tiers » lors de sa réécriture | 2026-12-03 |
-| R4 | **réécrite et acceptée** (P2) — Opus 5.5 à `high` par défaut, preuve documentaire, révisable | 2026-12-03 |
-| R5 | **révisée, principe accepté** — champ `effort` explicite sur chaque command et agent épinglé ; valeurs à décider fichier par fichier | 2026-12-03 |
-| R6 | **accepté** — retirer `alwaysThinkingEnabled: false`, avec R1 ; preuve documentaire seulement, contrôle par relecture du fichier | 2026-12-03 |
+| R2 | **close sans balayage** (P2) — Fable 5.2 reste à `high`, pour les sessions où Greg le choisit exprès | 2026-12-04 |
+| R3 | **accepté** — règle de conduite, aucun fichier à changer ; à inscrire dans la mémoire « stratégie de tiers » lors de sa réécriture | 2026-12-04 |
+| R4 | **réécrite et acceptée** (P2) — Opus 5.5 à `high` par défaut, preuve documentaire, révisable | 2026-12-04 |
+| R5 | **révisée, principe accepté** — champ `effort` explicite sur chaque command et agent épinglé ; valeurs à décider fichier par fichier | 2026-12-04 |
+| R6 | **accepté** — retirer `alwaysThinkingEnabled: false`, avec R1 ; preuve documentaire seulement, contrôle par relecture du fichier | 2026-12-04 |
 
 Les six recommandations portent un verdict. Bilan pour la phase 3 :
 retirer deux clés sans effet de `claude/settings.json` (R1, R6) ;
