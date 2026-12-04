@@ -257,7 +257,7 @@ de phase 2 ; rien n'est appliqué avant la phase 3.
 |---|---|---|
 | R1 | **accepté** — retirer la clé `effortLevel: xhigh` de premier niveau | 2026-12-03 |
 | R2 | **close sans balayage** (P2) — Fable 5.2 reste à `high`, pour les sessions où Greg le choisit exprès | 2026-12-03 |
-| R3 | à trancher | |
+| R3 | **accepté** — règle de conduite, aucun fichier à changer ; à inscrire dans la mémoire « stratégie de tiers » lors de sa réécriture | 2026-12-03 |
 | R4 | **réécrite et acceptée** (P2) — Opus 5.5 à `high` par défaut, preuve documentaire, révisable | 2026-12-03 |
 | R5 | à trancher | |
 | R6 | à trancher | |
