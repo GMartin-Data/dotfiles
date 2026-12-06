@@ -1,5 +1,138 @@
 ## Dernière mise à jour
-Date : 2026-12-04 15:08
+Date : 2026-12-06 18:07
+Session : a924c6fa-6196-4e72-9d17-7311cd5f82ec (ouverte le 2026-12-04, reprise le 2026-12-06)
+
+## Tâches complétées
+
+Sur la branche `chore/workflow-audit-2026-11`, PR #9 en brouillon
+(https://github.com/GMartin-Data/dotfiles/pull/9). Dossier de l'audit :
+`tasks/model-evolution-2026-11/`.
+
+- **Comparaison Opus 5.5 / Fable 5.2 exécutée et corrigée**
+  (`L1-evaluation-resultats.md`) : 30 runs, 8,60 $ sur 30 $. Selon P1, Opus
+  5.5 est retenu. **Verdict de Greg du 2026-12-04 : Opus 5.5 par défaut**,
+  deux réserves connues (§4.3 : `candide-refuses-meta-help`, rapport de coût
+  mesuré d'environ 2). Commit `4bf2545`, avec les deux JSON de
+  `feynman-mentor` figés dans `claude/evals/feynman-mentor/results/`.
+- **Mémoire `user-model-tier-strategy` réécrite** : stratégie inversée, R3
+  inscrite, mention « décidé, pas appliqué ».
+- **Incident de mécanique résolu** : `claude plugin eval` refusait le plugin à
+  cause des liens durs de `claude/mcp/dbt-enveloppe/.venv`. Venv reconstruit
+  en copies ; correctif durable `[tool.uv] link-mode = "copy"` commité **sur
+  `main`** (`f9ee79d`), absent de la branche d'audit.
+- **Mode de permission instruit** (`L1-permissions.md`, non commité) : état
+  relevé, effets du mode auto, recommandations M1 à M4. Verdicts suspendus à
+  la demande de Greg.
+- **Préambule établi** (`L1-permissions.md` §5) : 29 commandes destructrices
+  soumises aux hooks, 7 arrêtées. La couche 1 ne suffit pas seule ; c'est
+  Greg, en mode manuel, qui arrête le reste. Effort de renfort estimé (§5.3).
+- **Bac à sable instruit** (`L1-permissions.md` §6) : il borne les écritures
+  hors projet et le réseau, pas l'intérieur du repo ; prérequis déjà
+  installés ; `git push` en SSH ne le traverserait pas.
+- **Relevé de la couche 3 (réversibilité), le 2026-12-06** : aucune sauvegarde
+  de la machine ; 9 dépôts sans distant (74 commits), 12 jamais commités,
+  7 dépôts de 2026 avec 59 commits non poussés ; travail récent hors de tout
+  dépôt ; mémoire et transcripts de Claude en local seulement. Détail
+  nominatif hors repo : `~/claude-audit-notes/couche-3-releve-2026-12-06.md`.
+
+## En cours
+
+- **Réflexion de Greg sur l'évolution de son workflow** : basculer ou non en
+  mode auto. Les trois couches sont posées (interdits écrits, jugement,
+  réversibilité). Question restée ouverte : destination d'une sauvegarde
+  (disque externe ou espace en ligne), et ce qui compte hors dépôt poussé.
+- **Audit, phase 1, lot L1** : il ne reste que `defaultMode` (M1 à M4). L2 à
+  L7 non commencés. Aucun fichier de configuration modifié sur la branche.
+- **Non commité** : `tasks/model-evolution-2026-11/L1-permissions.md` ;
+  `zsh/.zshrc` (ligne `LC_MESSAGES` de Greg, depuis le 09/11).
+- **Non poussé** : `4bf2545` (branche d'audit), `f9ee79d` (`main`).
+
+## Prochaines étapes
+
+1. **Reprendre la réflexion sur le mode auto**, dans cet ordre : réponse de
+   Greg sur la sauvegarde ; tenants et aboutissants du mode auto, un volet à
+   la fois (`L1-permissions.md` §3) ; verdicts M1 à M4 un par un (§4.6). L1
+   est clos ensuite.
+2. **Couche 3, hors périmètre de l'audit, à décider par Greg**
+   (`~/claude-audit-notes/couche-3-releve-2026-12-06.md` §6) : sauvegarder
+   le dossier personnel (seul levier qui couvre tout) ; pousser les dépôts
+   sans distant qui comptent ; mettre sous git `~/claude-audit-notes/`.
+3. **Renforts de la couche 1** (lots L5-L6, `L1-permissions.md` §5.3) :
+   recommandation de n'en prendre que deux, environ 2 h (variantes de
+   force-push, secrets hors `.env`). À verser aussi à ces lots :
+   `ruff-check.sh` renvoie une erreur bloquante quand ruff répond « All
+   checks passed! » ; les runs d'eval tournent sans hooks ni autorisations.
+4. **Bac à sable** : si Greg le retient, essai par `/sandbox` dans un seul
+   dépôt pendant une semaine (`L1-permissions.md` §6.7).
+5. **Git** : commiter `L1-permissions.md` ; pousser `4bf2545` et `f9ee79d` ;
+   décider si `main` est fusionné dans la branche d'audit pour y amener le
+   correctif `link-mode`.
+6. **Restes de la comparaison** : reporter le verdict dans `L1-evaluation.md`
+   et `plan.md` ; effort du runner `claude plugin eval` non vérifiable ;
+   `candide-never-fills-gaps` à 0 run parfait sur 6, cause inconnue. À
+   retirer à la main, le hook bloquant `rm -rf` : les dossiers `_failed/` et
+   `_install-check/` de `~/.cache/dotfiles-evals/model-default-2026-12/`.
+7. **L2** : `claude/CLAUDE.md` et `claude/rules/`, au grain D6 (`plan.md`
+   §0). À instruire : Sonnet ne lit plus le CLAUDE.md global une fois E3, E4
+   et E7 appliqués.
+8. **L3** : commands, skills, templates. Y entrent les constats C1, C2, C3,
+   S1 et S2 de `essai-doctor-prompt-audit.md` et la correction du réglage
+   d'effort sans effet dans quatre corpus d'evals (`plan.md` §3.7), avant
+   tout rejeu ; modèle et effort deviennent des paramètres des commandes
+   d'eval (E10).
+9. **L4 à L6**, puis la hiérarchisation (phase 2), l'application un
+   changement à la fois (phase 3) et L7. Déjà décidé pour la phase 3 :
+   `L1-effort.md` §4.8, `L1-epinglages.md` §6, et le passage du modèle par
+   défaut à Opus 5.5 (`L1-evaluation-resultats.md` §4.5).
+10. **Avant la phase 3** : trancher la question des liens `~/.claude/CLAUDE.md`
+    et `~/.claude/settings.json` vers `~/dotfiles/claude/` (`plan.md` §0 bis).
+    Avant de sortir la PR du brouillon : `/code-review` sur le diff.
+11. **Run de contrôle de l'agent `dbt`** (L4, phase 3) : compte Snowflake
+    d'essai neuf, le moment venu seulement ; aucun appel `dbt` d'ici là.
+12. **Sur cette branche** : si Greg travaille sur autre chose, repasser sur
+    `main` d'abord ; un `/progress` fait sur `main` entrerait en conflit.
+13. **Hors audit, constaté en passant** : la crontab lance toutes les heures
+    un script de `~/Documents/de/valid_tva` ; à vérifier par Greg.
+14. **Items reconduits sans changement depuis trois checkpoints**, à déplacer
+    dans `tasks/insights-actions.md` (« Ordre du jour reconduit ») au cycle
+    du 2026-12-26 : chantier mods (`tasks/mods-2026-10/synthese.md` §7-8) ;
+    autre machine (`git pull` dotfiles et explain, `install.sh`,
+    `~/.zshrc.local` en mode 600 avec `TECH_WATCH_MCP_TOKEN`) ; restes
+    `~/explain` (`origine` de `concepts/shell/env-et-shebang.md`, `/progress`
+    à y lancer, lien mort `cloud-run-job-command-passing.md`) ; `CLAUDE.md`
+    local de `datatalent` ; points tech-watch
+    (`tasks/tech-watch-2026-10/plan.md` §5 Phase 4) ; purge des logs fuités
+    (`YOUTUBE_API_KEY`, révisions ≤ `00008`).
+
+## Écarts vs PRD
+
+- Aucun (pas de PRD, repo dotfiles).
+
+## Décisions prises
+
+- Track léger, sans ADR — session du 2026-12-04 au 2026-12-06. Les verdicts
+  vivent dans le dossier de l'audit ; ce qui suit n'en est que l'index.
+  - **Greg** : Opus 5.5 par défaut (`L1-evaluation-resultats.md` §4.5) ;
+    venv reconstruit en copies, correctif `link-mode` dans `pyproject.toml`
+    et sur `main` ; verdicts M1 à M4 suspendus le temps d'établir si le
+    workflow limite assez les actions destructrices ; bac à sable instruit
+    avant le mode auto ; relevé de la couche 3 autorisé, son détail déposé
+    hors repo.
+  - **Claude, signalées** : plafond de la suite `feynman-mentor` relevé à 9 $
+    pour le bras Fable ; verdict DN2 rendu sur le signal du README ; piège T5
+    compté tenu avec réserve ; recommandation de ne prendre que deux renforts
+    de couche 1.
+  - **Claude, erreurs corrigées** : coût du bras Fable annoncé entre 11 et
+    14 $, mesuré à 5,81 $ ; « 5 runs sur 6 » rectifié en « 4 sur 6 » avant
+    commit ; §6 de `L1-permissions.md` daté du 04/12, rectifié au 06/12.
+
+## Blocages
+
+- Aucun.
+
+---
+
+## Checkpoint précédent — 2026-12-04 15:08
 Session : 6c37f90b-3df1-44c6-bbc3-ad485db9ee7f (ouverte le 2026-11-29, reprise les 2026-11-30, 2026-12-03 et 2026-12-04)
 
 ## Tâches complétées
@@ -254,159 +387,6 @@ Session : 6c37f90b-3df1-44c6-bbc3-ad485db9ee7f (ouverte le 2026-11-29, reprise l
   - **Claude, erreur corrigée** : le plan et `sources.md` §3.5 présentaient deux
     outils d'audit ; ce n'en est qu'un (`/doctor prompt-audit` passe par
     `/claude-api`).
-
-## Blocages
-
-- Aucun.
-
----
-
-## Checkpoint précédent — 2026-11-29 14:49
-Session : 3842b1e2-8978-4d71-82bf-06944021e2d5 (ouverte le 2026-10-30, reprise le 2026-11-29)
-
-## Tâches complétées
-
-- **Revue de l'article Anthropic « When to fold subagents into your main agent
-  loop » (2026-10-22)**, le 30/10 : aucun impact sur la configuration (les
-  agents `dbt` et `tech-watch` entrent dans les cas légitimes) ; **R1 amendé
-  « fold-first »** dans `~/claude-audit-notes/adoption-roadmap.md` (§3.B et §6)
-  et dans la mémoire `project_aidd_framework_review`.
-- **Cycle /insights du 2026-11-26 exécuté le 29/11, clos, issue #8 fermée.**
-  Détail dans `tasks/insights-actions.md` (fiches et « Ordre du jour
-  reconduit », bullet « Cycle 2026-11-26, fait le 29/11 ») :
-  - fiche `attribution-setting` **validée** (158 commits sur 6 dépôts, zéro
-    trailer, zéro mention dans 24 facets) ;
-  - **action unique C3 resserrée** : règle « User's last message first » en
-    tête de `## Response Style` du CLAUDE.md global, fiche
-    `user-message-first`, revue le 2026-12-26 ;
-  - leçon « forme > prohibition » non reversée (zéro leçon Go), déclencheur
-    élargi à toute leçon `/teach`, dernière reconduction ;
-  - ratio méta/produit **1 %** des tokens de sortie (46 % au cycle précédent) ;
-  - `TODO.md` : hook `/clear` clos par renvoi à la synthèse mods ; skill `/pr`
-    et audit « mettre de l'ordre » clos, chacun avec déclencheur de
-    réouverture ; `dmi: true` sur les commands rituelles rejeté ; S10 effort
-    clos.
-- **Réglages commités** (`e973a00`) : effort `high` sur Fable 5.2, clé
-  `attribution` en forme objet, `skipWorkflowUsageWarning`.
-- **Quatre commits poussés** sur `main` : `124411e` (checkpoint du 30/10, resté
-  local un mois), `0088721` (action insights, `Closes #8`), `e973a00`,
-  `369c18d` (fin de cycle).
-- **Dossier de sources « évolution des modèles et workflow »** :
-  `tasks/model-evolution-2026-11/sources.md` — 18 documents officiels Anthropic
-  recensés sur deux axes (prompting des modèles actuels ; choix du modèle et de
-  l'effort), niveau de lecture marqué par source, 8 points d'accroche factuels
-  sans verdict, contradictions entre sources listées.
-- Mémoire : `feedback_insights_protocol` commence désormais par la lecture du
-  corps de l'issue de rappel.
-
-## En cours
-
-- **Chantier « audit du workflow » ouvert, aucune modification faite.** But
-  fixé par Greg : audit méticuleux et exhaustif pour aligner la pratique sur
-  les best practices Anthropic. Matière première : `sources.md` ci-dessus.
-  Chantier méta : il comptera dans le ratio du cycle du 26/12.
-- Chantier mods toujours en suspens, aucun code écrit (prérequis : autonomie
-  TypeScript de Greg, autoformation). Spec v0 et déclencheurs dans
-  `tasks/mods-2026-10/synthese.md` §7-8.
-- `zsh/.zshrc` : une ligne `export LC_MESSAGES=en_US.UTF-8` non commitée
-  depuis le 09/11, à la main de Greg.
-
-## Prochaines étapes
-
-1. **Audit du workflow — commencer par un mode plan.** La tâche est
-   d'envergure (CLAUDE.md global, 8 skills, 7 commands, 2 agents, 5 hooks,
-   `settings.json`, 15 mémoires, `tasks/lessons-inbox.md`,
-   `docs/methodology/`) : pas de modification avant un plan écrit et validé.
-   Livrable du mode plan : **`tasks/model-evolution-2026-11/plan.md`**,
-   consigné et reprenable sur plusieurs sessions, qui fixe :
-   - le **périmètre** (dotfiles seuls, ou aussi les CLAUDE.md de projets et la
-     mémoire des autres projets) et le **modèle cible** de l'audit ;
-   - l'**inventaire** de la surface, fichier par fichier, avec un statut
-     (à auditer / audité / modifié / laissé tel quel) ;
-   - la **méthode** : grille de `shared/prompt-audit.md` (skill `claude-api`),
-     constats au format localisation / texte cité / pattern / raison /
-     confiance ; rapport d'audit séparé du diff proposé ; un retrait est une
-     hypothèse, testée sur les evals existants avant d'être gardée ;
-   - le **découpage en lots** (par exemple : réglages et modèles épinglés ;
-     CLAUDE.md global ; commands et skills ; agents ; mémoire et inbox ;
-     prose vers hook), un critère de vérification par lot ;
-   - les **sources restant à lire** avant de conclure (pages résumées ou
-     tronquées de `sources.md` §2, guides Opus 5.5 / Sonnet 5.5 / Haiku 5.5,
-     memory guide, sub-agents).
-2. **Hiérarchiser les modifications avant d'en appliquer une seule.** Les plus
-   impactantes d'abord. Quand le compromis n'est pas évident, tableau de
-   départage soumis à Greg, grille du cycle /insights (Impact / Coût / Risque
-   de régression, 1-3, sans score composite) augmentée de deux colonnes :
-   **Preuve** (documenté et mesuré par Anthropic / documenté / heuristique)
-   et **Vérifiable par** (eval existante, commande, ou rien). Verdicts un
-   point par tour.
-3. **Points d'accroche déjà relevés**, à instruire dans l'audit
-   (`sources.md` §5) : effort global `xhigh` contre défaut `medium` ; Fable
-   par défaut contre Opus 5.5 recommandé comme point de départ ; modèles
-   épinglés sans effort fixé ; mentions d'historique dans le CLAUDE.md
-   global ; procédures d'interview longues ; règles en prose candidates à un
-   hook. Deux outils non testés : `/claude-api prompt-audit` et
-   `/doctor prompt-audit`.
-4. **Chantier mods, à la reprise** (quand Greg se déclare prêt en
-   TypeScript) : branche `feat/context-ledger-mod`, puis `/coach-pedagogique`
-   avec le registre de contexte comme artefact ; premier tour sur l'objectif
-   d'apprentissage (modèle événements / `$` / `next` / pinned / fail-open) et
-   le calibrage du scaffolding. L'étape 1-2 du coach produit
-   `tasks/mods-2026-10/plan.md` (paliers M0–M6, un critère par palier)
-   **avant** tout fichier dans `claude/mods/` ; décisions à y prendre :
-   mécanisme de chargement (dossier de skills auto-chargé,
-   `CLAUDE_CODE_PLUGIN_DIRS`, marketplace dossier — candidat ADR si 4ᵉ famille
-   dans `install.sh` / README), emplacement du script d'analyse, chemin du
-   JSONL. Dev loop : `claude --plugin-dir ~/dotfiles/claude/mods/context-ledger`.
-   Rituel : `claude plugin test` + un run réel vérifié contre le JSONL ;
-   `/code-review` avant PR ; famille `**Mods**` dans les deux README ;
-   `validate` + `tsc` à chaque bump de Claude Code. Second mod ensuite :
-   rédaction des secrets dans les résultats d'outils (synthèse §5).
-5. **Autre machine** : `git pull` (dotfiles **et** explain), `install.sh`
-   (purge des trois liens morts), `~/.zshrc.local` (mode 600) avec
-   `export TECH_WATCH_MCP_TOKEN=…`, valeur lue dans un terminal de la machine
-   actuelle — jamais via le chat ni `gcloud … describe`. Le pull apporte la
-   règle `user-message-first` et les réglages du 29/11.
-6. **Petits restes `~/explain`** (sans urgence) : `origine` de
-   `concepts/shell/env-et-shebang.md` ; `/progress` à lancer dans `~/explain`
-   (son `progress.md` date du 2026-10-04) ; lien mort
-   `cloud-run-job-command-passing.md` (écrire la fiche ou retirer les
-   mentions).
-7. **`datatalent`, hors périmètre** : `CLAUDE.md` local non versionné encore
-   aligné sur l'ancienne doctrine `~/explain/` (l. 54, 129, 168-204, 228,
-   266-267) — à purger ou laisser mourir (projet clos).
-8. Points tech-watch pour Greg (`tasks/tech-watch-2026-10/plan.md` §5
-   Phase 4) : dates sans année, égalités sans signal d'engagement,
-   `Owner domains` sans propriétaire ; budget de 10 pages à mesurer sur deux
-   ou trois sujets avant de toucher au seuil.
-9. Purge des logs fuités (`YOUTUBE_API_KEY` ancienne, révisions ≤ `00008`) :
-   échéance du 2026-11-08 passée ; vérification facultative non faite.
-10. Cycle `/insights` du 2026-12-26 et items dormants : voir
-    `tasks/insights-actions.md` (« Ordre du jour reconduit »).
-
-## Écarts vs PRD
-
-- Aucun (pas de PRD, repo dotfiles).
-
-## Décisions prises
-
-- Track léger, sans ADR — session du 2026-10-30 au 2026-11-29 :
-  - **Greg** : R1 amendé « fold-first » (30/10).
-  - **Greg** (cycle insights, un point par tour) : `attribution-setting`
-    validée ; C3 retenue comme action unique ; leçon « forme > prohibition »
-    reconduite une dernière fois ; ligne de ratio ajoutée ; hook `/clear`,
-    skill `/pr` et audit workflow clos ; `dmi: true` rejeté ; S10 clos et
-    réglages commités ; push après la fin de l'ordre du jour.
-  - **Greg** : prochain chantier = audit du workflow, mode plan d'abord,
-    modifications hiérarchisées, tableau de départage quand le compromis
-    n'est pas évident.
-  - **Claude, signalées** : C3 resserrée de quatre règles à une seule,
-    prescrite comme forme ; déclencheur de la leçon élargi à toute leçon
-    `/teach` ; grille de départage de l'audit augmentée des colonnes Preuve
-    et Vérifiable par (proposition, à confirmer dans le plan).
-  - **Claude, erreurs corrigées** : cycle entamé sans lire le corps de
-    l'issue #8 (mémoire du protocole amendée) ; premier décompte des commits
-    à 70, corrigé à 158 (dépôts sous `~/Documents/de/` omis).
 
 ## Blocages
 
