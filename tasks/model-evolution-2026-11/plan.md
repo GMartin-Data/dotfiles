@@ -1,8 +1,10 @@
 # Audit du workflow — plan
 
-> Ouvert le 2026-11-29. **Statut : plan validé le 2026-11-29 (D1 à D5
-> tranchées). Phase 1 en cours : L0 clos le 2026-12-03, L1 entamé par
-> l'effort (`L1-effort.md`).** PR #9 en brouillon.
+> Ouvert le 2026-11-29. **Statut au 2026-12-22 : plan validé le 2026-11-29
+> (D1 à D5 tranchées, D6 et D7 le 2026-12-03). Phase 1 en cours : L0 clos
+> le 2026-12-03, L1 et L2 clos le 2026-12-21, L3 entamé (les 7 commands
+> auditées et tranchées ; restent les 8 skills et `claude/templates/`).
+> L4 à L6 non commencés.** PR #9 en brouillon.
 > Aucune modification de configuration avant la phase 3.
 > Matière première : `sources.md` (même dossier). But fixé par Greg : audit
 > méticuleux et exhaustif pour aligner la pratique sur les best practices
@@ -400,3 +402,55 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   `prd`, `planning`, `adr` et de la skill `claude-md` ; `effort` écrit sur
   `catchup`, `progress` et l'agent `tech-watch` ; les evals suivent le
   modèle qui lit la surface (E10). Reste dans L1 : la comparaison.
+- 2026-12-04 — Comparaison Opus 5.5 / Fable 5.2 exécutée et corrigée
+  (`L1-evaluation-resultats.md`, commit `4bf2545`) : 30 runs, 8,60 $ sur
+  30 $. **Verdict de Greg : Opus 5.5 est le modèle par défaut** (§4.5),
+  Fable 5.2 restant disponible quand il le choisit ; application en phase 3.
+  Reste dans L1 : le mode de permission (§3.7).
+- 2026-12-06 — Mode de permission instruit (`L1-permissions.md`, commit
+  `dcbc73c`) : effets du mode auto, couverture des hooks, bac à sable.
+  Verdicts suspendus à la demande de Greg. Relevé de la couche 3
+  (réversibilité), détail hors repo.
+- 2026-12-21 — Verdicts M1 à M4 rendus (`L1-permissions.md` §4.6, commit
+  `fa3d065`) : `defaultMode` passe à `"auto"` en phase 3 ; condition de M1
+  remplie (`3bb988a`). **L1 clos.**
+- 2026-12-21 — Lot L2 (`L2-claude-md.md`, commits `b544726` et `52f1849`) :
+  48 règles classées, 21 verdicts, cinq changements retenus pour la
+  phase 3 (§7.1). Rejeu des evals `claude-md` sur les deux cibles et les
+  deux bras (`L2-evals-resultats.md`, commit `10588de`) : 280 runs,
+  71,11 USD, plan étendu à 10 runs par cas puis 30 (T2 bis). **L2 clos
+  pour la phase 1.**
+- 2026-12-21 et 2026-12-22 — Lot L3, les sept commands, un rapport par
+  dossier, verdicts rendus un par un : `L3-prd.md` (`a5914cd`),
+  `L3-planning.md` (`787bcf1`), `L3-grill.md` (`b106297`),
+  `L3-immunize.md` (`041b54b`), `L3-adr.md` (`0e3ac90`),
+  `L3-progress-catchup.md` (`fdccaf6`). Chaque rapport porte son bilan
+  pour la phase 3 (§7.1). Faits transversaux :
+  - la clé d'effort sans effet de §3.7 est tranchée dans trois des quatre
+    corpus concernés (`prd`, `grill`, `immunize`) : modèle et effort
+    deviennent des paramètres, corpus sur Opus 5.5 et Fable 5.2 ; le
+    quatrième, `code-review`, reste à voir avec sa skill ;
+  - deux corpus n'ont jamais été exécutés (`planning`, `adr`) ;
+  - `planning` lit encore le PRD d'avant l'ADR-0013 ;
+  - trois verdicts sortent de `claude/` : la matrice et un ADR raffinant
+    l'ADR-0015 (`L3-immunize.md` M1), la convention ADR (`L3-adr.md` A1,
+    A2), le README du corpus `claude-md` comme protocole permanent de la
+    porte de promotion (`L3-immunize.md` M2) ;
+  - l'ADR-0016 (runner officiel pour les cas à un tour, pilote maison pour
+    les interviews) est relevé dans `L3-adr.md` T3 ; les verdicts lui sont
+    conformes ;
+  - effectifs de rejeu : principe retenu dans chaque rapport (30 runs par
+    bras et par modèle pour un cas qui juge une réécriture, 10 pour une
+    garde, montée à 30 au premier échec), soit de l'ordre de 2 400 runs
+    pour les sept commands ; **nombres définitifs à fixer en phase 2**,
+    après un run d'essai par type de cas ;
+  - candidates versées à L6 : rotation de la fenêtre glissante de
+    `/progress` par script (`L3-progress-catchup.md` PR2) ; à la phase 2 :
+    A/B « avec et sans emphase » sur `/planning` (`L3-planning.md` PN5).
+- 2026-12-22 — **Proposition de Greg, non tranchée** : pour la suite de
+  L3, n'auditer au grain D6 que les skills du workflow de conception
+  (`claude-md`, `code-review`), afin d'ouvrir plus tôt la phase 2 sur ce
+  périmètre ; les six skills d'apprentissage et de veille seraient mises à
+  jour à part. À inscrire en §0 si retenue : elle modifie §5.1 (« une
+  seule liste, tous lots confondus ») et demande de dire la place de L4,
+  L5 et L6.

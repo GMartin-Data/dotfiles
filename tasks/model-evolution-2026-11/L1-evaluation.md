@@ -3,6 +3,12 @@
 > Rédigé le 2026-12-03, après lecture du harnais. **Proposition : aucune eval
 > n'est lancée.** Les règles P1 à P4 (§4) se décident une par une, avant
 > tout lancement ; chaque verdict est noté sous sa règle.
+>
+> **Suite, reportée le 2026-12-22** : la comparaison a été exécutée le
+> 2026-12-04 selon ce protocole (30 runs, 8,60 $ sur 30 $). Verdict de
+> Greg du même jour : **Opus 5.5 est le modèle par défaut**, Fable 5.2
+> restant disponible quand il le choisit. Résultats et verdict :
+> `L1-evaluation-resultats.md` §4.5. Application en phase 3.
 > Portée fixée par D7 (`plan.md` §0) : arbitrer le modèle par défaut et
 > l'effort avec les corpus existants. La valeur de la délégation et le
 > travail long sans Greg restent documentaires.
