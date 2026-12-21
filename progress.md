@@ -1,5 +1,5 @@
 ## Dernière mise à jour
-Date : 2026-12-22 00:41
+Date : 2026-12-22 00:41 (amendé à 00:54 : décision D8)
 Session : 401e4538-53c1-4d40-bc4e-7e1f47ba5e4e
 
 ## Tâches complétées
@@ -33,31 +33,39 @@ par l'audit.**
 
 - **Audit, phase 1** : L0, L1 et L2 clos. L3 : les 7 commands closes ;
   restent les 8 skills et `claude/templates/`. L4 à L6 non commencés.
-- **Proposition de Greg, non tranchée** (`plan.md` §8, entrée du
-  2026-12-22) : n'auditer au grain D6 que `claude-md` et `code-review`,
-  pour ouvrir plus tôt la phase 2 sur le workflow de conception ; les six
-  skills d'apprentissage et de veille à part.
+- **Cadrage de la suite, tranché par Greg le 2026-12-22** (`plan.md` §0,
+  D8) : le plan reste en trois phases, sans découpage en tranches ; tous
+  les lots sont audités avant la phase 2. Dans L3, `claude-md` et
+  `code-review` sont audités comme les commands ; les six skills
+  d'apprentissage et de veille le sont en version légère.
 - **Non commité** : `claude/settings.json` (`autoCompactWindow` ajouté pour
   dix modèles, origine inconnue, hors audit) ; `zsh/.zshrc` (ligne
   `LC_MESSAGES` de Greg, depuis le 09/11).
-- **Non poussé** : rien. Les commits de cette session, checkpoint compris,
-  sont poussés le 2026-12-22 (`a5914cd` à `0545fe8`, puis la
-  rectification de cette ligne).
+- **Non poussé** : rien. Les commits de cette session sont poussés le
+  2026-12-22, checkpoint et amendements compris.
 
 ## Prochaines étapes
 
-1. **Trancher la proposition de périmètre** et l'inscrire en `plan.md` §0.
-   Elle modifie §5.1 (« une seule liste, tous lots confondus »). À dire
-   avec elle : la place de L4, L5 et L6 par rapport à la phase 2 du
-   workflow, et le mode d'audit des six skills restantes (avis de Claude :
-   un dossier à la fois, en version légère par `/doctor prompt-audit`,
-   deux cibles nommées, rapport contrôlé).
-2. **L3, suite** : skill `claude-md` (avec `claude/templates/` et
-   l'emplacement de la ligne `.claudeignore`, renvoi C12 de L2), puis
+1. **L3, skills du workflow, au grain des commands** (un dossier à la
+   fois, verdicts un par un) : skill `claude-md` (avec `claude/templates/`
+   et l'emplacement de la ligne `.claudeignore`, renvoi C12 de L2), puis
    skill `code-review` (clé d'effort sans effet dans son corpus ; savoir
    laquelle s'exécute, de la skill maison ou du `/code-review` intégré,
    `plan.md` §3.7). Démarrer dans un contexte neuf.
-3. **Phase 2 (hiérarchisation)** : fixer les effectifs de rejeu après un
+2. **L3, les six autres skills, en version légère (D8)** : `teach`,
+   `feynman-mentor`, `dp-coach`, `code-mentor`, `tech-watch`,
+   `coach-pedagogique`. Un `/doctor prompt-audit` par dossier, les deux
+   cibles Fable 5.2 et Opus 5.5 nommées dans la demande, rapport contrôlé
+   (citations aux lignes annoncées, datation, affirmations de fait),
+   verdicts groupés. Pour `code-mentor`, le rapport existe déjà
+   (`essai-doctor-prompt-audit.md`, cible Fable 5.2 seule).
+3. **Ordre de la suite, confirmé le 2026-12-22** : L3 (points 1 et 2),
+   puis L4 (sous-agents `dbt` et `tech-watch`, descriptions d'outils du
+   MCP `dbt-enveloppe`), L5 (mémoire, `tasks/lessons-inbox.md`), L6
+   (hooks), puis la phase 2. Aucune réécriture ni aucun jeu d'evals
+   modifié avant la phase 3. Seuls les runs d'essai peuvent se faire plus
+   tôt : ils ne modifient rien.
+   **Phase 2 (hiérarchisation)** : fixer les effectifs de rejeu après un
    run d'essai par type de cas. Ordre de grandeur pour les sept commands :
    2 400 runs (principe : 30 runs par bras et par modèle pour un cas qui
    juge une réécriture, 10 pour une garde, montée à 30 au premier échec).
@@ -137,13 +145,16 @@ par l'audit.**
   - **Greg** : les 48 verdicts de L3, en §7 des six rapports ; effectifs de
     rejeu renvoyés à la phase 2, après runs d'essai ; protocole de L2
     repris comme protocole permanent de la porte de promotion ; clôture de
-    session avant les skills.
+    session avant les skills ; **D8** (`plan.md` §0) : plan maintenu en
+    trois phases, six skills en version légère.
   - **Claude, signalées** : « phase 3 » lu comme « lot L3 », confirmé par
     Greg ; verdicts d'effectif placés après les verdicts de fond dans
     chaque dossier ; `progress` et `catchup` rendus dans un seul rapport ;
     une candidate à l'entrée restée ambiguë après 30 runs n'entre pas
     (proposé, accepté) ; verdicts non rouverts après la lecture de
-    l'ADR-0016, auxquels ils sont conformes.
+    l'ADR-0016, auxquels ils sont conformes ; découpage en tranches
+    instruit à la demande de Greg (ordre recommandé par Claude, risque
+    jugé faible), non retenu.
   - **Claude, erreurs corrigées** : l'ADR-0016 n'a été lu qu'au cinquième
     dossier, les quatre premiers rapports ne le citent pas ; décompte des
     pins (« 7 commands et skills ») rectifié avant commit ; formulation du
