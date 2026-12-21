@@ -40,8 +40,9 @@ par l'audit.**
 - **Non commité** : `claude/settings.json` (`autoCompactWindow` ajouté pour
   dix modèles, origine inconnue, hors audit) ; `zsh/.zshrc` (ligne
   `LC_MESSAGES` de Greg, depuis le 09/11).
-- **Non poussé** : les sept commits de cette session (`a5914cd` à
-  `1735c9e`) et le commit de ce checkpoint. Le distant est à `957966e`.
+- **Non poussé** : rien. Les commits de cette session, checkpoint compris,
+  sont poussés le 2026-12-22 (`a5914cd` à `0545fe8`, puis la
+  rectification de cette ligne).
 
 ## Prochaines étapes
 
