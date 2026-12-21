@@ -230,12 +230,14 @@ Un point par tour. Rien n'est appliqué avant la phase 3.
 si son workflow limite assez les actions destructrices (§5), puis instruire
 le bac à sable (§6), avant de se prononcer sur le mode auto.
 
+**Repris le 2026-12-21**, §5 et §6 instruits.
+
 | # | Verdict | Date |
 |---|---|---|
-| M1 | à rendre | |
-| M2 | à rendre | |
-| M3 | à rendre | |
-| M4 | à rendre | |
+| M1 | **retenu** : `defaultMode` passe à `"auto"`, application en phase 3. Deux conditions : pousser les dépôts qui comptent avant d'appliquer ; point de revue au cycle `/insights` du 2027-01-26 (et non du 2026-12-26, trop proche pour avoir des blocages à relire) | 2026-12-21 |
+| M2 | **retenu** : aucun hook ni règle `deny` retiré, aucun interdit confié au classifieur. Corriger un hook défectueux reste permis (faux positif de `block-dbt.sh`, erreur de `ruff-check.sh`, lots L5-L6) | 2026-12-21 |
+| M3 | **retenu** : pas de bloc `autoMode` au départ, les valeurs intégrées seules. Revue décalée au cycle `/insights` du 2027-01-26, comme M1 ; sans blocage gênant à cette date, le point est clos | 2026-12-21 |
+| M4 | **retenu** : aucune exception `autoMode.allow` pour les scripts d'eval ; Greg nomme le lancement ou le fait par `! commande`. À vérifier au premier rejeu sous mode auto (lot L3) ; si nommer ne suffit pas, rouvrir le point plutôt que contourner | 2026-12-21 |
 
 ## 5. Préambule : le workflow limite-t-il assez les actions destructrices ?
 
