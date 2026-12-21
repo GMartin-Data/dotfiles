@@ -24,6 +24,25 @@ verdict.
 | D5 | Sources à lire avant de conclure | **tranché** (Greg, 2026-11-29) | **A — huit lectures en L0, le reste à la demande (§7)** |
 | D6 | Grain d'audit de la prose (ajoutée après l'essai d'outil) | **tranché** (Greg, 2026-12-03) | **A — dossier par dossier, cibles Fable 5.2 et Opus 5.5 nommées, chaque rapport contrôlé** |
 | D7 | Politique d'évaluation pour arbitrer modèle, effort et workflow | **tranché** (Greg, 2026-12-03) | **A — version bornée, livrée dans L1 ; corpus de travail délégué reporté, avec déclencheur** |
+| D8 | Mode d'audit des skills de L3, et ordre de la suite | **tranché** (Greg, 2026-12-22) | **Plan maintenu en trois phases ; `claude-md` et `code-review` au grain des commands ; les six autres skills en version légère** |
+
+D8, portée. Deux décisions liées, rendues le 2026-12-22 :
+
+- **Pas de découpage en tranches.** L'option d'appliquer et de rejouer
+  périmètre par périmètre (socle, commands, skills du workflow, reste) a
+  été examinée et écartée : §5.1 reste tel quel. Tous les lots, L3 à L6,
+  sont audités avant la phase 2 ; aucune réécriture ni aucun jeu d'evals
+  n'est modifié avant la phase 3. Les runs d'essai, qui ne modifient rien,
+  peuvent se faire plus tôt pour fixer les effectifs.
+- **Deux grains dans L3.** Les skills du workflow de conception
+  (`claude-md`, `code-review`) sont auditées comme les commands : un
+  dossier à la fois, un rapport, verdicts un par un. Les six skills
+  d'apprentissage et de veille (`teach`, `feynman-mentor`, `dp-coach`,
+  `code-mentor`, `tech-watch`, `coach-pedagogique`) le sont en version
+  légère : un `/doctor prompt-audit` par dossier, les cibles Fable 5.2 et
+  Opus 5.5 nommées dans la demande (limite relevée en `L0-lectures.md`
+  §13.4), rapport contrôlé comme en §13.2, verdicts groupés. D6 n'est pas
+  levée : le grain reste le dossier.
 
 D7, portée : le régime de vérification de la prose reste celui de D3 (evals
 existantes rejouées avant et après ; sonde manuelle sans corpus ; sinon pas
@@ -454,3 +473,12 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   jour à part. À inscrire en §0 si retenue : elle modifie §5.1 (« une
   seule liste, tous lots confondus ») et demande de dire la place de L4,
   L5 et L6.
+- 2026-12-22 — **D8 tranchée** (§0). Un découpage en tranches (appliquer
+  et rejouer périmètre par périmètre) a été instruit à la demande de
+  Greg : rien de bloquant, un risque faible de rejouer des gardes si un
+  fichier partagé change ensuite. Greg l'écarte : le plan reste en trois
+  phases, §5.1 inchangé. La proposition du jour est retenue sous cette
+  forme : `claude-md` et `code-review` au grain des commands, les six
+  autres skills en version légère par `/doctor prompt-audit`, toutes
+  auditées avant la phase 2. Ordre confirmé : L3, L4, L5, L6, phase 2,
+  phase 3, L7.
