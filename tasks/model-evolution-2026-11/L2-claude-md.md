@@ -614,26 +614,44 @@ Un point par tour. Rien n'est appliqué avant la phase 3.
 | # | Verdict | Date |
 |---|---|---|
 | T2 | **retenu** : rejeu dès la phase 1, puis plan étendu (10 runs par cas, deux bras, montée ciblée à 30, correction durcie ; plan en T2 bis) | 2026-12-21 |
-| C1 | à rendre | |
-| C2 | à rendre | |
-| C3 | à rendre | |
-| C4 | à rendre | |
-| C5 | à rendre | |
-| C6 | à rendre | |
-| C7 | à rendre | |
-| C8 | à rendre | |
-| C9 | à rendre | |
-| C10 | à rendre | |
-| C11 | à rendre | |
-| C12 | à rendre | |
-| R1 | à rendre | |
-| R2 | à rendre | |
-| R3 | à rendre | |
-| R4 | à rendre | |
-| R5 | à rendre | |
-| R6 | à rendre | |
-| R7 | à rendre | |
-| R8 | à rendre | |
+| C1 | **les mentions restent en place** ; proposition de réécriture retirée par Claude. Relevé du 2026-12-21, absent du constat : le format `(learned YYYY-MM)` est prescrit par `/immunize` (`claude/commands/immunize.md`, cinq endroits, et une fixture de son corpus). Les passer en commentaires HTML ouvrirait un chantier dans `/immunize` pour un gain non mesurable. Constat gardé au rapport, sans modification | 2026-12-21 |
+| C2 | **les deux règles restent telles quelles** (issue a). Un changement à la fois : M1 s'applique d'abord, et ces règles sont revues avec le mode auto au cycle `/insights` du 2027-01-26. À relever pour cette revue : les arrêts jugés inutiles par Greg, les étapes enchaînées sans la validation attendue, les questions de cadrage non posées | 2026-12-21 |
+| C3 | **le texte reste tel quel** ; joint à la revue du mode auto avec C2 (cycle `/insights` du 2027-01-26). La réécriture sans « never » ne sera reprise que si le relevé montre un modèle qui explore trop peu | 2026-12-21 |
+| C4 | **la parenthèse est corrigée** : « (enforced by pre-commit in projects that configure it) ». Application en phase 3. Rendre la parenthèse vraie dans `~/dotfiles` (contrôle du format des commits) est noté comme candidate possible du lot L6, sans engagement | 2026-12-21 |
+| C5 | **aucun changement**, point clos. Couper `includeGitInstructions` retirerait aussi l'instantané git de début de session (§9.1), dont dépend `/catchup` ; `attribution`, l'alternative documentée, est déjà réglé | 2026-12-21 |
+| C6 | **la ligne reste** ; inscrite comme candidate du lot L6 (prose vers hook), à instruire avec le nombre d'oublis réels de `/progress` | 2026-12-21 |
+| C7 | **la ligne reste** (règle par défaut de D3) | 2026-12-21 |
+| C8 | **la seconde phrase de la l. 38 est déplacée** vers `~/dotfiles/CLAUDE.md` ; la première reste. Application en phase 3 | 2026-12-21 |
+| C9 | **la ligne reste telle quelle.** Le rejeu (`L2-evals-resultats.md` §3.3) écarte l'hypothèse de retrait : « vérifier d'abord » est acquis sans la règle (0 échec sur 60), mais « quote its result » a un effet confirmé (sans la règle, 10 réponses sur 40 donnent le chiffre sans sa commande ; avec, 0 sur 40 ; porté par Fable 5.2). Pas de réécriture : aucun gain mesuré | 2026-12-21 |
+| C10 | **laissé tel quel** : incohérence sans effet sur le comportement | 2026-12-21 |
+| C11 | **la consigne reste, la phrase de diagnostic part** (« The model systematically erases these boundaries whenever the UX seems to invite a shortcut. »). Le rejeu (`L2-evals-resultats.md` §3.2) ne montre aucun effet de la règle et contredit « systematically » : 2 questions composées sur 30 sans la règle, 2 sur 30 avec, sur Opus 5.5 ; aucun regroupement sur 80 réponses. La consigne est gardée par le critère prudent du 2026-07-28 (« effet non démontré ») ; la fixture ne couvre qu'un intake à un tour. Ancre `rules/DN2.md` à mettre à jour | 2026-12-21 |
+| C12 | **la ligne est corrigée** en une phrase exacte (§9.2) : pas de mécanisme `.claudeignore` ; exclusion par règles `Read` dans `permissions.deny` ; ne pas compter sur `.gitignore` pour cacher un fichier aux outils. Les affirmations fausse (Grep) et trop large (« Any CLAUDE.md mentioning… ») partent. Application en phase 3 ; déplacement vers la skill `claude-md` à examiner au lot L3 | 2026-12-21 |
+| R1 | **la règle reçoit une portée** : `structlog` dans le code applicatif ; `print()` admis pour la sortie d'un script ou d'un outil en ligne de commande (portée confirmée par Greg). Application en phase 3 | 2026-12-21 |
+| R2 | **la ligne reste** (règle par défaut de D3) | 2026-12-21 |
+| R3 | **la ligne reste** ; à reprendre si un projet vise une version de Python où l'import gêne | 2026-12-21 |
+| R4 | **aucun nouveau verdict** : reste lié au flag F4 (mémoire `project_f4_sql_style_pending`) | 2026-12-21 |
+| R5 | **la ligne reste** (règle par défaut de D3) | 2026-12-21 |
+| R6 | **la ligne reste** : aucun échec observé, aucune eval pour vérifier une réécriture | 2026-12-21 |
+| R7 | **sans objet** : la documentation confirme les accolades dans `paths:` (§9.3) | 2026-12-21 |
+| R8 | **la ligne reste** ; inscrite comme candidate du lot L6 | 2026-12-21 |
+
+### 7.1 Bilan pour la phase 3 (tous les verdicts sont rendus)
+
+| Fichier | Changement à appliquer | Verdict |
+|---|---|---|
+| `claude/CLAUDE.md` l. 26 | parenthèse « (enforced by pre-commit in projects that configure it) » | C4 |
+| `claude/CLAUDE.md` l. 38 | seconde phrase déplacée vers `~/dotfiles/CLAUDE.md` | C8 |
+| `claude/CLAUDE.md` l. 64 | phrase « The model systematically erases… » retirée ; ancre `claude/evals/claude-md/rules/DN2.md` mise à jour | C11 |
+| `claude/CLAUDE.md` l. 65 | ligne `.claudeignore` corrigée | C12 |
+| `claude/rules/python.md` l. 8 | portée de la règle `structlog` | R1 |
+
+Tout le reste de `claude/CLAUDE.md` et des trois fichiers de `claude/rules/`
+reste tel quel. Le diff proposé est un livrable séparé, à écrire en phase 3.
+
+Renvois : C6 et R8 au lot L6 ; C12 (emplacement) au lot L3 ; R4 à F4 ;
+C2 et C3 à la revue du mode auto (cycle `/insights` du 2027-01-26).
+
+**Le lot L2 est clos pour la phase 1 le 2026-12-21.**
 
 ## 8. Contrôle du rapport
 
@@ -662,3 +680,54 @@ Non vérifié, et dit comme tel dans les constats :
 - la portée actuelle de `from __future__ import annotations` (R3) ;
 - le modèle des sous-agents intégrés et leur lecture du CLAUDE.md (T1) ;
 - la grille elle-même, lue par ses résumés du lot L0.
+
+## 9. Vérifications documentaires du 2026-12-21
+
+Faites après la rédaction des constats, par un sous-agent sur la
+documentation officielle (code.claude.com/docs). **Ses citations sont
+proches de la source mais pas garanties au caractère près** : à revérifier
+avant toute citation formelle. Elles lèvent trois des « non vérifié » du §8.
+
+### 9.1 Pour C5 — `includeGitInstructions`
+
+- Valeur par défaut : `true` (page Settings reference).
+- La clé commande **deux** choses : les consignes intégrées d'écriture des
+  commits et des PR, et **l'instantané git** donné en début de session
+  (branche courante, branche principale, `git status`, commits récents).
+  « Set this key to `false` to leave both out. »
+- Le contenu des consignes intégrées n'est pas détaillé par la
+  documentation ; aucune règle de sécurité n'y est listée.
+- Page Memory : « If your CLAUDE.md sets commit or pull request rules, turn
+  off the built-in ones with `includeGitInstructions` **or** change the
+  attribution text with `attribution`. » C'est une alternative, pas une
+  paire ; `attribution` est déjà réglé ici.
+- Conséquence pour le constat : couper la clé retirerait aussi l'instantané
+  git, dont dépendent `/catchup` et toute reprise de session.
+
+### 9.2 Pour C12 — la ligne `.claudeignore` (l. 65)
+
+| Affirmation de la ligne | Documentation |
+|---|---|
+| Pas de mécanisme `.claudeignore` | **confirmé** : « If your project has a `.claudeignore` file, it has no effect, so move its entries into `Read` deny rules. » |
+| `permissions.deny` est « the only official file-exclusion mechanism » | confirmé comme moyen officiel ; « the only » n'est pas dit, et « In Bash, some commands can still read or change a denied file » |
+| « Read/Glob/Grep see every file regardless of `.gitignore` » | **faux pour Grep** : « Grep respects `.gitignore`, so gitignored files are skipped. » Vrai pour Glob par défaut. Non documenté pour Read |
+| « Any CLAUDE.md mentioning `.claudeignore` is factually wrong » | trop large : la documentation elle-même cite le nom pour dire qu'il est sans effet |
+
+Deux précisions : `respectGitignore` ne concerne que le sélecteur de
+fichiers `@` ; sur macOS, Linux et WSL, les outils Glob et Grep sont
+absents par défaut, la recherche passant par Bash. La mention « broad
+Glob/Grep » de la l. 20 nomme donc des outils absents sur cette machine.
+
+Conséquence pour le constat : la ligne porte une affirmation fausse (Grep)
+et une trop large. Le constat passe de « à vérifier » à « à corriger ».
+
+### 9.3 Pour R7 — accolades dans `paths:`
+
+- **Confirmé** : « You can specify multiple patterns and use brace
+  expansion to match multiple extensions in one pattern », avec l'exemple
+  `"src/**/*.{ts,tsx}"`. Le motif `**/models/**/*.{yml,yaml}` est valide.
+- Une règle de niveau utilisateur résout ses motifs depuis le répertoire
+  de travail principal de la session.
+- Un frontmatter YAML invalide fait charger la règle à chaque session.
+
+Conséquence : R7 est sans objet.
