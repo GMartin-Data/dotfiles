@@ -239,6 +239,13 @@ le bac à sable (§6), avant de se prononcer sur le mode auto.
 | M3 | **retenu** : pas de bloc `autoMode` au départ, les valeurs intégrées seules. Revue décalée au cycle `/insights` du 2027-01-26, comme M1 ; sans blocage gênant à cette date, le point est clos | 2026-12-21 |
 | M4 | **retenu** : aucune exception `autoMode.allow` pour les scripts d'eval ; Greg nomme le lancement ou le fait par `! commande`. À vérifier au premier rejeu sous mode auto (lot L3) ; si nommer ne suffit pas, rouvrir le point plutôt que contourner | 2026-12-21 |
 
+**Condition de M1 remplie le 2026-12-21** : tri fait par Greg, quatre
+branches poussées vers des distants existants et trois dépôts sans distant
+créés en privé sur GitHub puis poussés. Détail nominatif hors repo
+(`~/claude-audit-notes/couche-3-releve-2026-12-06.md` §8). Restent couverts
+par la seule sauvegarde de la machine, non décidée : le non commité, le
+travail hors dépôt, `~/.claude/`.
+
 ## 5. Préambule : le workflow limite-t-il assez les actions destructrices ?
 
 ### 5.1 Trois couches
