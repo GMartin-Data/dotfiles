@@ -236,7 +236,7 @@ parallèle. Si strictement Phase 1 → 2 → 3, écrire « Linéaire ».]
 
 [Niveau macro, plus grossier que les phases. Un palier MVP regroupe plusieurs
 phases et marque un **livrable à valeur utilisateur propre** — pas un simple
-jalon technique (cf. ADR-0002). Chaque palier est un incrément vers la cible
+jalon technique. Chaque palier est un incrément vers la cible
 du PRD.]
 
 - [ ] **MVP1 — [Nom]** : [phases couvertes, valeur utilisateur livrée]
