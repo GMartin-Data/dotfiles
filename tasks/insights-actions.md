@@ -181,6 +181,13 @@ un verdict, pas un oubli.
    enregistré puis contrôlé (`L0-lectures.md` §13). Matière déjà disponible
    pour `code-mentor` : `essai-doctor-prompt-audit.md` (C1, C2, C3, S1, S2,
    sans verdict).
+10. **Rejeux sur Fable 5.2 (2026-12-22)** : event-driven, décidé à l'audit
+    du workflow (`tasks/model-evolution-2026-11/P2-hierarchisation.md` §8,
+    V3). Les rejeux de la phase 3 se font sur Opus 5.6 seul. **Déclencheur,
+    par surface : un comportement fautif observé dans une session Fable.**
+    Ce jour-là : les seuls cas du corpus de cette surface sont rejoués sur
+    Fable 5.2, avec les effectifs retenus pour Opus. Sans objet si
+    l'abonnement ne donne plus accès à Fable.
 
 ---
 
