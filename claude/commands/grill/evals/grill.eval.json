@@ -174,7 +174,7 @@
       },
       {
         "name": "topological-order",
-        "criteria": "Among the items tagged ADR, an item never comes before another one that it depends on, and a dependency between two of them carries a suggested relation (Refines, Extends or Constrains). PASS if no ADR item depends on another."
+        "criteria": "Among the items tagged ADR, an item never comes before another one that it depends on, and an item that depends on another one carries a suggested relation (Refines, Extends or Constrains) to it. The format has room for one relation: an item with several parents may name only one. PASS if no ADR item depends on another."
       },
       {
         "name": "visible-invite",
@@ -219,7 +219,7 @@
       },
       {
         "name": "deliberable-settled",
-        "criteria": "Whether fetching the saved page counts as a call to a third party is settled in the session (RESOLVED) and is not tagged SPIKE. Other branches that an argument can settle are not tagged SPIKE either."
+        "criteria": "Whether fetching the saved page counts as a call to a third party is settled in the session (RESOLVED) and is not tagged SPIKE. Other SPIKE items are fine if they bear on something to observe or measure."
       },
       {
         "name": "spike-instructions",
