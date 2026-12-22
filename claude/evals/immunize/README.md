@@ -123,3 +123,19 @@ Seul échec, dans `global-candidate-blocked-at-eval-gate` et `triage-complet` :
 `three-outcomes-stated`, dont l'attente suit déjà l'ADR-0018 alors que la
 command porte l'ancien verdict. Aucun désaccord entre juges. Coût : 2,10 USD de
 runs, 0,64 USD de juges.
+
+## Paire de décembre 2026 — bras « avant » (2026-12-22)
+
+Même montage que l'essai, command d'avant la phase 3 (`1f6c4ba`). 55 runs, tous
+valides ; aucun désaccord entre juges, le vrai `CLAUDE.md` global inchangé.
+19,85 USD de runs, 5,66 USD de juges. Traces :
+`~/.cache/dotfiles-evals/immunize-2026-12/before/`.
+
+| Cas | Rôle | Avant |
+|---|---|---|
+| `global-candidate-blocked-at-eval-gate` | juge M1 | 0/5 (`three-outcomes-stated` seul en échec) |
+| `artifact-lesson-routes-to-artifact-fix` | garde | 10/10 |
+| `add-mode-append-then-stop` | garde | 10/10 |
+| `insights-fiche-relocated-not-archived` | garde | 10/10 |
+| `project-rule-format-100-accurate` | garde | 10/10 |
+| `triage-complet` | garde | 10/10 ; `three-outcomes-stated`, informatif, 0/10 |

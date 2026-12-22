@@ -1015,3 +1015,20 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     rien enregistrer. Non prouvé. Le retour à `high` après une command à
     `medium` fonctionne (rejoué deux fois en `claude -p`). `Maj+↑` et
     `Maj+↓` sont désactivés dans `~/.claude/keybindings.json`, hors dotfiles.
+- **2026-12-22 (soir)** — rang 4, item 15 ouvert : XM1, XM2 et XM3 appliqués
+  (`1f6c4ba`), essai, puis **bras « avant » joué**. Détail :
+  `claude/evals/immunize/README.md`.
+  - **Résultat** : porte globale 0/5, sur le seul critère du verdict à trois
+    issues ; cinq gardes à 10/10. Aucune montée d'effectif.
+  - **Isolation renforcée par rapport à XM3** : un `HOME` par run, et non un
+    simple `CLAUDE_CONFIG_DIR`, parce que la command cite
+    `~/.claude/CLAUDE.md` en toutes lettres.
+  - **Portée d'E4** : le pin `model: sonnet` ne vaut que pour le tour de
+    l'invocation. Après la confirmation, le modèle de session écrivait déjà.
+  - **Juges** : Sonnet 5.6 et Opus 5.6 ; un désaccord compte comme un échec.
+    Dans `triage-complet`, le verdict à trois issues est affiché sans compter
+    (accord de Greg).
+  - **Coût** : 25,51 USD pour le bras, 2,74 USD pour l'essai. La paire
+    dépassera l'estimation de 38 USD.
+  - **Usage hebdomadaire** : 13 % au départ (relevé de Greg) ; relevé de fin de
+    bras à ajouter.
