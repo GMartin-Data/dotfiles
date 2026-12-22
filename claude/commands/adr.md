@@ -2,7 +2,6 @@
 description: Crée un ADR atomique (Architecture Decision Record) — mode interview (décision humaine) ou capture (décision IA délibérée dans le fil), avec gestion de la supersession bidirectionnelle
 argument-hint: [--from-context]
 allowed-tools: Read, Write, Edit, Glob
-model: opus
 ---
 
 # ADR
