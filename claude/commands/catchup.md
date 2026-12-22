@@ -11,10 +11,10 @@ model: haiku
 - Derniers commits : !`git log --oneline -5 2>/dev/null || echo "Pas d'historique"`
 
 ## Artefacts projet
-Lis ces fichiers s'ils existent :
-- progress.md (source de vérité sur l'avancement)
-- PRD.md (intention initiale, figé)
-- CLAUDE.md (conventions)
+Lis, s'ils existent :
+1. `progress.md` (source de vérité sur l'avancement)
+2. Les ADR que son premier checkpoint pointe dans « Décisions prises » (`adr/NNNN-*.md`)
+3. `PRD.md` et `PLAN.md`, seulement si la prochaine étape y renvoie
 
 ## Ta tâche
 Produis un résumé structuré en 3 parties :
