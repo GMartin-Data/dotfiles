@@ -165,8 +165,7 @@ Format de chaque finding :
 
 Catégories : `correction` · `sécurité` · `invariant` · `convention`.
 
-Si **aucun** finding : le dire clairement, et rappeler que ça ne vaut pas quitus —
-la revue humaine reste due.
+Si **aucun** finding : le dire clairement.
 
 ---
 
@@ -212,5 +211,5 @@ la délibération est déjà dans ce fil.
 - **Aucun finding spéculatif vérifiable dans le repo** : un doute levable par lecture
   ou par exécution doit être levé avant émission (cf. procédure §4). « À confirmer »
   réservé au hors-repo et aux appels externes.
-- **Première passe ≠ revue humaine** : terminer en le rappelant si des findings de
-  sévérité ≥ HIGH subsistent.
+- **Première passe ≠ revue humaine** : clore toute revue, quel que soit le ledger, en
+  rappelant en une ligne qu'elle ne vaut pas quitus et que la revue humaine reste due.
