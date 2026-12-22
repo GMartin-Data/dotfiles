@@ -64,8 +64,8 @@ Impact / Coût / Risque sont celles des tableaux de départage des rapports ;
 
 | # | Item | Source |
 |---|---|---|
-| 0.1 | Trancher la question des liens `~/.claude/CLAUDE.md` et `~/.claude/settings.json` | `plan.md` §0 bis |
-| 0.2 | Copie datée du dossier de mémoire | L5, T1 |
+| 0.1 | Trancher la question des liens `~/.claude/CLAUDE.md` et `~/.claude/settings.json` — **fait le 2026-12-22 : statu quo assumé, deux garde-fous** | `plan.md` §0 bis |
+| 0.2 | Copie datée du dossier de mémoire — **fait le 2026-12-22 : `~/claude-audit-notes/memory-dotfiles-2026-12-22/`** | L5, T1 |
 | 0.3 | Soumettre à Greg : six attentes de `triage-complet` ; texte des amorces de `/adr` | imm:XM2, XA3 |
 | 0.4 | ADR qui raffine la décision D6 de l'ADR-0015 | imm:M1 |
 | 0.5 | Compte Snowflake d'essai neuf | DX1 |

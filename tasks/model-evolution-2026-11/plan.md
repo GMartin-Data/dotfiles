@@ -107,6 +107,20 @@ effet sur la configuration. En phase 3, une modification commitée sur la
 branche d'audit devient active dès que cette branche est extraite, et
 redevient inactive au retour sur `main`.
 
+**Tranché le 2026-12-22 (Greg) : statu quo assumé.** Relevé du même jour :
+les liens couvrent toute la surface (`CLAUDE.md`, `settings.json`, les
+7 commands, les 5 hooks, les 2 agents, les 3 rules, les 8 skills,
+`mcp/dbt-enveloppe`, `templates`), et un changement est actif dès
+l'édition, avant le commit. La branche d'audit reste extraite dans
+`~/dotfiles` pendant toute la phase 3 ; pas de retour sur `main` tant
+qu'une paire avant/après est ouverte. Écartés : un worktree dédié (les
+changements ne seraient jamais éprouvés en usage réel avant la fusion) ;
+des fusions par rang (autant de PR et de `/code-review`). Deux garde-fous :
+
+- les bras « avant » se jouent depuis une copie de `claude/` au commit
+  `67d50f6`, hors des liens ;
+- `git branch --show-current` en tête de chaque série de runs.
+
 ## 1. Périmètre (D1)
 
 Options :
@@ -754,3 +768,8 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     non instruit.
   **Phase 2 instruite.** Suite : phase 3, en commençant par les préalables
   (rang 0), dont la question des liens de `~/.claude` (§0 bis).
+- **2026-12-22 (soir)** — phase 3 ouverte par le rang 0. Préalable 0.1
+  tranché par Greg : statu quo assumé pour les liens de `~/.claude`, avec
+  deux garde-fous (§0 bis). Préalable 0.2 fait : dossier de mémoire copié
+  vers `~/claude-audit-notes/memory-dotfiles-2026-12-22/` (17 fichiers,
+  `diff -r` sans sortie ; hors git, destination validée par Greg).
