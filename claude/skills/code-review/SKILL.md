@@ -26,12 +26,13 @@ nettoyage applicable relève de `/simplify` (voir frontière ci-dessous). Cette 
 est une consigne : aucun outil n'est bloqué, et le corpus d'evals la contrôle en
 comparant l'état du dépôt avant et après chaque run.
 
-**Argument** : `$ARGUMENTS` (optionnel) = niveau d'effort (`low|medium|high|xhigh|max`)
-et/ou cible (`target` : chemin, ref de commit, PR). Sans niveau explicite, défaut
-**`high`** (mes diffs sont petits mais denses en logique et sécurité — je préfère
-une couverture large à des findings rares). Sans cible, revue du **diff non
-commité** (working tree). Ignorer `--fix` s'il est passé : afficher un rappel que
-cette skill ne fixe pas, et router vers `/simplify`.
+**Argument** : `$ARGUMENTS` (optionnel) = niveau (`low|medium|high|xhigh|max`)
+et/ou cible (`target` : chemin, ref de commit, PR). Le niveau règle la profondeur de
+la revue ; l'effort du modèle reste celui du frontmatter (`high`). Sans niveau
+explicite, défaut **`high`** (mes diffs sont petits mais denses en logique et
+sécurité — je préfère une couverture large à des findings rares). Sans cible, revue
+du **diff non commité** (working tree). Ignorer `--fix` s'il est passé : afficher un
+rappel que cette skill ne fixe pas, et router vers `/simplify`.
 
 ---
 
