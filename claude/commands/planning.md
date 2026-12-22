@@ -68,7 +68,7 @@ sans, avec une note explicite).
 
 ```
 CLAUDE.md introuvable. Je peux produire le PLAN à partir du seul PRD,
-mais l'architecture haut niveau ne pourra pas référencer la stack.
+mais l'architecture haut niveau ne pourra pas s'appuyer sur la stack.
 Recommandé : produire CLAUDE.md via /claude-md d'abord.
 
 Continuer quand même ? (oui / annuler)
