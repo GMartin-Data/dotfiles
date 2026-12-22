@@ -869,4 +869,18 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   Révise le verdict du même jour sur le 1 000 000 d'Opus 5.6. La fiche
   `user_model_tier_strategy` suit. À savoir : Claude Code peut réécrire
   ces entrées de lui-même. Question du sourcing à la sortie d'un modèle
-  inscrite au cycle du 2026-12-26 (`tasks/insights-actions.md`).
+  inscrite au cycle du 2026-12-26 (`tasks/insights-actions.md`)
+  (`18841bc`, `3aacb81`).
+- **2026-12-22 (soir)** — rang 2, item 9 (M1 de `L1-permissions.md`, PH2
+  de `L6-hooks.md`) : `permissions.defaultMode` passe de `"default"` à
+  `"auto"` ; deux règles `permissions.ask` dans le même pas,
+  `Bash(terraform apply*)` et `Bash(terraform destroy*)`. Condition de M1
+  (« pousser les dépôts qui comptent ») **déclarée levée par Greg**, sans
+  relevé de ma part. Aucun hook ni règle `deny` retiré, aucun bloc
+  `autoMode` (M2, M3). Contrôle par `jq` : mode, 2 règles `ask`, 7 règles
+  `deny`, 5 hooks. **Non fait, à la main de Greg dans une session
+  neuve** : mode affiché au démarrage ; demande de confirmation sur un
+  `terraform apply` dans un dossier vide. Revue au cycle du 2027-01-26.
+  **Rang 2 écrit en entier** ; restent trois contrôles en session :
+  `/tasks` pendant une veille (item 6), `/effort status` et modèle au
+  démarrage (items 7 et 8), sonde du mode auto (item 9).
