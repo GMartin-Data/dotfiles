@@ -1076,7 +1076,11 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     diff leur est désormais fourni, seul ce run a été recorrigé.
   - **Coût total** : environ 42,30 USD contre 38 estimés sans les juges (runs 32,23,
     juges 10,08).
-  - **Usage hebdomadaire** : relevé de Greg à ajouter.
+  - **Usage hebdomadaire** : 16 % au départ, 18 % à la fin (relevés de Greg), soit 2
+    points affichés, 1 à 3 réels avec l'arrondi, session de travail comprise. Items
+    15 et 16 cumulés : 5 points (4 à 6 réels) pour environ 103 USD. Extrapolé aux
+    items 17 à 23 (414 USD estimés) : de l'ordre de 16 à 24 points, davantage si les
+    coûts dépassent encore l'estimation.
   - **Reste ouvert** : `--include-nits` non essayé sur la version intégrée ; SQL et
     Terraform non couverts par le corpus, alors que CR3 fait lire leurs règles en
     entier, style SQL compris (F4).
