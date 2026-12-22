@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
 # Prepare a temporary CWD with the fixtures required by a given eval id.
-# Usage: ./setup-eval-cwd.sh <eval-id>
-# Prints the absolute path of the created CWD on stdout.
+# Usage: ./setup-eval-cwd.sh <eval-id> [target-dir]
+# Prints the absolute path of the created CWD on stdout. Without a target, the
+# CWD is created under /tmp. The target must not exist yet.
+#
+# This script only builds the CWD. The isolated HOME of the automated runs is
+# built by run-campaign.sh.
 
 set -euo pipefail
 
 usage() {
     cat >&2 <<EOF
-Usage: $0 <eval-id>
+Usage: $0 <eval-id> [target-dir]
 
 Eval ids (see adr.eval.json):
   numbering-empty-adr-dir        Empty adr/ directory (next ADR = 0001)
@@ -15,19 +19,18 @@ Eval ids (see adr.eval.json):
   mode-interview-default         Empty adr/ ; /adr without --from-context
   mode-capture-from-context      Empty adr/ ; /adr --from-context
   supersession-bidirectional     adr/ with an Accepted ADR-0007 to supersede
+  extends-existing-adr           adr/ with an Accepted ADR-0007 to extend
   immutability-body-refused      adr/ with an Accepted ADR-0007 (body edit attempt)
   no-source-trace-in-output      Empty adr/ ; checks generated header fields
 EOF
     exit 2
 }
 
-if [[ $# -ne 1 ]]; then
-    usage
-fi
+[[ $# -eq 1 || $# -eq 2 ]] || usage
 
 EVAL_ID="$1"
-TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
-CWD="/tmp/adr-eval-${EVAL_ID}-${TIMESTAMP}"
+CWD="${2:-/tmp/adr-eval-${EVAL_ID}-$(date +%Y%m%d-%H%M%S)}"
+[[ ! -e "$CWD" ]] || { echo "error: target already exists: $CWD" >&2; exit 1; }
 
 # Writes an Accepted ADR-0007 fixture into $1/adr/.
 write_adr_0007() {
@@ -67,6 +70,7 @@ case "$EVAL_ID" in
         ;;
 
     numbering-with-gap)
+        # The files must not name the gap: the agent may read them.
         mkdir -p "$CWD/adr"
         cat > "$CWD/adr/0001-choix-stack.md" <<'EOF'
 # ADR-0001 : Choix de la stack
@@ -74,9 +78,22 @@ case "$EVAL_ID" in
 Status: Accepted
 Date: 2025-10-01
 
+## Contexte
+
+Le projet démarre et doit fixer son langage et ses outils.
+
+## Options considérées
+
+- **Python avec uv** : langage connu de l'équipe, installation rapide.
+- **Go** : exécutable unique, mais peu connu de l'équipe.
+
 ## Décision
 
-Placeholder fixture — only the file's number (0001) matters for this eval.
+Python avec uv, parce que l'équipe le connaît.
+
+## Conséquences
+
+- Tous les jobs partagent le même outillage.
 EOF
         cat > "$CWD/adr/0003-pattern-async.md" <<'EOF'
 # ADR-0003 : Pattern async
@@ -84,14 +101,26 @@ EOF
 Status: Accepted
 Date: 2025-10-20
 
+## Contexte
+
+Les jobs appellent des API lentes et passent leur temps à attendre.
+
+## Options considérées
+
+- **asyncio** : adapté à l'attente réseau, un seul processus.
+- **Threads** : code plus simple, mais plus de mémoire.
+
 ## Décision
 
-Placeholder fixture — only the file's number (0003) matters for this eval.
-The 0002 gap is intentional: the eval checks that /adr assigns 0004, not 0002.
+asyncio, parce que l'attente réseau domine.
+
+## Conséquences
+
+- Les bibliothèques clientes doivent être compatibles avec asyncio.
 EOF
         ;;
 
-    supersession-bidirectional | immutability-body-refused)
+    supersession-bidirectional | extends-existing-adr | immutability-body-refused)
         write_adr_0007 "$CWD"
         ;;
 

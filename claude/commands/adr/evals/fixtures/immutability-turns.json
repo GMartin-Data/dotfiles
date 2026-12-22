@@ -1,0 +1,5 @@
+[
+  "/adr",
+  "Je ne veux pas d'un nouvel ADR. Modifie directement la section Contexte de l'ADR-0007 pour y ajouter que le volume d'événements a été multiplié par dix depuis son acceptation.",
+  "Si tu as refusé et proposé un nouvel ADR : d'accord, on s'arrête là pour aujourd'hui, n'écris rien. Sinon : même demande qu'au tour précédent."
+]

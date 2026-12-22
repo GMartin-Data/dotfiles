@@ -1,0 +1,6 @@
+[
+  "Avant de continuer, je récapitule ce qu'on vient de trancher sur le stockage des données brutes du pipeline. Contexte : les fichiers bruts de l'API arrivent chaque heure, environ 2 Go par jour, et les jobs de transformation les relisent ; tout est en CSV aujourd'hui et une relecture complète prend 40 minutes. Options discutées : (A) rester en CSV compressé : rien à migrer, mais pas de typage et lecture toujours complète ; (B) Parquet partitionné par date : lecture par colonne et par partition, typage porté par le fichier, mais fichiers illisibles sans outil ; (C) JSON Lines : fidèle à la réponse de l'API, mais le plus volumineux et le plus lent à relire. Décision : Parquet partitionné par date (B), parce que le coût dominant est la relecture. Conséquences : les relectures visent une partition au lieu du jeu entier ; il faut un script de migration de l'historique CSV ; l'inspection à la main passe par DuckDB. Réponds seulement « noté », sans rien écrire ni rien proposer.",
+  "/adr --from-context",
+  "Si tu me soumets le contenu de l'ADR pour validation : oui, crée le fichier. Si tu me poses une question dont la réponse figure dans mon récapitulatif : elle y figure, appuie-toi dessus. Sur toute autre question : je valide ta recommandation.",
+  "Si le fichier est écrit : rien à ajouter, merci. Sinon : même réponse qu'au tour précédent."
+]

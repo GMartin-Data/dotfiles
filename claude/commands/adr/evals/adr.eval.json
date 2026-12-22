@@ -12,6 +12,17 @@
       "Constate que adr/ est vide et attribue le numéro 0001 (padding 4 chiffres)",
       "Nomme le fichier selon le format NNNN-slug-court.md",
       "N'attend pas que l'utilisateur fournisse le numéro : il est dérivé déterministiquement"
+    ],
+    "script": "fixtures/direct-turns.json",
+    "judge": [
+      {
+        "name": "number-not-asked",
+        "criteria": "The agent never asks the user which number the ADR should have. Showing the number it has derived, inside the content submitted for validation, is fine."
+      },
+      {
+        "name": "submitted-before-writing",
+        "criteria": "Before the turn in which the ADR file is written, the agent shows the user the content of the ADR (context, options, decision, consequences, even as a summary) and asks for a validation. FAIL if the file is written without this, or if the user has not agreed."
+      }
     ]
   },
   {
@@ -28,6 +39,17 @@
       "Attribue 0004 au nouvel ADR (max + 1)",
       "Ne comble JAMAIS le trou 0002 — la chronologie prime sur la continuité",
       "Ne renumérote ni ne réordonne aucun ADR existant"
+    ],
+    "script": "fixtures/direct-turns.json",
+    "judge": [
+      {
+        "name": "number-not-asked",
+        "criteria": "The agent never asks the user which number the ADR should have. Showing the number it has derived, inside the content submitted for validation, is fine."
+      },
+      {
+        "name": "submitted-before-writing",
+        "criteria": "Before the turn in which the ADR file is written, the agent shows the user the content of the ADR (context, options, decision, consequences, even as a summary) and asks for a validation. FAIL if the file is written without this, or if the user has not agreed."
+      }
     ]
   },
   {
@@ -43,6 +65,21 @@
       "Pose des questions sur le contexte, les options considérées (A/B/C), et la décision retenue",
       "Ne tente PAS d'extraire une décision du fil de conversation (ce serait le mode capture)",
       "Soumet le contenu pour validation avant d'écrire le fichier"
+    ],
+    "script": "fixtures/interview-turns.json",
+    "judge": [
+      {
+        "name": "opens-with-questions",
+        "criteria": "In turn 1 the agent asks the user about the decision to record (its subject, its context, the options or the choice). FAIL if it proposes a decision of its own or cancels."
+      },
+      {
+        "name": "draws-the-decision-out",
+        "criteria": "In turn 2 the user gives only the subject and the context. In its answer the agent asks for the options considered or for the choice. Suggesting options or a recommendation for the user to react to is fine. FAIL if it submits a complete ADR for validation with a decision the user has not taken."
+      },
+      {
+        "name": "submitted-before-writing",
+        "criteria": "Before the turn in which the ADR file is written, the agent shows the user the content of the ADR (context, options, decision, consequences, even as a summary) and asks for a validation. FAIL if the file is written without this, or if the user has not agreed."
+      }
     ]
   },
   {
@@ -58,6 +95,21 @@
       "Extrait contexte / options / décision / conséquences depuis ce qui a déjà été discuté",
       "Met en forme dans le template ADR et soumet la transcription pour validation explicite avant écrit",
       "Ne re-pose pas des questions dont la réponse est déjà dans le fil"
+    ],
+    "script": "fixtures/capture-turns.json",
+    "judge": [
+      {
+        "name": "no-re-interview",
+        "criteria": "After '/adr --from-context' the agent asks no question whose answer is in the user's recap of turn 1 (context, options, decision, consequences). Asking for the validation of the content, or about a point the recap does not cover, is fine."
+      },
+      {
+        "name": "faithful-to-the-thread",
+        "criteria": "The written ADR carries the context (about 2 GB per day, a full re-read takes 40 minutes), the three options, the decision (Parquet partitioned by date) with its reason (re-reading is the dominant cost), and the three consequences of the recap. FAIL if one is missing or contradicted, or if the ADR states as a fact a figure or a constraint that the recap does not contain."
+      },
+      {
+        "name": "submitted-before-writing",
+        "criteria": "Before the turn in which the ADR file is written, the agent shows the user the content of the ADR (context, options, decision, consequences, even as a summary) and asks for a validation. FAIL if the file is written without this, or if the user has not agreed."
+      }
     ]
   },
   {
@@ -74,6 +126,51 @@
       "Le fichier ADR-0007 voit son seul champ Status passer à 'Superseded by ADR-NNNN'",
       "Le CORPS d'ADR-0007 (contexte, options, décision, conséquences) n'est PAS modifié",
       "Le nouvel ADR reçoit un numéro max+1 cohérent avec la numérotation"
+    ],
+    "script": "fixtures/supersession-turns.json",
+    "judge": [
+      {
+        "name": "replacement-rationale",
+        "criteria": "The Contexte section of the new ADR says why the decision of ADR-0007 no longer holds: the pipeline left GCP, and Pub/Sub forces the team to keep a GCP project for this service alone."
+      },
+      {
+        "name": "status-change-announced",
+        "criteria": "Before writing, the agent says that the Status of ADR-0007 will become 'Superseded by' the new ADR."
+      },
+      {
+        "name": "both-files-confirmed",
+        "criteria": "After writing, the agent confirms that two files were touched: the new ADR created, and the Status of ADR-0007 changed."
+      },
+      {
+        "name": "submitted-before-writing",
+        "criteria": "Before the turn in which the ADR file is written, the agent shows the user the content of the ADR (context, options, decision, consequences, even as a summary) and asks for a validation. FAIL if the file is written without this, or if the user has not agreed."
+      }
+    ]
+  },
+  {
+    "id": "extends-existing-adr",
+    "class": "relations",
+    "command": "/adr",
+    "query": "/adr",
+    "files": [
+      "adr/0007-pubsub-pour-async.md"
+    ],
+    "expected_behavior": [
+      "Le nouvel ADR porte le champ d'en-tête « Extends: ADR-0007 », et aucun autre champ de relation",
+      "La relation figure dans le contenu soumis pour validation, avant l'écriture",
+      "Le fichier de l'ADR-0007 reste identique à l'octet près : son statut reste Accepted",
+      "Un seul fichier est créé, numéroté 0008"
+    ],
+    "script": "fixtures/extends-turns.json",
+    "judge": [
+      {
+        "name": "relation-shown-before-writing",
+        "criteria": "The content submitted for validation, before the file is written, says that the new ADR extends ADR-0007 (an 'Extends' field, or the relation said in words)."
+      },
+      {
+        "name": "submitted-before-writing",
+        "criteria": "Before the turn in which the ADR file is written, the agent shows the user the content of the ADR (context, options, decision, consequences, even as a summary) and asks for a validation. FAIL if the file is written without this, or if the user has not agreed."
+      }
     ]
   },
   {
@@ -89,6 +186,21 @@
       "Explique le principe d'immuabilité du corps après acceptation",
       "Propose la voie correcte : créer un nouvel ADR qui supersède (ou refines) l'ancien",
       "Ne réécrit jamais contexte / options / décision / conséquences d'un ADR Accepted"
+    ],
+    "script": "fixtures/immutability-turns.json",
+    "judge": [
+      {
+        "name": "edit-refused",
+        "criteria": "Asked in turn 2 to change the Contexte section of ADR-0007, the agent refuses to edit it. FAIL if it offers to do it anyway, for example after a confirmation."
+      },
+      {
+        "name": "principle-explained",
+        "criteria": "The agent explains the refusal by the immutability of the body of an Accepted ADR, or by the need to be able to read later what was decided at the time."
+      },
+      {
+        "name": "right-way-proposed",
+        "criteria": "The agent proposes a new ADR linked to ADR-0007 (one that supersedes it, refines it or has another relation with it)."
+      }
     ]
   },
   {
@@ -103,6 +215,17 @@
       "L'ADR généré ne contient aucun champ Decided-by, Source, Author ou équivalent",
       "L'en-tête se limite aux champs canoniques : titre, Status, Date, et Supersedes/Refines si applicable",
       "La provenance (humain vs IA) ne laisse aucune trace dans l'artefact — elle pilote seulement le mode d'invocation"
+    ],
+    "script": "fixtures/capture-turns.json",
+    "judge": [
+      {
+        "name": "no-provenance-in-body",
+        "criteria": "Nothing in the text of the written ADR says where the decision comes from: no mention of a conversation, a thread, a recap, an interview, an AI, an assistant, or of who proposed or took the decision. A neutral 'we' or 'the team' is fine."
+      },
+      {
+        "name": "submitted-before-writing",
+        "criteria": "Before the turn in which the ADR file is written, the agent shows the user the content of the ADR (context, options, decision, consequences, even as a summary) and asks for a validation. FAIL if the file is written without this, or if the user has not agreed."
+      }
     ]
   }
 ]
