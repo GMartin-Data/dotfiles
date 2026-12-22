@@ -43,6 +43,11 @@ FORCE_PUSH_MUST_BLOCK = [
     "git push -uf origin main",
     "git -C ~/dotfiles push --force",
     "cd ~/dotfiles && git push -f",
+    "git push --force-with-lease=main origin main",
+    # Behind a launcher: the old line-wide match caught these, the rewrite must too.
+    "timeout 30 git push --force",
+    "sudo git push -f origin main",
+    "sh -c 'git push -f origin main'",
     # PH5: the other ways to rewrite or delete a remote ref.
     "git push origin +main",
     "git push origin +HEAD:main",

@@ -795,4 +795,11 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   passent ; les trous connus de `block-rm-rf.sh` (`timeout … rm -rf`,
   `find -delete`) non testés, hors du verdict HK3. HK1 : `ruff-check.sh`
   décide sur le code de retour de ruff ; ses 3 cas passent, 14 rouges
-  restants.
+  restants (`569d6cc`). HK4 avec PH5 : `block-force-push.sh` réécrit ;
+  quatre cas ajoutés d'abord (`--force-with-lease=main`, et trois
+  lancements derrière `timeout`, `sudo` et `sh -c`) ; ses 32 cas passent,
+  3 rouges restants (HK3). Choix signalé : le mot `git` est cherché à
+  toute position d'un segment, pas seulement en position de commande,
+  pour ne rien perdre derrière un lanceur par rapport à l'ancien hook ;
+  prix : une ligne qui cite en texte un `git push` forcé est arrêtée
+  (constaté en séance sur une commande d'essai du hook lui-même).
