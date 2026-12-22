@@ -2,7 +2,6 @@
 description: Génère PLAN.md (architecture cible + découpage en phases) à partir de PRD.md et CLAUDE.md, après validation légère du découpage
 argument-hint: [output-filename]
 allowed-tools: Read, Write, Glob
-model: opus
 ---
 
 # Planning
