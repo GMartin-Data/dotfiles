@@ -20,7 +20,7 @@ Trois destinations de triage, une porte, une éviction :
 
 Le pipeline est bidirectionnel : toute règle promue reste évincable
 (déclencheurs en fin de prompt). Les règles de ce prompt dérivent de la
-section « Cycle immunitaire » de `docs/methodology/responsibility-matrix.md` —
+section « Cycle immunitaire » de `~/dotfiles/docs/methodology/responsibility-matrix.md` —
 la matrice fait foi en cas de doute, y compris contre l'en-tête de l'inbox
 s'ils divergent.
 
@@ -94,8 +94,8 @@ l'archive avec la trace du routage.
      mettre à jour en `(learned YYYY-MM, confirmed across projects)`.
    - Sinon → **porte de promotion** : AUCUNE écriture au global en séance.
      Le plan produit la formulation candidate (100 %-accurate) et route une
-     campagne d'eval avec/sans — fixture au corpus `claude/evals/claude-md/`,
-     driver `claude/evals/drive-session.py` — qui doit prouver que le modèle
+     campagne d'eval avec/sans — fixture au corpus `~/dotfiles/claude/evals/claude-md/`,
+     driver `~/dotfiles/claude/evals/drive-session.py` — qui doit prouver que le modèle
      échoue sans la règle. Le README de ce corpus fixe le protocole : modèles
      rejoués, effectifs, règle de décision. Verdict à 3 issues :
      - échec sur un modèle de session en usage → règle globale ;
@@ -127,7 +127,7 @@ PROMOTIONS PROJET (→ CLAUDE.md ## Do NOT) :
 - "<règle 100 %-accurate> (learned YYYY-MM)"
 
 CANDIDATES GLOBALES (porte d'eval — aucune écriture au global en séance) :
-- "<formulation candidate>" ; fixture avec/sans → claude/evals/claude-md/ ;
+- "<formulation candidate>" ; fixture avec/sans → ~/dotfiles/claude/evals/claude-md/ ;
   verdict 3 issues
 
 CONFIRMATIONS CROSS-PROJET :
@@ -177,7 +177,7 @@ L'eval de la porte teste la formulation réelle, pas un gabarit.
 Aucun audit périodique à vide. Déclencheurs :
 
 - **Changement de tier/modèle par défaut** → rejeu du corpus
-  `claude/evals/claude-md/` avec/sans, selon le protocole de son README : toute
+  `~/dotfiles/claude/evals/claude-md/` avec/sans, selon le protocole de son README : toute
   règle que le nouveau modèle respecte sans elle est candidate au retrait (sa
   fixture reste en garde de non-régression).
 - **Cap global atteint** (20 règles) → campagne d'éviction avant toute
