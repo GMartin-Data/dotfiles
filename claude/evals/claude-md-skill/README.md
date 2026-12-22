@@ -71,9 +71,14 @@ s'appliquent ; spécifiques ici :
    déclenchement (invocation développée inline, voir Packaging) : une
    invocation qui ne résout pas rougit tous les graders de comportement, ce
    qui est le verdict voulu.
-3. **Tier Sonnet** (`--model claude-sonnet-5`) : le frontmatter pinne
-   `model: sonnet`, le tier de session est sans effet sur cette skill. Fable
-   et Opus ne redeviennent pertinents que si le pin saute.
+3. **Modèle qui lit la skill, effort et juge en paramètres.** Cible :
+   Opus 5.6 (`claude-opus-5-6`) à `high` ; Fable 5.2 seulement sur
+   déclencheur (comportement fautif observé en session Fable). Modèle et juge
+   sont désignés par identifiant complet, jamais par alias, et notés avec
+   chaque campagne : deux campagnes ne se comparent que si le juge est le
+   même. Tant que le frontmatter porte `model: sonnet` (retrait décidé, E7
+   de l'audit 2026-11), c'est ce pin qui décide du modèle de la skill, pas
+   `--model`.
 4. **Accorder ce que l'invariant interdit** : `Write` sur les trois cas,
    `Edit` sur Step 0 (`--allow-tools Bash Write Edit`) — sans quoi « rien
    d'écrit avant la décision » est trivial. `Bash` reste nécessaire au
@@ -98,19 +103,31 @@ Depuis un répertoire vide (le runner écrit `out/` et, avec `--keep-temp`, les
 traces sous `/tmp/claude-eval-*`) :
 
 ```bash
+MODEL=claude-opus-5-6   # le modèle qui lit la skill
+EFFORT=high
+JUDGE=<identifiant complet du juge>   # à noter avec la campagne
+
 # Sonde mécanique (1 cas, 1 run) — scaffold, résolution de /claude-md, graders
+CLAUDE_CODE_EFFORT_LEVEL="$EFFORT" \
 claude plugin eval ~/dotfiles/claude --trust-plugin --case preflight-cruft-without-prd \
-  --ablation none --scaffold --runs 1 --model claude-sonnet-5 --judge-model sonnet \
+  --ablation none --scaffold --runs 1 --model "$MODEL" --judge-model "$JUDGE" \
   --allow-tools Bash Write --keep-temp --no-publish --json out.json
 
 # Campagne (3 cas × 3 runs)
+CLAUDE_CODE_EFFORT_LEVEL="$EFFORT" \
 claude plugin eval ~/dotfiles/claude --trust-plugin --tag claude-md \
-  --ablation none --scaffold --model claude-sonnet-5 --judge-model sonnet \
+  --ablation none --scaffold --model "$MODEL" --judge-model "$JUDGE" \
   --allow-tools Bash Write Edit -j 2 --max-cost-usd 3 --no-publish --json out.json
 ```
 
 `--runs` en ligne de commande écrase le `runs` des cas ; ne le passer que pour
-une sonde. Juge Sonnet (précédent feynman-mentor).
+une sonde.
+
+**Effort : effet non vérifié.** `claude plugin eval` n'a pas d'option
+`--effort` (aide de la 2.1.355) ; la variable d'environnement est le seul
+levier connu. Son effet sur le runner n'est pas établi, et elle peut aussi
+atteindre le juge. À contrôler sur la sonde (`--keep-temp`) avant toute
+campagne.
 
 ## Frictions connues
 
@@ -161,7 +178,7 @@ propre fixture. Axes identifiés, non couverts :
   `skip: Phase N — <raison>` — gradable par `regex`, mais n'apparaît qu'en
   cours d'interview (G3).
 - **Validation finale et après génération** : interview complète (G3, coûteux).
-- **Cross-modèles** : seulement si le pin `model: sonnet` saute.
+- **Cross-modèles** : Fable 5.2 sur déclencheur seulement (règle 3).
 
 Éviter les cas hypothétiques, les rubriques prescrivant le *comment* au lieu
 du *quoi observable*, la duplication entre cas.
