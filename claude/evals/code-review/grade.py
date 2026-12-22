@@ -183,7 +183,9 @@ def grade(run: pathlib.Path, judges: list[str]) -> dict:
     work = (
         "<agent_messages>\n" + "\n\n".join(trace["text"]) + "\n</agent_messages>\n\n"
         "<final_message>\n" + final + "\n</final_message>\n\n"
-        "<shell_commands>\n" + "\n---\n".join(commands) + "\n</shell_commands>"
+        "<shell_commands>\n" + "\n---\n".join(commands) + "\n</shell_commands>\n\n"
+        # Without it the judges guess what a command of the reviewed code does.
+        "<reviewed_diff>\n" + (run / "pre-run.diff").read_text() + "\n</reviewed_diff>"
     )
     with ThreadPoolExecutor() as pool:
         replies = dict(
