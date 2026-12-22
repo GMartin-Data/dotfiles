@@ -109,6 +109,10 @@ options, décision, conséquences) :
 Seul le champ `Status` d'un ADR `Accepted` peut transitionner. Tout le reste est
 figé.
 
+Seule la supersession touche l'ancien ADR. Pour `Refines`, `Extends` et
+`Constrains`, le nouvel ADR porte seul la relation : le fichier de l'ancien reste
+intact, `Status` compris.
+
 ---
 
 ## Validation avant écriture
@@ -120,7 +124,7 @@ explicite :
 ADR-NNNN à créer : [titre]
 
 Status: Proposed
-[Supersedes: ADR-MMMM]   ← si supersession
+[Supersedes | Refines | Extends | Constrains : ADR-MMMM]   ← si relation avec un ADR antérieur
 
 Contexte    : [résumé une phrase]
 Options     : [A / B / C]
@@ -148,6 +152,8 @@ Status: Proposed
 Date: YYYY-MM-DD
 Supersedes: ADR-NNNN  (uniquement si supersession)
 Refines: ADR-NNNN     (uniquement si raffinement)
+Extends: ADR-NNNN     (uniquement si extension)
+Constrains: ADR-NNNN  (uniquement si restriction)
 
 ## Contexte
 

@@ -152,6 +152,8 @@ Status: Proposed
 Date: YYYY-MM-DD
 Supersedes: ADR-NNNN  (optionnel)
 Refines: ADR-NNNN     (optionnel)
+Extends: ADR-NNNN     (optionnel)
+Constrains: ADR-NNNN  (optionnel)
 
 ## Contexte
 
