@@ -884,3 +884,49 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   **Rang 2 écrit en entier** ; restent trois contrôles en session :
   `/tasks` pendant une veille (item 6), `/effort status` et modèle au
   démarrage (items 7 et 8), sonde du mode auto (item 9).
+- **2026-12-22 (soir)** — **contrôles du rang 2 en session neuve : passés
+  avec réserve.** Modèle Opus 5.6, effort `high` (`/effort status`), mode
+  `auto` : conformes. Sonde des règles `ask`, quatre essais sans aucune
+  configuration terraform :
+
+  | Essai | Commande | Demande vue par Greg | Durée |
+  |---|---|---|---|
+  | 1 | `cd <dossier vide> && terraform apply` | **non** | 2,2 s |
+  | 2 | `terraform apply` | oui, « Yes » | 19,1 s |
+  | 3 | la même que l'essai 1 | oui, « Yes » | 143,9 s |
+  | 4 | `true && terraform apply` | oui, « No » | 160,2 s |
+
+  La règle se déclenche donc, y compris sur une commande composée, comme
+  la documentation le dit. L'essai 1 reste inexpliqué ; une demande
+  validée par une touche Entrée déjà partie n'est pas exclue. **À faire :
+  rejouer la sonde de l'essai 1 en tout premier appel de la prochaine
+  session neuve** ; si la demande manque encore, le sujet est rouvert,
+  avec un hook comme candidat. Limite connue, versée à la revue du
+  2027-01-26 : la règle compare le texte de la commande, donc
+  `terraform -chdir=… apply` ne serait pas couvert (déduit de la
+  documentation, non essayé). Restent au rang 2 : `/tasks` pendant une
+  veille (item 6), `/effort status` sous `fable`, `sonnet` et `haiku`.
+- **2026-12-22 (soir)** — **outillage XR1 et XL1 écrit, aucun run joué.**
+  - **Correction d'affectation** : `progress.md` range XL1 et XR1 dans
+    l'outillage du rang 3. Ils servent le rang 4 (surfaces 20 et 16,
+    `P2-hierarchisation.md` §3). Le rang 3 ne rejoue que DN2 (C11,
+    20 runs), sans outillage neuf : `run-l2-replay.sh` existe au commit
+    `67d50f6`, où `claude/CLAUDE.md` et `claude/evals/` sont identiques à
+    aujourd'hui. L'export du bras « avant » doit contenir `claude/` **et**
+    ce script, qui se repère par son propre emplacement.
+  - **XR1**, `claude/evals/code-review/` : les cinq points du verdict,
+    avec la cible de V3 (Opus 5.6 seul) au lieu d'« Opus 5.5 et Fable
+    5.2 ». Ajouts de Claude : paramètre `--source` (le bras « avant » lit
+    un export de `claude/`, dont l'outillage est l'ancien) ; le script ne
+    supprime plus un dossier de run incomplet, il s'arrête (l'ancienne
+    suppression récursive était refusée par `block-rm-rf.sh` à
+    l'écriture). Contrôle avec un faux `claude` : assemblage, reprise,
+    `--source`, variante A, refus d'un alias, d'un effort absent et de
+    `B2`. `run-comparison.sh` appelle encore la variante `B2`, retirée :
+    script historique du 2026-12-04, laissé tel quel.
+  - **XL1**, `claude/evals/claude-md-skill/README.md` : modèle, effort et
+    juge en paramètres. Écart au verdict : le runner n'a pas d'option
+    `--effort` (aide de la 2.1.355) ; la commande passe par
+    `CLAUDE_CODE_EFFORT_LEVEL`, dont l'effet sur le runner et le juge
+    reste à contrôler. Identifiant du juge non choisi : il dépend du point
+    ouvert sur l'alias `sonnet` (`P2-hierarchisation.md` §7).
