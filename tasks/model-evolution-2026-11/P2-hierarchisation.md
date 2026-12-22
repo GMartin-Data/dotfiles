@@ -100,10 +100,10 @@ avant HK3, par impact.
 
 | # | Id | Changement | I / C / R | Vérification |
 |---|---|---|---|---|
-| 10 | L2:C12 | ligne `.claudeignore` corrigée | 2 / 1 / 1 | commande |
+| 10 | L2:C12 | ligne `.claudeignore` corrigée — **fait le 2026-12-22** | 2 / 1 / 1 | commande |
 | 11 | L2:C11 | phrase de diagnostic retirée ; ancre `rules/DN2.md` — **fait le 2026-12-22, avant l'item 10 : 0 échec sur 10 avant, 0 sur 10 après, paire fermée** | 2 / 1 / 2 | eval existante, deux modèles |
-| 12 | L2:C4 | parenthèse « in projects that configure it » | 1 / 1 / 1 | commande |
-| 13 | L2:C8 | seconde phrase de la l. 38 déplacée | 1 / 1 / 1 | commande |
+| 12 | L2:C4 | parenthèse « in projects that configure it » — **fait le 2026-12-22** | 1 / 1 / 1 | commande |
+| 13 | L2:C8 | seconde phrase de la l. 38 déplacée — **fait le 2026-12-22** | 1 / 1 / 1 | commande |
 
 L2:R1 (`rules/python.md`) n'est pas ici : il s'applique avec CR3, dans la
 paire de `code-review` (item 16).

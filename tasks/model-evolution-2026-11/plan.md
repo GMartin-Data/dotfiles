@@ -958,3 +958,15 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     L'arrondi laisse de 0 à 2 points réels sur chacune. La fenêtre de
     5 heures ne semble pas limitante ; pour la semaine, rien n'est établi.
     À refaire sur `/immunize`.
+- **2026-12-22 (soir)** — rang 3, items 10, 12 et 13 (C12, C4, C8 de
+  `L2-claude-md.md`), sans rejeu, textes validés par Greg. **Rang 3
+  écrit en entier.**
+  - C12 : la ligne `.claudeignore` tient en une phrase ; les deux
+    affirmations retirées ne subsistent ni dans `claude/`, ni dans
+    `docs/`, ni dans `adr/` (`git grep`).
+  - C4 : « (enforced by pre-commit in projects that configure it) ».
+  - C8 : la seconde phrase de la l. 38 passe dans `~/dotfiles/CLAUDE.md`,
+    section « Commands — synchronisation avec la matrice », traduite ;
+    « modifier l'une impose de vérifier l'autre » est un ajout de Claude.
+  - L2:R1 (`rules/python.md`) reste à appliquer avec CR3, dans la paire de
+    `code-review` (item 16).
