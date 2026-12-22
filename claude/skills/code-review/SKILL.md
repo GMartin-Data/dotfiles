@@ -42,14 +42,15 @@ Trois gestes, rôles disjoints, zéro overlap. Ne jamais redonder les deux autre
 
 | Geste | Couvre | Applique des fix ? |
 |---|---|---|
-| **hooks** (`ruff-check`, garde-fous) | lint / style / format / imports inutilisés ; sécurité runtime (force-push, rm -rf, accès `.env`) | oui (ruff), automatique, bloquant |
+| **hooks** (`ruff-check`, garde-fous) | lint / style / format / imports inutilisés ; sécurité runtime (force-push, rm -rf, accès `.env`) | non — signale (ruff), automatique, sur les `.py` écrits par Claude ; garde-fous bloquants |
 | **`/code-review`** (cette skill) | bugs de correction · sécurité · invariants métier · mes conventions | **non — signale, l'humain tranche** |
 | **`/simplify`** | nettoyage : reuse de helpers, simplification, efficacité, altitude | oui — applique |
 
 **Ne JAMAIS re-signaler ce que `ruff` couvre** : style, formatage, longueur de
 ligne, imports inutilisés, ordre d'imports, règles discoverables dans
-`pyproject.toml` / pre-commit. Le hook `ruff-check` (PostToolUse sur Write|Edit de
-`.py`) les a déjà attrapés. Les re-signaler est du bruit pur.
+`pyproject.toml` / pre-commit. C'est le rôle de `ruff` et du pre-commit du projet ;
+le hook `ruff-check` n'en est qu'un relais, limité aux `.py` écrits par Claude. Les
+re-signaler est du bruit pur.
 
 **Ne JAMAIS appliquer un nettoyage** : si un finding est un vrai cleanup applicable
 (helper réutilisable, code mort réel, simplification), le signaler **et router vers
