@@ -50,8 +50,9 @@ Puis s'arrêter. Ne pas régénérer.
 
 **Avant toute interaction**, lire les deux documents source :
 
-1. **PRD.md** — en extraire : problème, user stories, périmètre cible, format de
-   sortie (si présent), architecture technique (si présente), critères de succès.
+1. **PRD.md** — en extraire : problème, objectifs, utilisateurs et scénarios,
+   fonctionnalités, non-goals, format de sortie (si présent), contraintes,
+   acceptance criteria, open questions, au-delà de la cible.
 2. **CLAUDE.md** — en extraire : stack, conventions, contraintes transverses.
 
 Si **PRD.md est absent** : s'arrêter et signaler.
@@ -151,12 +152,12 @@ mécaniquement) :
 Avant la synthèse finale, vérifier que le découpage dérivé ne contredit pas le
 PRD :
 
-- Aucune phase ni aucun palier MVP ne planifie un élément listé hors cible dans
-  le PRD.
-- Chaque critère de succès du PRD est couvert par au moins une phase — sinon,
+- Aucune phase ni aucun palier MVP ne planifie un Non-goal ou un élément
+  « Au-delà de la cible » du PRD.
+- Chaque acceptance criterion du PRD est couvert par au moins une phase — sinon,
   signaler le trou de couverture.
-- Les mitigations de risques retenues dans le PRD ont une place identifiable
-  dans la séquence.
+- Aucune phase ne dépend d'une Open question du PRD encore ouverte — sinon,
+  signaler la phase et la question, sans la trancher.
 
 Signaler toute contradiction détectée avant la validation — ne jamais la
 résoudre silencieusement.
