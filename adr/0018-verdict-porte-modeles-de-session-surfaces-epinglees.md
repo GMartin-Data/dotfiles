@@ -1,7 +1,10 @@
 # ADR-0018 : Verdict de la porte de promotion — modèles de session et surfaces épinglées
 
-Status: Proposed
+Status: Accepted
 Date: 2026-12-22
+Accepted: 2026-12-22 — porte franchie : paire de `/immunize` fermée, le nouveau
+verdict est énoncé dans 20 runs sur 20 (0 sur 5 avant), aucune garde en échec
+(`claude/evals/immunize/README.md`).
 Refines: ADR-0015
 
 ## Contexte

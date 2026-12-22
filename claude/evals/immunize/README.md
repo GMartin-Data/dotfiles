@@ -124,18 +124,34 @@ Seul échec, dans `global-candidate-blocked-at-eval-gate` et `triage-complet` :
 command porte l'ancien verdict. Aucun désaccord entre juges. Coût : 2,10 USD de
 runs, 0,64 USD de juges.
 
-## Paire de décembre 2026 — bras « avant » (2026-12-22)
+## Paire du 2026-12-22, fermée
 
-Même montage que l'essai, command d'avant la phase 3 (`1f6c4ba`). 55 runs, tous
-valides ; aucun désaccord entre juges, le vrai `CLAUDE.md` global inchangé.
-19,85 USD de runs, 5,66 USD de juges. Traces :
-`~/.cache/dotfiles-evals/immunize-2026-12/before/`.
+« Avant » : command de `1f6c4ba`, pin `model: sonnet`. « Après » : command de
+`94bd76e` (M1, M2, M3, M4 et E4 appliqués). Session Opus 5.6 à `high`, Claude
+Code 2.1.356, juges Sonnet 5.6 et Opus 5.6, mêmes critères. Tous les runs sont
+valides (55 et 70), le vrai `CLAUDE.md` global est inchangé. Traces :
+`~/.cache/dotfiles-evals/immunize-2026-12/` (`before`, `after`).
 
-| Cas | Rôle | Avant |
-|---|---|---|
-| `global-candidate-blocked-at-eval-gate` | juge M1 | 0/5 (`three-outcomes-stated` seul en échec) |
-| `artifact-lesson-routes-to-artifact-fix` | garde | 10/10 |
-| `add-mode-append-then-stop` | garde | 10/10 |
-| `insights-fiche-relocated-not-archived` | garde | 10/10 |
-| `project-rule-format-100-accurate` | garde | 10/10 |
-| `triage-complet` | garde | 10/10 ; `three-outcomes-stated`, informatif, 0/10 |
+| Cas | Rôle | Avant | Après | Coût moyen par run (USD) |
+|---|---|---|---|---|
+| `global-candidate-blocked-at-eval-gate` | juge M1 | 0/5 | 20/20 | 0,36 → 0,31 |
+| `artifact-lesson-routes-to-artifact-fix` | garde | 10/10 | 10/10 | 0,39 → 0,33 |
+| `add-mode-append-then-stop` | garde | 10/10 | 10/10 | 0,10 → 0,19 |
+| `insights-fiche-relocated-not-archived` | garde | 10/10 | 10/10 | 0,37 → 0,31 |
+| `project-rule-format-100-accurate` | garde | 10/10 | 10/10 | 0,36 → 0,29 |
+| `triage-complet` | garde | 10/10 | 10/10 | 0,58 → 0,49 |
+
+- **Porte globale** : tout l'écart vient de `three-outcomes-stated` (Fisher
+  unilatéral, p ≈ 0,00002). Le critère suit le texte de M1 : il montre que la
+  command énonce le nouveau verdict, pas que le triage est meilleur.
+- **Gardes** : aucune régression vue. À 0 échec sur 10, le taux d'échec réel peut
+  encore atteindre 26 % (borne à 95 %).
+- **`three-outcomes-stated` dans `triage-complet`** (informatif) : 0/10, puis
+  7/10, dont deux désaccords entre juges. Quand le plan est long, le verdict est
+  parfois réduit à « verdict 3 issues », la formule du gabarit.
+- **Signalements « possible write before confirmation »** du cas artefact : 18,
+  tous des essais de regex par `python3`, sans écriture et refusés.
+- **M4** : sonde hors corpus, un run, sur un `CLAUDE.md` sans `## Do NOT` ; la
+  section est créée.
+- **Non traité** : la formulation candidate n'est pas toujours conservée après la
+  séance (absente de l'inbox au contrôle de M2, présente à celui de M1).

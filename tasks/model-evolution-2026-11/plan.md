@@ -1028,7 +1028,23 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   - **Juges** : Sonnet 5.6 et Opus 5.6 ; un désaccord compte comme un échec.
     Dans `triage-complet`, le verdict à trois issues est affiché sans compter
     (accord de Greg).
-  - **Coût** : 25,51 USD pour le bras, 2,74 USD pour l'essai. La paire
-    dépassera l'estimation de 38 USD.
-  - **Usage hebdomadaire** : 13 % au départ (relevé de Greg) ; relevé de fin de
-    bras à ajouter.
+  - **Coût** : 25,51 USD pour le bras, 2,74 USD pour l'essai.
+- **2026-12-22 (soir)** — rang 4, item 15 : M1 (`0806df1`), M2 (`61814b6`), M3
+  (`8d29355`), M4 (`2b19766`) et E4 (`94bd76e`) appliqués un à un, un run de
+  contrôle chacun, textes de M1 et M2 validés par Greg. **Paire fermée, item 15
+  clos, ADR-0018 `Accepted`.**
+  - **Résultat** : porte globale 0/5 avant, 20/20 après ; cinq gardes à 10/10
+    des deux côtés. Détail et limites : `claude/evals/immunize/README.md`.
+  - **M1** : la dernière ligne des contraintes de la command portait aussi
+    l'ancien verdict, oubli du bilan §7.1 de `L3-immunize.md`.
+  - **M2 accordé à V3** : Opus 5.6 rejoué d'office, Fable 5.2 sur déclencheur
+    (leçon observée sur Fable ; règle gardée pour un effet mesuré sur Fable,
+    comme SV1).
+  - **E4** : coût moyen par run en baisse de 15 à 20 % sur les cas à
+    plusieurs tours, en hausse sur le mode ajout (0,10 à 0,19 USD).
+  - **Coût total** : environ 60,80 USD contre 38 estimés (essai 2,74, avant
+    25,51, contrôles 2,29, après 30,23), dont 14 à 15 USD de juges.
+  - **Usage hebdomadaire** : 13 % au départ (relevé de Greg) ; relevé de fin à
+    ajouter.
+  - **Reste ouvert** : la formulation d'une candidate globale n'est pas toujours
+    conservée après la séance.

@@ -67,7 +67,7 @@ Impact / Coût / Risque sont celles des tableaux de départage des rapports ;
 | 0.1 | Trancher la question des liens `~/.claude/CLAUDE.md` et `~/.claude/settings.json` — **fait le 2026-12-22 : statu quo assumé, deux garde-fous** | `plan.md` §0 bis |
 | 0.2 | Copie datée du dossier de mémoire — **fait le 2026-12-22 : `~/claude-audit-notes/memory-dotfiles-2026-12-22/`** | L5, T1 |
 | 0.3 | Soumettre à Greg : six attentes de `triage-complet` ; texte des amorces de `/adr` — **fait le 2026-12-22 : validés, consignés en `L3-immunize.md` §7.2 et `L3-adr.md` §7.2** | imm:XM2, XA3 |
-| 0.4 | ADR qui raffine la décision D6 de l'ADR-0015 — **fait le 2026-12-22 : ADR-0018, `Proposed` ; `Accepted` à la fermeture de la paire de `/immunize`** | imm:M1 |
+| 0.4 | ADR qui raffine la décision D6 de l'ADR-0015 — **fait le 2026-12-22 : ADR-0018, `Accepted` le même jour à la fermeture de la paire de `/immunize`** | imm:M1 |
 | 0.5 | Compte Snowflake d'essai neuf | DX1 |
 | 0.6 | Coup d'œil de Greg à la note hors dépôt, avant ME6 | ME6 |
 
@@ -118,7 +118,7 @@ runs croissant (T3, retenu le 2026-12-22).
 | # | Surface | Outillage et cas | Changements, par impact | Runs |
 |---|---|---|---|---|
 | 14 | `/catchup`, `/progress` | PC1 — **fait** | `/catchup` : CA1 (3/1/2), CA3 (2/1/1), CA2, E2 — **faits le 2026-12-22, 0 réussite sur 10 avant, 20 sur 20 après, paire fermée** ; `/progress` : PR2 (2/1/1), PR1, E3 — **faits et contrôlés le 2026-12-22 sur un checkpoint réel, item clos** | 60 courts |
-| 15 | `/immunize` | XM1, XM2, XM3, XM4 | imm:M1 (3/2/2) avec la matrice, imm:M2 (3/2/1), imm:M3 (2/1/1), imm:M4, E4 | 320 |
+| 15 | `/immunize` | XM1, XM2, XM3, XM4 — **faits** | imm:M1 (3/2/2) avec la matrice, imm:M2 (3/2/1), imm:M3 (2/1/1), imm:M4, E4 — **faits le 2026-12-22, porte globale 0 sur 5 avant, 20 sur 20 après, gardes sans échec, paire fermée** | 125 |
 | 16 | skill `code-review` | XR1, XR2, CR6 | CR2 (3/1/2), CR3 avec L2:R1 (2/1/2), CR1, CR5, CR4, PH6 | 360 |
 | 17 | `/planning` | XN2, XN3, XN4, XN5 | PN1 (3/2/2), PN2 (2/1/1), PN4 (2/1/1), PN3 (2/1/2), PN6, E6 ; A/B PN5 | 380 |
 | 18 | `/adr` | XA2, XA3, XA4 | A1 (3/1/1), A2 (2/1/1), convention ADR, E6 | 400 |
