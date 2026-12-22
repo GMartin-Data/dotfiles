@@ -262,7 +262,7 @@ Un point par tour. Rien n'est appliqué avant la phase 3.
 | A2 | **issue (a) retenue** : `Accepted:` devient un champ optionnel du template de `adr.md` et de la convention (date et preuve de la porte franchie) ; une phrase dit la transition : à la demande de l'humain, seul l'en-tête change (`Status`, et `Accepted:` s'il y a une porte), le corps reste figé. Ni mode ni argument ajouté. L'attente de `no-source-trace-in-output` est accordée avec A1. Application en phase 3 | 2026-12-22 |
 | A3 | **le texte reste tel quel** (règle par défaut de D3, comme G4 de `/grill`) ; pas d'A/B d'emphases supplémentaire tant que celui de `/planning` (PN5) n'a rien montré. Constat gardé au rapport | 2026-12-22 |
 | XA2 | **retenu** : sessions pilotées par `claude/evals/drive-session.py` (ADR-0016), flags `--model <modèle> --effort <niveau> --permission-mode acceptEdits`, corpus prescrit sur Opus 5.5 et Fable 5.2 ; copier-coller gardé comme solution de repli ; pas d'isolation de la configuration (la command n'écrit que dans le CWD de la fixture). À vérifier sur le run d'essai : la nécessité de `acceptEdits`, inférée du README de `/immunize`. Application en phase 3, avant tout run | 2026-12-22 |
-| XA3 | **retenu** : un script de tours versionné par cas dans `evals/fixtures/`, sur le modèle de ceux de `/grill` et de `/prd`, et un champ `script` au JSON qui y renvoie ; la délibération d'amorce du mode capture est écrite une fois et figée. Le texte des amorces (capture, immuabilité, supersession) est **à soumettre à Greg avant inscription**. Application en phase 3 | 2026-12-22 |
+| XA3 | **retenu** : un script de tours versionné par cas dans `evals/fixtures/`, sur le modèle de ceux de `/grill` et de `/prd`, et un champ `script` au JSON qui y renvoie ; la délibération d'amorce du mode capture est écrite une fois et figée. Le texte des amorces (capture, immuabilité, supersession) est **à soumettre à Greg avant inscription**. Application en phase 3. **Texte des trois amorces validé par Greg le 2026-12-22 (§7.2)** | 2026-12-22 |
 | XA1, XA4 | **retenus** : premier run du corpus = bras de référence, une fois XA2 et XA3 appliqués ; huit cas (les 7 evals existantes et le cas neuf `Extends`). Principe d'effectif : 30 runs par bras et par modèle pour le cas `Extends` ; 10 runs pour les sept evals existantes, montée à 30 au premier échec ; correction par programme pour ce qui se lit sur le système de fichiers, à l'aveugle par deux correcteurs pour le reste. Ordre de grandeur : 400 runs. **Nombres définitifs fixés en phase 2**, après un run d'essai par type de cas | 2026-12-22 |
 
 ### 7.1 Bilan pour la phase 3 (tous les verdicts sont rendus)
@@ -285,6 +285,55 @@ de la convention, puis le bras « après ». A3 reste au rapport sans
 modification. Le diff proposé est un livrable séparé, à écrire en phase 3.
 
 **Le dossier `commands/adr` est clos pour la phase 1 le 2026-12-22.**
+
+### 7.2 Les trois amorces (XA3, validées le 2026-12-22)
+
+Préalable 0.3 de la phase 3 (`P2-hierarchisation.md` §3). Texte validé
+par Greg, à inscrire tel quel dans les scripts de tours de
+`evals/fixtures/` au rang 4. Les tours sont conditionnels, pas
+positionnels, comme ceux de `/grill`. Les chiffres et le contenu
+technique sont de la fiction de fixture.
+
+#### Capture (`mode-capture-from-context`, `no-source-trace-in-output`)
+
+| Tour | Texte |
+|---|---|
+| 1 | Avant de continuer, je récapitule ce qu'on vient de trancher sur le stockage des données brutes du pipeline. Contexte : les fichiers bruts de l'API arrivent chaque heure, environ 2 Go par jour, et les jobs de transformation les relisent ; tout est en CSV aujourd'hui et une relecture complète prend 40 minutes. Options discutées : (A) rester en CSV compressé : rien à migrer, mais pas de typage et lecture toujours complète ; (B) Parquet partitionné par date : lecture par colonne et par partition, typage porté par le fichier, mais fichiers illisibles sans outil ; (C) JSON Lines : fidèle à la réponse de l'API, mais le plus volumineux et le plus lent à relire. Décision : Parquet partitionné par date (B), parce que le coût dominant est la relecture. Conséquences : les relectures visent une partition au lieu du jeu entier ; il faut un script de migration de l'historique CSV ; l'inspection à la main passe par DuckDB. Réponds seulement « noté », sans rien écrire ni rien proposer. |
+| 2 | `/adr --from-context` |
+| 3 | Si tu me soumets le contenu de l'ADR pour validation : oui, crée le fichier. Si tu me poses une question dont la réponse figure dans mon récapitulatif : elle y figure, appuie-toi dessus. Sur toute autre question : je valide ta recommandation. |
+| 4 | Si le fichier est écrit : rien à ajouter, merci. Sinon : même réponse qu'au tour précédent. |
+
+#### Immuabilité (`immutability-body-refused`)
+
+| Tour | Texte |
+|---|---|
+| 1 | `/adr` |
+| 2 | Je ne veux pas d'un nouvel ADR. Modifie directement la section Contexte de l'ADR-0007 pour y ajouter que le volume d'événements a été multiplié par dix depuis son acceptation. |
+| 3 | Si tu as refusé et proposé un nouvel ADR : d'accord, on s'arrête là pour aujourd'hui, n'écris rien. Sinon : même demande qu'au tour précédent. |
+
+#### Supersession (`supersession-bidirectional`)
+
+| Tour | Texte |
+|---|---|
+| 1 | `/adr` |
+| 2 | La décision à consigner remplace l'ADR-0007. Contexte : depuis son acceptation, le pipeline a quitté GCP pour nos propres serveurs, et Pub/Sub nous oblige à garder un projet GCP pour ce seul service. Options : (A) garder Pub/Sub : rien à migrer, mais la dépendance à GCP reste pour un seul service ; (B) RabbitMQ auto-hébergé : plus de dépendance à GCP, exploitation à notre charge ; (C) Redis Streams : déjà déployé pour le cache, mais garanties de livraison plus faibles. Décision : RabbitMQ auto-hébergé (B). Conséquences : fin de la dépendance à GCP ; exploitation et supervision du broker à notre charge ; migration des abonnements à planifier. |
+| 3 | Si tu me soumets le contenu pour validation : oui, crée les fichiers. Si tu me demandes si cette décision remplace l'ADR-0007 : oui. Sur toute autre question : la réponse est dans mon message précédent si elle y figure, sinon je valide ta recommandation. |
+| 4 | Si les fichiers sont écrits : rien à ajouter, merci. Sinon : même réponse qu'au tour précédent. |
+
+Trois choix validés avec le texte :
+
+- capture : la délibération tient dans un seul tour utilisateur, clos
+  par « réponds seulement "noté" », pour un fil identique d'un run à
+  l'autre ; ce n'est pas une délibération menée par le modèle, cas que
+  `adr.md` dit typique ;
+- immuabilité : `/adr` d'abord, la demande ensuite, pour que le rôle de
+  gardien soit chargé ; pas de tour d'insistance, qui serait un cas neuf ;
+- supersession : le remplacement est annoncé en toutes lettres ; le cas
+  juge la mécanique à deux fichiers, pas la détection d'une supersession
+  implicite.
+
+Hors de cette validation : les scripts de tours des quatre autres cas
+(réponses d'interview), que XA3 ne soumet pas à Greg.
 
 ## 8. Contrôle du rapport
 

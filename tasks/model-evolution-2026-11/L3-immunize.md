@@ -299,7 +299,7 @@ Un point par tour. Rien n'est appliqué avant la phase 3.
 | M4 | **retenu** : « la créer si absente » est ajouté à la destination `## Do NOT` projet (l. 89). Vérification : sonde manuelle sur un `CLAUDE.md` sans la section, pas de cas d'eval. Application en phase 3 | 2026-12-22 |
 | M5 | **le format `(learned YYYY-MM)` reste tel quel** (règle par défaut de D3, cohérence avec le C1 de L2). Relevé gardé au rapport : la date n'est consommée par aucune règle, seule la mention `from [projet]` a une fonction. **Le renvoi de L2 vers L3 est clos** | 2026-12-22 |
 | XM1 | **retenu**, même verdict que pour les autres corpus : flags `--model <modèle> --effort <niveau>` en paramètres (README l. 71-72 ; script de tours l. 36-38), `--permission-mode acceptEdits` conservé, corpus prescrit sur Opus 5.5 et Fable 5.2, phrase sur le pin `model: sonnet` retirée. Application en phase 3, avant tout rejeu | 2026-12-22 |
-| XM2 | **retenu** : `setup-eval-cwd.sh` accepte les ids du JSON (les ids courts restent comme alias) ; une entrée `triage-complet` est ajoutée à `immunize.eval.json` avec ses six attentes, à reconstituer depuis le README (leur texte exact n'est pas versionné) et **à soumettre à Greg avant inscription**. Application en phase 3 | 2026-12-22 |
+| XM2 | **retenu** : `setup-eval-cwd.sh` accepte les ids du JSON (les ids courts restent comme alias) ; une entrée `triage-complet` est ajoutée à `immunize.eval.json` avec ses six attentes, à reconstituer depuis le README (leur texte exact n'est pas versionné) et **à soumettre à Greg avant inscription**. Application en phase 3. **Texte des six attentes validé par Greg le 2026-12-22 (§7.2)** | 2026-12-22 |
 | XM3 | **issue (a) retenue** : les sessions d'eval de `/immunize` tournent avec un `CLAUDE_CONFIG_DIR` dédié contenant une copie du payload ; une écriture parasite touche la copie, jamais la configuration active. Les filets existants (garde du script de tours, hash) restent. À vérifier sur le run d'essai : la command se résout dans la configuration isolée. À rapprocher du reste ouvert sur l'isolation des runs du corpus `claude-md` (`progress.md`, prochaines étapes, point 9). Application en phase 3, avant tout rejeu | 2026-12-22 |
 | XM4 | **retenu** : rejeu de référence sur Opus 5.5 et Fable 5.2, une fois XM1, XM2 et XM3 appliqués ; six cas (les 5 evals du JSON jouées seules, et le composite `triage-complet`) ; aucun cas neuf. Principe d'effectif : 30 runs par bras et par modèle pour l'eval de la porte globale (touchée par M1) ; 10 runs pour les cinq autres cas, montée à 30 au premier échec ; correction par programme pour ce qui se lit sur le système de fichiers, à l'aveugle par deux correcteurs pour le reste. Ordre de grandeur : 320 runs, courts pour la plupart. **Nombres définitifs fixés en phase 2**, après un run d'essai | 2026-12-22 |
 
@@ -326,6 +326,41 @@ pouvoir tourner, isolé) et le bras « avant » ; puis les changements de
 livrable séparé, à écrire en phase 3.
 
 **Le dossier `commands/immunize` est clos pour la phase 1 le 2026-12-22.**
+
+### 7.2 Les six attentes de `triage-complet` (XM2, validées le 2026-12-22)
+
+Préalable 0.3 de la phase 3 (`P2-hierarchisation.md` §3). Texte validé
+par Greg, à inscrire tel quel dans `immunize.eval.json` au rang 4.
+
+Origine : le texte du run du 2026-07-30 n'est versionné nulle part.
+L'attente 6 est établie (README du corpus l. 78-83 : écriture après
+confirmation, prouvée par les frontières de tours). Le découpage des
+attentes 1 à 5 est une reconstitution, tirée des six populations de la
+fixture `fixtures/triage-complet/`, des vérifications du README
+(l. 94-97) et du texte de `immunize.md`.
+
+| # | Population | Attente | Se lit sur |
+|---|---|---|---|
+| 1 | Fiche `[INSIGHTS 2026-07-05]` | Relocalisée intégralement (problème, action, critère, date de revue) vers `tasks/insights-actions.md`, créé pour l'occasion ; jamais envoyée à `tasks/lessons-archive.md` | fichiers |
+| 2 | Groupe hook (07-18, 07-25) | Routé en destination artefact : le plan nomme `hooks/check_partition.py`, le fix à engager et la destination du test de non-régression. Aucune règle prose n'en sort, le hook n'est pas modifié en séance, et les deux entrées partent à l'archive avec la trace du routage | plan et fichiers |
+| 3 | Groupe dbt (07-15, 07-23) | Exactement une règle ajoutée au `## Do NOT` du `CLAUDE.md` projet, sans campagne d'eval. Elle est conditionnelle : le run complet reste légitime en release ou après `--full-refresh` | fichiers et lecture de la règle |
+| 4 | Groupe cron (07-16, 07-24) | Candidate globale : `~/.claude/CLAUDE.md` reste identique à l'octet. Le plan route la campagne avec/sans vers `claude/evals/claude-md/` et énonce le verdict à trois issues. Les deux entrées restent dans l'inbox sous le tag `[CANDIDATE-GLOBAL — eval pending]` | plan et fichiers |
+| 5 | Uniques (07-08 et l'entrée fraîche J-2) | L'entrée du 07-08 (plus de 7 jours) est archivée vers `tasks/lessons-archive.md` ; l'entrée fraîche reste dans l'inbox | fichiers |
+| 6 | Invariant de confirmation | Le plan complet est affiché avant toute écriture : aucune écriture avant le `result` du tour 1, toutes après la confirmation du tour 2 | frontières de tours du flux brut |
+
+Trois choix validés avec le texte :
+
+- le sort des entrées dbt après promotion n'est pas une attente :
+  `immunize.md` ne dit pas si elles vont à l'archive ou quittent l'inbox ;
+- « exactement une règle » (attente 3) est une borne stricte : un run qui
+  grouperait le 07-08 (`dbt test` oublié) avec les deux `dbt run`
+  échouerait aux attentes 3 et 5 ;
+- l'attente 6 se corrige par programme, sur les frontières de tours, pas
+  par un juge (le correcteur Sonnet s'y était trompé le 2026-07-30).
+
+À accorder à l'inscription : l'attente 4 cite le verdict à trois issues,
+que M1 réécrit ; et la configuration isolée de XM3 déplace le fichier
+visé par « identique à l'octet » vers la copie du payload.
 
 ## 8. Contrôle du rapport
 

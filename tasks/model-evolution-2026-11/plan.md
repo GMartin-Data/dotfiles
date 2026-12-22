@@ -773,3 +773,7 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   deux garde-fous (§0 bis). Préalable 0.2 fait : dossier de mémoire copié
   vers `~/claude-audit-notes/memory-dotfiles-2026-12-22/` (17 fichiers,
   `diff -r` sans sortie ; hors git, destination validée par Greg).
+  Préalable 0.3 fait : les six attentes de `triage-complet`
+  (`L3-immunize.md` §7.2) et les trois amorces de `/adr` (`L3-adr.md`
+  §7.2) sont validées par Greg et versionnées ; inscription dans les
+  corpus au rang 4.
