@@ -2,6 +2,7 @@
 description: Reconstruit le contexte de travail après /clear ou reprise de session
 allowed-tools: Read, Bash(git status:*), Bash(git diff:*), Bash(git branch:*), Bash(git log:*)
 model: haiku
+effort: medium
 ---
 
 ## État Git
