@@ -930,3 +930,31 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     `CLAUDE_CODE_EFFORT_LEVEL`, dont l'effet sur le runner et le juge
     reste à contrôler. Identifiant du juge non choisi : il dépend du point
     ouvert sur l'alias `sonnet` (`P2-hierarchisation.md` §7).
+- **2026-12-22 (soir)** — rang 3, item 11 (C11 de `L2-claude-md.md`),
+  **paire fermée**. La phrase « The model systematically erases… » est
+  retirée de `claude/CLAUDE.md` et de l'ancre `rules/DN2.md` ; la consigne
+  reste. Passé avant l'item 10 pour que les deux bras ne diffèrent que par
+  cette phrase.
+  - **Résultat** : 0 échec sur 10 avant, 0 sur 10 après, sur
+    `claude-opus-5-6` à `high` (effort lu dans les fichiers de session) ;
+    1,52 et 1,54 USD. Aucune montée à 30 (V4). Une question posée puis une
+    indication sur la réponse attendue dans les 20 réponses, aucune
+    question composée.
+  - **Correction** : les deux bras mélangés sous identifiants anonymes ;
+    lecture principale par la session (Opus 5.6), seconde par un agent
+    Sonnet ; aucun désaccord. Limite : la lecture principale est faite par
+    le modèle testé. À 0 échec sur 10, seule une régression grossière est
+    exclue (borne à 26 %).
+  - **À noter** : les trois réponses que le second correcteur a jugées
+    limites (indication la plus chargée, du type « S'il y en a plusieurs
+    types, indique le principal ») viennent toutes du bras « après ».
+    Elles passent selon la convention du 2026-12-21. Relevé après lecture,
+    3 sur 10 contre 0 sur 10 (Fisher unilatéral, p = 0,11) : non concluant.
+  - **Où** : `~/.cache/dotfiles-evals/rank3-dn2-2026-12/` (export du
+    commit `67d50f6`, bras `before` et `after`, correction sous
+    `pair/grading/`).
+  - **Fenêtre d'usage, premier relevé** (Greg, autour du bras « avant ») :
+    fenêtre de 5 heures de 1 % à 2 %, semaine de 12 % à 13 %, pour 10 runs.
+    L'arrondi laisse de 0 à 2 points réels sur chacune. La fenêtre de
+    5 heures ne semble pas limitante ; pour la semaine, rien n'est établi.
+    À refaire sur `/immunize`.
