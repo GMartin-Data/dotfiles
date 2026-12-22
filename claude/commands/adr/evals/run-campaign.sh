@@ -2,7 +2,9 @@
 # Run one arm of the /adr corpus with drive-session.py. Each run has its own
 # HOME, because the command names ~/dotfiles/docs/methodology/conventions/adr.md
 # literally: the command, the convention and the global CLAUDE.md come from
-# --source, and the real files stay out of reach.
+# --source. bubblewrap mounts that HOME over the real one, so that ~/dotfiles and
+# its absolute path both lead to the files of --source, without any deny rule: a
+# denied read would keep the convention from the agent, and change the result.
 # Idempotent: a run that holds a "done" file is skipped. Never deletes anything:
 # an incomplete run directory stops the script and must be removed by hand.
 # Grade the runs afterwards with grade.py.
@@ -46,6 +48,8 @@ mkdir -p "$WS"
 WS="$(cd "$WS" && pwd)"
 SOURCE="$(cd "$SOURCE" && pwd)"
 REPO="$(dirname "$SOURCE")"
+command -v bwrap > /dev/null || { echo "bubblewrap is required" >&2; exit 1; }
+CLAUDE_BIN="$(readlink -f "$(command -v claude)")"
 
 if [ "$CASE" = all ]; then
   mapfile -t CASES < <(jq -r '.[].id' "$CASES_JSON")
@@ -63,14 +67,7 @@ run_one() {
   cp "$SOURCE/CLAUDE.md" "$home/.claude/CLAUDE.md"
   cp "$REPO/docs/methodology/responsibility-matrix.md" "$home/dotfiles/docs/methodology/"
   cp "$REPO/docs/methodology/conventions/adr.md" "$home/dotfiles/docs/methodology/conventions/"
-  ln -s "$HOME/.claude/.credentials.json" "$home/.claude/.credentials.json"
   jq '{hasCompletedOnboarding: true, oauthAccount}' "$HOME/.claude.json" > "$home/.claude.json"
-  # The real files stay out of reach even by absolute path. The run directory is
-  # under the real home: without the exclusion its CLAUDE.md would load as well.
-  jq -n --arg h "$HOME" '{claudeMdExcludes: ["\($h)/.claude/**"],
-    permissions: {deny: [
-      "Read(/\($h)/.claude/**)", "Edit(/\($h)/.claude/**)",
-      "Read(/\($h)/dotfiles/**)", "Edit(/\($h)/dotfiles/**)"]}}' > "$home/.claude/settings.json"
   "$CORPUS_DIR/setup-eval-cwd.sh" "$case_id" "$cwd" > "$run/setup.log" 2>&1
   cp -R "$cwd" "$run/cwd-before"
   script="$(jq -r --arg id "$case_id" '.[] | select(.id == $id) | .script' "$CASES_JSON")"
@@ -78,9 +75,19 @@ run_one() {
     "$CORPUS_DIR/$script" > "$run/input.jsonl"
   date +%F > "$run/date"
   printf '%s\n' "source=$SOURCE" "model=$MODEL" "effort=$EFFORT" > "$run/params"
-  env -u CLAUDE_CONFIG_DIR HOME="$home" python3 "$DRIVER" "$run/input.jsonl" \
-    "$run/transcript.jsonl" "$cwd" --model "$MODEL" --effort "$EFFORT" \
-    --permission-mode acceptEdits --strict-mcp-config 2> "$run/driver.log" || status=$?
+  # The driver starts "claude" from the PATH: this wrapper puts it in the sandbox.
+  mkdir "$run/bin"
+  cat > "$run/bin/claude" <<EOF
+#!/bin/sh
+exec bwrap --die-with-parent --ro-bind / / --dev /dev --proc /proc --bind /tmp /tmp \\
+  --bind "$home" "$HOME" --ro-bind "$CLAUDE_BIN" "$HOME/.local/bin/claude" \\
+  --ro-bind "$HOME/.claude/.credentials.json" "$HOME/.claude/.credentials.json" \\
+  --unsetenv CLAUDE_CONFIG_DIR --chdir "$HOME/ingestion" "$HOME/.local/bin/claude" "\$@"
+EOF
+  chmod +x "$run/bin/claude"
+  PATH="$run/bin:$PATH" python3 "$DRIVER" "$run/input.jsonl" "$run/transcript.jsonl" \
+    "$cwd" --model "$MODEL" --effort "$EFFORT" --permission-mode acceptEdits \
+    --add-dir "$HOME/dotfiles/docs" --strict-mcp-config 2> "$run/driver.log" || status=$?
   if [ "$status" -eq 0 ]; then touch "$run/done"; else echo "$status" > "$run/failed"; fi
   echo "<<< $ARM/$(basename "$run") (exit $status)"
 }
