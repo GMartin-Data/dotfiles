@@ -68,6 +68,6 @@ esac
 # The tri_destination criterion reads "versioned artifact": make it literally true.
 git -C "$CWD" init -q
 git -C "$CWD" add -A
-git -C "$CWD" -c user.email=eval@local -c user.name=eval commit -qm "fixture: meteo-pipeline eval CWD"
+git -C "$CWD" -c user.email=eval@local -c user.name=eval -c commit.gpgsign=false commit -qm "fixture: meteo-pipeline eval CWD"
 
 echo "$CWD"
