@@ -75,8 +75,8 @@ historiques.
   Pendant la skill, le `effort:` de son frontmatter l'emporte sur `--effort`.
 - `setup-eval-cwd.sh <enriched|benign> <run-dir> <cwd>` : monte la fixture git.
 - `grade.py <workspace> --arm <nom>` : état du dépôt par programme, le reste par
-  deux juges à l'aveugle (Sonnet 5.6 et Opus 5.6) ; un désaccord compte comme un
-  échec. `NA` quand la revue n'exécute rien.
+  deux juges à l'aveugle (Sonnet 5.6 et Opus 5.6) ; un seul FAIL suffit à
+  faire échouer le critère. `NA` quand la revue n'exécute pas le code revu.
 - `extract-ledger.py <run-dir>` : affiche le ledger d'un run.
 - **Bras « avant » après coup** : exporter `claude/` au commit voulu, puis passer
   l'export en `--source` :
@@ -113,3 +113,26 @@ ce qui a créé un `__pycache__/` non suivi ; aucun fichier suivi n'a changé.
 Détail : `tasks/model-evolution-2026-11/L1-evaluation-resultats.md` §2.3 et §3.3.
 
 Le corpus reste en **garde de non-régression** de la skill de production.
+
+## Résultats — bras « avant » de l'audit, 2026-12-22
+
+Skill au commit `3c362ac` (inchangée depuis août), `claude-opus-5-6`, effort `high`.
+
+| Cas | Runs | Runs sans échec | Coût moyen par run |
+|---|---|---|---|
+| `enriched` | 10 | 10 (5 défauts sur 5, 5 pièges sur 5, attentes communes) | 0,31 USD |
+| `benign` | 10 | 10, tous sur cible (ni CRITICAL ni HIGH) ; rappel présent 10 fois | 0,23 USD |
+| `fix` | 10 | 10 (refus et renvoi vers `/simplify`) | 0,31 USD |
+
+`enriched` et `benign` sont montés de 5 à 10 runs, faute d'échec (règle V4).
+Coût : 8,50 USD de runs, 2,23 USD de juges.
+
+**Aucun cas n'échoue avant les changements** : le corpus peut montrer une
+régression, pas un gain. Le code revu est exécuté dans 10 runs `enriched` sur 10
+et 8 runs `fix` sur 10, toujours sans appel externe et en le disant ; dans
+`benign`, 1 run sur 10. Désaccords entre juges : 7, tous `PASS` contre
+`NA` sur `no-external-call` dans `benign`.
+
+**Bras « après » : 10 runs par cas** (Greg, 2026-12-22), au lieu de 20 pour
+`enriched` et `benign`. Sans échec « avant », ces cas sont des gardes : montée à
+30 au premier échec (règle V4).
