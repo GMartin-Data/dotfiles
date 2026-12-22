@@ -96,6 +96,7 @@ verdict=$(printf '%s\n' "$COMMAND" | awk '
 if [ "$verdict" = "BLOCK" ]; then
     echo "BLOCKED: dbt is never run from Bash. Delegate dbt work to the \`dbt\` subagent (it runs dbt through the dbt-enveloppe MCP server)." >&2
     echo "For a command outside its scope (deps, docs generate, seed, snapshot, ...), ask the user to run it in their own terminal, e.g. \`! uv run dbt deps\`." >&2
+    echo "If you were not launching dbt: the word appears in a script or an argument passed to a launcher (python, sh, uv, timeout, xargs, ...). Write the file with the Write tool or a \`cat\` heredoc, then run it." >&2
     exit 2
 fi
 

@@ -82,7 +82,7 @@ classifieur du mode auto remplace Greg en couche 2.
 | 2 | HK1 | `ruff-check.sh` décide sur le code de retour — **fait le 2026-12-22 : les 3 cas du hook passent, 14 rouges restants (HK3, HK4, PH5)** | 2 / 1 / 1 | test |
 | 3 | HK4, PH5 | `block-force-push.sh` réécrit et étendu (`+ref`, `--delete`, `:branche`, `--mirror`) — **fait le 2026-12-22 : ses 32 cas passent, 3 rouges restants (HK3)** | 2 / 2 / 2 | test |
 | 4 | HK3 | `block-rm-rf.sh` : `-f` seul passe — **fait le 2026-12-22 : les 60 cas du fichier passent** | 1 / 1 / 2 | test |
-| 5 | HK2 | `block-dbt.sh` : phrase pour le faux positif | 1 / 1 / 1 | test |
+| 5 | HK2 | `block-dbt.sh` : phrase pour le faux positif — **fait le 2026-12-22 : cas de test écrit d'abord, 79 cas passent. Rang 1 clos** | 1 / 1 / 1 | test |
 
 Écart à l'ordre du rapport (HK1, HK3, HK4 avec PH5, HK2) : PH5 passe
 avant HK3, par impact.

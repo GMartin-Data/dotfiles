@@ -124,6 +124,14 @@ def test_block_message_tells_claude_the_two_ways_out() -> None:
     assert "`! " in err
 
 
+def test_block_message_tells_claude_the_way_out_of_a_false_positive() -> None:
+    # The word is only an argument of a script: fail-closed behind a launcher.
+    err = run_hook("python3 scripts/rename_models.py dbt").stderr
+    assert "not launching dbt" in err
+    assert "Write tool" in err
+    assert "`cat` heredoc" in err
+
+
 def test_settings_deny_dbt_from_bash() -> None:
     settings = json.loads(SETTINGS.read_text())
     assert "Bash(dbt *)" in settings["permissions"]["deny"]

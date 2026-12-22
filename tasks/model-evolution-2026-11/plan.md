@@ -805,4 +805,9 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   (constaté en séance sur une commande d'essai du hook lui-même).
   **Verdict de Greg : toute position** (`7948dc9`). HK3 : `block-rm-rf.sh`
   n'arrête plus que le récursif (`-r`, `-R`, `--recursive`) ; en-tête et
-  message accordés ; les 60 cas du fichier passent.
+  message accordés ; les 60 cas du fichier passent (`3921d7b`). HK2 : le
+  message de `block-dbt.sh` reçoit une phrase pour le faux positif ; cas
+  de test écrit d'abord dans `test_block_dbt_hook.py` (rouge, puis 79 cas
+  verts ; lancé par `uv run --frozen pytest` depuis
+  `claude/mcp/dbt-enveloppe`). **Rang 1 clos** ; `onFailure: "block"`
+  reste au rang 7, les README au lot L7.
