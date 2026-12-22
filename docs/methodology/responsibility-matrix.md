@@ -226,9 +226,9 @@ test/eval de non-régression au corpus de l'artefact, jamais de règle prose ;
 formulation candidate (test « quels cas rendraient cette règle fausse ? » —
 prohibition sèche seulement si vraie sans exception) → fixture avec/sans au
 corpus → campagne (méthodo batch A, driver partagé) → verdict à 3 issues :
-échec sur le tier par défaut → `## Global Do NOT` ; échec limité aux tiers
-pinnés → relocalisation dans les commands concernées ; aucun échec → pas de
-règle, archivage avec preuve. La promotion **projet** n'a pas de porte
+échec sur un modèle de session en usage → `## Global Do NOT` ; échec limité
+à une surface épinglée (command ou agent) → relocalisation dans son prompt ;
+aucun échec → pas de règle, archivage avec preuve. La promotion **projet** n'a pas de porte
 (récurrence seule — portée locale, réversible).
 
 **Flux 2 — éviction (event-driven, pipeline bidirectionnel)** : changement de

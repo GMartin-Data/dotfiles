@@ -97,9 +97,10 @@ l'archive avec la trace du routage.
      campagne d'eval avec/sans — fixture au corpus `claude/evals/claude-md/`,
      méthodo batch A, driver `claude/evals/drive-session.py` — qui doit
      prouver que le modèle échoue sans la règle. Verdict à 3 issues :
-     - échec sur le tier par défaut → règle globale ;
-     - échec limité aux tiers pinnés (grep des pins `model:` des commands) →
-       relocalisation dans les prompts des commands concernées ;
+     - échec sur un modèle de session en usage → règle globale ;
+     - échec limité à une surface épinglée (command ou agent dont le
+       frontmatter fixe `model:`) → relocalisation dans le prompt de cette
+       surface ;
      - aucun échec → pas de règle, leçon archivée avec sa preuve.
      Les entrées restent dans l'inbox, groupe tagué
      `[CANDIDATE-GLOBAL — eval pending]`, jusqu'au verdict de la campagne.
@@ -190,7 +191,7 @@ Aucun audit périodique à vide. Déclencheurs :
 - Ne jamais supprimer une entrée sans l'archiver, la relocaliser ou la
   conserver.
 - Aucune écriture en `## Global Do NOT` en séance de triage — seule une
-  campagne d'eval au verdict « échec tier par défaut » y écrit.
+  campagne d'eval au verdict « échec sur un modèle de session » y écrit.
 - Maximum 20 règles en `## Global Do NOT` (cap conservé — déclencheur
   d'éviction, pas d'arbitrage de fusion en séance).
 - Toujours demander confirmation avant d'écrire (mode triage) ; le mode
