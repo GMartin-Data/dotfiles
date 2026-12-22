@@ -3,6 +3,7 @@ name: tech-watch
 description: Execution environment of the tech-watch skill. The skill forks into this agent, which connects the tech-watch MCP server (arXiv, GitHub, YouTube search) for the duration of the run only. Do not delegate to it directly - invoke the tech-watch skill instead.
 tools: mcp__tech-watch__*, WebSearch, WebFetch, Read, Write, Edit
 model: opus
+effort: medium
 mcpServers:
   - tech-watch:
       type: stdio

@@ -809,5 +809,12 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   message de `block-dbt.sh` reçoit une phrase pour le faux positif ; cas
   de test écrit d'abord dans `test_block_dbt_hook.py` (rouge, puis 79 cas
   verts ; lancé par `uv run --frozen pytest` depuis
-  `claude/mcp/dbt-enveloppe`). **Rang 1 clos** ; `onFailure: "block"`
-  reste au rang 7, les README au lot L7.
+  `claude/mcp/dbt-enveloppe`). **Rang 1 clos** (`69605a3`) ;
+  `onFailure: "block"` reste au rang 7, les README au lot L7.
+- **2026-12-22 (soir)** — rang 2 ouvert. Item 6 (E8, TW4) :
+  `effort: medium` écrit dans `agents/tech-watch.md`, pin `opus` gardé.
+  Contrôle non fait : `/tasks` pendant une veille, à la prochaine
+  occasion. Avant l'item 7 : décider du sort de la modification non
+  commitée de `claude/settings.json` (`autoCompactWindow`, origine
+  inconnue). Avant l'item 8 : verdict sur la forme du réglage du modèle
+  par défaut (alias ou identifiant).
