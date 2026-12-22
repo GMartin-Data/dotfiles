@@ -1110,3 +1110,24 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     15 à 17 cumulés : 8 points (7 à 9 réels) pour environ 165 USD. Extrapolé aux
     items 18 à 23 (376 USD estimés) : de l'ordre de 16 à 21 points, davantage si les
     coûts dépassent encore l'estimation.
+- **2026-12-23** — rang 4, item 18, `/adr` : outillage XA2 à XA4 (`c6e54a5`,
+  `bf49d2e`), puis A1 (`f735281`), A2 (`1c2f544`) et E6 (`e37768f`), convention ADR
+  comprise. **Paire fermée, item 18 clos.** Détail et limites :
+  `claude/commands/adr/evals/README.md`.
+  - **Résultat** : `extends-existing-adr` 10/10 avant, 20/20 après ; sept gardes à
+    10/10 des deux côtés. Aucun gain mesuré : les changements tiennent par leur motif.
+  - **Banc fautif, corrigé** : un premier passage donnait 6/10 avant. Les quatre
+    échecs venaient de l'isolation, qui bloquait la lecture de la convention. Le
+    `HOME` isolé est désormais monté par `bwrap`, sans règle d'interdiction. À
+    reprendre pour toute surface qui lit un fichier sous `~/dotfiles`.
+  - **Portée sur les paires closes** : `/planning` non touché (aucun run ne cherche la
+    matrice). `/immunize` : 24 runs « après » sur 70 ont cherché la matrice sans
+    pouvoir la lire, contre 1 « avant » ; ils ont été corrigés comme les autres. Paire
+    non rouverte.
+  - **Écarts aux verdicts** : `HOME` isolé, que XA2 écartait (A1 et A2 modifient la
+    convention, lue sous `~/dotfiles`) ; fixture `numbering-with-gap` réécrite, elle
+    donnait la réponse attendue. `acceptEdits` : nécessité vérifiée.
+  - **Textes** de A1 et A2 écrits par Claude d'après les verdicts, non relus par Greg
+    avant application.
+  - **Coût total** : environ 66,50 USD (runs 55,24, juges 11,28) pour 227 runs, contre
+    50 estimés sans les juges. Usage hebdomadaire non relevé.

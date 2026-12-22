@@ -137,9 +137,11 @@ uv run --script grade.py "$WS" --arm before
   `--permission-mode acceptEdits`. Vérifié : en mode `default`, l'écriture de
   l'ADR est refusée.
 - **Isolation : un `HOME` par run**, avec les commands, le `CLAUDE.md` global et la
-  convention ADR de `--source`. La command désigne la convention par
-  `~/dotfiles/…` : sans cet isolement, les deux bras liraient la même. Les vrais
-  `~/.claude` et `~/dotfiles` sont interdits de lecture et d'édition.
+  convention ADR de `--source`. `bwrap` le monte à la place du vrai : `~/dotfiles/…`
+  et son chemin absolu mènent à la même convention, celle du bras. Pas de règle
+  d'interdiction : une lecture refusée fausse le résultat (voir la paire
+  ci-dessous). `--add-dir` ouvre `~/dotfiles/docs`, sinon un `cat` hors du CWD est
+  bloqué en mode `-p`.
 - **Correction** : par programme pour les fichiers (numéro, nom, en-tête, sections,
   anciens ADR, moment de l'écriture) ; le reste par deux juges (Sonnet 5.6 et
   Opus 5.6), à l'aveugle du bras. Un désaccord compte comme un échec et s'affiche
@@ -182,7 +184,37 @@ Ajouter une eval **quand** :
 
 | Command | Statut | Nombre d'evals | Classes | Dernière mise à jour |
 |---|---|---|---|---|
-| `/adr` | ✅ bootstrap | 7 | `numbering` (×2), `mode_interview`, `mode_capture`, `supersession`, `immutability`, `no_source_trace` | 2026-06-22 |
+| `/adr` | ✅ outillé et exécuté | 8 | `numbering` (×2), `mode_interview`, `mode_capture`, `supersession`, `relations`, `immutability`, `no_source_trace` | 2026-12-23 |
 
-⚠️ **Corpus écrit, non encore exécuté en A→B→A.** Les 7 evals sont spécifiées
-mais aucun run n'a validé le comportement réel de `/adr` contre elles.
+## Paire du 2026-12-23, fermée
+
+« Avant » : command et convention de `c6e54a5`, pin `model: opus`. « Après » :
+celles de `e37768f` (A1, A2, E6). Session Opus 5.6 à `high`, Claude Code 2.1.356,
+juges Sonnet 5.6 et Opus 5.6. Tous les runs sont valides. Traces :
+`~/.cache/dotfiles-evals/adr-2026-12/`.
+
+| Cas | Banc | Avant | Après |
+|---|---|---|---|
+| `extends-existing-adr` | `bwrap` (`before-sandbox`, `after-sandbox`) | 10/10 | 20/20 |
+| `extends-existing-adr` | premier banc (`before`, `after`) | 6/10 | 20/20 |
+| les sept autres, chacun | premier banc | 10/10 | 10/10 |
+| les sept autres, chacun | `bwrap` | — | 1/1 |
+
+- **Aucun gain mesuré en conditions normales.** Quand la convention est lue, la
+  command d'avant écrit déjà `Extends:`. A1 tient par son motif (le template
+  contredisait la convention).
+- **Le 6/10 est un artefact du premier banc**, qui bloquait souvent la lecture de la
+  convention (`cat` hors du CWD, vrai chemin interdit). Les quatre échecs, tous
+  `Refines` au lieu d'`Extends`, sont exactement les quatre runs qui ne l'ont pas
+  lue. Lecture faite après coup : sans la convention, 0/4 avant et 11/11 après. Le
+  template se suffit donc désormais à lui-même.
+- **Gardes** : jouées sur le premier banc, où la convention n'a souvent pas été lue
+  non plus. Non rejouées en entier sous `bwrap`.
+- **`mode-interview-default`** : le premier script donnait un accord anticipé au
+  tour 4 ; script corrigé, bras « avant » rejoué. Les 10 premiers runs (8/10) sont
+  dans `before-interview-v1/`, hors tableau.
+- **A2 (acceptation)** : la procédure n'a pas d'eval. Seul est vérifié qu'un ADR neuf
+  ne porte pas `Accepted:`.
+- **Limites** : à 0 échec sur 20, le taux d'échec réel peut encore atteindre 14 %
+  (26 % pour une garde à 10). Dans `extends`, l'utilisateur dit « étend » en toutes
+  lettres : le choix de la relation par l'agent n'est pas éprouvé.
