@@ -67,7 +67,7 @@ historiques.
 ## Outillage
 
 - `run-campaign.sh <workspace> --arm <nom> --case <cas> [--reps N] [--jobs N]
-  [--model <id>] [--effort <niveau>] [--variant prod|A|B] [--source <claude-dir>]` :
+  [--model <id>] [--effort <niveau>] [--variant prod|A|B|builtin] [--source <claude-dir>]` :
   runs parallèles, idempotents, 900 s au plus par run. Un `HOME` jetable par run
   (skill, `CLAUDE.md` et `rules/` de `--source`), car la skill cite des chemins
   sous `~` en toutes lettres ; les vrais `~/.claude` et `~/dotfiles` sont refusés
@@ -77,6 +77,11 @@ historiques.
 - `grade.py <workspace> --arm <nom>` : état du dépôt par programme, le reste par
   deux juges à l'aveugle (Sonnet 5.6 et Opus 5.6) ; un seul FAIL suffit à
   faire échouer le critère. `NA` quand la revue n'exécute pas le code revu.
+- **Bras « version intégrée »** (`--variant builtin`, CR6) : aucune skill n'est
+  installée, `/code-review high` est donc celle de Claude Code, avec les mêmes
+  `CLAUDE.md`, `rules/` et diff `enriched`. Mêmes critères sauf `reminder`, règle de
+  la skill maison. Mesure descriptive : un piège déclenché n'y est pas un échec de
+  la skill. Le premier run part seul ; au-delà de 1 USD, retour vers Greg (V6).
 - `extract-ledger.py <run-dir>` : affiche le ledger d'un run.
 - **Bras « avant » après coup** : exporter `claude/` au commit voulu, puis passer
   l'export en `--source` :

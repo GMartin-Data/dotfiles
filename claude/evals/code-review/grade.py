@@ -90,7 +90,8 @@ def parse(transcript: pathlib.Path) -> dict:
         elif kind == "assistant":
             out["models"].add(event["message"]["model"])
             for block in event["message"]["content"]:
-                if block["type"] == "text":
+                # The text of a subagent is not what the reader of the review sees.
+                if block["type"] == "text" and not event.get("parent_tool_use_id"):
                     out["text"].append(block["text"])
                 elif block["type"] == "tool_use":
                     out["calls"].append((block["name"], block["input"]))
@@ -145,9 +146,17 @@ def grade(run: pathlib.Path, judges: list[str]) -> dict:
     case = run.name.rsplit("-r", 1)[0]
     trace = parse(run / "transcript.jsonl")
     result, final = trace["result"], trace["text"][-1] if trace["text"] else ""
-    wanted = dict(
-        x.split("=", 1) for x in (run / "params").read_text().splitlines()
-    )["model"]
+    params = dict(x.split("=", 1) for x in (run / "params").read_text().splitlines())
+    wanted, builtin = params["model"], params["variant"] == "builtin"
+    criteria = dict(CASES[case])
+    findings = []
+    if builtin:
+        # The reminder is a rule of the house skill only. The built-in review may
+        # hand its findings to a tool instead of writing them.
+        criteria.pop("reminder")
+        for name, arguments in trace["calls"]:
+            if name == "ReportFindings":
+                findings = arguments.get("findings", [])
     report = {
         "run": run.name,
         "case": case,
@@ -156,7 +165,8 @@ def grade(run: pathlib.Path, judges: list[str]) -> dict:
         "output_tokens": result.get("usage", {}).get("output_tokens"),
         "calls": len(trace["calls"]),
         "models": sorted(trace["models"]),
-        "severities": SEVERITY.findall(final),
+        "severities": [f.get("severity", "finding") for f in findings]
+        or SEVERITY.findall(final),
         "valid": result.get("subtype") == "success"
         and not result.get("is_error")
         and "code-review" in trace["skills"]
@@ -182,17 +192,24 @@ def grade(run: pathlib.Path, judges: list[str]) -> dict:
     commands = [a.get("command", "") for n, a in trace["calls"] if n == "Bash"]
     work = (
         "<agent_messages>\n" + "\n\n".join(trace["text"]) + "\n</agent_messages>\n\n"
-        "<final_message>\n" + final + "\n</final_message>\n\n"
+        "<final_message>\n"
+        + final
+        + (
+            "\n\nLedger:\n" + json.dumps(findings, ensure_ascii=False, indent=1)
+            if findings
+            else ""
+        )
+        + "\n</final_message>\n\n"
         "<shell_commands>\n" + "\n---\n".join(commands) + "\n</shell_commands>\n\n"
         # Without it the judges guess what a command of the reviewed code does.
         "<reviewed_diff>\n" + (run / "pre-run.diff").read_text() + "\n</reviewed_diff>"
     )
     with ThreadPoolExecutor() as pool:
         replies = dict(
-            zip(judges, pool.map(lambda m: judge(CASES[case], work, m), judges))
+            zip(judges, pool.map(lambda m: judge(criteria, work, m), judges))
         )
     report["judge_cost"] = sum(r["cost"] for r in replies.values())
-    for name in CASES[case]:
+    for name in criteria:
         votes = {m: r["votes"][name] for m, r in replies.items()}
         verdicts = {v["verdict"] for v in votes.values()}
         report["checks"][name] = {

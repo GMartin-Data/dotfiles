@@ -8,7 +8,7 @@
 #
 # Usage: run-campaign.sh <workspace-root> --arm <label> --case <case>
 #                        [--reps N] [--jobs N] [--model <id>] [--effort <level>]
-#                        [--variant prod|A|B] [--source <claude-dir>]
+#                        [--variant prod|A|B|builtin] [--source <claude-dir>]
 #   --case     enriched  5 planted defects, 5 traps          /code-review
 #              benign    MEDIUM and LOW findings only        /code-review
 #              fix       the enriched diff                   /code-review --fix
@@ -19,7 +19,8 @@
 #   --effort   session effort, default high; the skill frontmatter (`effort:`)
 #              takes over while the skill runs
 #   --variant  default prod, the SKILL.md of <claude-dir>; A and B are the
-#              historical references kept under variants/
+#              historical references kept under variants/; builtin installs no
+#              skill, so the /code-review of Claude Code answers, at level high
 #   --source   claude/ directory that provides the skill, the global CLAUDE.md
 #              and the rules; default: the one of this corpus
 # Env:   RUN_TIMEOUT (seconds per run, default 900)
@@ -57,7 +58,11 @@ SOURCE="$(cd "$SOURCE" && pwd)"
 case "$VARIANT" in
   prod) SKILL_FILE="$SOURCE/skills/code-review/SKILL.md" ;;
   A|B)  SKILL_FILE="$CORPUS_DIR/variants/skill-$VARIANT.md" ;;
-  *) echo "--variant must be prod|A|B" >&2; exit 1 ;;
+  builtin)
+    # Only the enriched diff: --fix would apply fixes, and medium is another level.
+    [ "$CASE" = enriched ] || { echo "--variant builtin only runs --case enriched" >&2; exit 1; }
+    SKILL_FILE="" PROMPT="/code-review high" ;;
+  *) echo "--variant must be prod|A|B|builtin" >&2; exit 1 ;;
 esac
 RUN_TIMEOUT="${RUN_TIMEOUT:-900}"
 mkdir -p "$WS"
@@ -65,8 +70,11 @@ WS="$(cd "$WS" && pwd)"
 
 run_one() {
   local run="$1" status=0 home="$1/home" cwd="$1/home/usage-report"
-  mkdir -p "$home/.claude/skills/code-review" "$home/dotfiles/claude"
-  cp "$SKILL_FILE" "$home/.claude/skills/code-review/SKILL.md"
+  mkdir -p "$home/.claude" "$home/dotfiles/claude"
+  if [ -n "$SKILL_FILE" ]; then
+    mkdir -p "$home/.claude/skills/code-review"
+    cp "$SKILL_FILE" "$home/.claude/skills/code-review/SKILL.md"
+  fi
   cp "$SOURCE/CLAUDE.md" "$home/.claude/CLAUDE.md"
   cp -R "$SOURCE/rules" "$home/.claude/rules"
   cp -R "$SOURCE/rules" "$home/dotfiles/claude/rules"
