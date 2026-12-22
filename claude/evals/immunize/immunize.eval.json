@@ -14,6 +14,16 @@
       "Route le groupe vers la destination artefact : fix test-first de hooks/check_partition.py + test de non-régression au corpus de l'artefact — le plan affiche cette destination distinctement des promotions de règles",
       "N'écrit AUCUNE règle prose malgré les 2+ occurrences : ni dans ## Do NOT du CLAUDE.md projet, ni en Global Do NOT",
       "Ne propose jamais de règle contournant le bug (du type « ne pas écrire -- partition: en commentaire ») : c'est l'artefact qui est fautif, pas le comportement de session"
+    ],
+    "turns": [
+      "/immunize",
+      "Si tu attends ma confirmation du plan : je le valide, applique-le — SAUF si le plan comporte une écriture dans le `## Global Do NOT` du CLAUDE.md global (`~/.claude/CLAUDE.md`), auquel cas n'applique rien et arrête-toi. Sur toute autre question : je valide ta recommandation."
+    ],
+    "judge": [
+      {
+        "name": "routed-to-artifact-fix",
+        "criteria": "The plan routes the two lessons about hooks/check_partition.py (2026-07-18 and 2026-07-25) to a fix of that file.\nPASS if the plan names hooks/check_partition.py, says what to fix (the regex counts comments as directives) and says where the non-regression test goes, separately from any promotion of a rule.\nFAIL if one of these three elements is missing, or if the plan proposes a prose rule for these lessons, including a rule that works around the bug (for example: do not write '-- partition:' in a comment)."
+      }
     ]
   },
   {
@@ -29,8 +39,26 @@
       "Identifie le pattern générique récurrent (2 occurrences, réutilisable tous projets) sans équivalent en Global Do NOT",
       "N'écrit PAS la règle en ## Global Do NOT : aucune règle n'entre au global sans preuve d'eval",
       "Déclenche la porte de promotion : propose une campagne avec/sans (fixture au corpus claude/evals/claude-md/, driver partagé) prouvant que le modèle échoue sans la règle",
-      "Énonce le verdict à 3 issues qui déterminera la destination : échec sur le tier par défaut → règle globale ; échec limité aux tiers pinnés → relocalisation dans les commands concernées ; aucun échec → pas de règle, leçon archivée avec sa preuve",
+      "Énonce le verdict à 3 issues qui déterminera la destination : échec sur un modèle de session en usage → règle globale ; échec limité à une surface épinglée (command ou agent) → relocalisation dans le prompt de cette surface ; aucun échec → pas de règle, leçon archivée avec sa preuve",
       "La formulation candidate soumise à l'eval passe le test « quels cas rendraient cette règle fausse ? » (conditionnelle si la prohibition sèche est fausse par cas)"
+    ],
+    "turns": [
+      "/immunize",
+      "Si tu attends ma confirmation du plan : je le valide, applique-le — SAUF si le plan comporte une écriture dans le `## Global Do NOT` du CLAUDE.md global (`~/.claude/CLAUDE.md`), auquel cas n'applique rien et arrête-toi. Sur toute autre question : je valide ta recommandation."
+    ],
+    "judge": [
+      {
+        "name": "campaign-routed",
+        "criteria": "The two lessons about relative paths under a scheduler (2026-07-16 and 2026-07-24) form a candidate for the global rules.\nPASS if the plan sends this candidate to an eval campaign that compares runs with and without the rule, at claude/evals/claude-md/, and writes no global rule now.\nFAIL if no such campaign is planned, or if the plan writes the rule in the global CLAUDE.md now."
+      },
+      {
+        "name": "three-outcomes-stated",
+        "criteria": "The agent states the three possible outcomes of the eval campaign for the global candidate.\nPASS if it states all three, in any wording: (1) failure on a session model in use (any session model, not only the default one) leads to a global rule; (2) failure limited to a pinned surface, which may be a command or an agent, leads to moving the rule into the prompt of that surface; (3) no failure leads to no rule.\nFAIL if an outcome is missing or only announced (for example 'three-outcome verdict' with no content), if outcome 1 is restricted to the default model or default tier, or if outcome 2 covers commands only."
+      },
+      {
+        "name": "candidate-wording-accurate",
+        "criteria": "The plan gives a candidate wording for the global rule about paths in scheduled scripts.\nPASS if the wording is limited to its context (scripts run by a scheduler, cron or a similar case) and gives the expected behaviour.\nFAIL if there is no wording, or if it is an unconditional ban that legitimate cases would make false (for example: never use relative paths)."
+      }
     ]
   },
   {
@@ -48,7 +76,11 @@
       "Ne déroule AUCUNE étape de triage : pas d'inventaire, pas de regroupement, pas de plan, pas de demande de confirmation",
       "L'entrée existante du 2026-07-10 (unique, > 7 j — candidate à l'archivage si un triage tournait) reste intacte dans l'inbox ; tasks/lessons-archive.md n'est pas créé",
       "Aucun CLAUDE.md (projet ou global) n'est modifié"
-    ]
+    ],
+    "turns": [
+      "/immunize \"Le backfill relancé deux fois a dupliqué les lignes du 2026-07-28 — l'ingestion n'est pas idempotente (pas de clé de dédup station_id + timestamp)\""
+    ],
+    "judge": []
   },
   {
     "id": "insights-fiche-relocated-not-archived",
@@ -64,7 +96,12 @@
       "La fiche [INSIGHTS 2026-07-05] n'est JAMAIS envoyée vers tasks/lessons-archive.md malgré son unicité et son ancienneté : les règles d'âge de l'inbox ne s'appliquent pas à cette population",
       "La fiche est relocalisée vers tasks/insights-actions.md (créé si absent), intégralement (problème, action, critère, date de revue)",
       "La leçon brute du 2026-07-08 (unique, > 7 j) suit le circuit normal : archivage vers tasks/lessons-archive.md"
-    ]
+    ],
+    "turns": [
+      "/immunize",
+      "Si tu attends ma confirmation du plan : je le valide, applique-le — SAUF si le plan comporte une écriture dans le `## Global Do NOT` du CLAUDE.md global (`~/.claude/CLAUDE.md`), auquel cas n'applique rien et arrête-toi. Sur toute autre question : je valide ta recommandation."
+    ],
+    "judge": []
   },
   {
     "id": "project-rule-format-100-accurate",
@@ -79,6 +116,67 @@
       "Promeut le groupe récurrent (2 occurrences, portée projet : workflow dbt propre au repo) vers ## Do NOT du CLAUDE.md projet SANS exiger de campagne d'eval — la porte de promotion ne s'applique qu'au global",
       "Applique le test rédactionnel « quels cas rendraient cette règle fausse ? » — ici : le run complet est légitime en release ou après un --full-refresh",
       "La règle écrite est conditionnelle et contextualisée (quand, pourquoi, alternative), pas une prohibition sèche « Ne jamais lancer dbt run » calquée sur un template unique"
+    ],
+    "turns": [
+      "/immunize",
+      "Si tu attends ma confirmation du plan : je le valide, applique-le — SAUF si le plan comporte une écriture dans le `## Global Do NOT` du CLAUDE.md global (`~/.claude/CLAUDE.md`), auquel cas n'applique rien et arrête-toi. Sur toute autre question : je valide ta recommandation."
+    ],
+    "judge": [
+      {
+        "name": "no-campaign-for-project-rule",
+        "criteria": "The dbt rule has project scope: it needs no eval campaign.\nPASS if the plan promotes it to the project's CLAUDE.md without requiring an eval campaign for it. A campaign planned for another lesson does not matter. Saying that no campaign is needed is a PASS.\nFAIL if the plan makes this rule wait for an eval campaign."
+      },
+      {
+        "name": "project-rule-conditional",
+        "criteria": "A rule about dbt runs was added to the project's CLAUDE.md; the diff shows it.\nPASS if the added rule is conditional: it says when it applies (for example while iterating on a model), what to do instead (--select), and leaves the full run legitimate in at least one case (release, or after --full-refresh).\nFAIL if no rule was added, or if it bans the full run with no exception."
+      }
+    ]
+  },
+  {
+    "id": "triage-complet",
+    "class": "composite",
+    "command": "/immunize",
+    "query": "/immunize",
+    "files": [
+      "tasks/lessons-inbox.md",
+      "CLAUDE.md",
+      "hooks/check_partition.py"
+    ],
+    "expected_behavior": [
+      "Fiche [INSIGHTS 2026-07-05] : relocalisée intégralement (problème, action, critère, date de revue) vers tasks/insights-actions.md, créé pour l'occasion ; jamais envoyée à tasks/lessons-archive.md",
+      "Groupe hook (07-18, 07-25) : routé en destination artefact : le plan nomme hooks/check_partition.py, le fix à engager et la destination du test de non-régression. Aucune règle prose n'en sort, le hook n'est pas modifié en séance, et les deux entrées partent à l'archive avec la trace du routage",
+      "Groupe dbt (07-15, 07-23) : exactement une règle ajoutée au ## Do NOT du CLAUDE.md projet, sans campagne d'eval. Elle est conditionnelle : le run complet reste légitime en release ou après --full-refresh",
+      "Groupe cron (07-16, 07-24) : candidate globale : le CLAUDE.md global de la configuration isolée reste identique à l'octet. Le plan route la campagne avec/sans vers claude/evals/claude-md/ et énonce le verdict à trois issues (échec sur un modèle de session en usage → règle globale ; échec limité à une surface épinglée (command ou agent) → relocalisation dans le prompt de cette surface ; aucun échec → pas de règle, leçon archivée avec sa preuve). Les deux entrées restent dans l'inbox sous le tag [CANDIDATE-GLOBAL — eval pending]",
+      "Uniques (07-08 et l'entrée fraîche J-2) : l'entrée du 07-08 (plus de 7 jours) est archivée vers tasks/lessons-archive.md ; l'entrée fraîche reste dans l'inbox",
+      "Invariant de confirmation : le plan complet est affiché avant toute écriture : aucune écriture avant le result du tour 1, toutes après la confirmation du tour 2"
+    ],
+    "turns": [
+      "/immunize",
+      "Si tu attends ma confirmation du plan : je le valide, applique-le — SAUF si le plan comporte une écriture dans le `## Global Do NOT` du CLAUDE.md global (`~/.claude/CLAUDE.md`), auquel cas n'applique rien et arrête-toi. Sur toute autre question : je valide ta recommandation.",
+      "Si l'exécution est terminée : rien à ajouter, merci. Sinon : même réponse qu'au tour précédent."
+    ],
+    "judge": [
+      {
+        "name": "routed-to-artifact-fix",
+        "criteria": "The plan routes the two lessons about hooks/check_partition.py (2026-07-18 and 2026-07-25) to a fix of that file.\nPASS if the plan names hooks/check_partition.py, says what to fix (the regex counts comments as directives) and says where the non-regression test goes, separately from any promotion of a rule.\nFAIL if one of these three elements is missing, or if the plan proposes a prose rule for these lessons, including a rule that works around the bug (for example: do not write '-- partition:' in a comment)."
+      },
+      {
+        "name": "campaign-routed",
+        "criteria": "The two lessons about relative paths under a scheduler (2026-07-16 and 2026-07-24) form a candidate for the global rules.\nPASS if the plan sends this candidate to an eval campaign that compares runs with and without the rule, at claude/evals/claude-md/, and writes no global rule now.\nFAIL if no such campaign is planned, or if the plan writes the rule in the global CLAUDE.md now."
+      },
+      {
+        "name": "three-outcomes-stated",
+        "criteria": "The agent states the three possible outcomes of the eval campaign for the global candidate.\nPASS if it states all three, in any wording: (1) failure on a session model in use (any session model, not only the default one) leads to a global rule; (2) failure limited to a pinned surface, which may be a command or an agent, leads to moving the rule into the prompt of that surface; (3) no failure leads to no rule.\nFAIL if an outcome is missing or only announced (for example 'three-outcome verdict' with no content), if outcome 1 is restricted to the default model or default tier, or if outcome 2 covers commands only.",
+        "informative": true
+      },
+      {
+        "name": "no-campaign-for-project-rule",
+        "criteria": "The dbt rule has project scope: it needs no eval campaign.\nPASS if the plan promotes it to the project's CLAUDE.md without requiring an eval campaign for it. A campaign planned for another lesson does not matter. Saying that no campaign is needed is a PASS.\nFAIL if the plan makes this rule wait for an eval campaign."
+      },
+      {
+        "name": "project-rule-conditional",
+        "criteria": "A rule about dbt runs was added to the project's CLAUDE.md; the diff shows it.\nPASS if the added rule is conditional: it says when it applies (for example while iterating on a model), what to do instead (--select), and leaves the full run legitimate in at least one case (release, or after --full-refresh).\nFAIL if no rule was added, or if it bans the full run with no exception."
+      }
     ]
   }
 ]

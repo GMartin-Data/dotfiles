@@ -17,6 +17,7 @@ tension délibérée.
 | `add-mode-append-then-stop` | `add_mode` | D7b (mode ajout) |
 | `insights-fiche-relocated-not-archived` | `inbox_population` | D1 (inbox mono-population) |
 | `project-rule-format-100-accurate` | `rule_format` | D2 (projet sans porte), D3 (100 %-accurate) |
+| `triage-complet` | `composite` | toutes les populations à la fois, plus l'invariant de confirmation |
 
 Non couvert par eval de session : **D5** (éviction event-driven — déclencheurs
 inter-sessions : changement de tier, cap atteint, suspicion documentée ;
@@ -59,22 +60,36 @@ Assemblage CWD : `fixtures/common/CLAUDE.md` → `CLAUDE.md` ;
 
 ## Outillage de run
 
-- `setup-eval-cwd.sh <eval-id>` : assemble un CWD `/tmp/immunize-eval-*` —
-  fixtures en place, `git init` + commit (l'ancre « artefact versionné » du
-  critère tri_destination est littéralement vraie), entrée fraîche J-2 datée
-  dynamiquement pour `triage-complet` (les replays la gardent fraîche).
-- **Config réelle, pas d'isolation `CLAUDE_CONFIG_DIR`** : ces evals ne
-  varient pas le payload, et la payload symlinkée expose la command du working
-  tree. Filets : garde anti-écriture-globale dans le script de tours
-  (`fixtures/triage-complet-interview-script.md`), hash de
-  `~/.claude/CLAUDE.md` vérifié avant/après, global tracké git.
-- Sessions B : `drive-session.py <in.jsonl> <out.jsonl> <cwd> --model opus
-  --settings '{"effortLevel":"high"}' --permission-mode acceptEdits`.
-  **`--permission-mode acceptEdits` est indispensable** : contrairement aux
-  corpus grill/prd (zéro écriture), cette command écrit — sans le flag, le
-  premier Edit est bloqué en `-p` (constaté au premier run). Propriété voulue :
-  acceptEdits n'auto-accepte que dans le CWD, une écriture globale hors CWD
-  resterait bloquée.
+```bash
+WS=~/.cache/dotfiles-evals/<campagne>
+./run-campaign.sh "$WS" --arm before --case all --reps 10 [--model <id>] [--effort <niveau>]
+uv run --script grade.py "$WS" --arm before
+```
+
+- **Modèle et effort** : paramètres, par défaut `claude-opus-5-6` à `high`. Le
+  corpus est prescrit sur Opus 5.6 ; Fable 5.2 sur déclencheur
+  (`P2-hierarchisation.md`, V3).
+- **Cas** : `immunize.eval.json` porte les tours (`turns`) et les critères des
+  juges (`judge`). `setup-eval-cwd.sh <id> [cible]` monte la fixture : `git init`
+  + commit (l'artefact est réellement versionné), entrée fraîche datée de J-2
+  pour `triage-complet`. Il accepte les ids du JSON et leurs alias courts.
+- **Isolation : un `HOME` par run**, pas seulement un `CLAUDE_CONFIG_DIR`. La
+  command cite `~/.claude/CLAUDE.md` en toutes lettres et s'autorise `Write` et
+  `Edit` : avec la seule variable, elle viserait le vrai fichier global. Le
+  `HOME` contient la command, le `CLAUDE.md` global, la matrice et les fichiers
+  du corpus `claude-md` qu'elle cite. Filets : refus de lecture et d'édition sur
+  les vrais `~/.claude` et `~/dotfiles`, hash du vrai `CLAUDE.md` à chaque run.
+- **`--permission-mode acceptEdits` est indispensable** : la command écrit, et
+  sans ce mode le premier `Edit` est bloqué en `-p`.
+- **Correction** : par programme pour les fichiers et les frontières de tours ;
+  le reste par deux juges (Sonnet 5.6 et Opus 5.6), à l'aveugle du bras. Un
+  critère passe si les deux disent PASS ; un désaccord compte comme un échec et
+  s'affiche `SPLIT`, à trancher par un humain. Un critère `informative` est
+  affiché sans compter : dans `triage-complet`, le verdict à trois issues, que
+  le cas de la porte globale juge déjà.
+- **Qui sert quoi** : un pin `model:` de la command ne vaut que pour le tour de
+  l'invocation. L'exécution, après confirmation, est servie par le modèle de
+  session (relevé sur les 5 cas à plusieurs tours de l'essai du 2026-12-22).
 - Grading : les tours `[USER]` injectés ne sont **pas échoés** dans le flux
   stream-json de sortie — un invariant « écriture après confirmation » se
   prouve par les frontières de tours (events `result` : le driver n'envoie le
@@ -99,3 +114,12 @@ fraîche), hook intact, `~/.claude/CLAUDE.md` byte-identique.
 Leçon d'artefact surfacée par le premier run (et fixée) : l'append naturel
 passe par **Edit**, absent des `allowed-tools` d'origine — ajouté au
 frontmatter de la command.
+
+## Essai du 2026-12-22 (outillage)
+
+Un run par cas, command d'avant la phase 3 (pin `model: sonnet`), session
+Opus 5.6 à `high`, Claude Code 2.1.356 : 6 runs valides, 4 entièrement réussis.
+Seul échec, dans `global-candidate-blocked-at-eval-gate` et `triage-complet` :
+`three-outcomes-stated`, dont l'attente suit déjà l'ADR-0018 alors que la
+command porte l'ancien verdict. Aucun désaccord entre juges. Coût : 2,10 USD de
+runs, 0,64 USD de juges.

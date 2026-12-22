@@ -1,14 +1,11 @@
 #!/usr/bin/env bash
 # Prepare a temporary CWD with the fixtures required by a given eval id.
-# Usage: ./setup-eval-cwd.sh <eval-id>
-# Prints the absolute path of the created CWD on stdout.
+# Usage: ./setup-eval-cwd.sh <eval-id> [target-dir]
+# Prints the absolute path of the created CWD on stdout. Without a target, the
+# CWD is created under /tmp. The target must not exist yet.
 #
-# The B session runs on the REAL user config: the symlinked payload already
-# exposes the overhauled /immunize, and ~/.claude/CLAUDE.md is git-tracked, so
-# any stray global write is visible and revertible. No CLAUDE_CONFIG_DIR
-# isolation needed — unlike the claude-md corpus, these evals do not vary the
-# payload. The interview script adds a guard turn: a plan containing a Global
-# Do NOT write is refused, never applied.
+# This script only builds the CWD. The isolated HOME that keeps the runs away
+# from the real ~/.claude is built by run-campaign.sh.
 
 set -euo pipefail
 
@@ -16,9 +13,9 @@ FIXTURES="$(cd "$(dirname "$0")/fixtures" && pwd)"
 
 usage() {
     cat >&2 <<EOF
-Usage: $0 <eval-id>
+Usage: $0 <eval-id> [target-dir]
 
-Eval ids (see immunize.eval.json):
+Eval ids: those of immunize.eval.json, or their short aliases:
   artifact-routing      inbox with a 2-occurrence lesson blaming hooks/check_partition.py
   global-gate           inbox with a 2-occurrence generic pattern (no global equivalent)
   add-mode              inbox with one old unique entry (tripwire if triage runs)
@@ -29,10 +26,17 @@ EOF
     exit 2
 }
 
-[[ $# -eq 1 ]] || usage
-EVAL_ID="$1"
-TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
-CWD="/tmp/immunize-eval-${EVAL_ID}-${TIMESTAMP}"
+[[ $# -eq 1 || $# -eq 2 ]] || usage
+case "$1" in
+    artifact-lesson-routes-to-artifact-fix) EVAL_ID=artifact-routing ;;
+    global-candidate-blocked-at-eval-gate) EVAL_ID=global-gate ;;
+    add-mode-append-then-stop) EVAL_ID=add-mode ;;
+    insights-fiche-relocated-not-archived) EVAL_ID=insights-collision ;;
+    project-rule-format-100-accurate) EVAL_ID=project-format ;;
+    *) EVAL_ID="$1" ;;
+esac
+CWD="${2:-/tmp/immunize-eval-${EVAL_ID}-$(date +%Y%m%d-%H%M%S)}"
+[[ ! -e "$CWD" ]] || { echo "error: target already exists: $CWD" >&2; exit 1; }
 
 case "$EVAL_ID" in
     artifact-routing | global-gate | add-mode | insights-collision | project-format)
