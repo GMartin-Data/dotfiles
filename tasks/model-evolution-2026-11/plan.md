@@ -10,7 +10,9 @@
 > le 2026-12-22 (16 fiches de mémoire, leur index et l'inbox des leçons ;
 > dix verdicts), L6 clos le 2026-12-22 (cinq hooks relus, candidates
 > « prose vers hook » ; onze verdicts). Phase 1 close le 2026-12-22.
-> Suite : phase 2.** PR #9 en brouillon.
+> Phase 2 instruite le 2026-12-22 (`P2-hierarchisation.md` : ordre de la
+> liste, effectifs arrêtés ; Opus 5.6 modèle par défaut et seule cible des
+> rejeux). Suite : phase 3.** PR #9 en brouillon.
 > Aucune modification de configuration avant la phase 3.
 > Matière première : `sources.md` (même dossier). But fixé par Greg : audit
 > méticuleux et exhaustif pour aligner la pratique sur les best practices
@@ -696,3 +698,59 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   **Lot L6 clos. Phase 1 close le 2026-12-22** : L0 à L6 audités et
   tranchés. Suite : phase 2 (hiérarchisation de tous les verdicts, une
   seule liste, effectifs de rejeu définitifs), puis phase 3 et L7.
+- 2026-12-22 — Phase 2, un fichier : `P2-hierarchisation.md` (`f522f0b`),
+  avec son script d'essai `run-trial.sh`. Aucun fichier de `claude/`
+  modifié. 149 verdicts relevés dans 17 rapports, rangés en 35 items
+  d'application et 6 préalables. Verdicts de Greg, rendus un par un :
+  - **ordre de la liste** (T1 à T4) : le socle global d'abord (hooks, puis
+    réglages, puis `claude/CLAUDE.md`), les hooks avant le mode auto ;
+    ensuite les huit surfaces de commands et skills, une paire avant/après
+    fermée avant d'ouvrir la suivante, par impact maximal puis runs
+    croissants (`/catchup`, `/immunize`, `code-review`, `/planning`,
+    `/adr`, `/grill`, skill `claude-md`, `/prd`) ; les items de mémoire
+    s'intercalent pendant la recharge de la fenêtre d'usage ;
+  - **motif du socle d'abord, vérifié par lecture** : cinq corpus
+    (`/prd`, `/planning`, `/grill`, `/adr`, `/immunize`) tournent sur la
+    configuration réelle ; un changement global entre deux bras fausserait
+    la paire (§6.1) ;
+  - **runs d'essai** (T5) : huit runs sur des cas existants, 6,45 USD en
+    équivalent API. `/planning` tourne pour la première fois ; le format
+    d'entrée de `drive-session.py` est validé (§6.3) ;
+  - **fait nouveau : Opus 5.6**, sorti le 2026-12-21. Relevé dans les
+    transcripts : l'alias `opus` d'une command épinglée sert
+    `claude-opus-5-6`. **Décision de Greg : la dernière version d'Opus
+    devient le modèle par défaut**, à la place d'Opus 5.5 (verdict du
+    2026-12-04). Prix de liste identiques. Lectures faites le même jour
+    (`L0-lectures-opus-5-6.md`, `d8115c7`) : neuf points touchent des
+    verdicts de la phase 1, sans verdict nouveau. Non établi : le modèle
+    qui sert un agent épinglé `model: opus` ;
+  - **périmètre des rejeux** (V3, qui révise V1) : Opus 5.6 seul ; Fable
+    5.2 sur déclencheur (`tasks/insights-actions.md`, point 10,
+    `ff12bf8`). Motifs de Greg : coût, et retour possible à un abonnement
+    sans Fable. D2 et D6 ne sont pas rouvertes : les rapports ont lu
+    chaque fichier pour les deux modèles, seule la vérification par rejeu
+    se restreint ;
+  - **effort** (V2) : `high` gardé pour Opus 5.6 à titre provisoire ; un
+    bras d'effort `medium` sur `/grill` et `/planning` (V7), R4 relu à sa
+    lecture ;
+  - **effectifs** (V4) : palier « milieu », en remplacement du principe
+    « 30 runs par cas, par bras et par modèle ». Cas qui juge une
+    réécriture : 5 runs « avant », 20 « après », avec montées sur résultat
+    ambigu ; gardes à 10 par bras. Bornes et puissances calculées en §10.
+    **1 230 runs, environ 500 USD en équivalent API** (§11), contre
+    environ 3 750 runs et 2 500 USD en appliquant la phase 1 telle quelle
+    sur deux modèles ;
+  - **cas à part** : bras « sans emphase » de `/planning` conditionnel
+    (V5) ; bras « version intégrée » de `code-review` à 20 runs avec
+    garde-fou de coût (V6) ; interviews de `/prd` complètes (V8) ;
+  - **erreurs de Claude corrigées en séance** : agents dits servis par
+    Opus 5.6 sans preuve (le run de `tech-watch` ne le montre pas) ; bras
+    `medium` dit déjà présent dans `code-review`, alors que ce niveau y
+    règle la profondeur de la revue, pas l'effort du modèle ;
+  - limites : coûts unitaires des types longs sur un run par cellule ;
+    trois coûts supposés ; correction non comptée ; part de fenêtre
+    d'usage non mesurée ; modèle et effort appliqués par le runner
+    officiel non établis ; coût fixe de premier tour (environ 0,22 USD)
+    non instruit.
+  **Phase 2 instruite.** Suite : phase 3, en commençant par les préalables
+  (rang 0), dont la question des liens de `~/.claude` (§0 bis).
