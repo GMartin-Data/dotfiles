@@ -255,7 +255,8 @@ du PRD.]
 Après avoir créé le PLAN :
 1. Confirmer le chemin du fichier.
 2. Souligner toute hypothèse de découpage faite en l'absence de réponse explicite.
-3. Rappeler le statut semi-frozen : « À partir de maintenant, toute révision du
-   PLAN passe par un ADR. »
-4. Suggérer la prochaine étape : démarrer la Phase 2 (Implementation) du
-   workflow — première session de code via `/catchup`.
+3. Suggérer la prochaine étape : la revue adverse du PLAN via `/grill`, avant son
+   gel. Ensuite seulement, la Phase 2 (Implementation) du workflow — première
+   session de code via `/catchup`.
+4. Rappeler le statut semi-frozen : « Une fois cette revue passée, toute révision
+   du PLAN passe par un ADR. »
