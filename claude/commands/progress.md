@@ -1,6 +1,6 @@
 ---
 description: Sauvegarde un checkpoint d'avancement dans progress.md (human-in-the-loop)
-allowed-tools: Read, Write, Bash(git status:*), Bash(git diff:*), Bash(git branch:*)
+allowed-tools: Read, Write, Edit, Bash(git status:*), Bash(git diff:*), Bash(git branch:*)
 model: sonnet
 ---
 
