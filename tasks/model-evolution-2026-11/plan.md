@@ -997,4 +997,21 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     appellent `/claude-md` sans préfixe. Sur la 2.1.355, `/catchup` sans le
     préfixe `dotfiles:` n'était pas reconnue, et le modèle de session
     improvisait une réponse notée 0,8.
-  - **Reste de l'item 14** : `/progress` (PR1, PR2, E3), sans eval.
+- **2026-12-22 (soir)** — rang 4, item 14, partie `/progress` : PR2, PR1 et
+  E3 appliqués, contrôlés sur le checkpoint de 20:36. **Item 14 clos.**
+  - **PR1** : heure inscrite égale à celle du lancement, aucun appel à
+    `date` dans la session.
+  - **E3** : première requête servie par le modèle de session (Opus 5.6) à
+    `medium` ; 223 525 tokens lus en cache, 2 761 écrits.
+  - **PR2, avec réserves** : `Edit` a inséré le checkpoint dans
+    `progress.md` sans demande d'autorisation (0,13 s entre l'appel et le
+    résultat), mais le mode auto aurait pu l'accepter de lui-même. La
+    rotation de l'archive a été faite par un script écrit sur le moment :
+    180 insertions, aucune suppression, blocs identiques. `Edit` n'a donc
+    pas été essayé sur l'archive. PH3 (pas de script permanent) reste en
+    l'état.
+  - **Effort passé à `xhigh` en cours de session** : cause probable, un
+    `Maj+↑` involontaire, qui monte l'effort d'un cran pour la session sans
+    rien enregistrer. Non prouvé. Le retour à `high` après une command à
+    `medium` fonctionne (rejoué deux fois en `claude -p`). `Maj+↑` et
+    `Maj+↓` sont désactivés dans `~/.claude/keybindings.json`, hors dotfiles.
