@@ -166,6 +166,17 @@ un verdict, pas un oubli.
    sur la délégation porte la mention « documentaire ». Collecte, une ligne
    par tâche (date, demande, résultat, ce qui a dû être rattrapé) :
    - *(aucune tâche notée)*
+9. **Audit léger des six skills d'apprentissage et de veille (2026-12-22)** :
+   event-driven, décidé à l'audit du workflow
+   (`tasks/model-evolution-2026-11/plan.md` §0, D9). `teach`,
+   `feynman-mentor`, `dp-coach`, `code-mentor`, `tech-watch` et
+   `coach-pedagogique` sortent de l'audit. **Déclencheur, par skill : elle
+   est modifiée, ou elle se comporte mal en usage.** Ce jour-là : un
+   `/doctor prompt-audit claude/skills/<skill>` lancé par Greg dans une
+   session neuve, cibles Fable 5.2 et Opus 5.5 nommées, rapport brut
+   enregistré puis contrôlé (`L0-lectures.md` §13). Matière déjà disponible
+   pour `code-mentor` : `essai-doctor-prompt-audit.md` (C1, C2, C3, S1, S2,
+   sans verdict).
 
 ---
 

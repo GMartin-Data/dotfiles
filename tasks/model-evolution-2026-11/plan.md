@@ -2,10 +2,10 @@
 
 > Ouvert le 2026-11-29. **Statut au 2026-12-22 : plan validé le 2026-11-29
 > (D1 à D5 tranchées, D6 et D7 le 2026-12-03). Phase 1 en cours : L0 clos
-> le 2026-12-03, L1 et L2 clos le 2026-12-21, L3 entamé (les 7 commands,
-> les skills `claude-md` et `code-review` et `claude/templates/` audités
-> et tranchés ; restent les six skills en version légère, D8).
-> L4 à L6 non commencés.** PR #9 en brouillon.
+> le 2026-12-03, L1 et L2 clos le 2026-12-21, L3 clos le 2026-12-22 (les
+> 7 commands, les skills `claude-md` et `code-review` et
+> `claude/templates/` audités et tranchés ; les six autres skills sorties
+> de l'audit, D9). L4 à L6 non commencés.** PR #9 en brouillon.
 > Aucune modification de configuration avant la phase 3.
 > Matière première : `sources.md` (même dossier). But fixé par Greg : audit
 > méticuleux et exhaustif pour aligner la pratique sur les best practices
@@ -26,6 +26,21 @@ verdict.
 | D6 | Grain d'audit de la prose (ajoutée après l'essai d'outil) | **tranché** (Greg, 2026-12-03) | **A — dossier par dossier, cibles Fable 5.2 et Opus 5.5 nommées, chaque rapport contrôlé** |
 | D7 | Politique d'évaluation pour arbitrer modèle, effort et workflow | **tranché** (Greg, 2026-12-03) | **A — version bornée, livrée dans L1 ; corpus de travail délégué reporté, avec déclencheur** |
 | D8 | Mode d'audit des skills de L3, et ordre de la suite | **tranché** (Greg, 2026-12-22) | **Plan maintenu en trois phases ; `claude-md` et `code-review` au grain des commands ; les six autres skills en version légère** |
+| D9 | Sort des six skills d'apprentissage et de veille | **tranché** (Greg, 2026-12-22) | **Sorties de l'audit, avec déclencheur ; remplace la seconde moitié de D8** |
+
+D9, portée. `teach`, `feynman-mentor`, `dp-coach`, `code-mentor`,
+`tech-watch` et `coach-pedagogique` ne sont pas auditées dans cet audit.
+Motifs : quatre des six n'ont pas d'evals, donc des corrections de preuve
+« heuristique » ; les guides disent que les prompts de la génération
+précédente fonctionnent sans changement (`L0-lectures.md` §3) ; le poids
+de l'audit est dans L4 à L6 et dans les rejeux des phases 2 et 3.
+**Déclencheur, par skill** : elle est modifiée, ou elle se comporte mal
+en usage ; elle reçoit alors son `/doctor prompt-audit`. L'item vit dans
+`tasks/insights-actions.md` (« Ordre du jour reconduit », point 9). Ce
+que D9 ne change pas : D6 (le grain reste le dossier) ; l'eval en échec
+de `feynman-mentor`, suivie dans les restes des evals ; les constats de
+l'essai sur `code-mentor`, gardés comme matière. Conséquence : **le lot
+L3 est clos pour la phase 1.**
 
 D8, portée. Deux décisions liées, rendues le 2026-12-22 :
 
@@ -518,6 +533,9 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     Deux candidates de L6 se sont déclenchées pendant la séance : faux
     positif de `block-dbt.sh` sur un script Python contenant le mot,
     erreur bloquante de `ruff-check.sh` sur « All checks passed! ».
-- 2026-12-22 — **Question de Greg, non tranchée** : l'audit léger des
-  six skills restantes (D8) est-il nécessaire, l'audit s'allongeant ?
-  À instruire avant de lancer le premier `/doctor prompt-audit`.
+- 2026-12-22 — **D9 tranchée** (§0). Question de Greg : l'audit léger
+  des six skills restantes est-il nécessaire, l'audit s'allongeant ?
+  Verdict : elles sortent de l'audit, chacune recevant son
+  `/doctor prompt-audit` le jour où elle est modifiée ou se comporte mal
+  (`tasks/insights-actions.md`, point 9). **Lot L3 clos pour la
+  phase 1.** Suite : L4.
