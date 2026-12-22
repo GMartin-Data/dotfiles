@@ -1,6 +1,6 @@
 ---
 description: Revue adverse d'un PRD ou PLAN déjà rédigé, avant gel — fait émerger les décisions implicites et les tensions inter-sections en parcourant l'arbre de dépendances des décisions. Ne produit ni ne modifie aucun artefact.
-argument-hint: [chemin/vers/prd.md|plan.md]
+argument-hint: [chemin/vers/PRD.md|PLAN.md]
 allowed-tools: Read, Glob
 model: opus
 ---
@@ -28,7 +28,7 @@ fichier résolu.
 
 ## Scope
 
-- **IN** : un `prd.md` ou `plan.md` écrit, dont les sections sont individuellement
+- **IN** : un `PRD.md` ou `PLAN.md` écrit, dont les sections sont individuellement
   cohérentes mais dont la cohérence inter-sections n'a pas été vérifiée de façon
   adverse.
 - **OUT** : produire un PRD/PLAN de zéro (utiliser les interviews) ; auditer un
@@ -41,10 +41,10 @@ fichier résolu.
 
 1. **Si `$ARGUMENTS` contient un chemin**, lire ce fichier. L'argument explicite est
    **prioritaire** sur tout fallback.
-2. **Sinon**, chercher dans le projet, dans cet ordre strict : `prd.md`, puis
-   `plan.md`. Pour chacun, regarder la **racine du projet** puis un sous-dossier
-   `docs/`. Le **premier trouvé gagne** (un `prd.md` à la racine l'emporte sur un
-   `plan.md` ou un `docs/prd.md`).
+2. **Sinon**, chercher dans le projet, dans cet ordre strict : `PRD.md`, puis
+   `PLAN.md`, sans tenir compte de la casse. Pour chacun, regarder la **racine du
+   projet** puis un sous-dossier `docs/`. Le **premier trouvé gagne** (un `PRD.md` à
+   la racine l'emporte sur un `PLAN.md` ou un `docs/PRD.md`).
 3. **Si rien n'est trouvé**, s'arrêter et demander le chemin à l'humain. Ne jamais
    inventer de contenu. **Ne jamais griller sans artefact source.**
 
