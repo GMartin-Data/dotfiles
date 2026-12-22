@@ -86,6 +86,11 @@ PRD introuvable : le signaler et continuer sur le PLAN seul.
      command opère sur l'artefact et l'intention de l'humain, pas sur l'état
      d'implémentation.
 
+   **Exception, la carte blanche** : si l'humain valide d'avance toutes les
+   recommandations, les appliquer en lot aux branches restantes, afficher le ledger
+   complet avec chaque décision prise, puis passer à la sortie. Elle ne couvre pas les
+   branches indélibérables (étape 5), qui partent toujours en `SPIKE`.
+
 5. **Quand une branche résiste à la délibération**, appliquer le critère de routage
    (cf. [`adr/0014`](../../adr/0014-grill-routage-spike-branches-indeliberables.md)) :
    **« un argument peut-il trancher, ou seulement une observation ? »** Si seule une
