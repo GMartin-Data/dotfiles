@@ -1105,4 +1105,8 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   - **Coût total** : environ 61,75 USD contre 38 estimés sans les juges (runs 49,42,
     juges 12,33) : essai 2,25, avant 18,92, contrôles 3,37, après 27,01, `medium`
     10,19. Les interviews vont jusqu'à l'écriture (0,40 à 0,43 USD le run).
-    Usage hebdomadaire non relevé.
+  - **Usage hebdomadaire** : 18 % au départ, 21 % à la fin (relevés de Greg), soit 3
+    points affichés, 2 à 4 réels avec l'arrondi, session de travail comprise. Items
+    15 à 17 cumulés : 8 points (7 à 9 réels) pour environ 165 USD. Extrapolé aux
+    items 18 à 23 (376 USD estimés) : de l'ordre de 16 à 21 points, davantage si les
+    coûts dépassent encore l'estimation.
