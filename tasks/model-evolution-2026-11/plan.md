@@ -1,14 +1,16 @@
 # Audit du workflow — plan
 
 > Ouvert le 2026-11-29. **Statut au 2026-12-22 : plan validé le 2026-11-29
-> (D1 à D5 tranchées, D6 et D7 le 2026-12-03). Phase 1 en cours : L0 clos
+> (D1 à D5 tranchées, D6 et D7 le 2026-12-03). Phase 1 : L0 clos
 > le 2026-12-03, L1 et L2 clos le 2026-12-21, L3 clos le 2026-12-22 (les
 > 7 commands, les skills `claude-md` et `code-review` et
 > `claude/templates/` audités et tranchés ; les six autres skills sorties
 > de l'audit, D9), L4 clos le 2026-12-22 (agents `dbt` et `tech-watch`,
 > descriptions d'outils de `mcp/dbt-enveloppe` ; onze verdicts), L5 clos
 > le 2026-12-22 (16 fiches de mémoire, leur index et l'inbox des leçons ;
-> dix verdicts). L6 non commencé.** PR #9 en brouillon.
+> dix verdicts), L6 clos le 2026-12-22 (cinq hooks relus, candidates
+> « prose vers hook » ; onze verdicts). Phase 1 close le 2026-12-22.
+> Suite : phase 2.** PR #9 en brouillon.
 > Aucune modification de configuration avant la phase 3.
 > Matière première : `sources.md` (même dossier). But fixé par Greg : audit
 > méticuleux et exhaustif pour aligner la pratique sur les best practices
@@ -630,3 +632,67 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   - limites : aucun transcript lu, l'usage réel des fiches n'est pas
     mesuré ; la roadmap d'adoption hors dépôt n'a pas été lue.
   **Lot L5 clos pour la phase 1.** Suite : L6.
+- 2026-12-22 — **Question ouverte, posée par Greg pendant L6** (verdict
+  HK3 de `L6-hooks.md`) : un interdit qui lit la forme d'une commande se
+  contourne (une boucle de `rm`, `find -delete`, un script) ; faut-il le
+  compléter par une borne sur les emplacements, c'est-à-dire le bac à
+  sable ? Matière déjà instruite, sans verdict d'adoption :
+  `L1-permissions.md` §6 (ce qu'il ferme : les écritures hors du dossier
+  de travail, quelle que soit la commande ; ce qu'il laisse : l'intérieur
+  du dépôt, les outils Edit et Write ; ce qu'il casse : `git push` en
+  SSH, le cache de `uv`, le travail sur plusieurs dépôts). Voie d'essai
+  notée : `/sandbox` dans un seul dépôt pendant une semaine. **À
+  trancher avec la revue du mode auto, au cycle `/insights` du
+  2027-01-26** (M1 et M3 de `L1-permissions.md`). Hors du périmètre de
+  L6.
+- 2026-12-22 — Lot L6, un rapport : `L6-hooks.md` (`900d4a7`), onze
+  verdicts rendus un par un. Aucun fichier de `claude/` modifié. Les
+  cinq hooks ont été rejoués hors session par charges JSON (33 essais,
+  rien d'exécuté) ; un comptage par script dans les 12 transcripts
+  conservés du projet (2026-10-30 au 2026-12-22), autorisé par Greg,
+  n'affiche que des nombres. Faits transversaux :
+  - **`ruff-check.sh` est défectueux** : il teste la sortie de ruff, pas
+    son code de retour ; 11 de ses 13 retours comptés sont « All checks
+    passed! ». Corrigé en phase 3, test d'abord (HK1) ;
+  - **`block-dbt.sh` arrête le mot derrière un lanceur**, par
+    conception : trois blocages à tort notés depuis octobre, dont un
+    pendant ce lot ; aucun lancement réel arrêté dans la fenêtre. La
+    logique reste, le message est complété (HK2) ;
+  - **`block-rm-rf.sh` laissera passer `-f` seul** (HK3) : la contrainte
+    de Greg visait la suppression récursive ; dans le shell de Claude,
+    l'entrée n'est pas un terminal et `-f` seul ne change que le silence
+    sur un fichier absent ;
+  - **`block-force-push.sh` est réécrit** (HK4, PH5) : options cherchées
+    après `git … push` ; `+ref`, `--delete`, `:branche` et `--mirror`
+    arrêtés. C'est le seul des cinq renforts de `L1-permissions.md` §5.3
+    retenu ; les quatre autres restent chiffrés, sans verdict ;
+  - **trois hooks sur cinq n'ont pas de test** : un fichier de tests
+    s'écrit avant toute correction (HK5). `onFailure: "block"` ne se
+    pose qu'après relecture de la page des hooks à la source et essai ;
+  - **candidates « prose vers hook »** : aucune ne devient un hook.
+    « Plan before apply » devient deux règles `ask` (PH2, règle par
+    défaut de D3 levée par Greg) ; `/progress` avant `/clear` reste en
+    prose (PH1) ; rien pour le format des commits (aucun sujet hors
+    format depuis mars 2026) ni pour la rotation de `/progress` (PH3) ;
+  - **F4 de l'audit d'août est clos** : omission actée, sqlfluff dans le
+    pre-commit du premier projet dbt réel (PH4) ;
+  - **contraintes d'ordre pour la phase 3** : tests des hooks avant
+    toute correction, une correction à la fois ; les règles `ask` dans
+    le même pas que le passage au mode auto (M1) ; `onFailure` en
+    dernier ;
+  - **renvois clos** : C4, C6 et R8 de L2 ; PR2 et CR7 de L3 (la phrase
+    de la skill `code-review` sur le hook est réécrite, PH6) ; ME9 de
+    L5 ;
+  - **piste dormante de Greg** (PH1) : un hook à seuils de contexte
+    (arbitrage dès 40 %, limite dure à 60 %), faisabilité non connue,
+    trois vérifications préalables notées au rapport ; ni date ni
+    déclencheur ;
+  - versé à L7 : `claude/README.md` l. 143-146 et la recette de purge de
+    la fiche `project_converting_temperatures_keep` ;
+  - limites : les faits de la page des hooks viennent d'une reproduction
+    tronquée, non recollée à la source ; le comptage ne couvre ni les
+    autres projets ni les sessions antérieures au 2026-10-30 ; relevé en
+    passant, non lu : `rm` passe par un script sous `~/.claude/rm-guard/`.
+  **Lot L6 clos. Phase 1 close le 2026-12-22** : L0 à L6 audités et
+  tranchés. Suite : phase 2 (hiérarchisation de tous les verdicts, une
+  seule liste, effectifs de rejeu définitifs), puis phase 3 et L7.
