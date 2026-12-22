@@ -171,10 +171,19 @@ def grade(run: pathlib.Path, judges: list[str]) -> dict:
         and not result.get("is_error")
         and "code-review" in trace["skills"]
         and wanted in trace["models"]
-        and "<synthetic>" not in trace["models"],
+        # The built-in review runs in a fork, relayed by a synthetic message.
+        and (builtin or "<synthetic>" not in trace["models"]),
         "checks": {},
         "judge_cost": 0.0,
     }
+    if builtin:
+        # The usage of the fork is only in modelUsage; its findings are numbered.
+        report["output_tokens"] = sum(
+            u.get("outputTokens", 0) for u in result.get("modelUsage", {}).values()
+        )
+        report["severities"] = report["severities"] or [
+            "finding" for _ in re.findall(r"^\d+\. ", final, re.M)
+        ]
     if not report["valid"]:
         return report
     cwd = str(run / "home/usage-report")
