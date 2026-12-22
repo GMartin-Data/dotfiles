@@ -225,17 +225,19 @@ test/eval de non-régression au corpus de l'artefact, jamais de règle prose ;
 **Flux 1 — porte de promotion globale** : leçon générique récurrente →
 formulation candidate (test « quels cas rendraient cette règle fausse ? » —
 prohibition sèche seulement si vraie sans exception) → fixture avec/sans au
-corpus → campagne (méthodo batch A, driver partagé) → verdict à 3 issues :
-échec sur un modèle de session en usage → `## Global Do NOT` ; échec limité
-à une surface épinglée (command ou agent) → relocalisation dans son prompt ;
-aucun échec → pas de règle, archivage avec preuve. La promotion **projet** n'a pas de porte
-(récurrence seule — portée locale, réversible).
+corpus → campagne (protocole : README de `claude/evals/claude-md/`, driver
+partagé) → verdict à 3 issues : échec sur un modèle de session en usage →
+`## Global Do NOT` ; échec limité à une surface épinglée (command ou agent) →
+relocalisation dans son prompt ; aucun échec → pas de règle, archivage avec
+preuve. La promotion **projet** n'a pas de porte (récurrence seule — portée
+locale, réversible).
 
 **Flux 2 — éviction (event-driven, pipeline bidirectionnel)** : changement de
-tier/modèle par défaut → rejeu du corpus avec/sans, toute règle que le
-nouveau modèle respecte sans elle est candidate au retrait ; cap atteint →
-campagne d'éviction avant toute nouvelle entrée ; suspicion documentée en
-usage réel → rejeu ciblé de la fixture. Pas d'audit périodique à vide.
+tier/modèle par défaut → rejeu du corpus avec/sans (même protocole), toute
+règle que le nouveau modèle respecte sans elle est candidate au retrait ; cap
+atteint → campagne d'éviction avant toute nouvelle entrée ; suspicion
+documentée en usage réel → rejeu ciblé de la fixture. Pas d'audit périodique à
+vide.
 
 ---
 

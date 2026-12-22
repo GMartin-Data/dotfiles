@@ -95,8 +95,9 @@ l'archive avec la trace du routage.
    - Sinon → **porte de promotion** : AUCUNE écriture au global en séance.
      Le plan produit la formulation candidate (100 %-accurate) et route une
      campagne d'eval avec/sans — fixture au corpus `claude/evals/claude-md/`,
-     méthodo batch A, driver `claude/evals/drive-session.py` — qui doit
-     prouver que le modèle échoue sans la règle. Verdict à 3 issues :
+     driver `claude/evals/drive-session.py` — qui doit prouver que le modèle
+     échoue sans la règle. Le README de ce corpus fixe le protocole : modèles
+     rejoués, effectifs, règle de décision. Verdict à 3 issues :
      - échec sur un modèle de session en usage → règle globale ;
      - échec limité à une surface épinglée (command ou agent dont le
        frontmatter fixe `model:`) → relocalisation dans le prompt de cette
@@ -176,9 +177,9 @@ L'eval de la porte teste la formulation réelle, pas un gabarit.
 Aucun audit périodique à vide. Déclencheurs :
 
 - **Changement de tier/modèle par défaut** → rejeu du corpus
-  `claude/evals/claude-md/` avec/sans : toute règle que le nouveau modèle
-  respecte sans elle est candidate au retrait (sa fixture reste en garde de
-  non-régression).
+  `claude/evals/claude-md/` avec/sans, selon le protocole de son README : toute
+  règle que le nouveau modèle respecte sans elle est candidate au retrait (sa
+  fixture reste en garde de non-régression).
 - **Cap global atteint** (20 règles) → campagne d'éviction avant toute
   nouvelle entrée — pas de fusion passe-droit.
 - **Suspicion documentée en usage réel** → rejeu ciblé de la fixture de la
