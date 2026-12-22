@@ -22,9 +22,9 @@ de la revue humaine.
 
 **Invariant non négociable — signale, n'applique jamais.** Cette skill SIGNALE ;
 l'humain tranche chaque finding. Aucun auto-fix, même demandé via `--fix`. Le
-nettoyage applicable relève de `/simplify` (voir frontière ci-dessous). L'absence
-d'`Edit`/`Write` dans `allowed-tools` rend cette règle structurelle, pas seulement
-déclarative.
+nettoyage applicable relève de `/simplify` (voir frontière ci-dessous). Cette règle
+est une consigne : aucun outil n'est bloqué, et le corpus d'evals la contrôle en
+comparant l'état du dépôt avant et après chaque run.
 
 **Argument** : `$ARGUMENTS` (optionnel) = niveau d'effort (`low|medium|high|xhigh|max`)
 et/ou cible (`target` : chemin, ref de commit, PR). Sans niveau explicite, défaut
@@ -127,12 +127,23 @@ Résous la cible ($ARGUMENTS : chemin / ref / PR ; sinon le diff non commité du
 working tree — s'il est vide, vérifier le staged ; si vide aussi, s'arrêter et
 le dire, ne rien inventer). Lis le diff en entier, le CLAUDE.md projet et le
 code environnant nécessaire, puis passe les quatre catégories sur chaque hunk.
-Lève tout doute vérifiable dans le repo par lecture avant d'émettre un finding —
-« à confirmer » est réservé à ce qui dépend d'un élément hors du repo. Construis
+Lève tout doute vérifiable dans le repo, par lecture ou par exécution, avant
+d'émettre un finding — « à confirmer » est réservé à ce qui dépend d'un élément
+hors du repo ou d'un appel externe. Construis
 le ledger (sévérité, fichier:ligne, catégorie, problème, impact — sans appliquer
 de patch) et tague `(ADR)` les trade-offs non-triviaux (ex. : un secret en clair qui
 pourrait être un choix de mode dev assumé ; un fail-open qui mériterait d'être
 acté comme tel ; un invariant relâché volontairement).
+
+Exécuter le code revu ou ses tests pour lever un doute est admis, à trois conditions :
+
+1. **Le dépôt reste intact.** Scripts, fichiers d'essai et caches vont dans le
+   scratchpad de la session (à défaut, un dossier temporaire hors du dépôt).
+   Constate-le à la fin par `git status --short`.
+2. **Aucun appel externe.** Ne lance rien qui atteigne une base, un réseau ou un
+   service externe : le diff peut contenir un envoi ou une écriture réels. Simule
+   l'appel ; si c'est impossible, signale le doute « à confirmer » sans l'exécuter.
+3. **La revue dit ce qu'elle a exécuté**, en une ligne avec le ledger.
 
 ---
 
@@ -195,11 +206,12 @@ la délibération est déjà dans ce fil.
 
 ## Invariants de sortie
 
-- **N'éditer aucun fichier. N'appliquer aucun correctif.** Remettre le ledger à
+- **N'éditer aucun fichier du dépôt. N'appliquer aucun correctif.** Remettre le ledger à
   l'humain comme unique artefact de la session.
 - **Ne pas redonder les hooks** : aucun finding de style / format / lint / import.
 - **Ne pas re-signaler la complexité délibérée** comme un défaut.
 - **Aucun finding spéculatif vérifiable dans le repo** : un doute levable par lecture
-  doit être levé avant émission (cf. procédure §4). « À confirmer » réservé au hors-repo.
+  ou par exécution doit être levé avant émission (cf. procédure §4). « À confirmer »
+  réservé au hors-repo et aux appels externes.
 - **Première passe ≠ revue humaine** : terminer en le rappelant si des findings de
   sévérité ≥ HIGH subsistent.
