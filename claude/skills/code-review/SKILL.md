@@ -209,7 +209,7 @@ la délibération est déjà dans ce fil.
 - **Ne pas redonder les hooks** : aucun finding de style / format / lint / import.
 - **Ne pas re-signaler la complexité délibérée** comme un défaut.
 - **Aucun finding spéculatif vérifiable dans le repo** : un doute levable par lecture
-  ou par exécution doit être levé avant émission (cf. procédure §4). « À confirmer »
+  ou par exécution doit être levé avant émission (cf. Procédure). « À confirmer »
   réservé au hors-repo et aux appels externes.
 - **Première passe ≠ revue humaine** : clore toute revue, quel que soit le ledger, en
   rappelant en une ligne qu'elle ne vaut pas quitus et que la revue humaine reste due.
