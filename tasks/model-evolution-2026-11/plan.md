@@ -776,4 +776,10 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   Préalable 0.3 fait : les six attentes de `triage-complet`
   (`L3-immunize.md` §7.2) et les trois amorces de `/adr` (`L3-adr.md`
   §7.2) sont validées par Greg et versionnées ; inscription dans les
-  corpus au rang 4.
+  corpus au rang 4. Préalable 0.4 fait : ADR-0018 (`Proposed`,
+  `Refines: ADR-0015`), écrit par `/adr --from-context`. Verdict de Greg :
+  le verdict à 3 issues s'énonce sans nom de modèle (« un modèle de
+  session en usage », « une surface épinglée ») ; la liste des modèles vit
+  dans le README de `claude/evals/claude-md/`, ce qui accorde M1 et M2 de
+  `L3-immunize.md` avec V3. Passage en `Accepted` à la fermeture de la
+  paire avant/après de `/immunize` (rang 4).
