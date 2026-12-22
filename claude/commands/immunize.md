@@ -86,7 +86,8 @@ l'archive avec la trace du routage.
 
 1. **Portée projet** (outil, lib, convention propre au repo) : vérifier
    qu'aucune règle équivalente n'existe au CLAUDE.md projet ; rédiger au
-   format 100 %-accurate (section dédiée) ; destination `## Do NOT` projet.
+   format 100 %-accurate (section dédiée) ; destination `## Do NOT` projet, la
+   créer si absente.
    **Sans porte** — la récurrence suffit (portée locale, réversible).
 2. **Portée générique** (pattern réutilisable tous projets) :
    - Règle équivalente déjà en `## Global Do NOT` → archiver l'entrée
