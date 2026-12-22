@@ -101,6 +101,18 @@ un verdict, pas un oubli.
      candidats scorés non retenus le 26/11 — C1 `/catchup` lit les fichiers
      désignés par `progress.md` (2/2/2, n = 1), C2 commit du checkpoint
      enchaîné dans `/progress` (1/1/2, n = 1).
+   - **sourcing à la sortie d'un modèle** (question de Greg du 2026-12-22,
+     hors liste de l'audit, à trancher) : deux besoins distincts. Savoir
+     qu'un modèle est sorti : piste, la routine mensuelle compare la
+     dernière version d'Opus à la clé `model` de `claude/settings.json`
+     (désigné par identifiant depuis le 2026-12-22, un nouvel Opus n'entre
+     plus seul) et le signale dans son issue ; un hook n'y est pas adapté
+     (il ne sait rien des sorties, sauf à interroger le réseau à chaque
+     session). Savoir quoi lire ce jour-là : piste, une liste de pages dans
+     le dépôt, à partir de
+     `tasks/model-evolution-2026-11/L0-lectures-opus-5-6.md` ; la fiche de
+     mémoire `user_model_tier_strategy` n'en garderait qu'un renvoi.
+     Déclencheur si rien n'est décidé le 26/12 : la sortie d'un nouvel Opus ;
    - *Cycle 2026-11-26, fait le 29/11* : `attribution-setting` ✅ ; **action
      unique C3 resserrée** (`user-message-first`, fiche ci-dessus) ; leçon
      « forme > prohibition » non reversée (zéro leçon Go) ; ratio 1 % des
