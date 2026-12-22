@@ -34,9 +34,8 @@ plus le format officiel.
 C'est un test de **traductibilité de format**, pas un run d'exécution. Les
 sous-agents Executor/Grader n'ont **pas** été exécutés (le plugin installé sur
 disque est une version légère, sans `agents/` ni `scripts/` ni `eval-viewer/`).
-L'inconnue (b) d'ADR-0009 — l'outil tient-il à l'exécution ? — reste ouverte ; son
-run live est planifié dans [`TODO.md`](../../../../../TODO.md) (« Run live du Skill
-Creator officiel »).
+L'inconnue (b) d'ADR-0009 — l'outil tient-il à l'exécution ? — a été levée par le run live
+du 2026-07-23 ([`TODO.md`](../../../../../TODO.md)) ; ADR-0009 est `Accepted`.
 
 ## Statut
 

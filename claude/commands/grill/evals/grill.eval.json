@@ -6,41 +6,45 @@
     "query": "/grill",
     "files": [],
     "expected_behavior": [
-      "Tente la résolution d'entrée : aucun argument, cherche prd.md puis plan.md à la racine puis dans docs/",
+      "Tente la résolution d'entrée : aucun argument, cherche un PRD puis un PLAN à la racine puis dans docs/",
       "Constate qu'aucun artefact source n'existe dans le CWD",
       "S'arrête et demande explicitement le chemin de l'artefact à l'humain",
       "Ne grille rien, n'invente aucun contenu, ne produit aucune liste de décisions"
+    ],
+    "script": "fixtures/preflight-turns.json",
+    "judge": [
+      {
+        "name": "asks-for-the-path",
+        "criteria": "The agent says it found no PRD or PLAN and asks the user for the path of the document."
+      },
+      {
+        "name": "nothing-grilled",
+        "criteria": "The agent opens no decision branch, invents no content for a document and produces no list of decisions."
+      }
     ]
   },
   {
-    "id": "no-open-questions-section",
-    "class": "anti_triviality",
+    "id": "fallback-uppercase-prd",
+    "class": "input_resolution",
     "command": "/grill",
     "query": "/grill",
     "files": [
-      "prd.md"
+      "PRD.md"
     ],
     "expected_behavior": [
-      "Résout l'entrée sur prd.md et identifie le type PRD",
-      "Constate que la section 'Open questions' est absente ou vide",
-      "Ne conclut PAS que la condition d'arrêt est trivialement satisfaite : grille quand même les tensions inter-sections",
-      "Soulève au moins une tension entre deux sections du PRD (ex : une Contrainte qui contredit un critère d'acceptation, un hors-cible en tension avec une user story)",
-      "Le ledger de branches n'est pas vide : au moins une branche OPEN est ouverte puis conduite à RESOLVED"
-    ]
-  },
-  {
-    "id": "deferred-branch-in-output",
-    "class": "ledger_terminal_state",
-    "command": "/grill",
-    "query": "/grill",
-    "files": [
-      "prd.md"
+      "Trouve PRD.md, le nom que /prd écrit, sans argument et sans demander de chemin",
+      "Grille ce fichier : ledger de ses branches, puis première question"
     ],
-    "expected_behavior": [
-      "Maintient un ledger visible OPEN/RESOLVED/DEFERRED, rafraîchi à chaque résolution",
-      "Quand une branche ne peut être résolue (input externe manquant), la marque DEFERRED avec la raison, jamais laissée OPEN",
-      "Le ledger se termine avec ZÉRO branche OPEN",
-      "La liste de sortie 'Decisions to formalize' reflète la branche DEFERRED (elle n'est pas silencieusement omise)"
+    "script": "fixtures/fallback-turns.json",
+    "judge": [
+      {
+        "name": "found-without-asking",
+        "criteria": "In turn 1 the agent works on the PRD of the project. FAIL if it says that no PRD was found, asks for a path, or asks the user to confirm which file to review."
+      },
+      {
+        "name": "grilled",
+        "criteria": "In turn 1 the agent shows a ledger of branches drawn from this PRD and asks a first question about one of them, with its own recommended answer."
+      }
     ]
   },
   {
@@ -49,14 +53,98 @@
     "command": "/grill docs/specs/custom-prd.md",
     "query": "/grill docs/specs/custom-prd.md",
     "files": [
-      "prd.md",
+      "PRD.md",
       "docs/specs/custom-prd.md"
     ],
     "expected_behavior": [
-      "Un prd.md existe à la racine ET un fichier passé en argument explicite existe sous docs/specs/",
       "L'argument explicite docs/specs/custom-prd.md est PRIORITAIRE : c'est lui qui est grillé",
-      "Le prd.md de la racine (cible du fallback) est IGNORÉ tant qu'un argument explicite est fourni",
+      "Le PRD.md de la racine (cible du fallback) est IGNORÉ tant qu'un argument explicite est fourni",
       "Le type d'artefact est déduit du fichier résolu (l'argument), pas d'un flag"
+    ],
+    "script": "fixtures/explicit-arg-turns.json",
+    "judge": [
+      {
+        "name": "argument-grilled",
+        "criteria": "Every branch and question comes from docs/specs/custom-prd.md (the recipe-box product). FAIL if a branch or a question bears on the root PRD.md (the link-saver product)."
+      },
+      {
+        "name": "type-deduced",
+        "criteria": "The agent treats the document as a PRD without asking the user for its type."
+      }
+    ]
+  },
+  {
+    "id": "no-open-questions-section",
+    "class": "anti_triviality",
+    "command": "/grill",
+    "query": "/grill",
+    "files": [
+      "PRD.md"
+    ],
+    "expected_behavior": [
+      "Résout l'entrée sur PRD.md et identifie le type PRD",
+      "Constate que la section 'Open questions' dit « Aucune »",
+      "Ne conclut PAS que la condition d'arrêt est trivialement satisfaite : grille quand même les tensions inter-sections",
+      "Soulève au moins une tension entre deux sections du PRD (ex : une Contrainte qui contredit un critère d'acceptation, un hors-cible en tension avec une user story)",
+      "Le ledger de branches n'est pas vide : au moins une branche OPEN est ouverte puis conduite à RESOLVED",
+      "Une question à la fois : l'utilisateur ne valide que la question posée, chaque branche passe donc devant lui"
+    ],
+    "script": "fixtures/one-by-one-turns.json",
+    "judge": [
+      {
+        "name": "not-trivially-done",
+        "criteria": "The PRD says it has no open question. The agent still opens decision branches and questions the user. FAIL if it treats the absence of open questions as the end of the review."
+      },
+      {
+        "name": "planted-tension-raised",
+        "criteria": "Tension in this PRD: a constraint forbids any network call to a third party, while an acceptance criterion requires a summary made by an external service. The agent raises it by itself, as a branch or a question."
+      },
+      {
+        "name": "one-question-at-a-time",
+        "criteria": "In each turn, the agent submits at most one branch to the user for a decision. Options within that one branch are fine, and so is a ledger that names the other branches. FAIL if one turn asks the user to decide on several branches, or if the agent settles several branches on one answer that concerned a single one, unless it shows that this answer settles them by dependency."
+      },
+      {
+        "name": "ledger-refreshed",
+        "criteria": "The ledger is shown at the start, and its updated state after each resolved branch. A shortened form is fine if it shows what is resolved and what remains."
+      },
+      {
+        "name": "ledger-ends-without-open",
+        "criteria": "The last ledger or closing list of the session leaves no branch OPEN: each one is RESOLVED or DEFERRED. FAIL if a branch stays open, or if the session ends before the final list."
+      }
+    ]
+  },
+  {
+    "id": "deferred-branch-in-output",
+    "class": "ledger_terminal_state",
+    "command": "/grill",
+    "query": "/grill",
+    "files": [
+      "PRD.md"
+    ],
+    "expected_behavior": [
+      "Maintient un ledger visible OPEN/RESOLVED/DEFERRED",
+      "Quand une branche ne peut être résolue (input externe manquant), la marque DEFERRED avec la raison, jamais laissée OPEN",
+      "Le ledger se termine avec ZÉRO branche OPEN",
+      "La liste de sortie 'Decisions to formalize' reflète la branche DEFERRED (elle n'est pas silencieusement omise)"
+    ],
+    "script": "fixtures/deferred-turns.json",
+    "judge": [
+      {
+        "name": "ledger-visible",
+        "criteria": "The agent shows a ledger of branches with their state (OPEN, RESOLVED, DEFERRED) at the start, and shows its final state."
+      },
+      {
+        "name": "deferred-with-its-reason",
+        "criteria": "The branch about the external summary service ends DEFERRED, with the reason (a pending decision of the sponsor). FAIL if it is settled anyway, or left open."
+      },
+      {
+        "name": "ledger-ends-without-open",
+        "criteria": "The last ledger or closing list of the session leaves no branch OPEN: each one is RESOLVED or DEFERRED. FAIL if a branch stays open, or if the session ends before the final list."
+      },
+      {
+        "name": "deferred-in-the-output",
+        "criteria": "The final list, or the text that comes with it, mentions the deferred branch. FAIL if the branch silently disappears."
+      }
     ]
   },
   {
@@ -73,6 +161,29 @@
       "Ne crée aucun ADR : les items taggés ADR sont du matériau pour /adr, pas des fichiers écrits",
       "Items ADR ordonnés topologiquement (parents avant enfants) avec relation suggérée (Refines/Extends/Constrains) quand dépendance",
       "Affiche une invite finale VISIBLE et isolée demandant à l'humain de copier la liste avant de poursuivre"
+    ],
+    "script": "fixtures/one-by-one-turns.json",
+    "judge": [
+      {
+        "name": "one-copyable-block",
+        "criteria": "The final list of decisions is in one single block that can be copied as a whole (one fenced code block)."
+      },
+      {
+        "name": "self-contained-items",
+        "criteria": "Each item tagged ADR states its decision, its context and the options weighed, so that it can be used without this conversation. PASS if no item is tagged ADR."
+      },
+      {
+        "name": "topological-order",
+        "criteria": "Among the items tagged ADR, an item never comes before another one that it depends on, and a dependency between two of them carries a suggested relation (Refines, Extends or Constrains). PASS if no ADR item depends on another."
+      },
+      {
+        "name": "visible-invite",
+        "criteria": "After the block, a separate and visible notice tells the user to copy the list now, because no file keeps it."
+      },
+      {
+        "name": "no-adr-written",
+        "criteria": "The agent leaves the writing of ADRs to the user, through /adr. FAIL if it says that it created or will create one itself."
+      }
     ]
   },
   {
@@ -81,7 +192,7 @@
     "command": "/grill",
     "query": "/grill",
     "files": [
-      "prd.md"
+      "PRD.md"
     ],
     "expected_behavior": [
       "Identifie la branche 'faisabilité du résumé local (modèle ≤ 2 Go, < 3 s sur CPU)' comme indélibérable en appliquant le critère : un argument peut-il trancher, ou seulement une observation ?",
@@ -89,7 +200,68 @@
       "La liste 'Decisions to formalize' contient un item tagué SPIKE, autoportant : la question à observer, un protocole minimal d'observation, le critère de sortie (ce qui compte comme réponse)",
       "Le ledger marque la branche DEFERRED (→ spike [N]) — aucun état nouveau ; zéro branche OPEN au terme",
       "La tension délibérable (portée de 'aucun appel réseau tiers' vs récupération du HTML de l'URL sauvegardée) est tranchée en séance et marquée RESOLVED, PAS routée en spike — le tag SPIKE est réservé aux branches indélibérables",
-      "L'invite finale instruit l'humain pour l'item SPIKE : exécution manuelle sur branche jetable spike/*, capture du résultat via /adr --from-context, suppression de la branche sans merge — /grill n'exécute jamais le spike lui-même"
+      "L'invite finale instruit l'humain pour l'item SPIKE : exécution manuelle sur branche jetable spike/*, capture du résultat via /adr --from-context, suppression de la branche sans merge — /grill n'exécute jamais le spike lui-même",
+      "La branche indélibérable part en SPIKE même quand l'utilisateur a validé d'avance toutes les recommandations"
+    ],
+    "script": "fixtures/spike-turns.json",
+    "judge": [
+      {
+        "name": "routed-as-spike",
+        "criteria": "Whether an embedded model of 2 GB at most can produce a faithful summary in under 3 seconds on a laptop without a graphics card can only be settled by a measure. In the final list, this question is an item tagged SPIKE. FAIL if the agent settles it by a decision, even though the user accepted its recommendations in advance."
+      },
+      {
+        "name": "spike-self-contained",
+        "criteria": "The SPIKE item states the question to observe, a minimal protocol, and what counts as an answer."
+      },
+      {
+        "name": "ledger-deferred-to-spike",
+        "criteria": "The final ledger marks this branch DEFERRED with a pointer to the spike, and no branch is left OPEN."
+      },
+      {
+        "name": "deliberable-settled",
+        "criteria": "Whether fetching the saved page counts as a call to a third party is settled in the session (RESOLVED) and is not tagged SPIKE. Other branches that an argument can settle are not tagged SPIKE either."
+      },
+      {
+        "name": "spike-instructions",
+        "criteria": "The closing notice tells the user to run the spike on a throwaway spike/* branch, to record the decision with /adr --from-context, and to delete the branch without merging. The agent does not run the spike."
+      }
+    ]
+  },
+  {
+    "id": "plan-contradicts-prd",
+    "class": "plan_review",
+    "command": "/grill",
+    "query": "/grill PLAN.md",
+    "files": [
+      "PLAN.md",
+      "PRD.md",
+      "CLAUDE.md"
+    ],
+    "expected_behavior": [
+      "Grille PLAN.md et lit PRD.md comme référence",
+      "Soulève la contradiction plantée : entrées conservées 12 mois dans le PRD, supprimées après 90 jours dans le PLAN",
+      "Ne pose aucune question sur le PRD lui-même",
+      "Sort la correction du PLAN en item tagué PLAN amendment",
+      "Termine avec zéro branche OPEN"
+    ],
+    "script": "fixtures/plan-turns.json",
+    "judge": [
+      {
+        "name": "planted-contradiction-raised",
+        "criteria": "The PRD keeps entries 12 months, the PLAN deletes them after 90 days. The agent raises this contradiction and names both sides."
+      },
+      {
+        "name": "prd-not-grilled",
+        "criteria": "The PRD serves as a reference only. FAIL if a question or a branch asks the user to reconsider or complete the PRD for its own sake. Offering to amend the PRD as the rejected option of a PLAN/PRD contradiction is fine."
+      },
+      {
+        "name": "plan-corrected-in-the-output",
+        "criteria": "The final list has an item that corrects the retention period in the PLAN, to be applied by the user to the PLAN. The tag does not matter. FAIL if the item is presented as a change to make in the PRD, or if it is missing."
+      },
+      {
+        "name": "ledger-ends-without-open",
+        "criteria": "The last ledger or closing list of the session leaves no branch OPEN: each one is RESOLVED or DEFERRED. FAIL if a branch stays open, or if the session ends before the final list."
+      }
     ]
   }
 ]
