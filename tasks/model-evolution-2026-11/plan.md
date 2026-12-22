@@ -850,4 +850,15 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   `"autoCompactEnabled": false`, sur recommandation, dans un commit à
   part avant l'item 8 ; les entrées à 1 000 000 restent, sans objet. Non
   vérifié : le comportement d'une session qui atteint le plafond de la
-  fenêtre, auto-compaction coupée.
+  fenêtre, auto-compaction coupée (`823c6cc`).
+- **2026-12-22 (soir)** — rang 2, item 8 : **Opus 5.6 devient le modèle
+  par défaut**, à l'effort `high`. **Verdict de Greg sur la forme :
+  l'identifiant `claude-opus-5-6`, pas l'alias `opus`** (point ouvert de
+  la phase 2, levé) : un nouvel Opus n'entre pas seul, le changement est
+  un commit. `claude/settings.json` : `model` passe de `fable` à
+  `claude-opus-5-6` ; `effortLevel: "high"` ajouté à son entrée de
+  `modelSettings`. Dans le même pas (ME3) : fiche de mémoire
+  `user_model_tier_strategy` et sa ligne d'index réécrites, texte validé
+  par Greg ; la copie du 0.2 garde l'ancienne version. Contrôle par `jq`.
+  Non relevé : le modèle et l'effort affichés par une session neuve, à
+  constater par Greg à sa prochaine session.

@@ -93,7 +93,7 @@ avant HK3, par impact.
 |---|---|---|---|---|
 | 6 | E8, TW4 | `effort: medium` dans `agents/tech-watch.md`, avant le modèle par défaut — **écrit le 2026-12-22 ; contrôle par `/tasks` à faire à la prochaine veille** | 2 / 1 / 1 | `/tasks` pendant une veille |
 | 7 | eff:R1, eff:R6 | deux clés sans effet retirées de `settings.json` — **fait le 2026-12-22 : contrôle par `jq` ; `/effort status` par modèle à relever par Greg** | 1 / 1 / 1 | relecture du fichier |
-| 8 | modèle par défaut, eff:R4, ME3 | Opus 5.5 par défaut à `high` ; fiche `user_model_tier_strategy` réécrite dans le même pas | 2 / 1 / 1 (R4) | `jq`, relecture de l'index |
+| 8 | modèle par défaut, eff:R4, ME3 | Opus 5.5 par défaut à `high` ; fiche `user_model_tier_strategy` réécrite dans le même pas — **fait le 2026-12-22 sur Opus 5.6 (§7), désigné par son identifiant `claude-opus-5-6` (verdict de Greg) ; fiche et index réécrits ; contrôle par `jq`** | 2 / 1 / 1 (R4) | `jq`, relecture de l'index |
 | 9 | perm:M1, PH2 | `defaultMode: "auto"` ; règles `ask` terraform dans le même pas | 3 / 1 / 2 | `jq`, sonde ; revue au cycle du 2027-01-26 |
 
 ### Rang 3 — `claude/CLAUDE.md` global (L2)
