@@ -25,3 +25,10 @@
   convention historique du fichier, dérogation à la règle globale « code et
   commentaires en anglais ». Les sources de `claude/hooks/` et `claude/mcp/`
   (bash, Python, tests) restent en anglais.
+
+## Commands — synchronisation avec la matrice
+
+- Les commands (`claude/commands/`) embarquent leurs propres règles de portée,
+  dérivées de `docs/methodology/responsibility-matrix.md`, qui fait référence.
+  **Toute règle dupliquée reste synchronisée avec la matrice** : modifier l'une
+  impose de vérifier l'autre.
