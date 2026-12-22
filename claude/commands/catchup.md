@@ -12,8 +12,8 @@ model: haiku
 
 ## Artefacts projet
 Lis, s'ils existent :
-1. `progress.md` (source de vérité sur l'avancement)
-2. Les ADR que son premier checkpoint pointe dans « Décisions prises » (`adr/NNNN-*.md`)
+1. `progress.md` (source de vérité sur l'avancement) : seul son premier checkpoint fait foi, jusqu'au premier « Checkpoint précédent » ; ne lis les suivants que s'il y renvoie
+2. Les ADR que ce premier checkpoint pointe dans « Décisions prises » (`adr/NNNN-*.md`)
 3. `PRD.md` et `PLAN.md`, seulement si la prochaine étape y renvoie
 
 ## Ta tâche
