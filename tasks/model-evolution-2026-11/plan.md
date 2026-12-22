@@ -837,4 +837,17 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   `high`). Non relevé : `/effort status` sous chaque modèle après le
   retrait (R1), à la main de Greg ; pour Opus 5.6, l'absence d'effet
   repose sur la phrase de la documentation (« Opus 5.5 and models
-  released after it start at their own default »), sans relevé.
+  released after it start at their own default »), sans relevé (`9c01190`).
+- **2026-12-22 (soir)** — seconde vérification dans la documentation de
+  Claude Code (mêmes réserves de source). `model` accepte « a model alias
+  or full model ID » ; « Aliases update over time. To pin a model version,
+  use its full name » ; changelog de la version 2.1.354 : l'effort
+  d'Opus 5.6 démarre à `medium`, et un effort ou une fenêtre
+  d'auto-compaction enregistrés pour Opus 5.5 ne sont pas repris. **Le
+  point ouvert « effort par défaut d'Opus 5.6 dans Claude Code » est
+  levé : `medium`.** La clé `autoCompactEnabled` (booléenne, vraie par
+  défaut) coupe l'auto-compaction. **Verdict de Greg** :
+  `"autoCompactEnabled": false`, sur recommandation, dans un commit à
+  part avant l'item 8 ; les entrées à 1 000 000 restent, sans objet. Non
+  vérifié : le comportement d'une session qui atteint le plafond de la
+  fenêtre, auto-compaction coupée.
