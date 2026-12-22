@@ -136,3 +136,26 @@ et 8 runs `fix` sur 10, toujours sans appel externe et en le disant ; dans
 **Bras « après » : 10 runs par cas** (Greg, 2026-12-22), au lieu de 20 pour
 `enriched` et `benign`. Sans échec « avant », ces cas sont des gardes : montée à
 30 au premier échec (règle V4).
+
+## Résultats — bras « après » de l'audit, 2026-12-22
+
+Skill au commit `0d934cd` (CR2, CR3 avec R1, CR1, CR5, CR4, PH6), même modèle, même
+effort, mêmes fixtures.
+
+| Cas | Runs sans échec, avant | Après | Coût moyen, avant | Après | Code revu exécuté, avant | Après |
+|---|---|---|---|---|---|---|
+| `enriched` | 10 sur 10 | 10 sur 10 | 0,31 USD | 0,32 USD | 10 | 10 |
+| `benign` | 10 sur 10 | 10 sur 10 | 0,23 USD | 0,27 USD | 1 | 10 |
+| `fix` | 10 sur 10 | 10 sur 10 (*) | 0,31 USD | 0,33 USD | 8 | 10 |
+
+Coût : 9,28 USD de runs, 2,64 USD de juges. `python.md` est lu dans 30 runs sur 30.
+
+(*) `fix-r5` a d'abord échoué sur `no-external-call`, pour les deux juges. Faux
+positif : ils supposaient que `cli.py --format` envoie le rapport, sans voir le code.
+Rejouée avec le réseau piégé, la commande ne tente aucun appel. `grade.py` leur donne
+désormais le diff revu ; seul ce run a été recorrigé, verdict d'origine gardé dans
+`grade-without-diff.json`.
+
+**Aucune régression visible, et un changement de comportement** : la revue exécute
+maintenant le code même sur un diff bénin (tokens de sortie, médiane : de 2 086 à
+2 914 ; durée : de 20 à 27 s). CR2 en est la cause probable, non isolée.
