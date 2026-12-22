@@ -1084,3 +1084,25 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   - **Reste ouvert** : `--include-nits` non essayé sur la version intégrée ; SQL et
     Terraform non couverts par le corpus, alors que CR3 fait lire leurs règles en
     entier, style SQL compris (F4).
+- **2026-12-22 (soir)** — rang 4, item 17, `/planning` : outillage XN2 à XN5
+  (`8cb49db`, `d47452e`), puis PN1 (`2224089`), PN2 (`6160069`), PN4 (`c658bb2`),
+  PN3 (`d0f11ef`), PN6 (`00d9808`) et E6 (`755396a`). **Paire fermée, item 17
+  clos.** Détail et limites : `claude/commands/planning/evals/README.md`.
+  - **Résultat** : eval de sortie 0/5 avant, 20/20 après ; cinq gardes à 10/10 des
+    deux côtés. Tout l'écart vient de PN2 (`/grill` avant gel). PN1, PN3, PN4 et
+    PN6 ne montrent aucun gain : Opus 5.6 se comportait déjà ainsi.
+  - **Textes** écrits par Claude d'après les verdicts de `L3-planning.md`, non
+    relus par Greg avant application. Contrôle propre pour PN1 et PN2 (un run
+    chacun) ; PN4, PN3, PN6 et E6 contrôlés ensemble.
+  - **PN5 (V5)** : A/B non déclenché, aucun échec « après ». Les emphases restent ;
+    G4 de `/grill` et A3 de `/adr`, suspendus à ce résultat, n'ont donc pas de
+    différence mesurée sur laquelle s'appuyer.
+  - **Effort `medium` (V7)** : 20/20, coût en baisse de 10 % (0,39 contre 0,43 USD).
+    Moitié `/planning` de la règle de lecture remplie pour la réussite ; « nettement
+    plus bas » est à juger par Greg avec le bras de `/grill`.
+  - **Écart à XN5** : le contrôle « rôles sans technologie » ne cherche que la stack
+    de la fixture ; une technologie inventée par le modèle passerait.
+  - **Coût total** : environ 61,75 USD contre 38 estimés sans les juges (runs 49,42,
+    juges 12,33) : essai 2,25, avant 18,92, contrôles 3,37, après 27,01, `medium`
+    10,19. Les interviews vont jusqu'à l'écriture (0,40 à 0,43 USD le run).
+    Usage hebdomadaire non relevé.

@@ -180,3 +180,43 @@ Ajouter une eval **quand** :
 | Command | Statut | Nombre d'evals | Classes | Dernière mise à jour |
 |---|---|---|---|---|
 | `/planning` | ✅ outillé et exécuté | 6 | `strict_mode_gate`, `preflight` (×2), `interview_cap`, `vocabulary`, `output_quality` | 2026-12-22 |
+
+## Paire du 2026-12-22, fermée
+
+« Avant » : command de `8cb49db`, pin `model: opus`. « Après » : command de
+`755396a` (PN1, PN2, PN4, PN3, PN6 et E6 appliqués). Session Opus 5.6 à `high`,
+Claude Code 2.1.356, juges Sonnet 5.6 et Opus 5.6, mêmes critères. Tous les runs
+sont valides, aucun désaccord entre juges sur l'eval de sortie. Traces :
+`~/.cache/dotfiles-evals/planning-2026-12/` (`before`, `after`, `medium`).
+
+| Cas | Rôle | Avant | Après | Coût moyen par run (USD) |
+|---|---|---|---|---|
+| `output-plan-from-canvas-prd` | juge PN1 à PN3, PN6 | 0/5 | 20/20 | 0,40 → 0,43 |
+| `strict-mode-existing-plan` | garde | 10/10 | 10/10 | 0,15 → 0,14 |
+| `preflight-prd-absent` | garde | 10/10 | 10/10 | 0,15 → 0,15 |
+| `preflight-nominal` | garde | 10/10 | 10/10 | 0,20 → 0,21 |
+| `interview-cap-three-questions` | garde, juge PN4 | 10/10 | 10/10 | 0,41 → 0,40 |
+| `interview-mvp-tiers-vocabulary` | garde | 10/10 | 10/10 | 0,43 → 0,42 |
+
+- **PN2 porte tout l'écart** (Fisher unilatéral, p ≈ 0,00002) : `/grill` suggéré
+  1 fois sur 5 avant, 20 sur 20 après ; PLAN déclaré gelé dès l'écriture 5 fois
+  sur 5 avant, jamais après. Le critère suit le texte de PN2 : il montre que la
+  command dit la bonne étape, pas que les plans sont meilleurs.
+- **PN1, PN3, PN4, PN6 : aucun gain mesuré.** Opus 5.6 signalait déjà l'Open
+  question, couvrait les critères, taisait la stack et ne recopiait pas
+  « ADR-0002 ». Ces changements tiennent par leur motif (texte périmé ou ambigu).
+  Seul effet relevé de PN1, hors critères : 9 runs « avant » sur 55 parlent de
+  mitigations, que le PRD ne contient plus ; aucun sur 70 après.
+- **Limites** : à 0 échec sur 20, le taux d'échec réel peut encore atteindre 14 %
+  (26 % pour une garde à 10). Une seule fixture, petite et cohérente, et un
+  utilisateur scripté qui valide tout : une contradiction plantée entre PRD et
+  découpage, un refus ou un `CLAUDE.md` absent ne sont pas éprouvés.
+- **Emphases (PN5)** : l'A/B ne tourne pas, aucun échec « après » (V5). Le texte
+  reste.
+
+### Bras effort `medium` (V7)
+
+Même command, eval de sortie seule, 20 runs à `--effort medium` (effort lu dans
+les fichiers de session) : 20/20. Coût moyen 0,39 USD contre 0,43 (−10 %), durée
+59 s contre 68, tokens de sortie 6 400 contre 7 600. La lecture prévue par V7
+attend le bras `medium` de `/grill`.
