@@ -803,3 +803,6 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   pour ne rien perdre derrière un lanceur par rapport à l'ancien hook ;
   prix : une ligne qui cite en texte un `git push` forcé est arrêtée
   (constaté en séance sur une commande d'essai du hook lui-même).
+  **Verdict de Greg : toute position** (`7948dc9`). HK3 : `block-rm-rf.sh`
+  n'arrête plus que le récursif (`-r`, `-R`, `--recursive`) ; en-tête et
+  message accordés ; les 60 cas du fichier passent.

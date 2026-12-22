@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
-# PreToolUse hook — Block destructive rm flags (-r/-R/-f, --recursive/--force).
+# PreToolUse hook — Block recursive rm (-r/-R, --recursive).
+#
+# Force alone (-f, --force) passes: the constraint is the recursive deletion.
+# In Claude's shell stdin is not a terminal, so a bare `rm` already deletes
+# without asking; -f only silences the error on a missing file.
 #
 # IMPORTANT: the `if: "Bash(rm *)"` scope in settings.json is best-effort and
 # FAIL-OPEN — Claude Code runs this hook on compound commands (pipes, &&, $(),
@@ -33,13 +37,13 @@ verdict=$(printf '%s\n' "$COMMAND" \
         for (j = rmi + 1; j <= n; j++) {
             f = tok[j]
             if (f == "") continue
-            if (f == "--recursive" || f == "--force") { print "BLOCK"; exit }
-            if (f ~ /^-[A-Za-z]*[rRf][A-Za-z]*$/) { print "BLOCK"; exit }
+            if (f == "--recursive") { print "BLOCK"; exit }
+            if (f ~ /^-[A-Za-z]*[rR][A-Za-z]*$/) { print "BLOCK"; exit }
         }
     }')
 
 if [ "$verdict" = "BLOCK" ]; then
-    echo "BLOCKED: rm with recursive/force flags is not allowed. Use rm with explicit paths." >&2
+    echo "BLOCKED: recursive rm is not allowed. Delete files with explicit paths (rm, rm -f), then rmdir the empty directory." >&2
     exit 2
 fi
 
