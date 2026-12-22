@@ -861,4 +861,12 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   `user_model_tier_strategy` et sa ligne d'index réécrites, texte validé
   par Greg ; la copie du 0.2 garde l'ancienne version. Contrôle par `jq`.
   Non relevé : le modèle et l'effort affichés par une session neuve, à
-  constater par Greg à sa prochaine session.
+  constater par Greg à sa prochaine session (`045608a`).
+- **2026-12-22 (soir)** — **verdict de Greg** : les onze entrées
+  `autoCompactWindow` de `modelSettings` sont retirées, sans objet depuis
+  `autoCompactEnabled: false` (« beaucoup de bruit pour rien »). Il reste
+  deux entrées, Fable 5.2 et Opus 5.6, chacune avec `effortLevel: "high"`.
+  Révise le verdict du même jour sur le 1 000 000 d'Opus 5.6. La fiche
+  `user_model_tier_strategy` suit. À savoir : Claude Code peut réécrire
+  ces entrées de lui-même. Question du sourcing à la sortie d'un modèle
+  inscrite au cycle du 2026-12-26 (`tasks/insights-actions.md`).
