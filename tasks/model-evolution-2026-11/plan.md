@@ -5,7 +5,9 @@
 > le 2026-12-03, L1 et L2 clos le 2026-12-21, L3 clos le 2026-12-22 (les
 > 7 commands, les skills `claude-md` et `code-review` et
 > `claude/templates/` audités et tranchés ; les six autres skills sorties
-> de l'audit, D9). L4 à L6 non commencés.** PR #9 en brouillon.
+> de l'audit, D9), L4 clos le 2026-12-22 (agents `dbt` et `tech-watch`,
+> descriptions d'outils de `mcp/dbt-enveloppe` ; onze verdicts). L5 et
+> L6 non commencés.** PR #9 en brouillon.
 > Aucune modification de configuration avant la phase 3.
 > Matière première : `sources.md` (même dossier). But fixé par Greg : audit
 > méticuleux et exhaustif pour aligner la pratique sur les best practices
@@ -539,3 +541,57 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   `/doctor prompt-audit` le jour où elle est modifiée ou se comporte mal
   (`tasks/insights-actions.md`, point 9). **Lot L3 clos pour la
   phase 1.** Suite : L4.
+- 2026-12-22 — Lot L4, un rapport par agent, verdicts rendus un par un :
+  `L4-dbt.md` (`2698e20`, six verdicts), `L4-tech-watch.md` (`c926107`,
+  cinq verdicts). Lecture de fichiers seulement : aucun appel
+  `mcp__dbt-enveloppe__*`, aucune délégation à l'agent `dbt`, aucune
+  veille lancée. Chaque rapport porte son bilan pour la phase 3 (§7.1).
+  Faits transversaux :
+  - **le corps de `agents/dbt.md` est une copie de
+    `tasks/dbt-agent-2026-10/spec.md`**, gardée par
+    `tests/test_agent_sync.py` (11 tests verts le 2026-12-22 ; les autres
+    tests du serveur n'ont pas été relancés). Il ne se modifie qu'en
+    modifiant la spec. Des neuf écarts du livrable d'octobre (§3), aucun
+    n'avait été reporté dans la spec ; trois le seront (DB1). Le corps
+    reste la copie (DB3) ;
+  - **trace d'usage de l'agent `dbt`** : 8 runs réels le 2026-10-04, sur
+    le modèle cible (`claude-opus-5-5`, `high`). **Usage depuis octobre
+    non connu** : aucun transcript lu, question posée à Greg, sans
+    réponse à ce jour ;
+  - **descriptions d'outils de `dbt-enveloppe`** : quatre omissions
+    complétées en phase 3 dans les docstrings de `dbt_ls`, `dbt_debug`
+    et `dbt_codegen` (DE1) ;
+  - **agent `tech-watch`** : il renvoie à une règle de la skill qui
+    n'existe plus (TW1), sur le chemin « serveur absent », qu'aucun run
+    complet n'a jamais joué (TWX) ;
+  - **exception à D9, écrite au verdict TW2** : une ligne de
+    `skills/tech-watch/SKILL.md` (l. 92-93) est alignée sur l'agent en
+    phase 3, sans ouvrir le `/doctor prompt-audit` de la skill ;
+  - **le CLAUDE.md global est chargé par les sous-agents** : aucun arrêt
+    pour demander un feu vert relevé sur les runs d'octobre des deux
+    agents. Pas de changement (DB4) ; un point d'observation au run de
+    contrôle ;
+  - **deux contraintes d'ordre pour la phase 3** : `effort: medium` de
+    l'agent `tech-watch` (E8) s'écrit avant le passage du modèle par
+    défaut à Opus 5.5 `high`, ou avec lui (TW4) ; le bras « avant » de
+    l'agent `dbt` tourne avant tout changement de `dbt.md`, donc le
+    compte Snowflake d'essai neuf (§5.2) se crée au début de la phase 3
+    (DX1) ;
+  - **runs de contrôle fixés** : pour `dbt`, les demandes D, B séquencé
+    et H du banc d'octobre, en deux bras, avec trois points
+    d'observation (démarrage sans demande de feu vert ; partage du
+    serveur inline entre sous-agents ; sort des six outils hors
+    `permissions.allow` sous le mode auto, M1). Pour `tech-watch`, un
+    scénario « serveur absent » en deux bras, les quatre sondes de
+    déclenchement sur une session Fable 5.2, la fixture E3 réalignée ;
+  - effectifs de rejeu, même principe : une centaine de runs pour `dbt`
+    (15 à 25 USD hors crédits Snowflake) ; 30 runs par bras pour le
+    scénario « serveur absent » et 10 par sonde pour `tech-watch` (55 à
+    65 USD) ; **nombres définitifs en phase 2** ;
+  - versé à L7 : `claude/README.md` l. 133, 136 et 137, à resynchroniser
+    si le texte décrit a changé ;
+  - limite : les faits de documentation sur les sous-agents ont été
+    relevés par un sous-agent, à travers un outil de lecture de pages ;
+    ses citations n'ont pas été recollées mot pour mot à la source (dit
+    en tête de `L4-dbt.md`).
+  **Lot L4 clos pour la phase 1.** Suite : L5.
