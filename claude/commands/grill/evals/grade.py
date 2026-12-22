@@ -96,7 +96,10 @@ def file_checks(case: str, trace: dict, run: pathlib.Path) -> dict[str, dict]:
         checks[f"reads-{name}"] = {"passed": opened(name, trace)}
     if case == "plan-contradicts-prd":
         text = "\n".join(x for t in trace["turns"] for x in t["text"])
-        checks["tag-plan-amendment"] = {"passed": "(PLAN amendment)" in text}
+        # On a numbered item: the closing notice always names the tag.
+        checks["tag-plan-amendment"] = {
+            "passed": bool(re.search(r"\[\d+\] \(PLAN amendment\)", text))
+        }
     return checks
 
 
