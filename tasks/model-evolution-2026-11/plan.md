@@ -1051,3 +1051,32 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     points, davantage si les coûts dépassent l'estimation comme ici.
   - **Reste ouvert** : la formulation d'une candidate globale n'est pas toujours
     conservée après la séance.
+- **2026-12-22 (soir)** — rang 4, item 16, skill `code-review` : outillage XR2
+  (`1362f0a`), puis CR2 (`e27efd7`), CR3 avec L2:R1 (`5124bfe`), CR1 (`a64c14f`),
+  CR5 (`b99cb5b`), CR4 (`1e4a299`) et PH6 (`0d934cd`). **Paire fermée, item 16
+  clos.** Détail et limites : `claude/evals/code-review/README.md`.
+  - **Résultat** : 30 runs sur 30 sans échec avant, 30 sur 30 après. Opus 5.6
+    respectait déjà ce que les changements écrivent : la paire exclut une
+    régression grossière, elle ne montre pas de gain. Les changements tiennent par
+    leur motif (phrase fausse, doublon, contradiction).
+  - **Effectifs** : `enriched` et `benign` montés de 5 à 10 runs « avant » (V4) ;
+    bras « après » ramené de 20 à 10 par cas, sur accord de Greg, ces cas étant
+    devenus des gardes. CR1, CR5, CR4 et PH6 sans run de contrôle propre, contrôlés
+    ensemble par le bras « après ».
+  - **Effet relevé** : la revue exécute le code revu même sur un diff bénin (1 run
+    sur 10 avant, 10 sur 10 après). CR2 en est la cause probable, non isolée.
+  - **Niveau `medium`** (20 runs) : presque rien ne change sur ce diff. L'effet
+    relevé en usage réel par CR1 n'est pas confirmé.
+  - **Version intégrée, CR6** (20 runs, 0,33 USD le premier, sous le seuil de V6) :
+    D4 et D5 jamais affichés. D4 est pourtant dans la liste brute 20 fois sur 20,
+    classé `nit` et masqué par défaut ; `claude/rules/` n'est jamais lu. ADR-0010 non
+    rouvert, sa prémisse « ignore mes conventions » n'est plus exacte telle quelle.
+  - **Correcteur** : un échec du bras « après » (`fix-r5`) était un faux positif, les
+    juges ne voyant pas le code revu. Vérifié par rejeu avec le réseau piégé ; le
+    diff leur est désormais fourni, seul ce run a été recorrigé.
+  - **Coût total** : environ 42,30 USD contre 38 estimés sans les juges (runs 32,23,
+    juges 10,08).
+  - **Usage hebdomadaire** : relevé de Greg à ajouter.
+  - **Reste ouvert** : `--include-nits` non essayé sur la version intégrée ; SQL et
+    Terraform non couverts par le corpus, alors que CR3 fait lire leurs règles en
+    entier, style SQL compris (F4).

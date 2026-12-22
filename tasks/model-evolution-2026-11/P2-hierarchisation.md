@@ -119,7 +119,7 @@ runs croissant (T3, retenu le 2026-12-22).
 |---|---|---|---|---|
 | 14 | `/catchup`, `/progress` | PC1 — **fait** | `/catchup` : CA1 (3/1/2), CA3 (2/1/1), CA2, E2 — **faits le 2026-12-22, 0 réussite sur 10 avant, 20 sur 20 après, paire fermée** ; `/progress` : PR2 (2/1/1), PR1, E3 — **faits et contrôlés le 2026-12-22 sur un checkpoint réel, item clos** | 60 courts |
 | 15 | `/immunize` | XM1, XM2, XM3, XM4 — **faits** | imm:M1 (3/2/2) avec la matrice, imm:M2 (3/2/1), imm:M3 (2/1/1), imm:M4, E4 — **faits le 2026-12-22, porte globale 0 sur 5 avant, 20 sur 20 après, gardes sans échec, paire fermée** | 125 |
-| 16 | skill `code-review` | XR1, XR2, CR6 | CR2 (3/1/2), CR3 avec L2:R1 (2/1/2), CR1, CR5, CR4, PH6 | 360 |
+| 16 | skill `code-review` | XR1, XR2, CR6 — **faits** | CR2 (3/1/2), CR3 avec L2:R1 (2/1/2), CR1, CR5, CR4, PH6 — **faits le 2026-12-22, 30 sur 30 avant, 30 sur 30 après : aucune régression, aucun gain mesurable, paire fermée** | 106 |
 | 17 | `/planning` | XN2, XN3, XN4, XN5 | PN1 (3/2/2), PN2 (2/1/1), PN4 (2/1/1), PN3 (2/1/2), PN6, E6 ; A/B PN5 | 380 |
 | 18 | `/adr` | XA2, XA3, XA4 | A1 (3/1/1), A2 (2/1/1), convention ADR, E6 | 400 |
 | 19 | `/grill` | XG1, XG4, XG2, XG3 | G1 (3/1/1), G2 (3/2/2), G3 (2/2/2), XG5, E5 | 480 longs |
