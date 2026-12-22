@@ -16,7 +16,8 @@ et les contradictions latentes entre sections qu'une relecture linéaire ne voit
 Cette command **ne modifie jamais** l'artefact source et **n'écrit aucun fichier**
 (cf. [`adr/0003`](../../adr/0003-grill-delegue-adr-sans-invoquer.md)). Elle produit
 une liste de décisions candidates que l'humain formalisera ensuite (résolutions
-d'open-questions dans le PRD, ADRs via `/adr`, ou spikes à exécuter — cf.
+d'open-questions dans le PRD, corrections du PLAN, ADRs via `/adr`, ou spikes à
+exécuter — cf.
 [`adr/0014`](../../adr/0014-grill-routage-spike-branches-indeliberables.md)).
 
 **Argument** : `$ARGUMENTS` (optionnel) = chemin explicite vers l'artefact à griller.
@@ -51,6 +52,10 @@ fichier résolu.
 **Identifier le type** (PRD vs PLAN) à partir de la structure du fichier résolu —
 ce type sélectionne la condition d'arrêt ci-dessous. Pas de flag `--prd`/`--plan` :
 le type se déduit du fichier, jamais d'un argument redondant.
+
+**Pour un PLAN, lire aussi le PRD dont il dérive** (même recherche que ci-dessus), comme
+référence : soulever toute contradiction entre les deux, sans griller le PRD lui-même.
+PRD introuvable : le signaler et continuer sur le PLAN seul.
 
 ---
 
@@ -123,6 +128,9 @@ Terminer la session par une **liste unique**. Chaque décision porte un tag, l'u
 
 - **`PRD open-question`** — résout une open-question ; l'humain la plie dans le PRD
   avant gel.
+- **`PLAN amendment`** — corrige le PLAN sans choix d'architecture à justifier (une
+  contradiction avec le PRD, un oubli) ; l'humain plie la correction dans le PLAN avant
+  gel. La règle « toute révision passe par un ADR » ne vaut qu'une fois le PLAN gelé.
 - **`ADR`** — un choix d'architecture/design non-trivial avec rationale ; l'humain
   lance `/adr` pour le formaliser. Cette command **n'écrit pas** l'ADR — elle
   produit le matériau pour `/adr`.
@@ -190,6 +198,7 @@ Ensuite, formalise les items dans l'ordre (de haut en bas) :
   • items (ADR)             → lance /adr, colle l'item, déclare la
                               relation suggérée si présente
   • items (PRD open-question) → plie la résolution dans le PRD
+  • items (PLAN amendment)  → plie la correction dans le PLAN
   • items (SPIKE)           → branche jetable spike/*, mène l'observation,
                               capture la décision via /adr --from-context,
                               puis supprime la branche SANS merge — le
