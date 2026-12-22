@@ -68,8 +68,10 @@ uv run --script grade.py "$WS" --arm before --judge "$JUDGE"
 - Non jugé : la lecture de `PRD.md`, que CA1 réserve au cas où la prochaine
   étape y renvoie, et la lecture limitée au premier checkpoint (CA3), dont
   seul l'effet sur le résumé est vérifié.
-- Hors de `Read`, les appels sont listés en `note:` par `grade.py` : un fichier
-  lu par `Bash` échapperait aux deux graders `tool_used`.
+- Un fichier affiché par `Bash` (`cat`, `head`, `tail`, `less`, `grep`, `sed`)
+  compte comme un `Read` ; un appel refusé ou en erreur ne compte pas. Les formes
+  plus détournées (boucle, `xargs`, `git show`) échappent à `grade.py`, qui liste
+  en `note:` tous les appels hors `Read` pour relecture.
 - En mode `dontAsk`, une forme comme `git -C <dossier> diff` est refusée (vu à
   l'essai). Même condition pour les deux bras.
 
