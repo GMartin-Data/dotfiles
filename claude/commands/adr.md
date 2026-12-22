@@ -113,6 +113,11 @@ Seule la supersession touche l'ancien ADR. Pour `Refines`, `Extends` et
 `Constrains`, le nouvel ADR porte seul la relation : le fichier de l'ancien reste
 intact, `Status` compris.
 
+**Acceptation** (`Proposed` → `Accepted`) : à la demande de l'humain, modifier
+l'en-tête seul. `Status` passe à `Accepted` ; si l'acceptation dépendait d'une
+condition à vérifier (une porte), ajouter le champ `Accepted:` avec la date et la
+preuve. Le corps ne change pas.
+
 ---
 
 ## Validation avant écriture
@@ -150,6 +155,7 @@ suivants — **aucun champ de source/auteur** (la provenance ne laisse pas de tr
 
 Status: Proposed
 Date: YYYY-MM-DD
+Accepted: YYYY-MM-DD — porte franchie : [preuve]  (jamais à la création, voir Acceptation)
 Supersedes: ADR-NNNN  (uniquement si supersession)
 Refines: ADR-NNNN     (uniquement si raffinement)
 Extends: ADR-NNNN     (uniquement si extension)

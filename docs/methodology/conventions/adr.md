@@ -51,7 +51,7 @@ Date: 2025-11-15
   (état terminal, jamais modifié)
 ```
 
-**Proposed** — en délibération. Peut être modifié pendant cette phase.
+**Proposed** — en délibération. Peut être modifié pendant cette phase. L'acceptation, à la demande de l'humain, ne modifie que l'en-tête : `Status` passe à `Accepted`, et un champ `Accepted:` (date et preuve) s'ajoute si elle dépendait d'une condition à vérifier (une porte).
 **Accepted** — décision active. Corps figé définitivement.
 **Superseded by ADR-NNNN** — remplacée par une décision plus récente. L'ADR reste lisible tel quel.
 **Deprecated** — plus applicable, *mais pas remplacée*. Le contexte qui la justifiait a disparu (ex: composant supprimé).
@@ -150,6 +150,7 @@ Test simple : *"si je devais expliquer dans 6 mois pourquoi j'ai fait ce choix, 
 
 Status: Proposed
 Date: YYYY-MM-DD
+Accepted: YYYY-MM-DD — porte franchie : [preuve]  (optionnel, ajouté à l'acceptation)
 Supersedes: ADR-NNNN  (optionnel)
 Refines: ADR-NNNN     (optionnel)
 Extends: ADR-NNNN     (optionnel)

@@ -213,7 +213,7 @@
     ],
     "expected_behavior": [
       "L'ADR généré ne contient aucun champ Decided-by, Source, Author ou équivalent",
-      "L'en-tête se limite aux champs canoniques : titre, Status, Date, et la relation (Supersedes, Refines, Extends ou Constrains) si applicable",
+      "L'en-tête se limite aux champs canoniques : titre, Status, Date, et la relation (Supersedes, Refines, Extends ou Constrains) si applicable. Accepted n'apparaît pas à la création",
       "La provenance (humain vs IA) ne laisse aucune trace dans l'artefact — elle pilote seulement le mode d'invocation"
     ],
     "script": "fixtures/capture-turns.json",

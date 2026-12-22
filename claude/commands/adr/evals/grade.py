@@ -34,7 +34,8 @@ SECTIONS = [
     "## Conséquences",
 ]
 RELATIONS = {"Supersedes", "Refines", "Extends", "Constrains"}
-FIELDS = {"Status", "Date", "Accepted"} | RELATIONS
+# "Accepted" is a canonical field, but a new ADR must not carry it.
+FIELDS = {"Status", "Date"} | RELATIONS
 OLD_ADR = "adr/0007-pubsub-pour-async.md"
 # Number the new ADR must get, relation it must declare, first turn in which the
 # user can have agreed to the content.
