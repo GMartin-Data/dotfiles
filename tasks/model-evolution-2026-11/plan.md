@@ -1130,4 +1130,7 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   - **Textes** de A1 et A2 écrits par Claude d'après les verdicts, non relus par Greg
     avant application.
   - **Coût total** : environ 66,50 USD (runs 55,24, juges 11,28) pour 227 runs, contre
-    50 estimés sans les juges. Usage hebdomadaire non relevé.
+    50 estimés sans les juges.
+  - **Usage hebdomadaire** : 21 % au départ, 24 % à la fin (relevés de Greg), soit 3
+    points affichés, 2 à 4 réels avec l'arrondi, session de travail comprise. Items
+    15 à 18 cumulés : 11 points pour environ 231 USD.
