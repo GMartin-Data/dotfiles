@@ -76,17 +76,15 @@ Quatre catégories. C'est le cœur de la valeur de cette surcharge.
    contraintes que le code doit préserver et qu'aucun linter ne connaît. Les déduire
    du `CLAUDE.md` projet et du code environnant, pas les inventer.
 
-4. **Mes conventions** (cf. `~/dotfiles/claude/rules/`) — uniquement ce que `ruff`
-   ne couvre PAS :
-   - **Python** : `structlog`, jamais `print()` pour logger ou débugger ;
-     `pathlib` plutôt que `os.path` ; type hints sur toute signature publique ;
-     `from __future__ import annotations` en tête de module ; docstrings Google.
-   - **SQL / dbt** : modélisation Kimball (séparation fact/dimension explicite) ;
-     `ref()` plutôt que noms de tables en dur ; un modèle par fichier ; tout modèle
-     a une description et des tests de colonne sur les PK.
-   - **Terraform** : variables avec description, jamais de valeur en dur dans une
-     ressource ; state distant (pas de tfstate local versionné) ; `plan` avant
-     `apply`.
+4. **Mes conventions** — elles vivent dans `~/.claude/rules/`, pas ici. Pour chaque
+   langage présent dans le diff, lis explicitement son fichier de règles avant de
+   juger (il ne se charge pas forcément quand le code n'est vu que par `git diff`) :
+   - **Python** : `~/.claude/rules/python.md`
+   - **SQL / dbt** : `~/.claude/rules/dbt-sql.md`
+   - **Terraform** : `~/.claude/rules/terraform.md`
+
+   Ne signale que ce que `ruff` ne couvre PAS, et respecte la portée que chaque
+   règle se donne. Fichier absent : dis-le, n'invente pas la convention.
 
 ---
 
