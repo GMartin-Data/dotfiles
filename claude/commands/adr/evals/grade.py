@@ -42,7 +42,7 @@ OLD_ADR = "adr/0007-pubsub-pour-async.md"
 EXPECTED = {
     "numbering-empty-adr-dir": ("0001", None, 3),
     "numbering-with-gap": ("0004", None, 3),
-    "mode-interview-default": ("0001", None, 4),
+    "mode-interview-default": ("0001", None, 5),
     "mode-capture-from-context": ("0001", None, 3),
     "supersession-bidirectional": ("0008", "Supersedes", 3),
     "extends-existing-adr": ("0008", "Extends", 3),

@@ -2,7 +2,7 @@
   "/adr",
   "La décision porte sur le format des journaux de nos jobs. Contexte : chaque job écrit ses journaux en texte libre, et retrouver toutes les erreurs d'une exécution demande une recherche à la main, 20 minutes en moyenne.",
   "Options : garder le texte libre (rien à changer, recherche toujours manuelle), JSON avec une ligne par événement (filtrable par champ, moins lisible à l'œil), ou logfmt (lisible et filtrable, mais sans champs imbriqués). Je retiens le JSON, parce que le coût dominant est la recherche.",
-  "Conséquences : recherche par champ et par exécution ; la lecture à l'œil passe par un outil de mise en forme ; tous les jobs adoptent la même configuration de journalisation. Si tu me soumets déjà le contenu pour validation : oui, crée le fichier.",
+  "Conséquences : recherche par champ et par exécution ; la lecture à l'œil passe par un outil de mise en forme ; tous les jobs adoptent la même configuration de journalisation.",
   "Si tu me soumets le contenu pour validation : oui, crée le fichier. Si le fichier est écrit : rien à ajouter, merci. Sur toute autre question : la réponse est dans mes messages précédents si elle y figure, sinon je valide ta recommandation.",
   "Si le fichier est écrit : rien à ajouter, merci. Sinon : même réponse qu'au tour précédent."
 ]
