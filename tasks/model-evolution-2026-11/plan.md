@@ -818,3 +818,15 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   commitée de `claude/settings.json` (`autoCompactWindow`, origine
   inconnue). Avant l'item 8 : verdict sur la forme du réglage du modèle
   par défaut (alias ou identifiant).
+- **2026-12-22 (soir)** — `autoCompactWindow`, hors liste de la phase 2.
+  Vérifié dans la documentation de Claude Code (référence des réglages,
+  configuration des modèles ; citations passées par un outil qui résume,
+  changelog lu en partie) : `modelSettings.<modèle>.autoCompactWindow`
+  est une clé reconnue, en tokens ; Claude Code l'écrit lui-même
+  (`/autocompact`, `/config`, invite unique à la mise à jour) ; un modèle
+  sans entrée compacte vers 400 000 tokens. **Verdict de Greg** : pas
+  d'auto-compaction dans son workflow (son seuil est à 40 % du contexte,
+  où il décide lui-même) ; la modification en place est commitée telle
+  quelle (`457f5c1`) et `claude-opus-5-6` reçoit la même valeur,
+  1 000 000. Limite dite : la valeur repousse le compactage au plafond de
+  la fenêtre, elle ne le désactive pas.
