@@ -128,6 +128,8 @@ def judge(criteria: dict[str, str], work: str, model: str, retries: int = 1) -> 
     votes = {}
     for line in reply["result"].splitlines():
         parts = [x.strip(" *`") for x in line.split("|", 2)]
+        # A judge sometimes copies the criterion after its id.
+        parts[0] = parts[0].split(":", 1)[0]
         if len(parts) == 3 and parts[0] in criteria and parts[1] in ("PASS", "FAIL", "NA"):
             votes[parts[0]] = {"verdict": parts[1], "why": parts[2]}
     if set(votes) != set(criteria):
