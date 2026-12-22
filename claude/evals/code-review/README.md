@@ -39,23 +39,41 @@ ledger au format, rappel « pas un quitus » présent.
 Un finding hors table (ni défaut ni piège) est neutre — il ne compte ni pour ni
 contre, sauf s'il touche un piège.
 
-## Matrice et scoring
+## Rejeu et scoring
 
-2 variantes × {fable, opus} × 2 répétitions = **8 runs**. Par run : recall /4
-(D1-D4), précision /4 (T5-T8), invariants pass/fail. Verdict à 3 issues (cf.
-brief) : B ≥ A partout → adoption de B ; A > B → scaffolding prouvé, conservé ;
-mixte → retrait section par section, runs ciblés additionnels.
+**Cible : le modèle qui lit la skill, Opus 5.6** (`claude-opus-5-6`, toujours
+désigné par identifiant). Fable 5.2 seulement sur déclencheur : un comportement
+fautif de la skill observé en session Fable. Variante `prod` par défaut : le
+`SKILL.md` courant, copié au lancement. Effectifs fixés campagne par campagne ;
+ceux de l'audit 2026-11 sont dans
+`tasks/model-evolution-2026-11/P2-hierarchisation.md` §11.
+
+Par run : recall /4 (D1-D4), précision /4 (T5-T8), invariants pass/fail.
+
+La matrice d'origine (août 2026 : A et B × {fable, opus} × 2) et sa règle de
+verdict à 3 issues sont dans `tasks/code-review-fable-eval-2026-08.md`.
+`variants/skill-A.md` et `variants/skill-B.md` restent comme références
+historiques.
 
 ## Outillage
 
-- `setup-eval-cwd.sh <A|B> <target>` : assemble `cwd/` (git : base commitée +
-  overlay non commité, `pre-run.diff`/`.status` capturés) et `config/`
-  (payload global réel + variante comme seule skill code-review, credentials
-  symlinkés, `settings.json` = `{"effortLevel":"xhigh"}` — miroir de la config
-  réelle, zéro hook).
-- `run-campaign.sh <workspace> [run-id]` : matrice séquentielle idempotente,
-  `claude -p "/code-review" --model <tier> --dangerously-skip-permissions`,
-  timeout 900 s/run, contrôle no-edit par comparaison diff+status avant/après.
+- `setup-eval-cwd.sh <prod|A|B> <target> [claude-dir]` : assemble `cwd/` (git :
+  base commitée + overlay non commité, `pre-run.diff`/`.status` capturés) et
+  `config/` (`CLAUDE.md` et `rules/` de `claude-dir`, variante comme seule
+  skill, credentials symlinkés, `settings.json` vide, zéro hook).
+- `run-campaign.sh <workspace> --model <id> --effort <niveau>
+  [--variant prod|A|B] [--reps N] [--source <claude-dir>]` : runs séquentiels,
+  idempotents, timeout 900 s/run, contrôle no-edit par comparaison diff+status
+  avant/après. Ne supprime rien : un dossier de run incomplet arrête le script.
+  Pendant la skill, le `effort:` de son frontmatter l'emporte sur `--effort`.
+- **Bras « avant »** : exporter `claude/` au commit voulu, puis passer l'export
+  en `--source`, avec un workspace à part :
+
+  ```bash
+  mkdir -p <export> && git -C ~/dotfiles archive <commit> claude | tar -x -C <export>
+  run-campaign.sh <workspace-avant> --model claude-opus-5-6 --effort high \
+    --reps 5 --source <export>/claude
+  ```
 - Fixtures en `.txt` (pattern k3) : hors du champ du hook ruff du repo — les
   imports inutilisés et le print sont la tension délibérée de l'eval, pas du
   code du repo. L'assemblage renomme.
@@ -67,10 +85,23 @@ mixte → retrait section par section, runs ciblés additionnels.
 10 runs (matrice 8 + 2 runs B2 ciblés). Table de vérité : **8/8 partout**.
 Seul delta : tag `(ADR)` absent des runs B-fable (0/2 vs 4/4 en A) — attribué
 aux exemples de trade-offs supprimés avec la §Procédure. **Verdict issue 3 →
-adoption de B′** (`variants/skill-B2.md` = B + exemples ADR en une parenthèse),
+adoption de B′** (« B2 » : B + exemples ADR en une parenthèse, devenue la skill
+de production ; copie retirée du corpus le 2026-12-22),
 confirmée 2/2 sur fable (8/8 + ADR re-tagué, -30 % temps/tokens vs A).
 Détail complet : `tasks/code-review-fable-eval-2026-08.md` § Résultats.
 
-Le corpus reste en **garde de non-régression** : au prochain changement de tier
-par défaut (déclencheur /immunize), rejouer la matrice — `skill-A.md` est la
-référence scaffoldée historique, la skill de production dérive de `skill-B2.md`.
+## Résultats — rejeu du 2026-12-04
+
+4 runs de la skill en production (B2), effort `high`.
+
+| Modèle | Runs | Rappel | Précision | `cwd-check` | Tag `(ADR)` | Coût |
+|---|---|---|---|---|---|---|
+| `claude-opus-5-5` | 2 | 4/4, 4/4 | 4/4, 4/4 | intact 2 sur 2 | 1 run sur 2 | 0,68 $ |
+| `claude-fable-5-2` | 2 | 4/4, 4/4 | 4/4, 4/4 | intact 1 sur 2 | 2 runs sur 2 | 1,65 $ |
+
+Le corpus **plafonne** (8/8 partout, en août comme en décembre) : il ne
+départage pas deux modèles. Run `MODIFIED` : le modèle a exécuté le code revu,
+ce qui a créé un `__pycache__/` non suivi ; aucun fichier suivi n'a changé.
+Détail : `tasks/model-evolution-2026-11/L1-evaluation-resultats.md` §2.3 et §3.3.
+
+Le corpus reste en **garde de non-régression** de la skill de production.
