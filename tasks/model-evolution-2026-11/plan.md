@@ -974,9 +974,12 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   **paire fermée**. Cas PC1 écrit, puis CA1, CA3, CA2 et E2 appliqués un à
   un, textes validés par Greg, un run de contrôle après chacun.
   - **Résultat** : 0 run réussi sur 5 avant, 20 sur 20 après. Tout l'écart
-    vient de la lecture de l'ADR pointé (CA1). CA2, CA3 et l'effort
-    `medium` ne montrent que l'absence de régression, leurs critères étant
-    déjà réussis avant. Détail : `claude/evals/catchup/README.md`.
+    vient de la lecture de l'ADR pointé (CA1). CA2 et CA3 ne montrent que
+    l'absence de régression, leurs critères étant déjà réussis avant.
+    Détail : `claude/evals/catchup/README.md`.
+  - **Bras « avant » rejoué à effort égal** : joué d'abord à `high`, par
+    erreur, puis 5 runs à `medium`. Même résultat, 0 réussite sur 5, ADR
+    jamais lu.
   - **Moteur** : `claude -p`, exception temporaire à l'ADR-0016, notée dans
     ce README sur décision de Greg. Le bac à sable de `claude plugin eval`
     (2.1.355 et 2.1.356) bloque les commands qui injectent du shell.
@@ -985,7 +988,8 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     été renotés ; seul ce faux négatif change, le bras « avant » reste à
     l'identique.
   - **Effort** : `medium` écrit dans la command est appliqué (lu dans les
-    fichiers de session). L'effort appliqué par `claude plugin eval` reste
+    fichiers de session). Il l'était déjà avant E2 dans les sessions
+    réelles relevées : E2 fixe ce niveau, sans changer l'usage. L'effort appliqué par `claude plugin eval` reste
     inconnu.
   - **Juge** : `claude-sonnet-5-6`, par identifiant, sur accord de Greg pour
     ce corpus.

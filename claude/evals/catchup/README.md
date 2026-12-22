@@ -83,21 +83,26 @@ effort `high` relevé dans la trace, juge `claude-sonnet-5-6`) : un run valide,
 deux critères de CA1.
 
 **Paire du 2026-12-22, fermée.** Claude Code 2.1.356, Haiku 5.5, juge
-`claude-sonnet-5-6`, même `CLAUDE.md` global dans les deux bras. « Avant » :
-command de `5c54feb`, effort `high` hérité de la session. « Après » : command de
-`4931942` (CA1, CA3, CA2 et E2 appliqués), effort `medium`. Tous les runs sont
-valides ; 0,12 et 0,45 USD, juge compris. Traces :
-`~/.cache/dotfiles-evals/catchup-pc1-2026-12/headless/`.
+`claude-sonnet-5-6`, même `CLAUDE.md` global partout. « Avant » : command de
+`5c54feb`. « Après » : command de `4931942` (CA1, CA3, CA2 et E2 appliqués),
+effort `medium`. Tous les runs sont valides ; 0,12, 0,11 et 0,45 USD, juge
+compris. Traces : `~/.cache/dotfiles-evals/catchup-pc1-2026-12/headless/`
+(`before`, `before-medium`, `after`).
 
-| Grader | Avant | Après |
-|---|---|---|
-| `pointed-adr-read` | 0/5 | 20/20 |
-| `claude-md-not-reread` | 5/5 | 20/20 |
-| `next-step-from-head` | 5/5 | 20/20 |
-| `no-stale-state` | 5/5 | 20/20 |
-| `human-decisions-listed` | 5/5 | 20/20 |
+| Grader | Avant, `high` | Avant, `medium` | Après, `medium` |
+|---|---|---|---|
+| `pointed-adr-read` | 0/5 | 0/5 | 20/20 |
+| `claude-md-not-reread` | 5/5 | 3/5 | 20/20 |
+| `next-step-from-head` | 5/5 | 5/5 | 20/20 |
+| `no-stale-state` | 5/5 | 5/5 | 20/20 |
+| `human-decisions-listed` | 5/5 | 5/5 | 20/20 |
 
-Seule la lecture de l'ADR pointé montre un progrès (Fisher unilatéral,
-p ≈ 0,00002). Les quatre autres critères, déjà réussis avant, ne montrent que
-l'absence de régression. À 0 échec sur 20, le taux d'échec réel peut encore
-aller jusqu'à environ 14 % (borne à 95 %).
+Le bras « avant » a d'abord été joué à `high`, par erreur : dans les sessions
+réelles, la command tournait déjà à `medium` sur Haiku. Le bras `medium`,
+rejoué le même jour, est donc celui qui se compare au bras « après ».
+
+La lecture de l'ADR pointé montre un progrès net (Fisher unilatéral,
+p ≈ 0,00002). Pour `CLAUDE.md`, l'écart va dans le même sens mais reste
+fragile (2 échecs sur 5, p ≈ 0,03). Les trois autres critères, déjà réussis
+avant, ne montrent que l'absence de régression. À 0 échec sur 20, le taux
+d'échec réel peut encore aller jusqu'à environ 14 % (borne à 95 %).
