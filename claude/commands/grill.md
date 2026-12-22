@@ -2,7 +2,6 @@
 description: Revue adverse d'un PRD ou PLAN déjà rédigé, avant gel — fait émerger les décisions implicites et les tensions inter-sections en parcourant l'arbre de dépendances des décisions. Ne produit ni ne modifie aucun artefact.
 argument-hint: [chemin/vers/PRD.md|PLAN.md]
 allowed-tools: Read, Glob
-model: opus
 ---
 
 # Grill — revue adverse pré-gel d'un PRD ou PLAN
