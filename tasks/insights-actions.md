@@ -89,6 +89,10 @@ un verdict, pas un oubli.
      cas le 26/12, retirer l'item plutôt que le reporter. État : n = 1 net
      (Go 0001), plus un cas mitigé (PostgreSQL 0001, voir la fiche
      `check-before-delivery`) ;
+   - **trier l'inbox par `/immunize`** (sans argument) : l'entrée du
+     2026-10-26 (ADR-0008, workspace teach en CWD) a dépassé les 7 jours ;
+     son déclencheur de réouverture doit survivre dans l'archive
+     (`tasks/model-evolution-2026-11/L5-memoire.md`, LI1) ;
    - remesurer le ratio méta/produit (1 % au cycle du 26/11 ; chantier mods
      en suspens) ;
    - en observation, à ressortir si répétés : pronoms ambigus et vocabulaire
