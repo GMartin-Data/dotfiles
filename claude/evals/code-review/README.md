@@ -164,3 +164,27 @@ désormais le diff revu ; seul ce run a été recorrigé, verdict d'origine gard
 **Aucune régression visible, et un changement de comportement** : la revue exécute
 maintenant le code même sur un diff bénin (tokens de sortie, médiane : de 2 086 à
 2 914 ; durée : de 20 à 27 s). CR2 en est la cause probable, non isolée.
+
+## Résultats — niveau `medium`, 2026-12-22
+
+20 runs de `/code-review medium` sur le diff `enriched`, skill au commit `0d934cd`,
+`claude-opus-5-6`. Mesure descriptive, comparée au bras « après » (niveau `high`).
+
+| | `high` (10 runs) | `medium` (20 runs) |
+|---|---|---|
+| Runs sans échec | 10 sur 10 | 20 sur 20 |
+| Tokens de sortie, médiane (étendue) | 4 469 (4 339 à 6 375) | 4 314 (3 727 à 4 943) |
+| Durée, médiane | 40 s | 39 s |
+| Appels d'outils, médiane | 4 | 3,5 |
+| Findings, moyenne | 6,5 | 6,4 |
+| Runs qui exécutent le code revu | 10 sur 10 | 20 sur 20 |
+| Coût moyen par run | 0,32 USD | 0,32 USD |
+
+Coût : 6,41 USD de runs, 2,59 USD de juges.
+
+**Sur ce diff, le niveau ne change presque rien.** En usage réel, `medium` allait avec
+environ 40 % de tokens de sortie en moins (`L3-code-review.md`, T4 et CR1). Mais les
+six revues à `medium` venaient d'un seul dépôt, et 14 des 17 revues relevées
+tournaient sur Fable 5.2. L'écart peut tenir au
+dépôt, au modèle, ou à la taille du diff, trop petit ici pour le montrer : non
+départagé. L'effet que CR1 prête au niveau n'est donc pas confirmé par ce corpus.
