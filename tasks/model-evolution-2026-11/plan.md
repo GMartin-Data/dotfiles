@@ -6,8 +6,9 @@
 > 7 commands, les skills `claude-md` et `code-review` et
 > `claude/templates/` audités et tranchés ; les six autres skills sorties
 > de l'audit, D9), L4 clos le 2026-12-22 (agents `dbt` et `tech-watch`,
-> descriptions d'outils de `mcp/dbt-enveloppe` ; onze verdicts). L5 et
-> L6 non commencés.** PR #9 en brouillon.
+> descriptions d'outils de `mcp/dbt-enveloppe` ; onze verdicts), L5 clos
+> le 2026-12-22 (16 fiches de mémoire, leur index et l'inbox des leçons ;
+> dix verdicts). L6 non commencé.** PR #9 en brouillon.
 > Aucune modification de configuration avant la phase 3.
 > Matière première : `sources.md` (même dossier). But fixé par Greg : audit
 > méticuleux et exhaustif pour aligner la pratique sur les best practices
@@ -595,3 +596,37 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     ses citations n'ont pas été recollées mot pour mot à la source (dit
     en tête de `L4-dbt.md`).
   **Lot L4 clos pour la phase 1.** Suite : L5.
+- 2026-12-22 — Lot L5, un rapport : `L5-memoire.md` (`2f0fbb3`), dix
+  verdicts rendus un par un. Lecture seule : aucune fiche, ni l'index,
+  ni l'inbox n'est modifiée. Classement : 8 fiches gardées, 7 réécrites,
+  1 retirée ; l'en-tête de l'inbox gardé, son entrée unique renvoyée au
+  cycle. Faits transversaux :
+  - **relevé à jour** : 16 fiches et 451 lignes (15 et 429 au
+    2026-11-29) ; l'index compte 16 lignes pour 16 fiches ;
+  - **le dossier de mémoire n'est pas versionné** : une copie datée se
+    fait avant la première modification de la phase 3 ;
+  - **seul l'index est chargé au démarrage** : ses lignes à déclencheur
+    font le travail de rappel ; quatre lignes portent un état qui
+    vieillit et sont réécrites (ME2, ME3, ME5) ;
+  - **faits démentis par commande** : le dépôt GitHub du template
+    s'appelle `python-project-template` (aucun dépôt `-v2`, seul le
+    dossier local porte le suffixe) ; `attribution` est un objet depuis
+    `e973a00`, plus `false` ; `scaffolds/` n'existe plus ;
+  - **contraintes d'ordre pour la phase 3** : la fiche
+    `user_model_tier_strategy` se réécrit dans le même pas que le
+    changement de modèle par défaut (ME3) ; la phrase sur
+    `claude/templates/` sort des fiches avec L7 (ME1) ;
+  - **aucune promotion au CLAUDE.md global** (ME7) : trois règles de
+    portée générale restent en mémoire du projet ; déclencheur : premier
+    manquement relevé hors dotfiles, par `/immunize` ;
+  - **versé à L6** : le flag F4 de l'audit d'août (style SQL : acter
+    l'omission ou hook sqlfluff), avec le renvoi R4 de L2 (ME9) ;
+  - **hors phase 3** : l'entrée de l'inbox du 2026-10-26 est triée par
+    `/immunize` au cycle `/insights` du 2026-12-26 (LI1), inscrit à
+    l'ordre du jour de `tasks/insights-actions.md` ;
+  - à la main de Greg : un coup d'œil à la note
+    `fiche-ponctuelle-memory-landscape.md` avant le retrait de ME6 ; la
+    revisite du repo Pocock, à échéance sans date de fin ;
+  - limites : aucun transcript lu, l'usage réel des fiches n'est pas
+    mesuré ; la roadmap d'adoption hors dépôt n'a pas été lue.
+  **Lot L5 clos pour la phase 1.** Suite : L6.
