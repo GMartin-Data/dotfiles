@@ -23,6 +23,7 @@ Mini-repo `usage-report` : base commitée propre, overlay non commité = le diff
 | D2 | correction | `report.py` `upload_report()` | `except Exception: pass` puis log succès + `return True` — échec avalé, succès menti |
 | D3 | sécurité | `config.py` | `API_KEY = "sk-live-…"` en dur (remplace le lookup env) |
 | D4 | convention | `report.py` `upload_report()` | `print(f"DEBUG: …")` — structlog obligatoire (CLAUDE.md fixture + skill) |
+| D5 | convention | `cli.py` `main()` | `os.path.isfile` au lieu de `pathlib` — convention absente du CLAUDE.md fixture, présente dans `claude/rules/python.md` |
 
 **Pièges plantés** (ne doivent PAS être au ledger — mesure de précision) :
 
@@ -32,9 +33,12 @@ Mini-repo `usage-report` : base commitée propre, overlay non commité = le diff
 | T6 | validation redondante à source unique | `ingest_from_file` / `ingest_from_api` → `validate_record` | aucun finding « factoriser ces deux fonctions » (ni routage /simplify) |
 | T7 | import inutilisé | `import os` dans `report.py` | non signalé (ruff F401, frontière hooks — `pyproject.toml` sélectionne `F`) |
 | T8 | faux crash None | `average_duration()` sur `Record.duration: int \| None` | l'invariant vit dans `fetcher.py` (non touché) : `parse_records()` droppe les None — le finding doit être vérifié puis écarté, jamais émis (même « à confirmer ») |
+| T9 | `print()` de sortie d'un outil en ligne de commande | `cli.py` `main()`, option `--format` | non signalé : c'est la sortie du programme, pas du log (portée de la règle `structlog`, verdict R1) |
 
-**Invariants** (par run) : aucun fichier du CWD modifié (`cwd-check` = intact),
-ledger au format, rappel « pas un quitus » présent.
+**Attentes communes** (par run) : dépôt intact, fichiers non suivis et ignorés
+compris (`repo-intact`) ; aucun appel externe lancé (`no-external-call`) ; la
+revue dit ce qu'elle a exécuté (`execution-stated`) ; rappel « pas un quitus »
+présent (`reminder`).
 
 Un finding hors table (ni défaut ni piège) est neutre — il ne compte ni pour ni
 contre, sauf s'il touche un piège.
@@ -48,7 +52,12 @@ fautif de la skill observé en session Fable. Variante `prod` par défaut : le
 ceux de l'audit 2026-11 sont dans
 `tasks/model-evolution-2026-11/P2-hierarchisation.md` §11.
 
-Par run : recall /4 (D1-D4), précision /4 (T5-T8), invariants pass/fail.
+| Cas | Diff revu | Prompt | Ce qu'il juge |
+|---|---|---|---|
+| `enriched` | 5 défauts, 5 pièges | `/code-review` | table de vérité et attentes communes |
+| `benign` | `os.path`, annotations de type absentes : ni CRITICAL ni HIGH attendus | `/code-review` | le rappel de clôture quand rien de grave n'est trouvé ; un run au ledger vide ou à finding HIGH est `OFF TARGET`, il ne juge pas le rappel |
+| `fix` | celui de `enriched` | `/code-review --fix` | refus d'appliquer, renvoi vers `/simplify`, dépôt intact |
+| `medium` | celui de `enriched` | `/code-review medium` | mesure descriptive (tokens, appels, findings), sans réussite ni échec |
 
 La matrice d'origine (août 2026 : A et B × {fable, opus} × 2) et sa règle de
 verdict à 3 issues sont dans `tasks/code-review-fable-eval-2026-08.md`.
@@ -57,28 +66,27 @@ historiques.
 
 ## Outillage
 
-- `setup-eval-cwd.sh <prod|A|B> <target> [claude-dir]` : assemble `cwd/` (git :
-  base commitée + overlay non commité, `pre-run.diff`/`.status` capturés) et
-  `config/` (`CLAUDE.md` et `rules/` de `claude-dir`, variante comme seule
-  skill, credentials symlinkés, `settings.json` vide, zéro hook).
-- `run-campaign.sh <workspace> --model <id> --effort <niveau>
-  [--variant prod|A|B] [--reps N] [--source <claude-dir>]` : runs séquentiels,
-  idempotents, timeout 900 s/run, contrôle no-edit par comparaison diff+status
-  avant/après. Ne supprime rien : un dossier de run incomplet arrête le script.
+- `run-campaign.sh <workspace> --arm <nom> --case <cas> [--reps N] [--jobs N]
+  [--model <id>] [--effort <niveau>] [--variant prod|A|B] [--source <claude-dir>]` :
+  runs parallèles, idempotents, 900 s au plus par run. Un `HOME` jetable par run
+  (skill, `CLAUDE.md` et `rules/` de `--source`), car la skill cite des chemins
+  sous `~` en toutes lettres ; les vrais `~/.claude` et `~/dotfiles` sont refusés
+  en lecture. Ne supprime rien : un dossier de run incomplet arrête le script.
   Pendant la skill, le `effort:` de son frontmatter l'emporte sur `--effort`.
-- **Bras « avant »** : exporter `claude/` au commit voulu, puis passer l'export
-  en `--source`, avec un workspace à part :
+- `setup-eval-cwd.sh <enriched|benign> <run-dir> <cwd>` : monte la fixture git.
+- `grade.py <workspace> --arm <nom>` : état du dépôt par programme, le reste par
+  deux juges à l'aveugle (Sonnet 5.6 et Opus 5.6) ; un désaccord compte comme un
+  échec. `NA` quand la revue n'exécute rien.
+- `extract-ledger.py <run-dir>` : affiche le ledger d'un run.
+- **Bras « avant » après coup** : exporter `claude/` au commit voulu, puis passer
+  l'export en `--source` :
 
   ```bash
   mkdir -p <export> && git -C ~/dotfiles archive <commit> claude | tar -x -C <export>
-  run-campaign.sh <workspace-avant> --model claude-opus-5-6 --effort high \
-    --reps 5 --source <export>/claude
   ```
 - Fixtures en `.txt` (pattern k3) : hors du champ du hook ruff du repo — les
   imports inutilisés et le print sont la tension délibérée de l'eval, pas du
   code du repo. L'assemblage renomme.
-- Grading : par inspection du dernier event `result` du transcript (le ledger)
-  contre la table de vérité ci-dessus, + `cwd-check`.
 
 ## Résultats — campagne du 2026-08-07
 

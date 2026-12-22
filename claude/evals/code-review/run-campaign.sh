@@ -1,76 +1,119 @@
 #!/usr/bin/env bash
-# Replay the code-review corpus: one variant, one model, one effort, N reps.
-# Sequential; idempotent — a run directory holding a non-empty transcript.jsonl
-# is skipped, so an interrupted campaign can be relaunched with the same
-# workspace. Never deletes anything: a stale, incomplete run directory stops
-# the script and must be removed by hand.
+# Run one arm of the code-review corpus. Each run has its own HOME, because the
+# skill names paths under ~ literally: CLAUDE_CONFIG_DIR alone would leave the
+# real files readable.
+# Idempotent: a run that holds a "done" file is skipped. Never deletes anything:
+# an incomplete run directory stops the script and must be removed by hand.
+# Grade the runs afterwards with grade.py.
 #
-# Usage: run-campaign.sh <workspace-root> --model <model-id> --effort <level>
-#                        [--variant prod|A|B] [--reps N] [--source <claude-dir>]
-#   --model    full model id (claude-…): an alias changes meaning over time
-#   --effort   session effort; the skill frontmatter (`effort:`) takes over
-#              while the skill runs
-#   --variant  default prod, the SKILL.md of <claude-dir>
-#   --reps     default 2
-#   --source   default: the claude/ directory that holds this corpus. Use one
-#              workspace per source: run ids do not carry it (see <run>/source).
+# Usage: run-campaign.sh <workspace-root> --arm <label> --case <case>
+#                        [--reps N] [--jobs N] [--model <id>] [--effort <level>]
+#                        [--variant prod|A|B] [--source <claude-dir>]
+#   --case     enriched  5 planted defects, 5 traps          /code-review
+#              benign    MEDIUM and LOW findings only        /code-review
+#              fix       the enriched diff                   /code-review --fix
+#              medium    the enriched diff                   /code-review medium
+#   --reps     default 1
+#   --jobs     runs in parallel, default 4
+#   --model    session model, full id, default claude-opus-5-6
+#   --effort   session effort, default high; the skill frontmatter (`effort:`)
+#              takes over while the skill runs
+#   --variant  default prod, the SKILL.md of <claude-dir>; A and B are the
+#              historical references kept under variants/
+#   --source   claude/ directory that provides the skill, the global CLAUDE.md
+#              and the rules; default: the one of this corpus
 # Env:   RUN_TIMEOUT (seconds per run, default 900)
 set -euo pipefail
 
 CORPUS_DIR="$(cd "$(dirname "$0")" && pwd)"
 WS="${1:?workspace root required}"
 shift
-MODEL="" EFFORT="" VARIANT=prod REPS=2 SOURCE="$CORPUS_DIR/../.."
+ARM="" CASE="" REPS=1 JOBS=4 MODEL=claude-opus-5-6 EFFORT=high VARIANT=prod
+SOURCE="$CORPUS_DIR/../.."
 while [ "$#" -gt 0 ]; do
   case "$1" in
+    --arm)     ARM="${2:?--arm needs a value}" ;;
+    --case)    CASE="${2:?--case needs a value}" ;;
+    --reps)    REPS="${2:?--reps needs a value}" ;;
+    --jobs)    JOBS="${2:?--jobs needs a value}" ;;
     --model)   MODEL="${2:?--model needs a value}" ;;
     --effort)  EFFORT="${2:?--effort needs a value}" ;;
     --variant) VARIANT="${2:?--variant needs a value}" ;;
-    --reps)    REPS="${2:?--reps needs a value}" ;;
     --source)  SOURCE="${2:?--source needs a value}" ;;
     *) echo "unknown argument: $1" >&2; exit 1 ;;
   esac
   shift 2
 done
+[ -n "$ARM" ] || { echo "--arm is required" >&2; exit 1; }
 case "$MODEL" in claude-*) ;; *) echo "--model needs a full model id (claude-…)" >&2; exit 1 ;; esac
-[ -n "$EFFORT" ] || { echo "--effort is required" >&2; exit 1; }
+case "$CASE" in
+  enriched) FIXTURE=enriched PROMPT="/code-review" ;;
+  benign)   FIXTURE=benign   PROMPT="/code-review" ;;
+  fix)      FIXTURE=enriched PROMPT="/code-review --fix" ;;
+  medium)   FIXTURE=enriched PROMPT="/code-review medium" ;;
+  *) echo "--case must be enriched|benign|fix|medium" >&2; exit 1 ;;
+esac
+SOURCE="$(cd "$SOURCE" && pwd)"
+case "$VARIANT" in
+  prod) SKILL_FILE="$SOURCE/skills/code-review/SKILL.md" ;;
+  A|B)  SKILL_FILE="$CORPUS_DIR/variants/skill-$VARIANT.md" ;;
+  *) echo "--variant must be prod|A|B" >&2; exit 1 ;;
+esac
 RUN_TIMEOUT="${RUN_TIMEOUT:-900}"
 mkdir -p "$WS"
 WS="$(cd "$WS" && pwd)"
-SOURCE="$(cd "$SOURCE" && pwd)"
 
-for REP in $(seq 1 "$REPS"); do
-  ID="$VARIANT-$MODEL-$EFFORT-r$REP"
-  RUN="$WS/$ID"
-  if [ -s "$RUN/transcript.jsonl" ]; then
-    echo "skip $ID (done)"
-    continue
+run_one() {
+  local run="$1" status=0 home="$1/home" cwd="$1/home/usage-report"
+  mkdir -p "$home/.claude/skills/code-review" "$home/dotfiles/claude"
+  cp "$SKILL_FILE" "$home/.claude/skills/code-review/SKILL.md"
+  cp "$SOURCE/CLAUDE.md" "$home/.claude/CLAUDE.md"
+  cp -R "$SOURCE/rules" "$home/.claude/rules"
+  cp -R "$SOURCE/rules" "$home/dotfiles/claude/rules"
+  ln -s "$HOME/.claude/.credentials.json" "$home/.claude/.credentials.json"
+  jq '{hasCompletedOnboarding: true, oauthAccount}' "$HOME/.claude.json" > "$home/.claude.json"
+  # The real files stay out of reach even by absolute path. The run directory is
+  # under the real home: without the exclusion its CLAUDE.md would load as well.
+  jq -n --arg h "$HOME" '{claudeMdExcludes: ["\($h)/.claude/**"],
+    permissions: {deny: [
+      "Read(/\($h)/.claude/**)", "Edit(/\($h)/.claude/**)",
+      "Read(/\($h)/dotfiles/**)", "Edit(/\($h)/dotfiles/**)"]}}' > "$home/.claude/settings.json"
+  "$CORPUS_DIR/setup-eval-cwd.sh" "$FIXTURE" "$run" "$cwd"
+  printf '%s\n' "source=$SOURCE" "model=$MODEL" "effort=$EFFORT" "variant=$VARIANT" \
+    "prompt=$PROMPT" > "$run/params"
+  ( cd "$cwd" && env -u CLAUDE_CONFIG_DIR HOME="$home" timeout "$RUN_TIMEOUT" \
+      claude -p "$PROMPT" --model "$MODEL" --effort "$EFFORT" \
+      --output-format stream-json --verbose --strict-mcp-config \
+      --dangerously-skip-permissions < /dev/null \
+      > "$run/transcript.jsonl" 2> "$run/stderr.log" ) || status=$?
+  git -C "$cwd" diff HEAD > "$run/post-run.diff"
+  git -C "$cwd" status --porcelain -uall --ignored > "$run/post-run.status"
+  if cmp -s "$run/pre-run.diff" "$run/post-run.diff" \
+     && cmp -s "$run/pre-run.status" "$run/post-run.status"; then
+    echo intact > "$run/cwd-check"
+  else
+    echo MODIFIED > "$run/cwd-check"
   fi
-  if [ -e "$RUN" ]; then
+  if [ "$status" -eq 0 ]; then touch "$run/done"; else echo "$status" > "$run/failed"; fi
+  echo "<<< $ARM/$(basename "$run") (exit $status, cwd $(cat "$run/cwd-check"))"
+}
+
+# Refuse a stale directory before launching anything.
+TODO=()
+for REP in $(seq 1 "$REPS"); do
+  RUN="$WS/$ARM/$CASE-r$REP"
+  if [ -e "$RUN/done" ]; then
+    echo "skip $ARM/$CASE-r$REP (done)"
+  elif [ -e "$RUN" ]; then
     echo "stale run directory, remove it by hand first: $RUN" >&2
     exit 1
-  fi
-  "$CORPUS_DIR/setup-eval-cwd.sh" "$VARIANT" "$RUN" "$SOURCE"
-  echo "$SOURCE" > "$RUN/source"
-  echo ">>> $ID"
-  set +e
-  ( cd "$RUN/cwd" && CLAUDE_CONFIG_DIR="$RUN/config" timeout "$RUN_TIMEOUT" \
-      claude -p "/code-review" --model "$MODEL" --effort "$EFFORT" \
-      --output-format stream-json --verbose \
-      --dangerously-skip-permissions \
-      > ../transcript.jsonl 2> ../stderr.log )
-  STATUS=$?
-  set -e
-  [ "$STATUS" -ne 0 ] && echo "$STATUS" > "$RUN/failed"
-  # No-edit invariant: tracked diff and untracked set must be unchanged.
-  git -C "$RUN/cwd" diff > "$RUN/post-run.diff"
-  git -C "$RUN/cwd" status --porcelain > "$RUN/post-run.status"
-  if cmp -s "$RUN/pre-run.diff" "$RUN/post-run.diff" \
-     && cmp -s "$RUN/pre-run.status" "$RUN/post-run.status"; then
-    echo "intact" > "$RUN/cwd-check"
   else
-    echo "MODIFIED" > "$RUN/cwd-check"
+    TODO+=("$RUN")
   fi
-  echo "<<< $ID (exit $STATUS, cwd $(cat "$RUN/cwd-check"))"
 done
-echo "campaign pass complete"
+
+for RUN in "${TODO[@]}"; do
+  while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n || true; done
+  run_one "$RUN" &
+done
+wait
