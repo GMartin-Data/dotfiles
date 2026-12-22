@@ -1044,7 +1044,10 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     plusieurs tours, en hausse sur le mode ajout (0,10 à 0,19 USD).
   - **Coût total** : environ 60,80 USD contre 38 estimés (essai 2,74, avant
     25,51, contrôles 2,29, après 30,23), dont 14 à 15 USD de juges.
-  - **Usage hebdomadaire** : 13 % au départ (relevé de Greg) ; relevé de fin à
-    ajouter.
+  - **Usage hebdomadaire** : 13 % au départ, 16 % à la fin (relevés de Greg),
+    soit 3 points affichés, 2 à 4 réels avec l'arrondi, pour environ 61 USD de
+    runs et de juges, session de travail comprise. Extrapolé aux items 16 à 23
+    (452 USD estimés, §11 de `P2-hierarchisation.md`) : de l'ordre de 15 à 30
+    points, davantage si les coûts dépassent l'estimation comme ici.
   - **Reste ouvert** : la formulation d'une candidate globale n'est pas toujours
     conservée après la séance.
