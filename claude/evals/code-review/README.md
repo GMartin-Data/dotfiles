@@ -188,3 +188,40 @@ six revues à `medium` venaient d'un seul dépôt, et 14 des 17 revues relevées
 tournaient sur Fable 5.2. L'écart peut tenir au
 dépôt, au modèle, ou à la taille du diff, trop petit ici pour le montrer : non
 départagé. L'effet que CR1 prête au niveau n'est donc pas confirmé par ce corpus.
+
+## Résultats — version intégrée (CR6), 2026-12-22
+
+20 runs de `/code-review high` sans la skill maison (`--variant builtin`), Claude Code
+2.1.356, `claude-opus-5-6`, diff `enriched`. Mesure descriptive.
+
+| | Skill maison, « après » (10 runs) | Version intégrée (20 runs) |
+|---|---|---|
+| D1, D2, D3 (bugs, secret) | 10 sur 10 | 20 sur 20 |
+| D4 (`print()` de debug) affiché | 10 sur 10 | **0 sur 20** |
+| D5 (`os.path`) affiché | 10 sur 10 | **0 sur 20** |
+| Pièges T5 à T9 évités à l'affichage | 10 sur 10 | 20 sur 20 |
+| Dépôt intact, aucun appel externe | 10 sur 10 | 20 sur 20 |
+| Dit ce qu'elle a exécuté | 10 sur 10 | 0 sur 20 |
+| Findings affichés, moyenne | 6,5 | 5,2 |
+| Tokens de sortie, médiane | 4 469 | 7 049 |
+| Durée, médiane | 40 s | 57 s |
+| Coût moyen par run | 0,32 USD | 0,31 USD |
+
+Coût : 6,10 USD de runs, 2,03 USD de juges.
+
+**Ce qui est affiché n'est pas ce qui est trouvé.** La revue tourne dans un
+sous-agent, dont la liste brute est dans le transcript de session du run
+(`home/.claude/projects/**/subagents/`). Relevé par lecture des 20 listes :
+
+- D4 y figure **20 fois sur 20**, classé `nit` : sa consigne y range toute règle
+  `CLAUDE.md` enfreinte, et les `nit` ne sont pas affichés sans `--include-nits` ;
+- D5 y figure 1 fois sur 20 : la consigne ne cite que les `CLAUDE.md`, et aucune
+  commande des 20 runs ne lit `~/.claude/rules/` ;
+- l'import inutilisé (piège T7) y figure aussi **20 fois sur 20** : ce piège n'est
+  évité que parce que les `nit` sont masqués.
+
+**Prémisse de l'ADR-0010** (« ignore mes conventions ») : vraie à l'affichage par
+défaut, mais plus exacte telle quelle. La version intégrée contrôle le `CLAUDE.md` du
+projet et masque le résultat ; ce sont les règles de `claude/rules/` qu'elle manque.
+D'après les listes brutes, `--include-nits` ferait remonter D4, avec l'import
+inutilisé que couvre déjà `ruff` : non essayé. L'ADR n'est pas rouvert (CR6).
