@@ -20,6 +20,6 @@ Lis, s'ils existent :
 Produis un résumé structuré en 3 parties :
 1. **État actuel** — où en est le travail (branche, fichiers modifiés, dernière action)
 2. **Prochaine étape** — la tâche immédiate à reprendre
-3. **Décisions en suspens** — si progress.md mentionne des points ouverts
+3. **Décisions en suspens** — ce qui attend une décision de l'humain, tiré des « Blocages », des « Écarts vs PRD » et des prochaines étapes marquées comme à trancher
 
 Sois concis. Pas de reformulation du PRD ou du CLAUDE.md — juste l'état et la direction.
