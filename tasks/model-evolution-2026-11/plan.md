@@ -2,8 +2,9 @@
 
 > Ouvert le 2026-11-29. **Statut au 2026-12-22 : plan validé le 2026-11-29
 > (D1 à D5 tranchées, D6 et D7 le 2026-12-03). Phase 1 en cours : L0 clos
-> le 2026-12-03, L1 et L2 clos le 2026-12-21, L3 entamé (les 7 commands
-> auditées et tranchées ; restent les 8 skills et `claude/templates/`).
+> le 2026-12-03, L1 et L2 clos le 2026-12-21, L3 entamé (les 7 commands,
+> les skills `claude-md` et `code-review` et `claude/templates/` audités
+> et tranchés ; restent les six skills en version légère, D8).
 > L4 à L6 non commencés.** PR #9 en brouillon.
 > Aucune modification de configuration avant la phase 3.
 > Matière première : `sources.md` (même dossier). But fixé par Greg : audit
@@ -197,7 +198,8 @@ Harnais commun : `claude/evals/drive-session.py`.
   `tech-watch` sur `opus`.
 - **Skill `code-review` maison et `/code-review` intégré portent le même
   nom** : la description servie en session est celle de la version intégrée.
-  Laquelle s'exécute est à vérifier au lot L3.
+  Laquelle s'exécute est à vérifier au lot L3. **Résolu le 2026-12-22 :
+  la skill maison** (`L3-code-review.md` T2).
 - **Sept surfaces sans evals** : `catchup`, `progress`, `teach`, `dp-coach`,
   `code-mentor`, `coach-pedagogique`, agent `dbt`. La règle « un retrait est
   testé sur les evals existantes » n'y a pas de support.
@@ -482,3 +484,40 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   autres skills en version légère par `/doctor prompt-audit`, toutes
   auditées avant la phase 2. Ordre confirmé : L3, L4, L5, L6, phase 2,
   phase 3, L7.
+- 2026-12-22 — Lot L3, les deux skills du workflow de conception, un
+  rapport par dossier, verdicts rendus un par un : `L3-claude-md.md`
+  (`f280b98`), `L3-code-review.md` (`85aaef6`). Chaque rapport porte son
+  bilan pour la phase 3 (§7.1). Faits transversaux :
+  - **question de §3.7 résolue** : c'est la skill `code-review` maison
+    qui s'exécute, sur 17 lancements réels relevés dans les transcripts
+    (du 2026-11-24 au 2026-12-21) ; la surcharge de l'ADR-0010 tient ;
+  - **clé d'effort sans effet de §3.7 tranchée dans ses quatre corpus** :
+    le quatrième, `code-review`, par le verdict XR1 ; le corpus de la
+    skill `claude-md` n'était pas concerné (aucun effort réglé) et passe
+    lui aussi à modèle et effort en paramètres (XL1) ;
+  - **renvoi C12 de L2 clos** : la ligne `.claudeignore` reste dans le
+    CLAUDE.md global, la skill `claude-md` nommant déjà
+    `permissions.deny` ;
+  - **`claude/templates/`** : non consommé par la skill, sans trace
+    d'usage ; retrait complet décidé (dossier, l. 68 de `install.sh`,
+    lien `~/.claude/templates`, mentions des deux README), **au lot L7** ;
+  - **trace d'usage de `code-review`** (`L3-code-review.md` T4) : elle a
+    corrigé deux constats en cours de séance. L'argument de niveau agit
+    sur la revue sans changer l'effort du modèle (`high` enregistré sur
+    les 17) ; l'exécution du code revu est le mode ordinaire de la revue
+    (13 sur 17), encadrée plutôt qu'interdite ;
+  - contrainte d'ordre pour la phase 3 : le verdict CR3 (conventions lues
+    dans `claude/rules/`) passe avant ou avec R1 de L2 ; CL7 de
+    `claude-md` passe après CA1 ;
+  - un bras « version intégrée » d'une vingtaine de runs testera la
+    prémisse de l'ADR-0010 (CR6), sans engagement ;
+  - effectifs de rejeu, même principe : de l'ordre de 720 runs pour
+    `claude-md` et de 360 runs (environ 200 USD) pour `code-review`,
+    **nombres définitifs en phase 2** ;
+  - versé à L6 : la frontière avec les hooks de `code-review` (CR7).
+    Deux candidates de L6 se sont déclenchées pendant la séance : faux
+    positif de `block-dbt.sh` sur un script Python contenant le mot,
+    erreur bloquante de `ruff-check.sh` sur « All checks passed! ».
+- 2026-12-22 — **Question de Greg, non tranchée** : l'audit léger des
+  six skills restantes (D8) est-il nécessaire, l'audit s'allongeant ?
+  À instruire avant de lancer le premier `/doctor prompt-audit`.
