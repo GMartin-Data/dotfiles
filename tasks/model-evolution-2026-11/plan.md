@@ -970,3 +970,27 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     « modifier l'une impose de vérifier l'autre » est un ajout de Claude.
   - L2:R1 (`rules/python.md`) reste à appliquer avec CR3, dans la paire de
     `code-review` (item 16).
+- **2026-12-22 (soir)** — rang 4 ouvert, item 14, partie `/catchup` :
+  **paire fermée**. Cas PC1 écrit, puis CA1, CA3, CA2 et E2 appliqués un à
+  un, textes validés par Greg, un run de contrôle après chacun.
+  - **Résultat** : 0 run réussi sur 5 avant, 20 sur 20 après. Tout l'écart
+    vient de la lecture de l'ADR pointé (CA1). CA2, CA3 et l'effort
+    `medium` ne montrent que l'absence de régression, leurs critères étant
+    déjà réussis avant. Détail : `claude/evals/catchup/README.md`.
+  - **Moteur** : `claude -p`, exception temporaire à l'ADR-0016, notée dans
+    ce README sur décision de Greg. Le bac à sable de `claude plugin eval`
+    (2.1.355 et 2.1.356) bloque les commands qui injectent du shell.
+  - **Correcteur modifié en cours de paire**, avec l'accord de Greg : un ADR
+    ouvert par `cat` n'était pas compté comme lu. Les 8 runs existants ont
+    été renotés ; seul ce faux négatif change, le bras « avant » reste à
+    l'identique.
+  - **Effort** : `medium` écrit dans la command est appliqué (lu dans les
+    fichiers de session). L'effort appliqué par `claude plugin eval` reste
+    inconnu.
+  - **Juge** : `claude-sonnet-5-6`, par identifiant, sur accord de Greg pour
+    ce corpus.
+  - **À contrôler à l'item 20** : les trois cas de `claude-md-skill`
+    appellent `/claude-md` sans préfixe. Sur la 2.1.355, `/catchup` sans le
+    préfixe `dotfiles:` n'était pas reconnue, et le modèle de session
+    improvisait une réponse notée 0,8.
+  - **Reste de l'item 14** : `/progress` (PR1, PR2, E3), sans eval.

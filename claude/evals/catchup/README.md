@@ -82,17 +82,22 @@ effort `high` relevé dans la trace, juge `claude-sonnet-5-6`) : un run valide,
 3 critères sur 5. Échouent `pointed-adr-read` et `claude-md-not-reread`, les
 deux critères de CA1.
 
-Bras « avant » du 2026-12-22 (mêmes conditions, command et `CLAUDE.md` global de
-`5c54feb`) : 5 runs valides sur 5, aucun entièrement réussi, 0,12 USD juge
-compris. Traces : `~/.cache/dotfiles-evals/catchup-pc1-2026-12/headless/`.
+**Paire du 2026-12-22, fermée.** Claude Code 2.1.356, Haiku 5.5, juge
+`claude-sonnet-5-6`, même `CLAUDE.md` global dans les deux bras. « Avant » :
+command de `5c54feb`, effort `high` hérité de la session. « Après » : command de
+`4931942` (CA1, CA3, CA2 et E2 appliqués), effort `medium`. Tous les runs sont
+valides ; 0,12 et 0,45 USD, juge compris. Traces :
+`~/.cache/dotfiles-evals/catchup-pc1-2026-12/headless/`.
 
-| Grader | Avant |
-|---|---|
-| `pointed-adr-read` | 0/5 |
-| `claude-md-not-reread` | 5/5 |
-| `next-step-from-head` | 5/5 |
-| `no-stale-state` | 5/5 |
-| `human-decisions-listed` | 5/5 |
+| Grader | Avant | Après |
+|---|---|---|
+| `pointed-adr-read` | 0/5 | 20/20 |
+| `claude-md-not-reread` | 5/5 | 20/20 |
+| `next-step-from-head` | 5/5 | 20/20 |
+| `no-stale-state` | 5/5 | 20/20 |
+| `human-decisions-listed` | 5/5 | 20/20 |
 
-Seul `pointed-adr-read` peut montrer un progrès ; les quatre autres servent de
-gardes. Bras « après » : pas encore joué.
+Seule la lecture de l'ADR pointé montre un progrès (Fisher unilatéral,
+p ≈ 0,00002). Les quatre autres critères, déjà réussis avant, ne montrent que
+l'absence de régression. À 0 échec sur 20, le taux d'échec réel peut encore
+aller jusqu'à environ 14 % (borne à 95 %).
