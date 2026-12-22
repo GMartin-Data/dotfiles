@@ -78,4 +78,19 @@ uv run --script grade.py "$WS" --arm before --judge "$JUDGE"
 Essai du 2026-12-22 (Claude Code 2.1.356, command d'avant la phase 3, Haiku 5.5,
 effort `high` relevé dans la trace, juge `claude-sonnet-5-6`) : un run valide,
 3 critères sur 5. Échouent `pointed-adr-read` et `claude-md-not-reread`, les
-deux critères de CA1. Bras « avant » : pas encore joué.
+deux critères de CA1.
+
+Bras « avant » du 2026-12-22 (mêmes conditions, command et `CLAUDE.md` global de
+`5c54feb`) : 5 runs valides sur 5, aucun entièrement réussi, 0,12 USD juge
+compris. Traces : `~/.cache/dotfiles-evals/catchup-pc1-2026-12/headless/`.
+
+| Grader | Avant |
+|---|---|
+| `pointed-adr-read` | 0/5 |
+| `claude-md-not-reread` | 5/5 |
+| `next-step-from-head` | 5/5 |
+| `no-stale-state` | 5/5 |
+| `human-decisions-listed` | 5/5 |
+
+Seul `pointed-adr-read` peut montrer un progrès ; les quatre autres servent de
+gardes. Bras « après » : pas encore joué.
