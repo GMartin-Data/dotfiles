@@ -830,3 +830,11 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   quelle (`457f5c1`) et `claude-opus-5-6` reçoit la même valeur,
   1 000 000. Limite dite : la valeur repousse le compactage au plafond de
   la fenêtre, elle ne le désactive pas.
+- **2026-12-22 (soir)** — rang 2, item 7 (R1 et R6 de `L1-effort.md`) :
+  `effortLevel: xhigh` de premier niveau et `alwaysThinkingEnabled: false`
+  retirés de `claude/settings.json`. Contrôle par `jq` : les deux clés
+  sont absentes, `modelSettings` est intact (onze modèles, Fable 5.2 à
+  `high`). Non relevé : `/effort status` sous chaque modèle après le
+  retrait (R1), à la main de Greg ; pour Opus 5.6, l'absence d'effet
+  repose sur la phrase de la documentation (« Opus 5.5 and models
+  released after it start at their own default »), sans relevé.

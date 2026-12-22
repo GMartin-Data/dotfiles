@@ -84,8 +84,6 @@
   "enabledPlugins": {
     "pyright-lsp@claude-plugins-official": true
   },
-  "alwaysThinkingEnabled": false,
-  "effortLevel": "xhigh",
   "modelSettings": {
     "claude-fable-5-2": {
       "effortLevel": "high",
