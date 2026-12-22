@@ -62,4 +62,4 @@ Rationale and detailed heuristics: `~/dotfiles/docs/methodology/karpathy-discipl
 
 ## Global Do NOT
 - When a spec prescribes a separation (one question at a time, binary criteria, behavior vs implementation, deliverables vs polish), never collapse the categories for the sake of efficiency — sequence them instead. (learned 2026-04, from memory-grep)
-- Never assume a `.claudeignore` file or `.gitignore`-aware Read/Glob/Grep — the only official file-exclusion mechanism is `permissions.deny` in settings.json. Read/Glob/Grep see every file regardless of `.gitignore`. Any CLAUDE.md mentioning `.claudeignore` is factually wrong. (learned 2026-04, from dotfiles)
+- `.claudeignore` has no effect: exclude files with `Read` rules in `permissions.deny` (settings.json), and never rely on `.gitignore` to hide a file from the tools. (learned 2026-04, from dotfiles)
