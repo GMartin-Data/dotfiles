@@ -120,7 +120,9 @@ Règles d'interaction :
 2. **Proposer, ne pas demander à l'aveugle.** Toujours pré-proposer un découpage
    dérivé du PRD, l'humain valide ou corrige. Ne jamais ouvrir par une page
    blanche (« comment veux-tu découper ? »).
-3. **Plafond strict : 3 questions.** Si le découpage est évident depuis le PRD,
+3. **Plafond strict : 3 questions** de découpage. N'en font pas partie : la
+   confirmation demandée si CLAUDE.md est absent, le signalement d'une
+   contradiction et la validation finale. Si le découpage est évident depuis le PRD,
    en poser moins, voire zéro (proposer directement et demander une validation
    globale).
 4. **Langue** : français.
