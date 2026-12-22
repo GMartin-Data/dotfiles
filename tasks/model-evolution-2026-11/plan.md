@@ -782,4 +782,17 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   session en usage », « une surface épinglée ») ; la liste des modèles vit
   dans le README de `claude/evals/claude-md/`, ce qui accorde M1 et M2 de
   `L3-immunize.md` avec V3. Passage en `Accepted` à la fermeture de la
-  paire avant/après de `/immunize` (rang 4).
+  paire avant/après de `/immunize` (rang 4). Restent à la main de Greg :
+  0.5 (compte Snowflake, bloque le rang 5) et 0.6 (coup d'œil à la note
+  hors dépôt, bloque ME6 au rang 6).
+- **2026-12-22 (soir)** — rang 1 ouvert, **premières modifications de
+  `claude/` par l'audit**. HK5 : `claude/hooks/tests/test_hooks.py`
+  (`50adc9d`), lancé par `uvx pytest claude/hooks/tests` ; sur les hooks
+  d'origine, 41 cas verts et 15 rouges, tous attendus (11 pour
+  `block-force-push.sh`, 3 pour `block-rm-rf.sh`, 1 pour `ruff-check.sh`) ;
+  rouge validé par Greg. Choix signalés : `git push -d` parmi les cas à
+  arrêter ; un message de commit citant `push --force` parmi les cas qui
+  passent ; les trous connus de `block-rm-rf.sh` (`timeout … rm -rf`,
+  `find -delete`) non testés, hors du verdict HK3. HK1 : `ruff-check.sh`
+  décide sur le code de retour de ruff ; ses 3 cas passent, 14 rouges
+  restants.
