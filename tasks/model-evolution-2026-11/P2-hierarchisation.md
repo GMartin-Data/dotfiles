@@ -130,7 +130,7 @@ runs croissant (T3, retenu le 2026-12-22).
 
 | # | Surface | Outillage et cas | Changements | Runs |
 |---|---|---|---|---|
-| 22 | agent `tech-watch` | TWX (a), (b), (c) | TW1 (2/1/1), TW2 (1/1/1) | 60, plus 40 sondes |
+| 22 | agent `tech-watch` | TWX (a), (c) — **faits** ; (b) sorti par V3 | TW1 (2/1/1), TW2 (1/1/1) — **faits le 2026-12-23 ; 10 sur 10 avant, 20 sur 20 après, aucun gain ; E1 et E3 conformes, paire fermée** | 32 |
 | 23 | agent `dbt` | DX1 (bras « avant » sur compte neuf) | DB2 (2/1/1), DB1 (1/1/1), DE1 (1/1/1) ; observation DB4 | une centaine |
 
 ### Rang 6 — Mémoire (L5)

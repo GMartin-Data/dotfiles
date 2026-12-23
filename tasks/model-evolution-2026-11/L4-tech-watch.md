@@ -249,6 +249,14 @@ resynchroniser au lot L7 si le texte décrit a changé.
 **Le dossier de l'agent `tech-watch` est clos pour la phase 1 le
 2026-12-22. Les deux agents du lot L4 sont audités.**
 
+### 7.2 Application (2026-12-23)
+
+TW1, TW2 et TWX (a, c) appliqués ; paire fermée : 10/10 avant, 20/20 après,
+aucun gain mesuré. TW2 vérifié sur E1 et E3, un run chacun. TWX (b) sorti du
+plan par V3. Effort du fork : `medium` est écrit dans l'agent, son application
+n'est pas lisible dans le transcript ; le contrôle par `/tasks` (TW4) reste à
+faire. Détail : `claude/evals/tech-watch/README.md`, « Paire E11 ».
+
 ## 8. Contrôle du rapport
 
 Vérifié le 2026-12-22, par commande ou par relecture du fichier :

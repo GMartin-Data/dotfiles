@@ -1201,3 +1201,16 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     avant application.
   - **Coût total** : environ 139 USD (runs 110,7, juges 28,3), hors runs coupés, contre 99
     estimés sans les juges. Usage hebdomadaire non relevé.
+- **2026-12-23** — rang 5, item 22, agent `tech-watch` : scénario « serveur absent »
+  (E11), lanceur et correcteur, puis TW1, TW2 et la fixture E3. **Paire fermée, item 22
+  clos.** Détail et limites : `claude/evals/tech-watch/README.md`.
+  - **Résultat** : 10/10 avant, 20/20 après. Aucun gain mesuré : le renvoi mort de
+    l'agent ne causait pas de tort sur ce cas. TW2 : E1 et E3 conformes, un run chacun.
+  - **Modèle** : le fork, épinglé `model: opus`, a tourné sur Opus 5.6 dans les 32 runs,
+    session sur Opus 5.6.
+  - **Écarts aux verdicts** : bras « avant » monté de 5 à 10 (V4) ; sondes sur Fable 5.2
+    non jouées (V3) ; `effort: medium` ajouté aussi à la fixture E3.
+  - **Textes** écrits par Claude d'après les verdicts, non relus par Greg avant
+    application.
+  - **Coût total** : environ 16 USD pour 32 runs, sans juge (correction par programme),
+    contre 16 estimés pour 25. Usage hebdomadaire non relevé.
