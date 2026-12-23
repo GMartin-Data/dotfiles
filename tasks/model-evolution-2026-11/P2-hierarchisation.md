@@ -124,7 +124,7 @@ runs croissant (T3, retenu le 2026-12-22).
 | 18 | `/adr` | XA2, XA3, XA4 | A1 (3/1/1), A2 (2/1/1), convention ADR, E6 | 400 |
 | 19 | `/grill` | XG1, XG4, XG2, XG3 | G1 (3/1/1), G2 (3/2/2), G3 (2/2/2), XG5, E5 | 480 longs |
 | 20 | skill `claude-md` | XL1, XL2 — **faits** | CL1 (3/2/2), CL6 (3/2/2), CL5 (3/3/2), CL3, CL4, CL2, CL8, skill:C12, E7, CL7 — **faits le 2026-12-23, cinq cas à 0 sur 5 avant ; 20 sur 20 après, l'interview complète au second passage (17 sur 20 au premier) ; gardes sans échec, paire fermée** | 185 |
-| 21 | `/prd` | prd:X1, X2, X3, X4 | P1 (2/2/2), P2 (2/2/2), P3, P4, P5, E6 | 760 |
+| 21 | `/prd` | prd:X1, X2, X3, X4 — **faits** | P1 (2/2/2), P2 (2/2/2), P3, P4, P5, E6 — **faits le 2026-12-23 ; phases déjà couvertes : 0 sur 5 avant, 29 sur 30 après ; critères de saut : 10 sur 10 avant, 20 sur 20 après, aucun gain ; gardes sans échec, paire fermée** | 235 |
 
 ### Rang 5 — Agents (L4)
 

@@ -1182,3 +1182,22 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     compris, contre 54 estimés sans les juges. Usage hebdomadaire :
     35 % à la fin (relevé de Greg), contre 24 % à la fin de l'item 18, soit 11 points pour
     les items 19 et 20.
+- **2026-12-23** — rang 4, item 21, `/prd` : outillage X1 à X4 et cinq cas neufs
+  (`ed7dae8`, `84a4c1c`), puis E6 (`4334fda`), P1 (`98853e8`, `01a4fab`), P2 (`c939ae4`),
+  P3 (`317a996`), P4 (`cec84fb`), P5 (`a51c994`). **Paire fermée, item 21 clos ; le rang 4
+  est terminé.** Détail et limites : `claude/commands/prd/evals/README.md`.
+  - **Résultat** : une phase déjà couverte est confirmée au lieu d'être sautée, 29/30
+    contre 0/5. Workflow nominal au Bloc 1 : 120/120 contre 0/55. Gardes sans échec.
+  - **P1 sans gain** : les quatre cas de saut passaient déjà 10/10 avec l'ancien texte.
+    P3 et P4 : aucun gain mesuré non plus.
+  - **Corpus précédent défaillant** : dans l'essai du 2026-12-22, le script de l'interview
+    complète se décalait d'un tour et le PRD n'était pas écrit ; la fixture du mode strict
+    disait à l'agent qu'il était évalué. Les deux sont corrigés.
+  - **Écarts aux verdicts** : la convention PRD dit aussi « ou si le produit n'a aucun
+    livrable » (accord avec P1 ; l'ADR-0013 ne cite que l'interface graphique) ; les runs
+    d'essai comptent comme premiers runs « avant ».
+  - **Runs perdus** : 39 runs « avant » coupés par la limite d'usage de 5 heures, rejoués.
+  - **Textes** écrits par Claude d'après les verdicts de `L3-prd.md`, non relus par Greg
+    avant application.
+  - **Coût total** : environ 139 USD (runs 110,7, juges 28,3), hors runs coupés, contre 99
+    estimés sans les juges. Usage hebdomadaire non relevé.
