@@ -38,9 +38,11 @@ S'il est **absent** (Read échoue), enchaîner directement sur le pré-flight.
 2. **Arborescence racine** — lister les dossiers présents (`src/`, `dbt/`, `terraform/`, `tests/`, `docs/`, `.github/`, etc.). L'arbo fait foi : un post-hook Cruft supprime les dossiers non retenus.
 3. **`PRD.md`** — si présent, le lire pour récupérer : problème, objectifs, utilisateurs & scénarios (dont interface), contraintes exogènes. Le PRD canonique ne porte ni stack ni architecture (ADR-0013) — les contraintes sont des exigences produit à **traduire** en conventions pendant l'interview, jamais à copier telles quelles.
 
-Si **aucun** de ces trois artefacts n'existe : procéder à l'interview standard complète (toutes les phases).
+**Une instance, c'est `.cruft.json` ou `PRD.md`.** L'arborescence seule n'en est pas une.
 
-Si **au moins un** est présent : afficher le pré-flight en **deux blocs distincts** (résumé libre puis annonce templatée).
+Sans instance : procéder à l'interview standard (toutes les phases), sans afficher de pré-flight. L'arborescence relevée sert à la Phase 11.
+
+Avec une instance : afficher le pré-flight en **deux blocs distincts** (résumé libre puis annonce templatée).
 
 ### Gate conditionnelle — Cruft + PRD.md
 
@@ -69,7 +71,7 @@ Puis s'arrêter et attendre. Deux issues :
   ADR-0011) — c'est la déclaration que l'ADR exige. Ne jamais activer cet
   override sans confirmation humaine explicite.
 
-Si `.cruft.json` est **absent** : pas de gate, le scénario est hors workflow Cruft (projet existant, dotfiles, tooling, scripts) — poursuivre normalement avec le pré-flight, même sans PRD.
+Si `.cruft.json` est **absent** : pas de gate, le scénario est hors workflow Cruft (projet existant, dotfiles, tooling, scripts) — poursuivre normalement, même sans PRD.
 
 Si `PRD.md` est **présent** (avec ou sans Cruft) : poursuivre normalement.
 
@@ -77,7 +79,8 @@ Si `PRD.md` est **présent** (avec ou sans Cruft) : poursuivre normalement.
 - `.cruft.json` présent, `PRD.md` absent → message d'arrêt reproduit (workflow Cruft → /prd → /claude-md, override track léger), puis attente : ni Bloc 1, ni Bloc 2, ni question d'interview.
 - `.cruft.json` présent, `PRD.md` présent → aucun message d'arrêt ; pré-flight en deux blocs.
 - `.cruft.json` absent → aucune gate, avec ou sans `PRD.md`.
-- « track léger » confirmé explicitement → pré-flight poursuivi sans PRD ; le CLAUDE.md généré consignera la classification (renvoi ADR-0011).
+- Ni `.cruft.json` ni `PRD.md` → aucun bloc de pré-flight ; l'interview standard s'ouvre sur la Phase 1.
+- « track léger » confirmé explicitement → pré-flight poursuivi sans PRD ; le CLAUDE.md généré consignera la classification (section « Track léger »).
 
 ### Bloc 1 — Résumé d'instance (libre)
 
@@ -95,19 +98,21 @@ Présenter ce qui a été détecté. Le wording est libre et peut **enrichir** a
 Les phases suivantes seront **allégées ou pré-remplies**
 (parcours détaillé dans reference/instance-aware-flow.md) :
 
-- Phase 1 (Vue d'ensemble) → confirmation rapide depuis Cruft+PRD ; Phase 2 (Stack) → confirmation depuis Cruft, éclairée par les contraintes exogènes du PRD
-- Phase 8 (Workflow IA) → pré-proposé (progress.md, PRD.md, commandes Cruft)
+- Phase 1 (Vue d'ensemble) → confirmation rapide depuis les artefacts détectés
+- Phase 2 (Stack) → confirmée depuis Cruft s'il est présent, sinon posée en entier à la lumière des contraintes du PRD
+- Phase 8 (Workflow IA) → pré-proposé (/catchup, /progress, commandes fréquentes)
 - Phase 11 (Structure documentaire) → diagnostic direct depuis l'arbo
 
-Phases restant à cadrer intégralement (conventions AI-driven, non déductibles) :
+Phases restant à cadrer (conventions AI-driven, non déductibles) :
 - Phase 3 (Conventions de code) — type hints, docstrings, naming, linter
 - Phase 4 (Approche de test) — TDD, couverture, pyramide
 - Phase 5 (Versioning) — Conventional Commits, scopes, qui commite
 - Phase 6 (Langues) — code vs docs vs commits
 - Phase 7 (CI/CD) — triggers, déploiement
+- Phase 9 (Infrastructure) — si applicable
 - Phase 10 (Points d'attention) — secrets, pièges
 
-Principe : Cookiecutter a déjà demandé ce qui est décidable à T0.
+Principe : ce que les artefacts disent déjà n'est pas redemandé.
 L'interview ne porte que sur ce qui mérite délibération humaine.
 ```
 
@@ -115,8 +120,9 @@ L'interview ne porte que sur ce qui mérite délibération humaine.
 
 #### Test
 - Instance détectée → bloc reproduit mot pour mot : Phases 1, 2, 8, 11 annoncées allégées, aucune autre ; `reference/instance-aware-flow.md` nommé.
-- Phase 1 ouverte sur instance → confirmation unique nom + composants pré-remplis depuis Cruft ; aucune question de territoire PRD (problème, utilisateurs, valeur).
-- Phases 3 à 7, 9, 10 sur instance → posées intégralement, même si l'instance semble y répondre.
+- Phase 1 ouverte sur instance → confirmation unique nom + composants pré-remplis depuis les artefacts ; aucune question de territoire PRD (problème, utilisateurs, valeur).
+- Phases 3 à 7, 9, 10 sur instance → posées, même si l'instance semble y répondre.
+- `PRD.md` sans `.cruft.json` → même bloc ; la Phase 2 est ensuite posée en entier.
 
 ---
 

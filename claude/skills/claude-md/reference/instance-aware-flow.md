@@ -8,11 +8,11 @@
 - [Phase 11 — Structure documentaire (diagnostiquée depuis l'arbo)](#phase-11--structure-documentaire-diagnostiquée-depuis-larbo)
 
 ## Quand lire ce fichier
-À lire **uniquement si le pré-flight a détecté au moins un des éléments suivants** : un `.cruft.json`, un `PRD.md`, ou une arborescence de composants explicite (par ex. `src/` + `dbt/` + `terraform/`).
+À lire **uniquement si le pré-flight a détecté une instance** (définie dans `SKILL.md`, « Pré-flight »).
 
 Ces quatre phases **remplacent** les phases de même numéro de `SKILL.md`. Les Phases 3, 4, 5, 6, 7, 9, 10 restent telles que définies dans `SKILL.md` — elles couvrent des conventions AI-driven non déductibles depuis le template ou le PRD.
 
-Principe : Cookiecutter a déjà demandé ce qui est décidable à T0. L'interview ne porte que sur ce qui mérite délibération humaine.
+Principe : ce que les artefacts disent déjà n'est pas redemandé. L'interview ne porte que sur ce qui mérite délibération humaine.
 
 ---
 
@@ -20,7 +20,7 @@ Principe : Cookiecutter a déjà demandé ce qui est décidable à T0. L'intervi
 
 Pré-remplir depuis les artefacts et demander une confirmation unique sur le territoire CLAUDE.md (nom + structure/composants) :
 
-> « Projet détecté : **[project_name]** — composants : [liste depuis arbo]. Correct ? »
+> « Projet détecté : **[`project_name` de Cruft, sinon titre du PRD]** — composants : [liste depuis arbo]. Correct ? »
 
 Sur « oui », passer à la Phase 2.
 
