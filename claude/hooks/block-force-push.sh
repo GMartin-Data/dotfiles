@@ -5,10 +5,11 @@
 # (-f, -fu, -d), --delete, --mirror, and the refspecs +ref (forced update) and
 # :ref (deletion).
 #
-# IMPORTANT: the `if: "Bash(git push*)"` scope in settings.json is best-effort
-# and FAIL-OPEN, as for block-rm-rf.sh. So the hook MUST tie the option to an
-# actual `git … push`; otherwise it false-positives on `git push && ls -f` or
-# on a commit message that mentions --force.
+# Registered WITHOUT an `if:` scope on purpose: `Bash(git push*)` skips the hook
+# on `git -C <dir> push` and `git -c <key> push` (seen in real sessions). So the
+# hook sees every Bash command and MUST tie the option to an actual `git … push`;
+# otherwise it false-positives on `git push && ls -f` or on a commit message that
+# mentions --force.
 #
 # Strategy: split the command on shell separators, join backslash-newlines, and
 # set every substitution aside as a segment of its own, so that the tokens after

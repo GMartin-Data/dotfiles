@@ -212,6 +212,14 @@ def test_blocks_at_the_start_of_a_long_command(hook: Path, command: str) -> None
 # --- settings.json ------------------------------------------------------------
 
 
+def test_force_push_hook_runs_on_every_bash_command() -> None:
+    # `if: "Bash(git push*)"` skips the hook on `git -C <dir> push` and `git -c <key> push`.
+    groups = json.loads(SETTINGS.read_text())["hooks"]["PreToolUse"]
+    hooks = [h for g in groups for h in g["hooks"] if h["command"].endswith(FORCE_PUSH.name)]
+    assert len(hooks) == 1
+    assert "if" not in hooks[0]
+
+
 def test_blocking_hooks_block_when_they_fail() -> None:
     groups = json.loads(SETTINGS.read_text())["hooks"]["PreToolUse"]
     policies = {hook["command"]: hook.get("onFailure") for group in groups for hook in group["hooks"]}
