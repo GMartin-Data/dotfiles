@@ -176,8 +176,8 @@ Branche `chore/workflow-audit-2026-11`, PR #9 en brouillon. 10 commits de sessio
     du bras `builtin`), `prd-eval-*`, `grill-eval-*`, `planning-eval-*` et
     `claude-eval-*`.
     Aussi : sous `/tmp`, `claude-eval-tech-watch-r5-*` ; dans Snowflake, les schémas
-    `T_*` de `DBT_AGENT_DEV`, à supprimer (item 23 clos) ; `_auto-mode-denied/` de
-    `dbt-2026-12/`, à retirer à la main.
+    `T_*` de `DBT_AGENT_DEV`, à supprimer (item 23 clos). **À garder** jusqu'à la
+    revue du 2027-01-26 (point 13) : `_auto-mode-denied/` de `dbt-2026-12/`.
 11. **Corrections du dossier d'audit** : `L1-epinglages.md` écrit 12 et 8 « evals »
     pour `immunize` et `grill` (ce sont des fichiers : 5 et 6 evals à cette date) ;
     mémo de `L1-effort.md` §5 à sortir vers `~/explain/concepts/`.
@@ -186,7 +186,9 @@ Branche `chore/workflow-audit-2026-11`, PR #9 en brouillon. 10 commits de sessio
 13. **Revue du mode auto, 2027-01-26** : M1, M3, C2, C3, bac à sable
     (`L1-permissions.md` §5.3 et §6), O3 et O4, et `terraform -chdir=… apply` non
     couvert par la règle (déduit, non essayé) ; blocages vus sur l'agent `dbt`
-    (`claude/evals/dbt/README.md`).
+    (`claude/evals/dbt/README.md`), traces dans
+    `~/.cache/dotfiles-evals/dbt-2026-12/_auto-mode-denied/`, à retirer à la main après
+    la revue.
 14. **Items reconduits depuis vingt checkpoints** : chantier mods
     (`tasks/mods-2026-10/synthese.md` §7-8) ; autre machine (`git pull` dotfiles et
     explain, `install.sh`, qui remplace un éventuel `gpg-agent.conf`, `~/.zshrc.local`
