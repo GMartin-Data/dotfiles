@@ -2,7 +2,6 @@
 description: Interview structurée pour produire un PRD conforme au canvas canonique de 11 sections
 argument-hint: [output-filename]
 allowed-tools: Read, Write, Glob
-model: opus
 ---
 
 # PRD Interview
@@ -51,6 +50,10 @@ Puis s'arrêter. Ne pas continuer l'interview.
 4. **YAGNI** — challenger le scope creep, distinguer ce qui est dans la cible de ce qui la dépasse
 5. **Expliquer les trade-offs** — quand l'utilisateur hésite, fournir le contexte de décision
 6. **Langue** — interview et PRD produits en français
+7. **Phase déjà couverte** — si une réponse antérieure répond déjà à la question
+   d'une phase, énoncer en une ligne ce qui en est retenu et demander
+   confirmation, au lieu de reposer la question. La phase garde son tour : ne
+   pas la fusionner avec une autre ni la tenir pour acquise
 
 **Frontière du PRD** (non négociable, cf. convention) : le PRD dit le *quoi*
 et le *pourquoi*, jamais le *comment*. Si l'utilisateur apporte de la stack,
@@ -71,7 +74,8 @@ phases sont obligatoires.**
 
 "Quel problème ce projet résout-il ? (Problème utilisateur, pas solution technique)"
 
-Reformuler pour valider la compréhension.
+Reformuler pour valider la compréhension, même si la réponse est claire
+(exception voulue à la règle 3 : tout le reste en découle).
 
 ### Phase 2 — Objectifs
 
@@ -100,7 +104,7 @@ Proposer des options selon le contexte du problème (CLI, extension, application
 
 "Que se passe-t-il quand l'utilisateur déclenche l'action principale ?"
 
-Proposer des options concrètes (téléchargement auto, copie dans le clipboard, aperçu, etc.).
+Proposer des options concrètes selon l'interface et le problème.
 
 ### Phase 6 — User stories
 
@@ -129,18 +133,22 @@ Pousser vers un périmètre cohérent en **trois listes distinctes** :
 Test pour classer une exclusion : « une révision future de la cible
 pourrait-elle raisonnablement l'inclure ? » Oui → au-delà. Non → non-goal.
 
-**À noter pour le critère de skip de Phase 10** : capturer si le projet est
-décrit comme "prototype" ou "exploration" dans la réponse.
+**À noter pour le critère de skip de Phase 10** : le projet est-il un prototype
+ou une exploration, d'après ce que l'utilisateur en a dit depuis la Phase 1 ?
 
 ### Phase 8 — Format de sortie
 
-**Critère de skip** : skipper cette phase si la réponse en Phase 4 (Interface) est "application web" ou "extension" (le format UI est défini par le framework, pas par l'utilisateur).
+**Critère de skip** : skipper cette phase si l'interface retenue en Phase 4 est
+graphique, quelle qu'en soit la forme (web, extension, mobile…) : le
+format est alors celui de l'interface.
 
-Si le projet produit des fichiers/données de sortie :
+Sinon :
 
 "À quoi doit ressembler le livrable de sortie ?"
 
-Demander un exemple ou proposer une structure selon le contexte.
+Demander un exemple ou proposer une structure selon le contexte. Si
+l'utilisateur répond que le projet ne produit aucun livrable, passer à la
+suite : la section est omise du PRD.
 
 ### Phase 9 — Contraintes
 
@@ -158,7 +166,11 @@ Annoncer explicitement chaque routage vers CLAUDE.md pour que rien ne se perde.
 
 ### Phase 10 — Comportement sur erreur
 
-**Critère de skip** : skipper cette phase si la Phase 7 (Périmètre) contient les mots "prototype" ou "exploration" dans la description du projet.
+**Critère de skip** : skipper cette phase si l'utilisateur a décrit le projet
+comme un prototype ou une exploration, où que ce soit dans l'interview et quels
+que soient ses mots (maquette, essai…). Juger sur le sens : « ce n'est pas
+un prototype » ne déclenche pas le skip. Sans indication, poser la question de
+la phase.
 
 "Qu'est-ce qui peut mal se passer ? Que doit-il se passer alors, du point de vue de l'utilisateur ?"
 
@@ -230,6 +242,7 @@ Validation bloc 1/3 — Cadrage
 2. Objectifs : [liste courte]
 3. Utilisateurs : [type + persona si applicable]
 4. Interface : [choix]
+5. Workflow nominal : [résumé]
 
 Confirmes-tu ce bloc ? (oui / corrections)
 ```
@@ -241,9 +254,9 @@ Attendre "oui" ou équivalent. Sur corrections, reformuler et revalider ce bloc 
 ```
 Validation bloc 2/3 — Scope
 
-5. Fonctionnalités cibles : [items clés]
-6. Non-goals : [exclusions] / Au-delà de la cible : [différés]
-7. Format de sortie : [résumé, ou "skippé (UI)"]
+6. Fonctionnalités cibles : [items clés]
+7. Non-goals : [exclusions] / Au-delà de la cible : [différés]
+8. Format de sortie : [résumé, "skippé (UI)" ou "aucun livrable"]
 
 Confirmes-tu ce bloc ? (oui / corrections)
 ```
@@ -255,10 +268,10 @@ Attendre validation.
 ```
 Validation bloc 3/3 — Contrat & inconnues
 
-8. Contraintes : [liste, ou "aucune"]
-9. Acceptance criteria : [N] scénarios nominaux, [N] comportements d'erreur
-   (ou "skippé"), [N] indicateurs
-10. Open questions : [liste, ou "aucune"]
+9. Contraintes : [liste, ou "aucune"]
+10. Acceptance criteria : [N] scénarios nominaux, [N] comportements d'erreur
+    (ou "skippé"), [N] indicateurs
+11. Open questions : [liste, ou "aucune"]
 
 Confirmes-tu ce bloc ? (oui / corrections)
 ```
@@ -304,7 +317,7 @@ section obligatoire sans contenu s'écrit explicitement (« Aucune »).
 - [Exclusion délibérée] — [rationale en une ligne]
 
 ## Format de sortie
-[Uniquement si Phase 8 exécutée : forme du livrable, exemple à l'appui]
+[Uniquement s'il y a un livrable (Phase 8) : sa forme, exemple à l'appui]
 
 ## Contraintes
 - [Exigence exogène non-technique]

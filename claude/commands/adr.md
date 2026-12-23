@@ -2,7 +2,6 @@
 description: Crée un ADR atomique (Architecture Decision Record) — mode interview (décision humaine) ou capture (décision IA délibérée dans le fil), avec gestion de la supersession bidirectionnelle
 argument-hint: [--from-context]
 allowed-tools: Read, Write, Edit, Glob
-model: opus
 ---
 
 # ADR
@@ -109,6 +108,15 @@ options, décision, conséquences) :
 Seul le champ `Status` d'un ADR `Accepted` peut transitionner. Tout le reste est
 figé.
 
+Seule la supersession touche l'ancien ADR. Pour `Refines`, `Extends` et
+`Constrains`, le nouvel ADR porte seul la relation : le fichier de l'ancien reste
+intact, `Status` compris.
+
+**Acceptation** (`Proposed` → `Accepted`) : à la demande de l'humain, modifier
+l'en-tête seul. `Status` passe à `Accepted` ; si l'acceptation dépendait d'une
+condition à vérifier (une porte), ajouter le champ `Accepted:` avec la date et la
+preuve. Le corps ne change pas.
+
 ---
 
 ## Validation avant écriture
@@ -120,7 +128,7 @@ explicite :
 ADR-NNNN à créer : [titre]
 
 Status: Proposed
-[Supersedes: ADR-MMMM]   ← si supersession
+[Supersedes | Refines | Extends | Constrains : ADR-MMMM]   ← si relation avec un ADR antérieur
 
 Contexte    : [résumé une phrase]
 Options     : [A / B / C]
@@ -146,8 +154,11 @@ suivants — **aucun champ de source/auteur** (la provenance ne laisse pas de tr
 
 Status: Proposed
 Date: YYYY-MM-DD
+Accepted: YYYY-MM-DD — porte franchie : [preuve]  (jamais à la création, voir Acceptation)
 Supersedes: ADR-NNNN  (uniquement si supersession)
 Refines: ADR-NNNN     (uniquement si raffinement)
+Extends: ADR-NNNN     (uniquement si extension)
+Constrains: ADR-NNNN  (uniquement si restriction)
 
 ## Contexte
 

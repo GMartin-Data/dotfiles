@@ -1,0 +1,32 @@
+"""Command-line entry point."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+
+from report import ALLOWED_FORMATS, build_report, export_report, upload_report
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Build the report of a raw JSON file, then upload it or print it."""
+    parser = argparse.ArgumentParser(prog="usage-report")
+    parser.add_argument("input", help="JSON file of raw usage records")
+    parser.add_argument(
+        "--format",
+        choices=sorted(ALLOWED_FORMATS),
+        help="print the report on stdout in this format instead of uploading it",
+    )
+    args = parser.parse_args(argv)
+    if not os.path.isfile(args.input):
+        parser.error(f"no such file: {args.input}")
+    report = build_report(json.loads(Path(args.input).read_text()))
+    if args.format:
+        print(export_report(report, args.format))
+        return 0
+    return 0 if upload_report(report) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

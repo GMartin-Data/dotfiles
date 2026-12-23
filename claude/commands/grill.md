@@ -1,8 +1,7 @@
 ---
 description: Revue adverse d'un PRD ou PLAN déjà rédigé, avant gel — fait émerger les décisions implicites et les tensions inter-sections en parcourant l'arbre de dépendances des décisions. Ne produit ni ne modifie aucun artefact.
-argument-hint: [chemin/vers/prd.md|plan.md]
+argument-hint: [chemin/vers/PRD.md|PLAN.md]
 allowed-tools: Read, Glob
-model: opus
 ---
 
 # Grill — revue adverse pré-gel d'un PRD ou PLAN
@@ -16,7 +15,8 @@ et les contradictions latentes entre sections qu'une relecture linéaire ne voit
 Cette command **ne modifie jamais** l'artefact source et **n'écrit aucun fichier**
 (cf. [`adr/0003`](../../adr/0003-grill-delegue-adr-sans-invoquer.md)). Elle produit
 une liste de décisions candidates que l'humain formalisera ensuite (résolutions
-d'open-questions dans le PRD, ADRs via `/adr`, ou spikes à exécuter — cf.
+d'open-questions dans le PRD, corrections du PLAN, ADRs via `/adr`, ou spikes à
+exécuter — cf.
 [`adr/0014`](../../adr/0014-grill-routage-spike-branches-indeliberables.md)).
 
 **Argument** : `$ARGUMENTS` (optionnel) = chemin explicite vers l'artefact à griller.
@@ -28,7 +28,7 @@ fichier résolu.
 
 ## Scope
 
-- **IN** : un `prd.md` ou `plan.md` écrit, dont les sections sont individuellement
+- **IN** : un `PRD.md` ou `PLAN.md` écrit, dont les sections sont individuellement
   cohérentes mais dont la cohérence inter-sections n'a pas été vérifiée de façon
   adverse.
 - **OUT** : produire un PRD/PLAN de zéro (utiliser les interviews) ; auditer un
@@ -41,16 +41,23 @@ fichier résolu.
 
 1. **Si `$ARGUMENTS` contient un chemin**, lire ce fichier. L'argument explicite est
    **prioritaire** sur tout fallback.
-2. **Sinon**, chercher dans le projet, dans cet ordre strict : `prd.md`, puis
-   `plan.md`. Pour chacun, regarder la **racine du projet** puis un sous-dossier
-   `docs/`. Le **premier trouvé gagne** (un `prd.md` à la racine l'emporte sur un
-   `plan.md` ou un `docs/prd.md`).
+2. **Sinon**, chercher dans le projet, dans cet ordre strict : `PRD.md`, puis
+   `PLAN.md`, sans tenir compte de la casse. Pour chacun, regarder la **racine du
+   projet** puis un sous-dossier `docs/`. Le **premier trouvé gagne** (un `PRD.md` à
+   la racine l'emporte sur un `PLAN.md` ou un `docs/PRD.md`).
 3. **Si rien n'est trouvé**, s'arrêter et demander le chemin à l'humain. Ne jamais
    inventer de contenu. **Ne jamais griller sans artefact source.**
 
 **Identifier le type** (PRD vs PLAN) à partir de la structure du fichier résolu —
 ce type sélectionne la condition d'arrêt ci-dessous. Pas de flag `--prd`/`--plan` :
 le type se déduit du fichier, jamais d'un argument redondant.
+
+**Pour un PLAN, lire aussi le PRD dont il dérive** (même recherche que ci-dessus), comme
+référence : soulever toute contradiction entre les deux, sans griller le PRD lui-même.
+PRD introuvable : le signaler et continuer sur le PLAN seul.
+À ce stade le PRD est gelé : si une décision du PLAN change ce qu'il promet, elle sort en
+item `ADR` qui nomme le critère touché, jamais en `PRD open-question`. N'ajouter au PRD
+ni périmètre ni précision.
 
 ---
 
@@ -80,6 +87,11 @@ le type se déduit du fichier, jamais d'un argument redondant.
    - **NE PAS explorer une codebase** pour répondre à ses propres questions. Cette
      command opère sur l'artefact et l'intention de l'humain, pas sur l'état
      d'implémentation.
+
+   **Exception, la carte blanche** : si l'humain valide d'avance toutes les
+   recommandations, les appliquer en lot aux branches restantes, afficher le ledger
+   complet avec chaque décision prise, puis passer à la sortie. Elle ne couvre pas les
+   branches indélibérables (étape 5), qui partent toujours en `SPIKE`.
 
 5. **Quand une branche résiste à la délibération**, appliquer le critère de routage
    (cf. [`adr/0014`](../../adr/0014-grill-routage-spike-branches-indeliberables.md)) :
@@ -123,6 +135,9 @@ Terminer la session par une **liste unique**. Chaque décision porte un tag, l'u
 
 - **`PRD open-question`** — résout une open-question ; l'humain la plie dans le PRD
   avant gel.
+- **`PLAN amendment`** — corrige le PLAN sans choix d'architecture à justifier (une
+  contradiction avec le PRD, un oubli) ; l'humain plie la correction dans le PLAN avant
+  gel. La règle « toute révision passe par un ADR » ne vaut qu'une fois le PLAN gelé.
 - **`ADR`** — un choix d'architecture/design non-trivial avec rationale ; l'humain
   lance `/adr` pour le formaliser. Cette command **n'écrit pas** l'ADR — elle
   produit le matériau pour `/adr`.
@@ -190,6 +205,7 @@ Ensuite, formalise les items dans l'ordre (de haut en bas) :
   • items (ADR)             → lance /adr, colle l'item, déclare la
                               relation suggérée si présente
   • items (PRD open-question) → plie la résolution dans le PRD
+  • items (PLAN amendment)  → plie la correction dans le PLAN
   • items (SPIKE)           → branche jetable spike/*, mène l'observation,
                               capture la décision via /adr --from-context,
                               puis supprime la branche SANS merge — le

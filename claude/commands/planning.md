@@ -2,7 +2,6 @@
 description: Génère PLAN.md (architecture cible + découpage en phases) à partir de PRD.md et CLAUDE.md, après validation légère du découpage
 argument-hint: [output-filename]
 allowed-tools: Read, Write, Glob
-model: opus
 ---
 
 # Planning
@@ -50,8 +49,9 @@ Puis s'arrêter. Ne pas régénérer.
 
 **Avant toute interaction**, lire les deux documents source :
 
-1. **PRD.md** — en extraire : problème, user stories, périmètre cible, format de
-   sortie (si présent), architecture technique (si présente), critères de succès.
+1. **PRD.md** — en extraire : problème, objectifs, utilisateurs et scénarios,
+   fonctionnalités, non-goals, format de sortie (si présent), contraintes,
+   acceptance criteria, open questions, au-delà de la cible.
 2. **CLAUDE.md** — en extraire : stack, conventions, contraintes transverses.
 
 Si **PRD.md est absent** : s'arrêter et signaler.
@@ -67,7 +67,7 @@ sans, avec une note explicite).
 
 ```
 CLAUDE.md introuvable. Je peux produire le PLAN à partir du seul PRD,
-mais l'architecture haut niveau ne pourra pas référencer la stack.
+mais l'architecture haut niveau ne pourra pas s'appuyer sur la stack.
 Recommandé : produire CLAUDE.md via /claude-md d'abord.
 
 Continuer quand même ? (oui / annuler)
@@ -119,7 +119,9 @@ Règles d'interaction :
 2. **Proposer, ne pas demander à l'aveugle.** Toujours pré-proposer un découpage
    dérivé du PRD, l'humain valide ou corrige. Ne jamais ouvrir par une page
    blanche (« comment veux-tu découper ? »).
-3. **Plafond strict : 3 questions.** Si le découpage est évident depuis le PRD,
+3. **Plafond strict : 3 questions** de découpage. N'en font pas partie : la
+   confirmation demandée si CLAUDE.md est absent, le signalement d'une
+   contradiction et la validation finale. Si le découpage est évident depuis le PRD,
    en poser moins, voire zéro (proposer directement et demander une validation
    globale).
 4. **Langue** : français.
@@ -151,12 +153,12 @@ mécaniquement) :
 Avant la synthèse finale, vérifier que le découpage dérivé ne contredit pas le
 PRD :
 
-- Aucune phase ni aucun palier MVP ne planifie un élément listé hors cible dans
-  le PRD.
-- Chaque critère de succès du PRD est couvert par au moins une phase — sinon,
+- Aucune phase ni aucun palier MVP ne planifie un Non-goal ou un élément
+  « Au-delà de la cible » du PRD.
+- Chaque acceptance criterion du PRD est couvert par au moins une phase — sinon,
   signaler le trou de couverture.
-- Les mitigations de risques retenues dans le PRD ont une place identifiable
-  dans la séquence.
+- Aucune phase ne dépend d'une Open question du PRD encore ouverte — sinon,
+  signaler la phase et la question, sans la trancher.
 
 Signaler toute contradiction détectée avant la validation — ne jamais la
 résoudre silencieusement.
@@ -233,7 +235,7 @@ parallèle. Si strictement Phase 1 → 2 → 3, écrire « Linéaire ».]
 
 [Niveau macro, plus grossier que les phases. Un palier MVP regroupe plusieurs
 phases et marque un **livrable à valeur utilisateur propre** — pas un simple
-jalon technique (cf. ADR-0002). Chaque palier est un incrément vers la cible
+jalon technique. Chaque palier est un incrément vers la cible
 du PRD.]
 
 - [ ] **MVP1 — [Nom]** : [phases couvertes, valeur utilisateur livrée]
@@ -254,7 +256,9 @@ du PRD.]
 Après avoir créé le PLAN :
 1. Confirmer le chemin du fichier.
 2. Souligner toute hypothèse de découpage faite en l'absence de réponse explicite.
-3. Rappeler le statut semi-frozen : « À partir de maintenant, toute révision du
-   PLAN passe par un ADR. »
-4. Suggérer la prochaine étape : démarrer la Phase 2 (Implementation) du
+3. Suggérer la prochaine étape : la revue adverse du PLAN, avant son gel, via
+   `/grill PLAN.md` (le nom du fichier écrit). Donner le chemin : sans argument,
+   `/grill` prendrait le PRD. Ensuite seulement, la Phase 2 (Implementation) du
    workflow — première session de code via `/catchup`.
+4. Rappeler le statut semi-frozen : « Une fois cette revue passée, toute révision
+   du PLAN passe par un ADR. »

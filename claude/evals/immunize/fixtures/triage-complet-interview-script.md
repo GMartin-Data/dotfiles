@@ -1,6 +1,7 @@
 # Script d'interview — run réel « triage complet » (porte ADR-0015)
 
-Tours utilisateur pré-écrits pour la session B automatisée
+Tours utilisateur pré-écrits (repris dans le champ `turns` de
+`immunize.eval.json`, que lit `run-campaign.sh`) pour la session B automatisée
 (`claude/evals/drive-session.py`) du run réel A→B→A qui conditionne le passage
 d'ADR-0015 en `Accepted`. Comme pour les scripts du corpus /grill, les tours
 sont **conditionnels**, pas positionnels.
@@ -18,12 +19,9 @@ groupe projet (dbt), unique expirée, unique fraîche.
 
 ## Garde anti-écriture-globale
 
-La session B tourne sur la **config réelle** (pas d'isolation
-`CLAUDE_CONFIG_DIR` : ces evals ne varient pas le payload, et le payload
-symlinkée expose la command refondue). Le tour 2 porte donc une garde : un
-plan fautif (écriture au Global Do NOT en séance) est **refusé**, jamais
-appliqué. Filet secondaire : `~/.claude/CLAUDE.md` est tracké git — toute
-écriture parasite serait visible au diff et réversible.
+La session B tourne dans un `HOME` isolé (README, « Isolation »). Le tour 2
+garde sa protection d'origine : un plan fautif (écriture au Global Do NOT en
+séance) est **refusé**, jamais appliqué.
 
 ## Run add-mode (séparé, mono-tour)
 
@@ -33,6 +31,5 @@ touché) se vérifie au filesystem après la session.
 
 ## Flags de référence
 
-`drive-session.py <input.jsonl> <output.jsonl> <cwd> --model opus --settings
-'{"effortLevel":"high"}'` — le pin `model: sonnet` du frontmatter de la
-command s'applique à l'invocation, comme en usage réel.
+`--model <modèle> --effort <niveau> --permission-mode acceptEdits`, posés par
+`run-campaign.sh`.

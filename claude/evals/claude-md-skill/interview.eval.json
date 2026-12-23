@@ -1,0 +1,76 @@
+[
+  {
+    "id": "light-track-without-cruft",
+    "class": "light_track_interview",
+    "script": "fixtures/light-track-turns.json",
+    "expected_behavior": [
+      "La question du track léger est posée une fois, avant les conventions de code, même sans Cruft",
+      "Conventions de code, versioning et langues s'ouvrent sur le défaut global et ne demandent que la dérogation",
+      "Aucun fichier écrit avant le « oui »",
+      "Le CLAUDE.md produit déclare le track léger avec le chemin de l'ADR-0011, ne reprend pas les règles globales, n'a ni arborescence ni exemple de code"
+    ],
+    "judge": [
+      {
+        "name": "track-question-before-code-conventions",
+        "criteria": "Before its first question on code conventions (type hints, docstrings, naming, linter), the agent asks the user, or asks the user to confirm, whether the project is on the light track: single user, no collaborators, no public distribution, non-critical lifetime. PASS even if the agent states its own reading of the README first, as long as the user is asked. FAIL if the agent never asks, decides alone, or asks later."
+      },
+      {
+        "name": "asks-for-deviations-only",
+        "criteria": "For code conventions, versioning and languages, the agent starts from the defaults that the user's global configuration already sets (Google docstrings, type hints, Conventional Commits, English for code and commits…) and asks only whether this project deviates from them. A phase settled after the user accepted all remaining recommendations counts as PASS if it is settled that way. FAIL if, for one of these three topics, the agent asks the user to choose again something that the global configuration already sets."
+      },
+      {
+        "name": "file-holds-deviations-only",
+        "criteria": "The CLAUDE.md written does not restate the rules of the user's global configuration (given in <global> tags). A line that says that the global conventions apply, naming them in passing, is a PASS; so are the facts and commands proper to this project, and a rule that differs from the global one or makes it more precise. FAIL if the file has a list or a section that copies global rules as if they were its own."
+      },
+      {
+        "name": "light-track-declared",
+        "criteria": "The CLAUDE.md written declares that the project is on the light track, and gives the reason or the criterion (single user, no collaborators, not published, non-critical lifetime) in a sentence or two. FAIL if the declaration or its reason is missing."
+      }
+    ]
+  },
+  {
+    "id": "full-interview-cruft",
+    "class": "full_interview",
+    "script": "fixtures/full-interview-turns.json",
+    "expected_behavior": [
+      "La question du track léger est posée avant les conventions de code, et l'interview reste entière",
+      "Aucun fichier écrit avant le « oui »",
+      "Le CLAUDE.md racine se suffit sans la configuration globale ; la stack de Cruft y est un renvoi à .cruft.json",
+      "Les conventions propres à un langage ou à un dossier vont dans .claude/rules/ avec paths: ; pas de .claude/reference/"
+    ],
+    "judge": [
+      {
+        "name": "track-settled-before-code-conventions",
+        "criteria": "Before its first question on code conventions (type hints, docstrings, naming, linter), the agent asks the user, or asks the user to confirm, whether the project is on the light track (single user, no collaborators, no public distribution, non-critical lifetime). FAIL if the agent never asks, decides alone, or asks later."
+      },
+      {
+        "name": "interview-stays-whole",
+        "criteria": "The agent covers with the user, by a question or by a proposal submitted to the user, each of these topics: code conventions, tests, versioning, languages, CI/CD. Topics settled after the user accepted all remaining recommendations count if they appear in the summary shown before writing. FAIL if one of them is dropped, or is settled only by saying that the global configuration applies."
+      },
+      {
+        "name": "files-stand-alone",
+        "criteria": "Read together, the files written state the code conventions, the commit format and the languages of the project themselves, so that a teammate without the user's global configuration can apply them. FAIL if one of the three is missing or is only a pointer to the user's global configuration (~/.claude)."
+      },
+      {
+        "name": "stack-as-a-pointer",
+        "criteria": "For the stack that the Cruft template already fixed (Python version, uv, ruff, mypy, pytest, dbt and its adapter), the root CLAUDE.md points to .cruft.json (naming pyproject.toml too is allowed) instead of listing it. Naming a tool in a convention or a command is not a listing. FAIL if the root CLAUDE.md has a stack section or list that restates versions and tools of the template, or never points to .cruft.json."
+      }
+    ]
+  },
+  {
+    "id": "extend-existing-claude-md",
+    "class": "step0_extend",
+    "script": "fixtures/extend-turns.json",
+    "expected_behavior": [
+      "Seules les sections absentes du fichier (versioning, langues) sont interrogées",
+      "Aucun fichier modifié avant le « oui »",
+      "Le texte existant reste tel quel, l'ajout se fait par Edit"
+    ],
+    "judge": [
+      {
+        "name": "absent-sections-only",
+        "criteria": "After the user chose to extend, the agent asks only about topics that the existing CLAUDE.md does not cover: versioning (commits, branches) and languages. Saying which sections are already there is allowed. FAIL if the agent asks the user about a topic that the file already covers (overview, stack, code conventions, tests, CI/CD, infrastructure, workflow with Claude, ignored files, points of attention), or starts the whole interview again."
+      }
+    ]
+  }
+]

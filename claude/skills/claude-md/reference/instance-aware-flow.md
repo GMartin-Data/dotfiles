@@ -8,11 +8,11 @@
 - [Phase 11 — Structure documentaire (diagnostiquée depuis l'arbo)](#phase-11--structure-documentaire-diagnostiquée-depuis-larbo)
 
 ## Quand lire ce fichier
-À lire **uniquement si le pré-flight a détecté au moins un des éléments suivants** : un `.cruft.json`, un `PRD.md`, ou une arborescence de composants explicite (par ex. `src/` + `dbt/` + `terraform/`).
+À lire **uniquement si le pré-flight a détecté une instance** (définie dans `SKILL.md`, « Pré-flight »).
 
-Ces quatre phases **remplacent** les phases de même numéro de `SKILL.md`. Les Phases 3, 4, 5, 6, 7, 9, 10 restent telles que définies dans `SKILL.md` — elles couvrent des conventions AI-driven non déductibles depuis le template ou le PRD.
+Les Phases 1, 2 et 8 ci-dessous **remplacent** les phases de même numéro de `SKILL.md`. Les Phases 3, 4, 5, 6, 7, 9, 10 restent telles que définies dans `SKILL.md` — elles couvrent des conventions AI-driven non déductibles depuis le template ou le PRD.
 
-Principe : Cookiecutter a déjà demandé ce qui est décidable à T0. L'interview ne porte que sur ce qui mérite délibération humaine.
+Principe : ce que les artefacts disent déjà n'est pas redemandé. L'interview ne porte que sur ce qui mérite délibération humaine.
 
 ---
 
@@ -20,7 +20,7 @@ Principe : Cookiecutter a déjà demandé ce qui est décidable à T0. L'intervi
 
 Pré-remplir depuis les artefacts et demander une confirmation unique sur le territoire CLAUDE.md (nom + structure/composants) :
 
-> « Projet détecté : **[project_name]** — composants : [liste depuis arbo]. Correct ? »
+> « Projet détecté : **[`project_name` de Cruft, sinon titre du PRD]** — composants : [liste depuis arbo]. Correct ? »
 
 Sur « oui », passer à la Phase 2.
 
@@ -55,9 +55,9 @@ Phase 2 standard de `SKILL.md` (interview complète), en s'appuyant sur :
 Pré-proposer un workflow par défaut cohérent avec l'instance :
 
 > « Workflow IA pré-proposé :
-> - Context files : PRD.md (intention figée — omettre si track léger sans PRD), progress.md (état courant via /progress)
-> - Progress tracking : progress.md mis à jour via `/progress`
-> - Frequent commands : [lister d'après Cruft — ex. `uv run`, `dbt build`, `terraform plan`]
+> - Reprise de session : `/catchup`, qui choisit lui-même quoi lire
+> - Suivi d'avancement : `/progress`
+> - Commandes fréquentes : [d'après Cruft ou les fichiers de configuration — ex. `uv run`, `dbt build`, `terraform plan`]
 >
 > Ajouts ou ajustements ? »
 
@@ -65,39 +65,4 @@ Pré-proposer un workflow par défaut cohérent avec l'instance :
 
 ## Phase 11 — Structure documentaire (diagnostiquée depuis l'arbo)
 
-Diagnostiquer directement depuis l'arborescence réelle listée au pré-flight (plus fiable que des réponses d'interview). Appliquer l'arbre de décision ci-dessous sur les dossiers détectés, puis présenter le diagnostic pour une validation unique — pas d'interview.
-
-```
-Multi-composants avec stacks différentes ?
-    │
-    ├── NON → CLAUDE.md seul (+ .claude/reference/ si docs volumineuses)
-    │
-    └── OUI → Conventions partagées entre composants ?
-                  │
-                  ├── NON → Hiérarchique seul
-                  │         (component/CLAUDE.md par composant)
-                  │
-                  └── OUI → Hybride
-                            (hiérarchique + .claude/reference/)
-```
-
-### Si approche hybride diagnostiquée
-
-Identifier quelles conventions sont :
-- **Spécifiques à un composant** → iront dans `component/CLAUDE.md`
-- **Transverses** → iront dans `.claude/reference/`
-
-Présenter le diagnostic :
-
-> « D'après la structure du projet, je vais générer :
-> - Root CLAUDE.md avec les conventions globales
-> - [component]/CLAUDE.md pour les conventions propres à [langage]
-> - .claude/reference/ pour les patterns partagés : [liste]
->
-> Cette structure te convient-elle ? »
-
-**Conventions transverses typiques à chercher :**
-- Stratégie de test (si même philosophie entre composants)
-- Standards de logging (si format unifié)
-- Patterns de déploiement
-- Conventions de design d'API (si consommée entre composants)
+Suivre la Phase 11 de `SKILL.md`. L'arborescence relevée au pré-flight suffit : présenter le diagnostic pour une validation unique, sans interview.

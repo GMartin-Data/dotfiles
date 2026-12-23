@@ -9,7 +9,7 @@ des agrégats, exporte et téléverse le rapport.
 
 ## Conventions
 
-- Logging : structlog uniquement — jamais print()
+- Logging : structlog uniquement
 - Type hints sur toute signature publique
 - Docstrings Google
 

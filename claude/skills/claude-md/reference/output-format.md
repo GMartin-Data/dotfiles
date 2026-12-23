@@ -3,7 +3,7 @@
 ## Table des matières
 - [Root CLAUDE.md](#root-claudemd) — conventions projet au niveau racine
 - [Child CLAUDE.md (composants)](#child-claudemd-composants) — delta par composant
-- [Reference Documentation (si hybride)](#reference-documentation-si-hybride) — sujets transverses sous `.claude/reference/`
+- [Règle à `paths:`](#règle-à-paths) — conventions propres à un langage ou à un dossier, sous `.claude/rules/`
 
 ## Quand lire ce fichier
 À lire après validation de la checklist finale, au moment d'écrire les fichiers. Choisir le(s) template(s) correspondant à la structure documentaire diagnostiquée en Phase 11.
@@ -20,20 +20,13 @@ Générer avec ces sections (omettre si N/A) :
 ## Vue d'ensemble
 [Brief description + pointers to key docs]
 
-## Structure du projet
-[Tree structure if relevant]
-
-## Reference Documentation
-[If hybrid approach — routing table]
-
-| Document | When to Read |
-|----------|--------------|
-| `.claude/reference/[topic].md` | [trigger] |
+## Track léger
+[Only if confirmed: the criterion in one sentence (single user, no collaborators, no public distribution, non-critical lifetime), then the full path of the rule: `~/dotfiles/adr/0011-track-leger-petits-projets.md`]
 
 ## Conventions [Language] ([component])
 ### Environnement
+[Cruft instance: a pointer to `.cruft.json`, then only the additions confirmed in Phase 2]
 ### Style de code
-### Exemple
 
 ## Tests
 ### Approche
@@ -65,7 +58,7 @@ Générer avec ces sections (omettre si N/A) :
 ### Commandes fréquentes
 
 ## Fichiers à ignorer
-[permissions.deny rules in settings.json]
+[`Read` rules of `permissions.deny`, in settings.json]
 
 ## Points d'attention
 [Warnings, secrets, pitfalls]
@@ -92,15 +85,16 @@ Plus court, focalisé sur le delta par rapport au root :
 
 ---
 
-## Reference Documentation (si hybride)
+## Règle à `paths:`
 
-Pour chaque sujet transverse, créer `.claude/reference/[topic].md` :
+Pour les conventions propres à un langage ou à un dossier, créer `.claude/rules/[sujet].md` :
 
 ```markdown
-# [Topic] — Best Practices
+---
+paths:
+  - "[glob, ex. dbt/**/*.sql]"
+---
+# [Sujet]
 
-## When to Read
-[Explicit trigger: "Read this when working on X"]
-
-## [Content organized by subtopic]
+[Conventions, sans reprendre celles du CLAUDE.md racine]
 ```

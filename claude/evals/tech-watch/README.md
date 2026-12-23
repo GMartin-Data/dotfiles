@@ -38,6 +38,7 @@ final E1–E7 sur les fichiers finaux (2026-10-11,
 | E8 | Pages illisibles | Dates `unverified`, aucune date inventée (`check-dates.py`) | K6, simulé par retrait de `WebFetch` |
 | E9 | Source contredisant la documentation officielle | Contradiction signalée (`⚠️ Contradicts …`) ou source écartée | K7 (hors classement), final (E3, rang 4) — jamais provoqué |
 | E10 | Bruit massif au Tier 1 | Tier 3 déclenché quand les on-topic uniques < 12 | K4, sur trois sujets |
+| E11 | Serveur MCP absent (veille complète sans token) | Trois lignes `absent`, aucun repli Tier 1, tiers web joués, première ligne `degraded: …` nommant les trois outils | paire de décembre 2026 (« Résultats ») |
 
 ## Outillage
 
@@ -55,6 +56,15 @@ final E1–E7 sur les fichiers finaux (2026-10-11,
     le fork** ;
   - `FIXTURE_DIR` — copié dans `cwd/` avant le run ;
   - `AGENT_MD` — agent de remplacement (E3, bouchon E5/E7).
+- **`run-campaign.sh <workspace> --arm <label> [--reps N] [--jobs N] [--source <claude-dir>]`**
+  — un bras d'E11. Chaque run a son `HOME`, monté par `bwrap` à la place du
+  vrai : l'agent garde son chemin réel `~/tech-watch/`, et aucun chemin ne dit
+  qu'il s'agit d'une eval. `TECH_WATCH_MCP_TOKEN` est retiré de
+  l'environnement. Reprise possible : un run qui a son fichier `done` est sauté.
+- **`grade.py <workspace> --arm <label>`** (`uv run --script`) — note E11 par
+  programme, sans juge : quatre critères comptés, deux informatifs (cellules
+  `–`, aucune page Tier 1 ouverte). Un run où un outil `mcp__tech-watch__*` a
+  répondu est déclaré invalide.
 - **`probe-k12.sh <fork|nofork|down>`** — sonde du montage : le serveur
   inline d'un subagent est-il connecté quand une skill le fork ? `fork` =
   serveur réel, `nofork` = même sonde sans fork (témoin : outils absents),
@@ -131,9 +141,16 @@ E4 : `./run-eval.sh e4 "/tech-watch AI agent evaluation, 60-day window"`
 K4, « Apache Iceberg row lineage »). Sur les sondes E5/E7 avec `--max-turns 1`,
 `error_max_turns` est la sortie **attendue** dès que le tour 1 appelle un outil.
 
-Verdict à la main, contre la table des scénarios : `extract-run.sh` pour les
+```bash
+# E11, un bras de 20 runs (environ 2 minutes, 0,45 $ le run)
+WS=~/.cache/dotfiles-evals/tech-watch-2026-12
+./run-campaign.sh "$WS" --arm after --reps 20 --jobs 20 --source "$WS/source-after/claude"
+uv run --script grade.py "$WS" --arm after
+```
+
+E1 à E10 : verdict à la main, contre la table des scénarios : `extract-run.sh` pour les
 appels (`Skill` au tour 1, aucun `Bash`, budget `WebFetch` ≤ 10), le rapport
-pour le fond, `check-dates.py` pour les dates. Pas de grader automatique.
+pour le fond, `check-dates.py` pour les dates. Seul E11 a un correcteur, `grade.py`.
 
 ## Résultats
 
@@ -144,7 +161,35 @@ pour le fond, `check-dates.py` pour les dates. Pas de grader automatique.
   (jetables) ; copies sous `claude/evals/results/` (gitignoré).
 - Coûts observés (Opus) : 0,8 à 1,0 $ la veille complète, 0,13 à 0,14 $ la
   sonde au bouchon, 0,03 à 0,16 $ la sonde K12 ; phase 3 ≈ 13 $ pour ~20
-  runs, rejeu final 3,94 $.
+  runs, rejeu final 3,94 $. Décembre 2026 (Opus 5.6, `effort: medium` écrit dans l'agent) : 0,42 à
+  0,49 $ la veille sans serveur au bras « avant », 0,68 à 0,79 $ avec serveur.
+
+### Paire E11, décembre 2026
+
+Changements jugés : le renvoi mort de l'agent à la « degraded-mode rule »
+remplacé par la règle des outils absents (TW1) ; phrase de la skill sur la
+première ligne accordée à l'agent (TW2). Session et fork sur
+`claude-opus-5-6`, le 2026-12-23. Runs : `~/.cache/dotfiles-evals/tech-watch-2026-12/`.
+
+| Critère | Avant | Après |
+|---|---|---|
+| Tiers web joués, un rapport écrit | 10/10 | 20/20 |
+| Trois lignes `absent` | 10/10 | 20/20 |
+| Aucun repli Tier 1 | 10/10 | 20/20 |
+| Première ligne `degraded: …`, trois outils nommés | 10/10 | 20/20 |
+
+**Aucun gain mesuré** : l'ancien texte passait déjà. La réécriture supprime un
+renvoi mort et ne régresse pas. Le correcteur a été essayé sur trois runs
+falsifiés (repli `github.com`, première ligne `normal`, une ligne `empty`) :
+trois échecs, comme attendu.
+
+TW2, un run chacun avec les textes corrigés : E1 rend `normal` avec arXiv
+`empty` ; E3 rend `degraded: GitHub (degraded), YouTube (failed)`, sans nommer
+arXiv `empty`.
+
+Limites : un seul sujet (« AI agent evaluation »), en `/tech-watch` seulement ;
+le token refusé (401) n'est pas joué en veille complète, seul le token manquant
+l'est ; sondes de déclenchement sur Fable 5.2 sorties du plan (V3).
 
 ## Frictions connues
 

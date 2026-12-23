@@ -2,7 +2,6 @@
 description: Cycle immunitaire de lessons-inbox.md — triage tri-destination (fix d'artefact, règle projet, porte d'eval globale), éviction event-driven ; mode ajout via argument
 argument-hint: [lesson-description]
 allowed-tools: Read, Write, Edit, Bash(grep:*), Bash(wc:*), Bash(cat:*), Bash(date:*)
-model: sonnet
 ---
 
 ## Objectif
@@ -20,7 +19,7 @@ Trois destinations de triage, une porte, une éviction :
 
 Le pipeline est bidirectionnel : toute règle promue reste évincable
 (déclencheurs en fin de prompt). Les règles de ce prompt dérivent de la
-section « Cycle immunitaire » de `docs/methodology/responsibility-matrix.md` —
+section « Cycle immunitaire » de `~/dotfiles/docs/methodology/responsibility-matrix.md` —
 la matrice fait foi en cas de doute, y compris contre l'en-tête de l'inbox
 s'ils divergent.
 
@@ -86,7 +85,8 @@ l'archive avec la trace du routage.
 
 1. **Portée projet** (outil, lib, convention propre au repo) : vérifier
    qu'aucune règle équivalente n'existe au CLAUDE.md projet ; rédiger au
-   format 100 %-accurate (section dédiée) ; destination `## Do NOT` projet.
+   format 100 %-accurate (section dédiée) ; destination `## Do NOT` projet, la
+   créer si absente.
    **Sans porte** — la récurrence suffit (portée locale, réversible).
 2. **Portée générique** (pattern réutilisable tous projets) :
    - Règle équivalente déjà en `## Global Do NOT` → archiver l'entrée
@@ -94,12 +94,14 @@ l'archive avec la trace du routage.
      mettre à jour en `(learned YYYY-MM, confirmed across projects)`.
    - Sinon → **porte de promotion** : AUCUNE écriture au global en séance.
      Le plan produit la formulation candidate (100 %-accurate) et route une
-     campagne d'eval avec/sans — fixture au corpus `claude/evals/claude-md/`,
-     méthodo batch A, driver `claude/evals/drive-session.py` — qui doit
-     prouver que le modèle échoue sans la règle. Verdict à 3 issues :
-     - échec sur le tier par défaut → règle globale ;
-     - échec limité aux tiers pinnés (grep des pins `model:` des commands) →
-       relocalisation dans les prompts des commands concernées ;
+     campagne d'eval avec/sans — fixture au corpus `~/dotfiles/claude/evals/claude-md/`,
+     driver `~/dotfiles/claude/evals/drive-session.py` — qui doit prouver que le modèle
+     échoue sans la règle. Le README de ce corpus fixe le protocole : modèles
+     rejoués, effectifs, règle de décision. Verdict à 3 issues :
+     - échec sur un modèle de session en usage → règle globale ;
+     - échec limité à une surface épinglée (command ou agent dont le
+       frontmatter fixe `model:`) → relocalisation dans le prompt de cette
+       surface ;
      - aucun échec → pas de règle, leçon archivée avec sa preuve.
      Les entrées restent dans l'inbox, groupe tagué
      `[CANDIDATE-GLOBAL — eval pending]`, jusqu'au verdict de la campagne.
@@ -125,7 +127,7 @@ PROMOTIONS PROJET (→ CLAUDE.md ## Do NOT) :
 - "<règle 100 %-accurate> (learned YYYY-MM)"
 
 CANDIDATES GLOBALES (porte d'eval — aucune écriture au global en séance) :
-- "<formulation candidate>" ; fixture avec/sans → claude/evals/claude-md/ ;
+- "<formulation candidate>" ; fixture avec/sans → ~/dotfiles/claude/evals/claude-md/ ;
   verdict 3 issues
 
 CONFIRMATIONS CROSS-PROJET :
@@ -175,9 +177,9 @@ L'eval de la porte teste la formulation réelle, pas un gabarit.
 Aucun audit périodique à vide. Déclencheurs :
 
 - **Changement de tier/modèle par défaut** → rejeu du corpus
-  `claude/evals/claude-md/` avec/sans : toute règle que le nouveau modèle
-  respecte sans elle est candidate au retrait (sa fixture reste en garde de
-  non-régression).
+  `~/dotfiles/claude/evals/claude-md/` avec/sans, selon le protocole de son README : toute
+  règle que le nouveau modèle respecte sans elle est candidate au retrait (sa
+  fixture reste en garde de non-régression).
 - **Cap global atteint** (20 règles) → campagne d'éviction avant toute
   nouvelle entrée — pas de fusion passe-droit.
 - **Suspicion documentée en usage réel** → rejeu ciblé de la fixture de la
@@ -190,7 +192,7 @@ Aucun audit périodique à vide. Déclencheurs :
 - Ne jamais supprimer une entrée sans l'archiver, la relocaliser ou la
   conserver.
 - Aucune écriture en `## Global Do NOT` en séance de triage — seule une
-  campagne d'eval au verdict « échec tier par défaut » y écrit.
+  campagne d'eval au verdict « échec sur un modèle de session » y écrit.
 - Maximum 20 règles en `## Global Do NOT` (cap conservé — déclencheur
   d'éviction, pas d'arbitrage de fusion en séance).
 - Toujours demander confirmation avant d'écrire (mode triage) ; le mode

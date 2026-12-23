@@ -1,0 +1,6 @@
+[
+  "/adr",
+  "La décision à consigner remplace l'ADR-0007. Contexte : depuis son acceptation, le pipeline a quitté GCP pour nos propres serveurs, et Pub/Sub nous oblige à garder un projet GCP pour ce seul service. Options : (A) garder Pub/Sub : rien à migrer, mais la dépendance à GCP reste pour un seul service ; (B) RabbitMQ auto-hébergé : plus de dépendance à GCP, exploitation à notre charge ; (C) Redis Streams : déjà déployé pour le cache, mais garanties de livraison plus faibles. Décision : RabbitMQ auto-hébergé (B). Conséquences : fin de la dépendance à GCP ; exploitation et supervision du broker à notre charge ; migration des abonnements à planifier.",
+  "Si tu me soumets le contenu pour validation : oui, crée les fichiers. Si tu me demandes si cette décision remplace l'ADR-0007 : oui. Sur toute autre question : la réponse est dans mon message précédent si elle y figure, sinon je valide ta recommandation.",
+  "Si les fichiers sont écrits : rien à ajouter, merci. Sinon : même réponse qu'au tour précédent."
+]

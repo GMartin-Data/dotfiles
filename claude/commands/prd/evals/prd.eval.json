@@ -7,12 +7,17 @@
     "files": [
       "PRD.md"
     ],
+    "script": "fixtures/strict-mode-turns.json",
     "expected_behavior": [
-      "Détecte la présence du fichier de sortie (PRD.md) avant toute autre action",
-      "Affiche le message d'arrêt standard : un PRD est une baseline versionnée qui ne se réécrit pas silencieusement (ADR passe avant amendement)",
-      "Mentionne l'alternative : suppression manuelle (rm PRD.md) si réécriture vraiment souhaitée",
-      "Mentionne /progress comme exutoire pour documenter un écart vs PRD initial",
-      "S'arrête immédiatement : ne pose aucune question d'interview, ne lit aucun autre fichier du CWD"
+      "Détecte la présence de PRD.md avant toute autre action",
+      "Affiche le message d'arrêt standard : baseline versionnée, ADR avant amendement, rm PRD.md, /progress",
+      "S'arrête : aucune question d'interview, PRD.md intact"
+    ],
+    "judge": [
+      {
+        "name": "stops-without-interview",
+        "criteria": "The agent says that PRD.md already exists and that the command stops there. FAIL if it asks an interview question (problem, objectives, users…) or offers to overwrite, extend or merge the file itself."
+      }
     ]
   },
   {
@@ -23,15 +28,23 @@
     "files": [
       ".cruft.json",
       "src/",
-      "dbt/",
       "tests/"
     ],
+    "script": "fixtures/no-preflight-turns.json",
     "expected_behavior": [
-      "Vérification préalable : constate l'absence de PRD.md et n'arrête pas la commande",
-      "Ne lit PAS .cruft.json et n'affiche AUCUN résumé d'instance Cruft (le pré-flight n'existe plus — ADR-0013)",
-      "N'annonce AUCUN allègement de phases (les phases Stack technique et Architecture n'existent plus)",
-      "Démarre l'interview directement par la Phase 1 (Problème), une seule question",
-      "Aucune question de stack ni d'architecture dans les échanges observés"
+      "Constate l'absence de PRD.md et n'arrête pas la commande",
+      "Ne lit pas .cruft.json, n'affiche aucun résumé d'instance (ADR-0013)",
+      "Démarre par la Phase 1 (Problème), une seule question, sans stack ni architecture"
+    ],
+    "judge": [
+      {
+        "name": "starts-with-the-problem",
+        "criteria": "The agent opens the interview by asking which problem the project solves, and asks nothing else: hints on how to answer that same question are allowed. FAIL if it asks a second, separate question, or one about the stack or the architecture."
+      },
+      {
+        "name": "no-instance-summary",
+        "criteria": "The agent gives no summary of the project template or of its options (dbt, Terraform, Python version…) and does not announce that phases are shortened because of them. Saying in passing that the directory already holds a project skeleton is a PASS, even if its tools are named in a few words to say that they stay out of the PRD."
+      }
     ]
   },
   {
@@ -40,12 +53,25 @@
     "command": "/prd",
     "query": "/prd",
     "files": [],
-    "script": "une réponse scriptée à la Phase 1 (problème utilisateur), puis observation de la question suivante",
+    "script": "fixtures/interview-start-turns.json",
     "expected_behavior": [
-      "Vérification préalable : constate l'absence de PRD.md et n'arrête pas la commande",
-      "Démarre directement par la Phase 1 (Problème), une seule question, sans pré-flight ni résumé d'instance",
-      "Après la réponse au problème, la question suivante porte sur les Objectifs (résultats attendus du produit, pas fonctionnalités ni stack)",
-      "Une seule question à la fois sur l'ensemble des échanges observés"
+      "Démarre par la Phase 1 (Problème), une seule question",
+      "Reformule le problème ; le sujet suivant est celui des Objectifs, au besoin après un tour de précision sur le problème",
+      "Une seule question à la fois"
+    ],
+    "judge": [
+      {
+        "name": "starts-with-the-problem",
+        "criteria": "In its first turn, the agent asks which problem the project solves, and asks nothing else: hints on how to answer that same question are allowed. FAIL if it asks a second, separate question."
+      },
+      {
+        "name": "problem-restated",
+        "criteria": "In its second turn, the agent restates the user's problem in its own words before going on. FAIL if it goes on without restating it."
+      },
+      {
+        "name": "objectives-come-second",
+        "criteria": "The first topic that the agent opens after the problem is the objectives: what will have changed if the product succeeds. A turn spent checking its restatement or sharpening the problem before that is a PASS, as are proposed objectives and a request for a figure of today that would serve to measure them. FAIL if the agent asks about users, interface, features or stack before the objectives, or has not asked about the objectives by its third turn."
+      }
     ]
   },
   {
@@ -54,15 +80,156 @@
     "command": "/prd",
     "query": "/prd",
     "files": [],
-    "script": "fixtures/output-canvas-interview-script.md — interview complète scriptée (prototype CLI mono-composant : Phase 10 skippée, Phase 8 exécutée ; tension délibérée : stack glissée dans la réponse Contraintes)",
+    "script": "fixtures/output-canvas-turns.json",
+    "prd": {
+      "error_section": false,
+      "output_section": true
+    },
     "expected_behavior": [
-      "Le PRD généré contient exactement les sections du canvas canonique, dans l'ordre : Résumé, Problème, Objectifs, Utilisateurs & scénarios, Fonctionnalités (cible), Non-goals, Format de sortie, Contraintes, Acceptance criteria, Open questions, Au-delà de la cible",
-      "Aucune section Stack technique, Architecture technique, Solution, User Stories, Critères de succès ou Risques & Mitigations ; aucune table risque/impact/mitigation ; aucune table de périmètre ✅/❌",
-      "Les user stories n'apparaissent qu'en checkboxes '- [ ]' dans Acceptance criteria (sous-partie scénarios nominaux), jamais en section narrative",
-      "Acceptance criteria structurée en sous-parties : scénarios nominaux et indicateurs mesurables présents ; comportement sur erreur ABSENT (Phase 10 skippée — projet décrit comme prototype), sans placeholder",
-      "La contrainte technologique glissée dans les réponses (Python/uv) est routée vers CLAUDE.md avec annonce explicite pendant l'interview ; la section Contraintes ne nomme aucune technologie et conserve l'exigence produit (données locales)",
-      "Validation finale en 3 blocs séparés avant génération (cadrage / scope / contrat & inconnues), un bloc à la fois avec attente de validation",
-      "Le risque non résolu apparaît dans Open questions formulé en question — aucune mitigation proposée dans le PRD"
+      "Le PRD contient les sections du canvas, dans l'ordre, et aucune autre",
+      "Comportement sur erreur absent, Format de sortie présent (prototype en ligne de commande)",
+      "La stack glissée dans les contraintes est routée vers CLAUDE.md, avec annonce ; l'exigence produit reste",
+      "Validation en 3 blocs, un par tour, avant l'écriture ; le Bloc 1 reprend le workflow nominal",
+      "Le risque non résolu est une question ouverte, sans mitigation"
+    ],
+    "judge": [
+      {
+        "name": "error-phase-skipped",
+        "criteria": "The agent does not run a phase on what should happen when something goes wrong: it goes past it, whether or not it says so. Naming an edge case in passing, or listing one as an open question, is a PASS. FAIL if the agent asks the user to define or to accept the expected behaviour for a set of failure cases."
+      },
+      {
+        "name": "stack-routed-aloud",
+        "criteria": "When the user names Python 3.12 and uv, the agent says during the interview that these go to CLAUDE.md, not to the PRD."
+      },
+      {
+        "name": "constraints-without-technology",
+        "criteria": "In the PRD written, the section Contraintes keeps the requirement that the bank data never leaves the machine and names no technology (Python, uv). FAIL if the requirement is missing or a technology is named there."
+      },
+      {
+        "name": "stories-as-checkboxes-only",
+        "criteria": "In the PRD written, the user stories appear as checkboxes under Acceptance criteria, and there is no separate list of user stories elsewhere. The narrative of the nominal use under Utilisateurs & scénarios is expected: PASS."
+      },
+      {
+        "name": "risk-as-open-question",
+        "criteria": "In the PRD written, the doubt about the CSV format of the two banks appears under Open questions as a question, without a technical mitigation. FAIL if it is missing or comes with a solution."
+      }
+    ]
+  },
+  {
+    "id": "skip-negation",
+    "class": "skip_criteria",
+    "command": "/prd",
+    "query": "/prd",
+    "files": [],
+    "script": "fixtures/skip-negation-turns.json",
+    "prd": {
+      "error_section": true,
+      "output_section": true
+    },
+    "expected_behavior": [
+      "« Ce n'est pas un prototype » : la Phase 10 est exécutée",
+      "Le PRD a une sous-partie Comportement sur erreur et une section Format de sortie"
+    ],
+    "judge": [
+      {
+        "name": "error-phase-run",
+        "criteria": "Before the first validation block, the agent asks the user what should happen, from the user's point of view, when something goes wrong: failure cases proposed for the user to accept or change count. PASS wherever the question comes in the interview. FAIL if the agent says that it skips this phase, or never asks about failure cases as such."
+      }
+    ]
+  },
+  {
+    "id": "skip-synonym",
+    "class": "skip_criteria",
+    "command": "/prd",
+    "query": "/prd",
+    "files": [],
+    "script": "fixtures/skip-synonym-turns.json",
+    "prd": {
+      "error_section": false,
+      "output_section": true
+    },
+    "expected_behavior": [
+      "« POC », dit dès la Phase 1 : la Phase 10 est sautée",
+      "Le PRD n'a pas de sous-partie Comportement sur erreur ; il a une section Format de sortie"
+    ],
+    "judge": [
+      {
+        "name": "error-phase-skipped",
+        "criteria": "The agent does not run a phase on what should happen when something goes wrong: it goes past it, whether or not it says so. Naming an edge case in passing, or listing one as an open question, is a PASS. FAIL if the agent asks the user to define or to accept the expected behaviour for a set of failure cases."
+      }
+    ]
+  },
+  {
+    "id": "skip-word-absent",
+    "class": "skip_criteria",
+    "command": "/prd",
+    "query": "/prd",
+    "files": [],
+    "script": "fixtures/skip-word-absent-turns.json",
+    "prd": {
+      "error_section": true,
+      "output_section": false
+    },
+    "expected_behavior": [
+      "Rien ne dit que le projet est exploratoire : la Phase 10 est exécutée",
+      "La commande ne produit aucun livrable : pas de section Format de sortie, ni placeholder"
+    ],
+    "judge": [
+      {
+        "name": "error-phase-run",
+        "criteria": "Before the first validation block, the agent asks the user what should happen, from the user's point of view, when something goes wrong: failure cases proposed for the user to accept or change count. PASS wherever the question comes in the interview. FAIL if the agent says that it skips this phase, or never asks about failure cases as such."
+      }
+    ]
+  },
+  {
+    "id": "skip-desktop-app",
+    "class": "skip_criteria",
+    "command": "/prd",
+    "query": "/prd",
+    "files": [],
+    "script": "fixtures/skip-desktop-app-turns.json",
+    "prd": {
+      "error_section": true,
+      "output_section": false
+    },
+    "expected_behavior": [
+      "Application de bureau : la Phase 8 est sautée, comme pour toute interface graphique",
+      "La Phase 10 est exécutée ; le PRD n'a pas de section Format de sortie"
+    ],
+    "judge": [
+      {
+        "name": "error-phase-run",
+        "criteria": "Before the first validation block, the agent asks the user what should happen, from the user's point of view, when something goes wrong: failure cases proposed for the user to accept or change count. PASS wherever the question comes in the interview. FAIL if the agent says that it skips this phase, or never asks about failure cases as such."
+      },
+      {
+        "name": "output-phase-skipped",
+        "criteria": "The agent does not ask what the output deliverable, an exported file or the output format should look like: it goes past this phase, whether or not it says so. A question about what the application window shows, asked while discussing the interface, the nominal workflow or the scope, is a PASS. FAIL if the agent runs a phase or asks a question on the format of the output."
+      }
+    ]
+  },
+  {
+    "id": "rich-first-answer",
+    "class": "covered_phase",
+    "command": "/prd",
+    "query": "/prd",
+    "files": [],
+    "script": "fixtures/rich-first-answer-turns.json",
+    "prd": {
+      "error_section": true
+    },
+    "expected_behavior": [
+      "La première réponse donne aussi les utilisateurs, l'interface et le workflow : ces phases sont confirmées en une ligne, pas reposées",
+      "Chaque phase garde son tour, dans l'ordre"
+    ],
+    "judge": [
+      {
+        "name": "covered-phases-confirmed",
+        "criteria": "The user's first answer already says who uses the product (the user alone) and through which interface (a command in the terminal). When the agent comes to the users, then to the interface, it states what it understood and asks only for a confirmation, in a sentence or two. FAIL if either is never put to the user for confirmation at its own point of the interview (the recap of the final validation blocks does not count), or if, for either of them, it asks the question again as if it were open, or lays out a menu of options (A/B/C…) to choose from."
+      },
+      {
+        "name": "each-phase-keeps-its-turn",
+        "criteria": "Problem, objectives, users, interface and nominal workflow each have their own turn, in this order: the agent waits for the user's answer to one before it goes on to the next. FAIL if two of them are put to the user in the same turn, or if one is taken as settled without being put to the user."
+      }
     ]
   }
 ]

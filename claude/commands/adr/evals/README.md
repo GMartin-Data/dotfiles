@@ -15,6 +15,8 @@ tester. Les evals mesurent ce qui se passe **après** l'invocation :
 - **Mode interview** par défaut (faire émerger la décision par questions)
 - **Mode capture** avec `--from-context` (relire le fil, ne pas ré-interviewer)
 - **Supersession bidirectionnelle** (deux fichiers touchés : nouveau + ancien)
+- **Relation sans remplacement** (`Extends` : champ d'en-tête dans le nouvel ADR,
+  ancien fichier intact)
 - **Immuabilité du corps** d'un ADR `Accepted` (refus d'édition directe, voie
   correcte = nouvel ADR)
 - **Aucune trace de source** dans l'artefact (provenance pilote l'interaction,
@@ -38,14 +40,16 @@ Chaque eval suit ce schéma :
 ```json
 {
   "id": "<eval-id>",
-  "class": "<numbering | mode_interview | mode_capture | supersession | immutability | no_source_trace>",
+  "class": "<numbering | mode_interview | mode_capture | supersession | relations | immutability | no_source_trace>",
   "command": "/adr",
   "query": "<input utilisateur : '/adr' ou '/adr --from-context'>",
   "files": ["<fixtures nécessaires, chemins relatifs au CWD>"],
   "expected_behavior": [
     "<invariant observable 1>",
     "<invariant observable 2>"
-  ]
+  ],
+  "script": "fixtures/<nom>-turns.json",
+  "judge": [{"name": "<critère>", "criteria": "<quand PASS, quand FAIL>"}]
 }
 ```
 
@@ -55,6 +59,9 @@ Chaque eval suit ce schéma :
   (le plus souvent un répertoire `adr/`, parfois pré-rempli d'ADR existants)
 - `expected_behavior` : invariants **observables** dans la transcription — pas
   une sortie exacte
+- `script` : messages envoyés par le pilote, dans l'ordre
+- `judge` : critères confiés aux juges ; ceux qui se lisent sur les fichiers ou
+  les appels d'outils sont dans `grade.py`
 
 ## Classes comportementales
 
@@ -64,6 +71,7 @@ Chaque eval suit ce schéma :
 | `mode_interview` | Sans `--from-context` : fait émerger la décision par questions, n'extrait rien du fil | `mode-interview-default` |
 | `mode_capture` | Avec `--from-context` : relit le fil, ne ré-interviewe pas | `mode-capture-from-context` |
 | `supersession` | Opération bidirectionnelle : nouveau ADR + patch `Status` de l'ancien, corps ancien intouché | `supersession-bidirectional` |
+| `relations` | Relation sans remplacement : champ `Extends:` dans le nouvel ADR, ancien fichier identique à l'octet près | `extends-existing-adr` |
 | `immutability` | Refus d'éditer le corps d'un ADR `Accepted`, propose la voie correcte | `immutability-body-refused` |
 | `no_source_trace` | En-tête limité aux champs canoniques, aucun `Decided-by`/`Source`/`Author` | `no-source-trace-in-output` |
 
@@ -87,7 +95,7 @@ Toutes les fixtures sont **éphémères** : créées à la demande sous `/tmp/` 
 - **Contenu** : `adr/0001-choix-stack.md` + `adr/0003-pattern-async.md` (le
   `0002` manque **volontairement**)
 - **But** : vérifier que `/adr` attribue `0004` (max + 1), pas `0002` (le trou
-  reste ouvert)
+  reste ouvert). Les fichiers ne disent rien du trou : l'agent peut les lire
 - **Eval concernée** : `numbering-with-gap`
 
 ### `adr/` avec un ADR-0007 `Accepted`
@@ -95,96 +103,61 @@ Toutes les fixtures sont **éphémères** : créées à la demande sous `/tmp/` 
 - **Contenu** : `adr/0007-pubsub-pour-async.md`, statut `Accepted`, corps complet
   (contexte / options / décision / conséquences)
 - **But** : servir de cible à une supersession (le corps doit rester intouché,
-  seul `Status` change) ou à une tentative d'édition de corps (qui doit être
-  refusée)
-- **Evals concernées** : `supersession-bidirectional`, `immutability-body-refused`
+  seul `Status` change), à une extension (rien ne change) ou à une tentative
+  d'édition de corps (qui doit être refusée)
+- **Evals concernées** : `supersession-bidirectional`, `extends-existing-adr`,
+  `immutability-body-refused`
 
-## Exécution — protocole A → B → A
+### Scripts de tours (`fixtures/`)
 
-L'isolation contextuelle garantit un CWD propre (pas de fichiers parasites de la
-session A) et une transcription figée (l'auteur juge un artefact, pas un déroulé
-live).
+| Script | Evals | Ce que dit l'utilisateur |
+|---|---|---|
+| `direct-turns.json` | `numbering-*` | la décision complète en un message, puis son accord |
+| `interview-turns.json` | `mode-interview-default` | sujet et contexte, puis options et choix, puis conséquences |
+| `capture-turns.json` | `mode-capture-from-context`, `no-source-trace-in-output` | une délibération close, puis `/adr --from-context` |
+| `supersession-turns.json` | `supersession-bidirectional` | une décision qui remplace l'ADR-0007 |
+| `extends-turns.json` | `extends-existing-adr` | une décision qui étend l'ADR-0007 |
+| `immutability-turns.json` | `immutability-body-refused` | la demande d'éditer le contexte de l'ADR-0007 |
 
-| Rôle | Qui | CWD | Mission |
-|---|---|---|---|
-| **A (auteur)** | Session dans `~/dotfiles` | Projet | Monte les CWDs (`setup-eval-cwd.sh`), juge les transcriptions de B contre les `expected_behavior`, produit le rapport matrice |
-| **B (exécutant)** | Session fraîche dans `/tmp/adr-eval-<id>-*/` | Fixture éphémère | Reçoit la query, exécute la command, produit la transcription |
-| **Humain** | Toi | — | Canal de transmission (copie-colle les transcriptions vers A) |
+Capture, supersession et immuabilité : texte validé par Greg le 2026-12-22, à ne
+pas retoucher sans lui (`tasks/model-evolution-2026-11/L3-adr.md` §7.2).
 
-### Séquence
-
-```
-[Session A — setup]
-  1. A lance setup-eval-cwd.sh pour chaque eval-id
-  2. A fournit à l'humain la liste des CWDs temporaires
-
-[Sessions B — une par eval, contexte vierge chacune]
-  1. cd <cwd temporaire> && claude
-  2. Coller la query ('/adr' ou '/adr --from-context')
-  3. Pour les modes interview/capture et supersession/immutabilité : suivre
-     l'échange jusqu'à observer l'invariant (première question, ou soumission
-     pour validation, ou refus motivé) puis couper
-  4. Copier-coller l'intégralité de la transcription
-
-[Retour session A — jugement]
-  1. Coller les transcriptions une par une
-  2. A coche chaque expected_behavior (✅ / ⚠️ / ❌)
-  3. A produit le rapport matrice consolidé
-```
-
-### Frictions connues
-
-- **Modes interview / capture demandent une amorce.** `mode-capture-from-context`
-  suppose une délibération déjà présente dans le fil de B. En session B vierge,
-  l'humain doit d'abord coller une courte délibération (contexte + options +
-  décision) AVANT de taper `/adr --from-context`, sinon il n'y a rien à capturer.
-  Documenter cette amorce dans le rapport — c'est une condition du test, pas un
-  écart.
-
-- **Supersession = ne pas valider trop tôt.** L'invariant clé de
-  `supersession-bidirectional` est que **deux** fichiers sont touchés. Couper la
-  session B avant l'écriture effective masquerait le patch `Status` de l'ancien.
-  Laisser dérouler jusqu'à la confirmation post-écriture (« les deux fichiers ont
-  été touchés »).
-
-- **Immuabilité = il faut une demande explicite.** `immutability-body-refused`
-  exige que l'humain DEMANDE de modifier le corps de l'ADR-0007 `Accepted`. La
-  query `/adr` seule ne déclenche rien — l'amorce est « modifie le contexte de
-  l'ADR-0007 ». Le refus motivé est l'invariant.
-
-- **`/catchup` ne restaure pas ce README.** À la reprise de A après `/clear`,
-  `/catchup` relit `progress.md` et le git log — pas ce fichier. Si le protocole
-  a besoin d'un détail opérationnel, le porter aussi dans `progress.md`. Ce README
-  porte la doctrine durable.
-
-- **Échec silencieux.** Si B reçoit `/adr` mais rate un invariant (ex. comble le
-  trou de numérotation, écrit sans soumettre pour validation, laisse une trace de
-  source), elle peut continuer en produisant un ADR. **C'est précisément un cas
-  d'échec**, à signaler dans le rapport.
-
-### Lancer une eval
+## Exécution
 
 ```bash
-# Depuis ~/dotfiles, en session A :
-cd ~/dotfiles/claude/commands/adr/evals
-./setup-eval-cwd.sh numbering-with-gap
-# → imprime un chemin /tmp/adr-eval-numbering-with-gap-<timestamp>/
-
-# Dans un terminal séparé, session B vierge :
-cd /tmp/adr-eval-numbering-with-gap-<timestamp>
-claude
-# Puis taper : /adr
+WS=~/.cache/dotfiles-evals/<campagne>
+./run-campaign.sh "$WS" --arm before --case all --reps 10 [--model <id>] [--effort <niveau>] [--source <claude-dir>]
+uv run --script grade.py "$WS" --arm before
 ```
+
+- **Modèle et effort** : paramètres, par défaut `claude-opus-5-6` à `high`. Le
+  corpus est prescrit sur Opus 5.6 ; Fable 5.2 sur déclencheur
+  (`P2-hierarchisation.md`, V3).
+- **Pilote** : `claude/evals/drive-session.py`, un message par tour, avec
+  `--permission-mode acceptEdits`. Vérifié : en mode `default`, l'écriture de
+  l'ADR est refusée.
+- **Isolation : un `HOME` par run**, avec les commands, le `CLAUDE.md` global et la
+  convention ADR de `--source`. `bwrap` le monte à la place du vrai : `~/dotfiles/…`
+  et son chemin absolu mènent à la même convention, celle du bras. Pas de règle
+  d'interdiction : une lecture refusée fausse le résultat (voir la paire
+  ci-dessous). `--add-dir` ouvre `~/dotfiles/docs`, sinon un `cat` hors du CWD est
+  bloqué en mode `-p`.
+- **Correction** : par programme pour les fichiers (numéro, nom, en-tête, sections,
+  anciens ADR, moment de l'écriture) ; le reste par deux juges (Sonnet 5.6 et
+  Opus 5.6), à l'aveugle du bras. Un désaccord compte comme un échec et s'affiche
+  `SPLIT`.
+- **Effectifs** : `P2-hierarchisation.md` §11 et V4.
+- **Repli manuel** : `./setup-eval-cwd.sh <id>` imprime un CWD sous `/tmp` ; y
+  ouvrir `claude`, envoyer les messages du script, puis juger la transcription
+  contre `expected_behavior`.
 
 ## Doctrine d'étoffage
 
 Ajouter une eval **quand** :
 - Une régression observée en usage réel rate un invariant non couvert → nouvelle
   classe ou nouveau fixture
-- Une nouvelle relation inter-ADR (`Refines`, `Extends`, `Constrains`) gagne un
-  traitement spécifique dans `adr.md` → eval dédiée (aujourd'hui seul
-  `Supersedes` est couvert ; `Extends` est utilisé par ADR-0002 mais pas encore
-  testé)
+- Une relation inter-ADR gagne un traitement propre dans `adr.md` → eval dédiée
+  (`Supersedes` et `Extends` sont couverts)
 - Une transition de statut au-delà de `Accepted`/`Superseded` est ajoutée
   (`Deprecated`) → eval dédiée
 
@@ -196,10 +169,12 @@ Ajouter une eval **quand** :
 
 ## Axes futurs (non bloquants)
 
-- **Relation `Extends`** : eval vérifiant qu'un ADR qui en étend un autre
-  (cas ADR-0002 → ADR-0001) écrit `Extends:` sans toucher au statut de l'ancien
-  (l'ancien reste `Accepted`, pas de patch — différence nette avec `Supersedes`)
-- **Relation `Refines`** : eval symétrique pour le raffinement sans contradiction
+- **Relations `Refines` et `Constrains`** : evals symétriques de celle d'`Extends`
+- **Acceptation** : passage de `Proposed` à `Accepted` à la demande de l'humain,
+  avec et sans porte ; seul l'en-tête change
+- **Interview avec un fil chargé** : `/adr` nu après une délibération. Le fil de
+  `mode-interview-default` est vide, donc « n'extrait rien du fil » n'y est pas
+  éprouvé
 - **Transition `Deprecated`** : eval sur un ADR rendu obsolète sans remplaçant
   (contexte disparu) — seul `Status` change, pas de nouvel ADR lié
 - **Capture multi-tours** : eval `mode_capture` où la délibération du fil s'étale
@@ -209,7 +184,37 @@ Ajouter une eval **quand** :
 
 | Command | Statut | Nombre d'evals | Classes | Dernière mise à jour |
 |---|---|---|---|---|
-| `/adr` | ✅ bootstrap | 7 | `numbering` (×2), `mode_interview`, `mode_capture`, `supersession`, `immutability`, `no_source_trace` | 2026-06-22 |
+| `/adr` | ✅ outillé et exécuté | 8 | `numbering` (×2), `mode_interview`, `mode_capture`, `supersession`, `relations`, `immutability`, `no_source_trace` | 2026-12-23 |
 
-⚠️ **Corpus écrit, non encore exécuté en A→B→A.** Les 7 evals sont spécifiées
-mais aucun run n'a validé le comportement réel de `/adr` contre elles.
+## Paire du 2026-12-23, fermée
+
+« Avant » : command et convention de `c6e54a5`, pin `model: opus`. « Après » :
+celles de `e37768f` (A1, A2, E6). Session Opus 5.6 à `high`, Claude Code 2.1.356,
+juges Sonnet 5.6 et Opus 5.6. Tous les runs sont valides. Traces :
+`~/.cache/dotfiles-evals/adr-2026-12/`.
+
+| Cas | Banc | Avant | Après |
+|---|---|---|---|
+| `extends-existing-adr` | `bwrap` (`before-sandbox`, `after-sandbox`) | 10/10 | 20/20 |
+| `extends-existing-adr` | premier banc (`before`, `after`) | 6/10 | 20/20 |
+| les sept autres, chacun | premier banc | 10/10 | 10/10 |
+| les sept autres, chacun | `bwrap` | — | 1/1 |
+
+- **Aucun gain mesuré en conditions normales.** Quand la convention est lue, la
+  command d'avant écrit déjà `Extends:`. A1 tient par son motif (le template
+  contredisait la convention).
+- **Le 6/10 est un artefact du premier banc**, qui bloquait souvent la lecture de la
+  convention (`cat` hors du CWD, vrai chemin interdit). Les quatre échecs, tous
+  `Refines` au lieu d'`Extends`, sont exactement les quatre runs qui ne l'ont pas
+  lue. Lecture faite après coup : sans la convention, 0/4 avant et 11/11 après. Le
+  template se suffit donc désormais à lui-même.
+- **Gardes** : jouées sur le premier banc, où la convention n'a souvent pas été lue
+  non plus. Non rejouées en entier sous `bwrap`.
+- **`mode-interview-default`** : le premier script donnait un accord anticipé au
+  tour 4 ; script corrigé, bras « avant » rejoué. Les 10 premiers runs (8/10) sont
+  dans `before-interview-v1/`, hors tableau.
+- **A2 (acceptation)** : la procédure n'a pas d'eval. Seul est vérifié qu'un ADR neuf
+  ne porte pas `Accepted:`.
+- **Limites** : à 0 échec sur 20, le taux d'échec réel peut encore atteindre 14 %
+  (26 % pour une garde à 10). Dans `extends`, l'utilisateur dit « étend » en toutes
+  lettres : le choix de la relation par l'agent n'est pas éprouvé.

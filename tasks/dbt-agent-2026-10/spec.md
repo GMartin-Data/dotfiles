@@ -174,9 +174,9 @@ Injecter seulement le socle et les sections de l'étape en cours (par exemple so
 
 ### `dbt compile` (voir le SQL d'un nœud)
 
-- **[K1]** `dbt --quiet compile --select <nom_exact> --no-introspect --output json`
+- **[K1]** `dbt --quiet compile --select <nom_exact> --no-introspect --output json --target ro`
 - **[K2]** Succès = clé `compiled` présente et non vide.
-- **[K3]** Si l'erreur `Connection already closed` apparaît sur un modèle qui utilise `run_query` ou une macro d'introspection : **n'enlève pas** `--no-introspect` sans accord (risque d'effet de bord).
+- **[K3]** `compile` exécute les `run_query` du modèle, avec ou sans `--no-introspect`. La garde est la cible `ro`, en lecture seule : si Snowflake refuse une écriture (`Insufficient privileges`), rapporte-le, ne le contourne pas.
 - **[K4]** Modèle incremental : le SQL dépend de l'état de la table. Précise `--full-refresh` ou non.
 - **[K5]** Nom exact seulement : `tag:` ou une liste n'affichent rien, ou un seul nœud.
 
@@ -184,15 +184,15 @@ Injecter seulement le socle et les sections de l'étape en cours (par exemple so
 
 <!-- DÉBUT SECTION show -->
 
-### `dbt show` (inspecter un résultat, schéma de dev)
+### `dbt show` (inspecter un résultat, schéma de dev, cible `ro`)
 
-- **[H1]** `dbt --quiet show --select <nom_exact> --limit <N> --output json`
+- **[H1]** `dbt --quiet show --select <nom_exact> --limit <N> --output json --target ro`
 - **[H2]** Succès = clé `show` présente. Aperçu vide : ne conclus pas que le modèle est vide (voir H3).
 - **[H3]** Modèle `incremental` déjà construit : 0 ligne est **attendu** (filtre incremental). Vérifie la matérialisation via `ls`.
 - **[H4]** Un seul nœud, par son nom exact validé par `ls`. Jamais `tag:`, `+`, liste.
 - **[H5]** Les modèles amont doivent être construits, sinon échec ou aperçu faux.
 - **[H6]** SQL finissant par `limit` : ajoute `--limit -1`. Retire tout `;` final.
-- **[H7]** `--inline` : `SELECT` uniquement, avec `--profile <profil_lecture_seule>`.
+- **[H7]** `--inline` : `SELECT` uniquement, sous la cible `ro` du même profil (utilisateur et rôle Snowflake distincts, en lecture seule).
 - **[H8]** `show` ne prouve ni le grain ni l'unicité : seuls les tests dbt le font.
 
 <!-- FIN SECTION show -->
@@ -211,8 +211,8 @@ Injecter seulement le socle et les sections de l'étape en cours (par exemple so
 
 ### `codegen` (squelettes de code)
 
-- **[G1]** Macros autorisées : `generate_source`, `generate_base_model`, `generate_model_yaml`, `generate_model_import_ctes`, `generate_unit_test_template`.
-- **[G2]** `dbt --quiet run-operation <macro> --args '{...}' > <chemin_nouveau>` : `--quiet` **avant** `run-operation`.
+- **[G1]** Macros autorisées, sous la cible `ro` : `generate_source`, `generate_base_model`, `generate_model_yaml`, `generate_model_import_ctes`, `generate_unit_test_template`.
+- **[G2]** `dbt --quiet run-operation <macro> --args '{...}' --target ro > <chemin_nouveau>` : `--quiet` **avant** `run-operation`.
 - **[G3]** Ne jamais écraser un fichier existant.
 - **[G4]** `generate_model_yaml` : construis d'abord le modèle (`dbt build --select <modèle>`).
 - **[G5]** Après génération : `dbt parse` doit passer et le fichier doit contenir des colonnes.
@@ -355,10 +355,10 @@ L'idée : l'agent n'appelle pas `dbt` directement ; il appelle un script qui imp
 | `debug` | `dbt debug` (sans `--quiet`) | Code 0 | Lignes `[OK ...]`, `[ERROR ...]`, `All checks passed!` |
 | `parse` | `dbt --quiet parse --no-partial-parse --warn-error` | Code 0 **et** sortie vide | Rien si succès ; le message sinon |
 | `ls` | `dbt --quiet ls --select <sel> --resource-type model --output json --output-keys "name config.materialized" --warn-error` | Code 0 **et** liste = liste attendue | La liste (noms, matérialisations) |
-| `compile` | `dbt --quiet compile --select <nom> --no-introspect --output json` | Code 0 **et** clé `compiled` non vide | Le SQL compilé |
-| `show` | `dbt --quiet show --select <nom> --limit <N> --output json` | Code 0 **et** clé `show` présente | Le JSON ; avec la matérialisation du nœud |
+| `compile` | `dbt --quiet compile --select <nom> --no-introspect --output json --target ro` | Code 0 **et** clé `compiled` non vide | Le SQL compilé |
+| `show` | `dbt --quiet show --select <nom> --limit <N> --output json --target ro` | Code 0 **et** clé `show` présente | Le JSON ; avec la matérialisation du nœud |
 | `run-operation` | Liste blanche : macros `codegen` | Code 0 | Rien ; le fichier de sortie est vérifié (`codegen`) |
-| `codegen` | `dbt --quiet run-operation <macro> --args '{...}' > <chemin_nouveau>` | Fichier non existant avant ; `dbt parse` réussit ; colonnes non vides | Confirmation d'écriture, sans le contenu |
+| `codegen` | `dbt --quiet run-operation <macro> --args '{...}' --target ro > <chemin_nouveau>` | Fichier non existant avant ; `dbt parse` réussit ; colonnes non vides | Confirmation d'écriture, sans le contenu |
 
 Ce tableau fait de chaque « échec silencieux » du principe 2 un échec **explicite**.
 

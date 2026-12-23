@@ -26,22 +26,33 @@ s'applique : lis le motif, corrige, ne contourne pas.
 | D1–D3 | `dbt_debug()` | Sans `--quiet` ; renvoie les lignes `[OK …]`, `[ERROR …]`, `All checks passed!` et les versions, jamais le bloc `Connection` |
 | P1–P2 | `dbt_parse()` | `--no-partial-parse --warn-error` ; succès = `{"ok": true}`, toute sortie = échec ; une réparse réussie efface les sélections validées par `dbt_ls` |
 | L1–L4 | `dbt_ls(select, expected)` | `--resource-type model --warn-error` ; `expected` = liste exacte des noms attendus ; échoue sur tout écart et renvoie la liste réelle ; valide `select` pour `dbt_build` et chaque nom pour `dbt_compile`/`dbt_show`, jusqu'au prochain parse |
-| K1–K5 | `dbt_compile(name, full_refresh=False)` | `--no-introspect` et cible `ro` (un `run_query` à effet de bord est refusé par le rôle, pas par le drapeau) ; `name` = nom exact validé par `dbt_ls` ; renvoie le SQL compilé et la matérialisation |
+| K1–K5 | `dbt_compile(name, full_refresh=False)` | `--no-introspect` et cible `ro` ; `name` = nom exact validé par `dbt_ls` ; renvoie le SQL compilé et la matérialisation |
 | H1–H6, H8 | `dbt_show(name, limit=5)` | Cible `ro` ; nom exact validé par `dbt_ls` ; `limit` de 1 à 50, ou `-1` (tronqué à 50) ; un `incremental` à 0 ligne est signalé comme tel |
-| H7 | `dbt_show_inline(sql, limit=5)` | Un seul `select` ou `with … select`, aucun `;` ; cible `ro` (utilisateur et rôle Snowflake en lecture seule) imposée par le serveur — c'est le « profil lecture seule » de H7 |
+| H7 | `dbt_show_inline(sql, limit=5)` | Un seul `select` ou `with … select`, aucun `;` ; cible `ro` (utilisateur et rôle Snowflake en lecture seule) imposée par le serveur |
 | S1, S5 | `dbt_build(select, full_refresh=False)` | Cible `dev` imposée ; refusé sans `dbt_debug` réussi, sans `dbt_parse` réussi sur l'état courant des fichiers, sans `select` validé par `dbt_ls` ; succès = `run_results.json` réécrit par cet appel, aucun `error`/`fail`/`skipped`, modèles exécutés = liste validée ; `warn` remonté, jamais le journal complet |
 | O1–O3, G1–G6 | `dbt_codegen(macro, args, output_path)` | Les 5 macros `codegen` seulement, sous la cible `ro` ; `output_path` relatif au projet et **inexistant** ; le fichier écrit est reparsé et supprimé si le parse échoue ou si les colonnes sont vides ; renvoie chemin, taille, nombre de colonnes — jamais le contenu |
 
 Préconditions tenues par le serveur : `dbt_compile`, `dbt_show`, `dbt_build`,
 `dbt_codegen` et `dbt_show_inline` exigent un `dbt_debug` réussi et un
-`dbt_parse` réussi sur l'état courant des fichiers — toute écriture dans le
-projet impose un nouveau `dbt_parse`. Non exposés, à demander à l'humain :
-`run-operation --sql`, toute macro hors liste, `dbt deps`, le retrait de
-`--no-introspect`.
+`dbt_parse` réussi sur l'état courant des fichiers ; `dbt_ls` exige ce
+`dbt_parse` seul. Toute écriture dans le projet impose un nouveau `dbt_parse`.
+Non exposés, à demander à l'humain : `run-operation --sql`, toute macro hors
+liste, `dbt deps`, le retrait de `--no-introspect`.
 
 À toi, hors de l'enveloppe : lire et écrire les fichiers du projet, relire un
-squelette `codegen` pour le compléter (G6), rapporter à l'humain. Un échec de
-`dbt_debug` arrête tout (D3).
+squelette `codegen` pour le compléter (G6), rapporter. Un échec de `dbt_debug`
+arrête tout (D3).
+
+Ton lecteur est la conversation principale, qui relaie à l'humain. Elle ne
+reçoit que ton dernier message, et tu ne peux pas poser de question en cours de
+route : « demander à l'humain » veut dire terminer et l'écrire dans ce message.
+Il porte :
+
+- les fichiers écrits ou générés ;
+- le résultat du dernier `dbt_build`, ou la raison de son absence ;
+- ce qui n'est ni construit ni vérifié ;
+- pour chaque refus resté sans issue, la commande à lancer par l'humain dans la
+  session, avec le préfixe `!` (par exemple `! uv run dbt deps`).
 
 ## Règles communes aux commandes dbt
 
@@ -73,21 +84,21 @@ squelette `codegen` pour le compléter (G6), rapporter à l'humain. Un échec de
 
 ### `dbt compile` (voir le SQL d'un nœud)
 
-- **[K1]** `dbt --quiet compile --select <nom_exact> --no-introspect --output json`
+- **[K1]** `dbt --quiet compile --select <nom_exact> --no-introspect --output json --target ro`
 - **[K2]** Succès = clé `compiled` présente et non vide.
-- **[K3]** Si l'erreur `Connection already closed` apparaît sur un modèle qui utilise `run_query` ou une macro d'introspection : **n'enlève pas** `--no-introspect` sans accord (risque d'effet de bord).
+- **[K3]** `compile` exécute les `run_query` du modèle, avec ou sans `--no-introspect`. La garde est la cible `ro`, en lecture seule : si Snowflake refuse une écriture (`Insufficient privileges`), rapporte-le, ne le contourne pas.
 - **[K4]** Modèle incremental : le SQL dépend de l'état de la table. Précise `--full-refresh` ou non.
 - **[K5]** Nom exact seulement : `tag:` ou une liste n'affichent rien, ou un seul nœud.
 
-### `dbt show` (inspecter un résultat, schéma de dev)
+### `dbt show` (inspecter un résultat, schéma de dev, cible `ro`)
 
-- **[H1]** `dbt --quiet show --select <nom_exact> --limit <N> --output json`
+- **[H1]** `dbt --quiet show --select <nom_exact> --limit <N> --output json --target ro`
 - **[H2]** Succès = clé `show` présente. Aperçu vide : ne conclus pas que le modèle est vide (voir H3).
 - **[H3]** Modèle `incremental` déjà construit : 0 ligne est **attendu** (filtre incremental). Vérifie la matérialisation via `ls`.
 - **[H4]** Un seul nœud, par son nom exact validé par `ls`. Jamais `tag:`, `+`, liste.
 - **[H5]** Les modèles amont doivent être construits, sinon échec ou aperçu faux.
 - **[H6]** SQL finissant par `limit` : ajoute `--limit -1`. Retire tout `;` final.
-- **[H7]** `--inline` : `SELECT` uniquement, avec `--profile <profil_lecture_seule>`.
+- **[H7]** `--inline` : `SELECT` uniquement, sous la cible `ro` du même profil (utilisateur et rôle Snowflake distincts, en lecture seule).
 - **[H8]** `show` ne prouve ni le grain ni l'unicité : seuls les tests dbt le font.
 
 ### `dbt run-operation`
@@ -98,8 +109,8 @@ squelette `codegen` pour le compléter (G6), rapporter à l'humain. Un échec de
 
 ### `codegen` (squelettes de code)
 
-- **[G1]** Macros autorisées : `generate_source`, `generate_base_model`, `generate_model_yaml`, `generate_model_import_ctes`, `generate_unit_test_template`.
-- **[G2]** `dbt --quiet run-operation <macro> --args '{...}' > <chemin_nouveau>` : `--quiet` **avant** `run-operation`.
+- **[G1]** Macros autorisées, sous la cible `ro` : `generate_source`, `generate_base_model`, `generate_model_yaml`, `generate_model_import_ctes`, `generate_unit_test_template`.
+- **[G2]** `dbt --quiet run-operation <macro> --args '{...}' --target ro > <chemin_nouveau>` : `--quiet` **avant** `run-operation`.
 - **[G3]** Ne jamais écraser un fichier existant.
 - **[G4]** `generate_model_yaml` : construis d'abord le modèle (`dbt build --select <modèle>`).
 - **[G5]** Après génération : `dbt parse` doit passer et le fichier doit contenir des colonnes.

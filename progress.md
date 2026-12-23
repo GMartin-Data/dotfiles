@@ -1,126 +1,212 @@
 ## Dernière mise à jour
-Date : 2026-11-29 14:49
-Session : 3842b1e2-8978-4d71-82bf-06944021e2d5 (ouverte le 2026-10-30, reprise le 2026-11-29)
+Date : 2026-12-23 19:12
+Session : dc4e071d-1110-43d7-ac06-58ce6dc5eea7
 
 ## Tâches complétées
 
-- **Revue de l'article Anthropic « When to fold subagents into your main agent
-  loop » (2026-10-22)**, le 30/10 : aucun impact sur la configuration (les
-  agents `dbt` et `tech-watch` entrent dans les cas légitimes) ; **R1 amendé
-  « fold-first »** dans `~/claude-audit-notes/adoption-roadmap.md` (§3.B et §6)
-  et dans la mémoire `project_aidd_framework_review`.
-- **Cycle /insights du 2026-11-26 exécuté le 29/11, clos, issue #8 fermée.**
-  Détail dans `tasks/insights-actions.md` (fiches et « Ordre du jour
-  reconduit », bullet « Cycle 2026-11-26, fait le 29/11 ») :
-  - fiche `attribution-setting` **validée** (158 commits sur 6 dépôts, zéro
-    trailer, zéro mention dans 24 facets) ;
-  - **action unique C3 resserrée** : règle « User's last message first » en
-    tête de `## Response Style` du CLAUDE.md global, fiche
-    `user-message-first`, revue le 2026-12-26 ;
-  - leçon « forme > prohibition » non reversée (zéro leçon Go), déclencheur
-    élargi à toute leçon `/teach`, dernière reconduction ;
-  - ratio méta/produit **1 %** des tokens de sortie (46 % au cycle précédent) ;
-  - `TODO.md` : hook `/clear` clos par renvoi à la synthèse mods ; skill `/pr`
-    et audit « mettre de l'ordre » clos, chacun avec déclencheur de
-    réouverture ; `dmi: true` sur les commands rituelles rejeté ; S10 effort
-    clos.
-- **Réglages commités** (`e973a00`) : effort `high` sur Fable 5.2, clé
-  `attribution` en forme objet, `skipWorkflowUsageWarning`.
-- **Quatre commits poussés** sur `main` : `124411e` (checkpoint du 30/10, resté
-  local un mois), `0088721` (action insights, `Closes #8`), `e973a00`,
-  `369c18d` (fin de cycle).
-- **Dossier de sources « évolution des modèles et workflow »** :
-  `tasks/model-evolution-2026-11/sources.md` — 18 documents officiels Anthropic
-  recensés sur deux axes (prompting des modèles actuels ; choix du modèle et de
-  l'effort), niveau de lecture marqué par source, 8 points d'accroche factuels
-  sans verdict, contradictions entre sources listées.
-- Mémoire : `feedback_insights_protocol` commence désormais par la lecture du
-  corps de l'issue de rappel.
+Branche `chore/workflow-audit-2026-11`, PR #9 sortie du brouillon, description réécrite.
+12 commits de session, `6d14165` à `dc81d07`, poussés avec ce checkpoint. Dossier de
+l'audit : `tasks/model-evolution-2026-11/` ; journal : `plan.md` §8.
+
+- **Rang 8, items 31 à 34** (`6d14165`, `2fc53b1`) : `claude/templates/` retiré, README et
+  `workflow-overview.md` resynchronisés, deux fiches de mémoire mises à jour.
+- **Revue de la branche par la version intégrée** de Claude Code, 8 constats traités :
+  - `block-force-push.sh` (`d32f4d5`, `8bfb525`) et `block-rm-rf.sh` (`4280841`) :
+    formes manquées couvertes, filtres `if` retirés après essai en session réelle ;
+  - règles `ask` terraform étendues à `-chdir` (`f7f5576`) ;
+  - `/planning` conseille `/grill PLAN.md` (`5a1faba`), 5/5 au rejeu ;
+  - bancs `/catchup` (`f131ba1`) et `/immunize` (`d9621cf`) ; la contamination signalée
+    pour `/immunize` n'a pas eu lieu.
+- 123 tests de hooks verts en fin de session.
 
 ## En cours
 
-- **Chantier « audit du workflow » ouvert, aucune modification faite.** But
-  fixé par Greg : audit méticuleux et exhaustif pour aligner la pratique sur
-  les best practices Anthropic. Matière première : `sources.md` ci-dessus.
-  Chantier méta : il comptera dans le ratio du cycle du 26/12.
-- Chantier mods toujours en suspens, aucun code écrit (prérequis : autonomie
-  TypeScript de Greg, autoformation). Spec v0 et déclencheurs dans
-  `tasks/mods-2026-10/synthese.md` §7-8.
-- `zsh/.zshrc` : une ligne `export LC_MESSAGES=en_US.UTF-8` non commitée
-  depuis le 09/11, à la main de Greg.
+- **Audit** : phase 3. Rangs 0 à 5 et 7 faits ; rang 8 : reste la revue par la skill
+  maison ; rang 6 : reste ME4. Aucun run en cours.
+- **Non commité** : `zsh/.zshrc` (ligne `LC_MESSAGES` de Greg).
 
 ## Prochaines étapes
 
-1. **Audit du workflow — commencer par un mode plan.** La tâche est
-   d'envergure (CLAUDE.md global, 8 skills, 7 commands, 2 agents, 5 hooks,
-   `settings.json`, 15 mémoires, `tasks/lessons-inbox.md`,
-   `docs/methodology/`) : pas de modification avant un plan écrit et validé.
-   Livrable du mode plan : **`tasks/model-evolution-2026-11/plan.md`**,
-   consigné et reprenable sur plusieurs sessions, qui fixe :
-   - le **périmètre** (dotfiles seuls, ou aussi les CLAUDE.md de projets et la
-     mémoire des autres projets) et le **modèle cible** de l'audit ;
-   - l'**inventaire** de la surface, fichier par fichier, avec un statut
-     (à auditer / audité / modifié / laissé tel quel) ;
-   - la **méthode** : grille de `shared/prompt-audit.md` (skill `claude-api`),
-     constats au format localisation / texte cité / pattern / raison /
-     confiance ; rapport d'audit séparé du diff proposé ; un retrait est une
-     hypothèse, testée sur les evals existants avant d'être gardée ;
-   - le **découpage en lots** (par exemple : réglages et modèles épinglés ;
-     CLAUDE.md global ; commands et skills ; agents ; mémoire et inbox ;
-     prose vers hook), un critère de vérification par lot ;
-   - les **sources restant à lire** avant de conclure (pages résumées ou
-     tronquées de `sources.md` §2, guides Opus 5.5 / Sonnet 5.5 / Haiku 5.5,
-     memory guide, sub-agents).
-2. **Hiérarchiser les modifications avant d'en appliquer une seule.** Les plus
-   impactantes d'abord. Quand le compromis n'est pas évident, tableau de
-   départage soumis à Greg, grille du cycle /insights (Impact / Coût / Risque
-   de régression, 1-3, sans score composite) augmentée de deux colonnes :
-   **Preuve** (documenté et mesuré par Anthropic / documenté / heuristique)
-   et **Vérifiable par** (eval existante, commande, ou rien). Verdicts un
-   point par tour.
-3. **Points d'accroche déjà relevés**, à instruire dans l'audit
-   (`sources.md` §5) : effort global `xhigh` contre défaut `medium` ; Fable
-   par défaut contre Opus 5.5 recommandé comme point de départ ; modèles
-   épinglés sans effort fixé ; mentions d'historique dans le CLAUDE.md
-   global ; procédures d'interview longues ; règles en prose candidates à un
-   hook. Deux outils non testés : `/claude-api prompt-audit` et
-   `/doctor prompt-audit`.
-4. **Chantier mods, à la reprise** (quand Greg se déclare prêt en
-   TypeScript) : branche `feat/context-ledger-mod`, puis `/coach-pedagogique`
-   avec le registre de contexte comme artefact ; premier tour sur l'objectif
-   d'apprentissage (modèle événements / `$` / `next` / pinned / fail-open) et
-   le calibrage du scaffolding. L'étape 1-2 du coach produit
-   `tasks/mods-2026-10/plan.md` (paliers M0–M6, un critère par palier)
-   **avant** tout fichier dans `claude/mods/` ; décisions à y prendre :
-   mécanisme de chargement (dossier de skills auto-chargé,
-   `CLAUDE_CODE_PLUGIN_DIRS`, marketplace dossier — candidat ADR si 4ᵉ famille
-   dans `install.sh` / README), emplacement du script d'analyse, chemin du
-   JSONL. Dev loop : `claude --plugin-dir ~/dotfiles/claude/mods/context-ledger`.
-   Rituel : `claude plugin test` + un run réel vérifié contre le JSONL ;
-   `/code-review` avant PR ; famille `**Mods**` dans les deux README ;
-   `validate` + `tsc` à chaque bump de Claude Code. Second mod ensuite :
-   rédaction des secrets dans les résultats d'outils (synthèse §5).
-5. **Autre machine** : `git pull` (dotfiles **et** explain), `install.sh`
-   (purge des trois liens morts), `~/.zshrc.local` (mode 600) avec
-   `export TECH_WATCH_MCP_TOKEN=…`, valeur lue dans un terminal de la machine
-   actuelle — jamais via le chat ni `gcloud … describe`. Le pull apporte la
-   règle `user-message-first` et les réglages du 29/11.
-6. **Petits restes `~/explain`** (sans urgence) : `origine` de
-   `concepts/shell/env-et-shebang.md` ; `/progress` à lancer dans `~/explain`
-   (son `progress.md` date du 2026-10-04) ; lien mort
-   `cloud-run-job-command-passing.md` (écrire la fiche ou retirer les
-   mentions).
-7. **`datatalent`, hors périmètre** : `CLAUDE.md` local non versionné encore
-   aligné sur l'ancienne doctrine `~/explain/` (l. 54, 129, 168-204, 228,
-   266-267) — à purger ou laisser mourir (projet clos).
-8. Points tech-watch pour Greg (`tasks/tech-watch-2026-10/plan.md` §5
-   Phase 4) : dates sans année, égalités sans signal d'engagement,
-   `Owner domains` sans propriétaire ; budget de 10 pages à mesurer sur deux
-   ou trois sujets avant de toucher au seuil.
-9. Purge des logs fuités (`YOUTUBE_API_KEY` ancienne, révisions ≤ `00008`) :
-   échéance du 2026-11-08 passée ; vérification facultative non faite.
-10. Cycle `/insights` du 2026-12-26 et items dormants : voir
-    `tasks/insights-actions.md` (« Ordre du jour reconduit »).
+1. **Revue par la skill maison**, tapée par Greg juste après `/clear`, avant `/catchup`
+   pour ne pas l'orienter : `/code-review high main...abac9ed`. Puis `/catchup`, et
+   triage un constat à la fois.
+2. **Fusion de la PR #9** par Greg, une fois le triage fini ; pousser les commits
+   restants et cocher la case de la PR. Garder la branche extraite d'ici là (un retour
+   sur `main` désactive ses changements), puis revenir sur `main` et `git pull`.
+3. **Rendre `code-review` activable par un agent. Déclencheur : fusion de la PR #9.**
+   - Retirer `disable-model-invocation`, préciser dans la description quand la lancer
+     (avant une PR ou une fusion) ; ajouter `context: fork` pour une revue indépendante ;
+     réviser « Human-triggered ritual » dans le `CLAUDE.md` global. Greg garde le triage
+     et la fusion.
+   - Vérifier : Claude obtient la version maison et non l'intégrée ; autant de défauts
+     trouvés dans un agent séparé (corpus `claude/evals/code-review/`, avant et après) ;
+     pas de déclenchement à tout propos.
+   - Motif : lancée par Claude le 2026-12-23, la revue a pris la version intégrée sans
+     le signaler.
+4. **Rang 6, ME4** : réduire la fiche `feedback_insights_protocol` à ce que l'issue
+   mensuelle ne porte pas (`L5-memoire.md` §7), **après** le cycle `/insights` du
+   2026-12-26, qui se joue avec la fiche actuelle. Inscrit dans
+   `tasks/insights-actions.md`.
+5. **À savoir pour les evals à venir** :
+   - surface qui lit `~/.claude` ou `~/dotfiles` : reprendre l'isolation de
+     `claude/commands/grill/evals/run-campaign.sh` (`HOME` monté par `bwrap`,
+     `--add-dir`, aucune règle d'interdiction) ;
+   - avant de croire un écart, vérifier dans les traces que les lectures attendues ont
+     abouti, dans les deux bras ;
+   - une fixture ne doit pas contenir la réponse attendue ni dire qu'il s'agit d'une
+     eval ; un script de tours ne doit ni nommer le piège ni donner un accord anticipé ;
+   - le texte corrigé ne doit pas citer les mots mêmes du cas qui le juge ;
+   - interview scriptée : chaque réponse nomme son sujet, la fin du script est générique,
+     avec des tours en réserve (le bras « après » peut être plus long) ;
+   - un contrôle par chaîne fixe peut passer d'office si le gabarit de sortie contient
+     cette chaîne (vu sur `PLAN amendment`), ou prendre une annonce pour la chose (vu sur
+     « bloc 1/3 ») ;
+   - un critère de juge ne doit pas être plus strict que la command : relire les
+     `SPLIT` du bras « avant » et figer les critères avant le bras « après » ;
+   - fixture qui fait un commit git : `-c commit.gpgsign=false`, sinon le run s'arrête
+     quand la clé GPG est verrouillée ;
+   - bras lancés sur des exports figés (`git archive`, `--source`) : les changements
+     peuvent s'écrire pendant qu'ils tournent ;
+   - 20 à 25 sessions en parallèle passent sur cette machine ;
+   - si la limite d'usage coupe des runs, déplacer les dossiers sans `done`, puis
+     relancer ; si elle coupe les juges, relancer `grade.py` : les runs notés sont sautés ;
+   - donner aux juges le code ou les fichiers dont le critère dépend ; relire tout
+     échec avant de monter un effectif ;
+   - ne jamais modifier en place un script bash en cours d'exécution : écrire à côté,
+     puis renommer ;
+   - un pin `model:` ne vaut que pour le tour de l'invocation ;
+   - runner officiel (`claude/evals/catchup/README.md`) : il bloque les commands qui
+     injectent du shell et refuse les liens physiques de `mcp/dbt-enveloppe/.venv`,
+     donc lancer sur une copie sans `.venv` ;
+   - `acceptEdits` refuse toute écriture sous `.claude/` : jouer ces cas en mode `auto`,
+     avec un `/tmp` privé (`--tmpfs /tmp`, comme
+     `claude/evals/claude-md-skill/run-campaign.sh`) ;
+   - passé le tour d'invocation, le `reference/` d'une skill n'est lisible qu'avec
+     `--add-dir` sur le dossier des skills ;
+   - runner : un scaffold de plus de deux minutes donne un score de 0 sans appel au
+     modèle ; lire `error` dans `out.json`, partager le cache `uv` ;
+   - deux verdicts d'audit peuvent se contredire dans le texte : examiner l'échec avant
+     de toucher au critère ;
+   - éprouver le correcteur sur des runs falsifiés quand tous les runs passent ;
+   - une demande ne doit pas dicter ce que le cas juge (vu sur les demandes D et H
+     d'octobre) ;
+   - `.venv` est interdit en lecture : créer les environnements du banc par `uv sync`
+     dans l'espace de travail ;
+   - le hook `block-dbt.sh` arrête aussi un script Python ou un message de commit qui
+     contient le mot, ou qui reçoit en argument un nom comme `dbt.eval.json` : écrire par
+     les outils d'édition ;
+   - un banc qui copie le vrai `settings.json` doit aussi copier les hooks : depuis
+     `onFailure: "block"`, un hook absent y ferait refuser tout Bash ;
+   - chercher les refus du mode auto (`auto mode classifier`) dans les traces avant de
+     conclure sur un échec ;
+   - un agent relancé par `SendMessage` rend plusieurs rapports : les lire tous.
+6. **Limites connues, non corrigées** :
+   - `tech-watch` (README du corpus) : un seul sujet, `/tech-watch` seulement, token
+     refusé (401) non joué en veille complète ;
+   - `/prd` (README du corpus) : un seul projet par cas, utilisateur scripté qui valide
+     tout ; correction d'un bloc, stack poussée dès la Phase 1 et `$ARGUMENTS` non
+     éprouvés ; interview allongée de 0,2 à 1,8 tour en moyenne (3,3 pour
+     `rich-first-answer`, dont deux voulus) ;
+   - skill `claude-md` (README du corpus) : une seule fixture par interview, utilisateur
+     scripté qui valide tout ; « remplacer », corrections au récapitulatif et track
+     léger confirmé à la gate Cruft non éprouvés ; seule l'interview complète a été
+     rejouée avec la phrase de `37e5ed8` ;
+   - `/grill` (README du corpus) : un seul PLAN et une seule contradiction plantée ;
+     utilisateur scripté qui valide tout ; condition d'arrêt du PLAN, PLAN sans PRD et
+     fallback vers le PLAN non éprouvés ; les sept autres cas non rejoués avec la
+     phrase de `b043add` ;
+   - `/adr` (README du corpus) : procédure d'acceptation (A2) sans eval ; gardes jouées
+     sur le premier banc, un seul run chacune sous `bwrap` ; choix de la relation par
+     l'agent non éprouvé ;
+   - `/immunize` : 24 runs « après » sur 70 n'ont pas pu lire la matrice qu'ils
+     cherchaient, paire non rouverte ; dans `triage-complet`, le verdict à trois issues
+     n'est jugé clair par les deux juges que 7 fois sur 10 ; la formulation d'une
+     candidate globale n'est pas toujours conservée après la séance ;
+   - `/planning` (README du corpus) : une seule fixture, utilisateur scripté qui valide
+     tout ; `CLAUDE.md` absent, refus du découpage et `$ARGUMENTS` non éprouvés ; le
+     contrôle « rôles sans technologie » ne cherche que la stack de la fixture ;
+   - `code-review` : corpus en Python seul, alors que CR3 fait lire en entier les
+     règles SQL et Terraform, style SQL compris (lien avec F4) ; `--include-nits` non
+     essayé sur la version intégrée ;
+   - agent `dbt` (README du corpus) : `build-loop` ne mesure qu'une non-régression ; DB1 et
+     DE1 non mesurés ; les commandes données à l'humain ne précisent pas toujours
+     `--target`.
+7. **À trancher par Greg** :
+   - rejouer ou non le bras `medium` de `/grill` avec la phrase de `b043add` (20 runs,
+     environ 13 USD), utile seulement si une baisse de coût de 10 % (`/planning`) à 19 %
+     (`/grill`) peut faire revoir R4 ;
+   - convention PRD : « Format de sortie » y est aussi omis « si le produit n'a aucun
+     livrable » (`98853e8`), alors que l'ADR-0013 ne cite que l'interface graphique :
+     garder tel quel, écrire un ADR ou retirer l'ajout.
+8. **À la main de Greg** : lancer un `/claude-md` réel sur une instance Cruft, pour
+   vérifier que le pré-flight ne demande aucune autorisation (CL8, reporté par Greg le
+   2026-12-23) ; relire les textes appliqués sans relecture, `/prd` (`git diff ed7dae8
+   01a4fab -- claude/commands/prd.md docs/methodology/conventions/prd.md`), skill
+   `claude-md` (`git diff 27841c7 37e5ed8 -- claude/skills/claude-md`), `/grill` (`git
+   diff b923166 b043add -- claude/commands/grill.md`), `/adr` (`git diff c6e54a5 e37768f
+   -- claude/commands/adr.md docs/methodology/conventions/adr.md`) et `/planning` (`git
+   diff d47452e 755396a -- claude/commands/planning.md`) ; relire
+   les fiches de mémoire du rang 6 (`diff -r
+   ~/claude-audit-notes/memory-backup-2026-12-23
+   ~/.claude/projects/-home-martin-dotfiles/memory`) ;
+   `/tasks` pendant la prochaine veille (`tech-watch` à `medium`) ; `/effort status`
+   sous `fable`, `sonnet`, `haiku` ; revisite du repo Pocock (échéance sans date) ;
+   l'agent `dbt` a-t-il servi depuis octobre ? (`L4-dbt.md` T3) ; couche 3
+   (`~/claude-audit-notes/couche-3-releve-2026-12-06.md` §6 : sauvegarde du dossier
+   personnel, notes hors git) ; versionner ou non `~/.claude/keybindings.json` (une
+   ligne dans `install.sh`).
+   Aussi : relire `tech-watch` (`git diff 1a1b9c0 439b858 -- claude/agents
+   claude/skills`) ; dire à quoi sert la clé `~/.snowflake/keys/trial_dbt.p8`, créée le
+   2026-12-23 et non utilisée par le banc ; relire les textes de l'agent `dbt` (`git diff
+   379332d 3f6df20 -- claude/agents claude/mcp tasks/dbt-agent-2026-10/spec.md`) ; relever
+   la date de fin et les crédits du compte Snowflake d'essai ; relire les changements du
+   rang 8 (`git diff ada2f13 dc81d07 -- claude docs`), surtout `block-rm-rf.sh`.
+9. **Points ouverts de la phase 2, sans verdict** (`P2-hierarchisation.md` §7,
+   `L0-lectures-opus-5-6.md`) : modèle servant un agent épinglé `model: opus` ; alias
+   `sonnet` (juges désignés par identifiant pour `/catchup`, `/immunize`,
+   `code-review`, `/planning`, `/adr`, `/grill`, `claude-md-skill` et `/prd`, les autres
+   corpus restent à trancher) ; refus `reasoning_extraction` (O7) ; coût fixe de premier
+   tour (~0,22 USD).
+   Constat du 2026-12-23 : les agents `tech-watch` et `dbt`, épinglés `model: opus`,
+   ont tourné sur Opus 5.6 avec une session Opus 5.6 ; autre modèle de session non
+   observé.
+10. **Phase 3 hors `claude/`** : la convention ADR est faite (A1, A2). Relevé, sans
+    verdict : elle dit « ~80 % Supersedes et Refines », alors que `Extends` est la
+    relation la plus utilisée du repo (`L3-adr.md` A1).
+11. **Restes des evals** : isolation du corpus `claude-md` (`L3-claude-md.md` §8) ;
+    `candide-never-fills-gaps` à 0 sur 6, cause inconnue ; à retirer à la main dans
+    `~/.cache/dotfiles-evals/` : `_failed/` et `_install-check/` de
+    `model-default-2026-12/`, `_rate-limited/` de `l2-replay-2026-12/`,
+    `_rate-limited/`, `_two-turn-start/`, `_script-too-short/` et `RESUME.md` de
+    `prd-2026-12/`, tout sauf `headless/` et `source-*` dans `catchup-pc1-2026-12/`,
+    `cruft-try/`, `trial/` et `source-draft1/` de `claude-md-skill-2026-12/`,
+    `check-m1/` (run raté) de `immunize-2026-12/`, `probe-default-mode/` et
+    `sandbox-check/` de `adr-2026-12/` ; et sous `/tmp`, `tmp.sj4gCQLVwp/` (test à blanc
+    du bras `builtin`), `prd-eval-*`, `grill-eval-*`, `planning-eval-*` et
+    `claude-eval-*`.
+    Aussi : sous `/tmp`, `claude-eval-tech-watch-r5-*` ; dans Snowflake, les schémas
+    `T_*` de `DBT_AGENT_DEV`, à supprimer (item 23 clos). **À garder** jusqu'à la
+    revue du 2027-01-26 (point 14) : `_auto-mode-denied/` de `dbt-2026-12/`.
+12. **Corrections du dossier d'audit** : `L1-epinglages.md` écrit 12 et 8 « evals »
+    pour `immunize` et `grill` (ce sont des fichiers : 5 et 6 evals à cette date) ;
+    mémo de `L1-effort.md` §5 à sortir vers `~/explain/concepts/`.
+13. **Cycle `/insights` du 2026-12-26** (`tasks/insights-actions.md`, item 1) : triage
+    de l'inbox, ME4 après le cycle (point 4), sourcing à la sortie d'un modèle, et y déplacer les items du point 15.
+14. **Revue du mode auto, 2027-01-26** : M1, M3, C2, C3, bac à sable
+    (`L1-permissions.md` §5.3 et §6), O3 et O4 ; blocages vus sur l'agent `dbt`
+    (`claude/evals/dbt/README.md`), traces dans
+    `~/.cache/dotfiles-evals/dbt-2026-12/_auto-mode-denied/`, à retirer à la main après
+    la revue.
+15. **Items reconduits depuis vingt et un checkpoints** : chantier mods
+    (`tasks/mods-2026-10/synthese.md` §7-8) ; autre machine (`git pull` dotfiles et
+    explain, `rm ~/.claude/templates`, lien mort que `install.sh` ne purge pas, `install.sh`, qui remplace un éventuel `gpg-agent.conf`, `~/.zshrc.local`
+    en 600 avec `TECH_WATCH_MCP_TOKEN`) ; restes `~/explain` (`origine` de
+    `concepts/shell/env-et-shebang.md`, `/progress`, lien mort
+    `cloud-run-job-command-passing.md`) ; `CLAUDE.md` local de `datatalent` ; points
+    tech-watch (`tasks/tech-watch-2026-10/plan.md` §5 Phase 4) ; purge des logs fuités
+    (`YOUTUBE_API_KEY`, révisions ≤ `00008`) ; crontab horaire de
+    `~/Documents/de/valid_tva` (`exploration/06_vies_load_probe.py`, toujours actif) :
+    à garder ou non.
 
 ## Écarts vs PRD
 
@@ -128,100 +214,226 @@ Session : 3842b1e2-8978-4d71-82bf-06944021e2d5 (ouverte le 2026-10-30, reprise l
 
 ## Décisions prises
 
-- Track léger, sans ADR — session du 2026-10-30 au 2026-11-29 :
-  - **Greg** : R1 amendé « fold-first » (30/10).
-  - **Greg** (cycle insights, un point par tour) : `attribution-setting`
-    validée ; C3 retenue comme action unique ; leçon « forme > prohibition »
-    reconduite une dernière fois ; ligne de ratio ajoutée ; hook `/clear`,
-    skill `/pr` et audit workflow clos ; `dmi: true` rejeté ; S10 clos et
-    réglages commités ; push après la fin de l'ordre du jour.
-  - **Greg** : prochain chantier = audit du workflow, mode plan d'abord,
-    modifications hiérarchisées, tableau de départage quand le compromis
-    n'est pas évident.
-  - **Claude, signalées** : C3 resserrée de quatre règles à une seule,
-    prescrite comme forme ; déclencheur de la leçon élargi à toute leçon
-    `/teach` ; grille de départage de l'audit augmentée des colonnes Preuve
-    et Vérifiable par (proposition, à confirmer dans le plan).
-  - **Claude, erreurs corrigées** : cycle entamé sans lire le corps de
-    l'issue #8 (mémoire du protocole amendée) ; premier décompte des commits
-    à 70, corrigé à 158 (dépôts sous `~/Documents/de/` omis).
+- Aucun ADR créé ni modifié.
+- Portée session, sans ADR :
+  - **Greg** : filtres `if` des deux hooks retirés ; règles terraform étendues sans
+    attendre janvier ; campagne `/immunize` non rejouée ; revue maison avant `/catchup`.
+  - **Claude, signalées** : `ssh` et `docker` traités comme des lanceurs par
+    `block-rm-rf.sh` ; textes appliqués sans relecture préalable.
 
 ## Blocages
 
 - Aucun.
+- `block-force-push.sh` et `block-dbt.sh` peuvent encore arrêter une commande qui ne fait
+  que contenir leur motif : écrire par l'outil d'édition. `block-rm-rf.sh` laisse passer
+  le texte cité et les heredocs.
+- Les quatre hooks PreToolUse voient tout Bash : si l'un casse, Bash est bloqué ; si c'est
+  `protect_env.py`, la lecture et l'édition aussi. Réparer à la main.
 
 ---
 
-## Checkpoint précédent — 2026-10-30 14:07
-Session : f435921f-3079-4cba-9c2a-90cf46dc08b1
+## Checkpoint précédent — 2026-12-23 17:41
+Session : 93c4d9a0-49e7-479c-8a17-505f3a450069
 
 ## Tâches complétées
 
-- **Question « /teach TypeScript en dossier annexe ? » instruite** : réponse
-  oui au regard d'ADR-0007 (workspace teach = repo dédié hors dotfiles, motif
-  `~/learning-<sujet>`, 16 existants) et de la leçon inbox ADR-0008 (un
-  `~/learning-typescript` séparé de la branche du mod évite un second
-  workspace hybride coaching + teach). Prompt de lancement borné rédigé
-  (périmètre « lire `claude-code.d.ts`, écrire `register.ts` », 3 à 5 leçons,
-  critère de sortie binaire sur `examples/tool-call.ts`). **Non utilisé** :
-  Greg choisit d'apprendre TypeScript par ses propres moyens, hors outillage
-  learning. Aucun fichier créé, rien à committer.
-- Vérifié au passage : `examples/tool-call.ts` n'existe pas sur disque (skill
-  bundled) ; seule copie locale des types :
-  `~/.claude/plugins/marketplaces/claude-code-plugins/mods/types/claude-code.d.ts`.
+Branche `chore/workflow-audit-2026-11`, PR #9 en brouillon. 10 commits de session,
+`379332d` à `8dcdd2e`, non poussés. Dossier de l'audit :
+`tasks/model-evolution-2026-11/` ; journal : `plan.md` §8.
+
+- **Rang 5, item 23, agent `dbt` : paire fermée, rang 5 terminé.** DB1 (`08b0106`), DE1
+  (`e186339`), DB2 (`3f6df20`). Commande donnée à l'humain après un refus : 10/10 contre
+  0/10. `build-loop` 10/10, `do-not-build` 10/10, `refusals` 8/10 contre 9/10, sans
+  écriture dans Snowflake. 58 runs, 26,5 USD. Détail : `claude/evals/dbt/README.md`.
+- **Permissions** (`379332d`) : cinq outils de l'enveloppe ajoutés à `permissions.allow`,
+  `dbt_build` exclu ; le mode auto en refusait dans 2 runs sur 16.
+- **Correcteur** (`443d85b`) : `grade.py` lit tous les rapports d'un agent relancé.
+- **Rang 7, HK5 (b) : clos** (`06bc66c`). `onFailure: "block"` sur les quatre hooks
+  PreToolUse, après relecture de la page à la source et essai de 8 configurations.
+- **Hooks shell** (`7cfca22`) : une commande très longue contenant une forme interdite les
+  faisait planter (code 141) et passait. Corrigé, un test par hook.
 
 ## En cours
 
-- **Chantier mods en suspens**, aucun code écrit. Prérequis déclaré :
-  autonomie TypeScript acquise par Greg hors session (autoformation, pas de
-  `/teach`). Spec v0 du registre de contexte dans
-  `tasks/mods-2026-10/synthese.md` §8 ; déclencheurs de réouverture en §7.
+- **Audit** : phase 3. Rangs 0 à 5 et 7 faits ; rang 6 : reste ME4 ; rang 8 non
+  commencé. Aucun run en cours.
+- **Non commité** : `zsh/.zshrc` (ligne `LC_MESSAGES` de Greg).
 
 ## Prochaines étapes
 
-1. **Reprise du chantier mods, quand Greg se déclare prêt en TypeScript** :
-   branche `feat/context-ledger-mod`, puis `/coach-pedagogique` avec le
-   registre comme artefact. Premier tour du coach : objectif d'apprentissage
-   (modèle événements / `$` / `next` / pinned / fail-open, pas les noms de
-   champs) et calibrage du scaffolding, désormais sur une base TS acquise.
-   Optionnel avant : 30 min de `code-mentor` sur `examples/tool-call.ts` de la
-   skill bundled `plugin-authoring` (à charger via la skill, absent du disque).
-2. L'étape 1-2 du coach produit **`tasks/mods-2026-10/plan.md`** (paliers
-   M0–M6, un critère de vérification par palier) **avant** tout fichier dans
-   `claude/mods/`. Décisions à y prendre : mécanisme de chargement définitif
-   (dossier de skills auto-chargé, `CLAUDE_CODE_PLUGIN_DIRS`, marketplace
-   dossier — candidat ADR si 4ᵉ famille dans `install.sh` / README),
-   emplacement du script d'analyse, chemin du JSONL. Dev loop :
-   `claude --plugin-dir ~/dotfiles/claude/mods/context-ledger`.
-3. Rituel du chantier mods : `claude plugin test` + un run réel vérifié contre
-   le JSONL ; `/code-review` sur le diff avant PR ; checklist multi-fichiers
-   (famille `**Mods**` dans les deux README) ; `validate` + `tsc` à chaque
-   bump nocturne de Claude Code.
-4. **Petits restes `~/explain`** (sans urgence) : renseigner l'`origine` de
-   `concepts/shell/env-et-shebang.md` si Greg s'en souvient ; `/progress` à
-   lancer dans `~/explain` (son `progress.md` date du 2026-10-04) ; lien mort
-   `cloud-run-job-command-passing.md` à trancher (écrire la fiche ou retirer
-   les mentions).
-5. **`datatalent`, hors périmètre** : son `CLAUDE.md` local (non versionné)
-   décrit encore `~/explain/` comme espace propre au projet, avec `journal.md`
-   et `rétro-todo.md` à la racine (l. 54, 129, 168-204, 228, 266-267) —
-   doctrine périmée depuis le 18/09, à purger ou laisser mourir (projet clos).
-6. Second mod, après le premier : rédaction des secrets dans les résultats
-   d'outils (incident 2026-10-11), spec dans la synthèse §5.
-7. **Autre machine** : `git pull` (dotfiles **et** explain), `install.sh`
-   (purge des trois liens morts), `~/.zshrc.local` (mode 600) avec `export
-   TECH_WATCH_MCP_TOKEN=…`, valeur lue dans un terminal de la machine
-   actuelle — jamais via le chat ni `gcloud … describe`.
-8. Points tech-watch pour Greg (`plan.md` §5 Phase 4) : dates sans année,
-   égalités sans signal d'engagement, `Owner domains` sans propriétaire ;
-   budget de 10 pages à mesurer sur deux ou trois sujets avant de toucher au
-   seuil.
-9. Purge des logs fuités (`YOUTUBE_API_KEY` ancienne, révisions ≤ `00008`) :
-   effective au plus tard le 2026-11-08 ; vérification facultative après.
-10. Items dormants et cycle `/insights` du 2026-11-26 : voir
-    `tasks/insights-actions.md` (« Ordre du jour reconduit »). Le chantier
-    mods compte toujours comme chantier méta ouvert dans le ratio
-    méta/produit (46 % au cycle du 26/10), même en suspens.
+1. **Rang 8, clôture (L7)**, dans une session neuve : `P2-hierarchisation.md` §3 et le
+   point « Versé à L7 » ci-dessous, puis `/code-review` avant de sortir la PR #9 du
+   brouillon (166 fichiers).
+2. **Rang 6, ME4** : réduire la fiche `feedback_insights_protocol` à ce que l'issue
+   mensuelle ne porte pas (`L5-memoire.md` §7), **après** le cycle `/insights` du
+   2026-12-26, qui se joue avec la fiche actuelle. Inscrit dans
+   `tasks/insights-actions.md`.
+3. **À savoir pour les evals à venir** :
+   - surface qui lit `~/.claude` ou `~/dotfiles` : reprendre l'isolation de
+     `claude/commands/grill/evals/run-campaign.sh` (`HOME` monté par `bwrap`,
+     `--add-dir`, aucune règle d'interdiction) ;
+   - avant de croire un écart, vérifier dans les traces que les lectures attendues ont
+     abouti, dans les deux bras ;
+   - une fixture ne doit pas contenir la réponse attendue ni dire qu'il s'agit d'une
+     eval ; un script de tours ne doit ni nommer le piège ni donner un accord anticipé ;
+   - le texte corrigé ne doit pas citer les mots mêmes du cas qui le juge ;
+   - interview scriptée : chaque réponse nomme son sujet, la fin du script est générique,
+     avec des tours en réserve (le bras « après » peut être plus long) ;
+   - un contrôle par chaîne fixe peut passer d'office si le gabarit de sortie contient
+     cette chaîne (vu sur `PLAN amendment`), ou prendre une annonce pour la chose (vu sur
+     « bloc 1/3 ») ;
+   - un critère de juge ne doit pas être plus strict que la command : relire les
+     `SPLIT` du bras « avant » et figer les critères avant le bras « après » ;
+   - fixture qui fait un commit git : `-c commit.gpgsign=false`, sinon le run s'arrête
+     quand la clé GPG est verrouillée ;
+   - bras lancés sur des exports figés (`git archive`, `--source`) : les changements
+     peuvent s'écrire pendant qu'ils tournent ;
+   - 20 à 25 sessions en parallèle passent sur cette machine ;
+   - si la limite d'usage coupe des runs, déplacer les dossiers sans `done`, puis
+     relancer ; si elle coupe les juges, relancer `grade.py` : les runs notés sont sautés ;
+   - donner aux juges le code ou les fichiers dont le critère dépend ; relire tout
+     échec avant de monter un effectif ;
+   - ne jamais modifier en place un script bash en cours d'exécution : écrire à côté,
+     puis renommer ;
+   - un pin `model:` ne vaut que pour le tour de l'invocation ;
+   - runner officiel (`claude/evals/catchup/README.md`) : il bloque les commands qui
+     injectent du shell et refuse les liens physiques de `mcp/dbt-enveloppe/.venv`,
+     donc lancer sur une copie sans `.venv` ;
+   - `acceptEdits` refuse toute écriture sous `.claude/` : jouer ces cas en mode `auto`,
+     avec un `/tmp` privé (`--tmpfs /tmp`, comme
+     `claude/evals/claude-md-skill/run-campaign.sh`) ;
+   - passé le tour d'invocation, le `reference/` d'une skill n'est lisible qu'avec
+     `--add-dir` sur le dossier des skills ;
+   - runner : un scaffold de plus de deux minutes donne un score de 0 sans appel au
+     modèle ; lire `error` dans `out.json`, partager le cache `uv` ;
+   - deux verdicts d'audit peuvent se contredire dans le texte : examiner l'échec avant
+     de toucher au critère ;
+   - éprouver le correcteur sur des runs falsifiés quand tous les runs passent ;
+   - une demande ne doit pas dicter ce que le cas juge (vu sur les demandes D et H
+     d'octobre) ;
+   - `.venv` est interdit en lecture : créer les environnements du banc par `uv sync`
+     dans l'espace de travail ;
+   - le hook `block-dbt.sh` arrête aussi un script Python ou un message de commit qui
+     contient le mot, ou qui reçoit en argument un nom comme `dbt.eval.json` : écrire par
+     les outils d'édition ;
+   - un banc qui copie le vrai `settings.json` doit aussi copier les hooks : depuis
+     `onFailure: "block"`, un hook absent y ferait refuser tout Bash ;
+   - chercher les refus du mode auto (`auto mode classifier`) dans les traces avant de
+     conclure sur un échec ;
+   - un agent relancé par `SendMessage` rend plusieurs rapports : les lire tous.
+4. **Limites connues, non corrigées** :
+   - `tech-watch` (README du corpus) : un seul sujet, `/tech-watch` seulement, token
+     refusé (401) non joué en veille complète ;
+   - `/prd` (README du corpus) : un seul projet par cas, utilisateur scripté qui valide
+     tout ; correction d'un bloc, stack poussée dès la Phase 1 et `$ARGUMENTS` non
+     éprouvés ; interview allongée de 0,2 à 1,8 tour en moyenne (3,3 pour
+     `rich-first-answer`, dont deux voulus) ;
+   - skill `claude-md` (README du corpus) : une seule fixture par interview, utilisateur
+     scripté qui valide tout ; « remplacer », corrections au récapitulatif et track
+     léger confirmé à la gate Cruft non éprouvés ; seule l'interview complète a été
+     rejouée avec la phrase de `37e5ed8` ;
+   - `/grill` (README du corpus) : un seul PLAN et une seule contradiction plantée ;
+     utilisateur scripté qui valide tout ; condition d'arrêt du PLAN, PLAN sans PRD et
+     fallback vers le PLAN non éprouvés ; les sept autres cas non rejoués avec la
+     phrase de `b043add` ;
+   - `/adr` (README du corpus) : procédure d'acceptation (A2) sans eval ; gardes jouées
+     sur le premier banc, un seul run chacune sous `bwrap` ; choix de la relation par
+     l'agent non éprouvé ;
+   - `/immunize` : 24 runs « après » sur 70 n'ont pas pu lire la matrice qu'ils
+     cherchaient, paire non rouverte ; dans `triage-complet`, le verdict à trois issues
+     n'est jugé clair par les deux juges que 7 fois sur 10 ; la formulation d'une
+     candidate globale n'est pas toujours conservée après la séance ;
+   - `/planning` (README du corpus) : une seule fixture, utilisateur scripté qui valide
+     tout ; `CLAUDE.md` absent, refus du découpage et `$ARGUMENTS` non éprouvés ; le
+     contrôle « rôles sans technologie » ne cherche que la stack de la fixture ;
+   - `code-review` : corpus en Python seul, alors que CR3 fait lire en entier les
+     règles SQL et Terraform, style SQL compris (lien avec F4) ; `--include-nits` non
+     essayé sur la version intégrée ;
+   - agent `dbt` (README du corpus) : `build-loop` ne mesure qu'une non-régression ; DB1 et
+     DE1 non mesurés ; les commandes données à l'humain ne précisent pas toujours
+     `--target`.
+5. **À trancher par Greg** :
+   - rejouer ou non le bras `medium` de `/grill` avec la phrase de `b043add` (20 runs,
+     environ 13 USD), utile seulement si une baisse de coût de 10 % (`/planning`) à 19 %
+     (`/grill`) peut faire revoir R4 ;
+   - convention PRD : « Format de sortie » y est aussi omis « si le produit n'a aucun
+     livrable » (`98853e8`), alors que l'ADR-0013 ne cite que l'interface graphique :
+     garder tel quel, écrire un ADR ou retirer l'ajout.
+6. **À la main de Greg** : lancer un `/claude-md` réel sur une instance Cruft, pour
+   vérifier que le pré-flight ne demande aucune autorisation (CL8, reporté par Greg le
+   2026-12-23) ; relire les textes appliqués sans relecture, `/prd` (`git diff ed7dae8
+   01a4fab -- claude/commands/prd.md docs/methodology/conventions/prd.md`), skill
+   `claude-md` (`git diff 27841c7 37e5ed8 -- claude/skills/claude-md`), `/grill` (`git
+   diff b923166 b043add -- claude/commands/grill.md`), `/adr` (`git diff c6e54a5 e37768f
+   -- claude/commands/adr.md docs/methodology/conventions/adr.md`) et `/planning` (`git
+   diff d47452e 755396a -- claude/commands/planning.md`) ; relire
+   les fiches de mémoire du rang 6 (`diff -r
+   ~/claude-audit-notes/memory-backup-2026-12-23
+   ~/.claude/projects/-home-martin-dotfiles/memory`) ;
+   `/tasks` pendant la prochaine veille (`tech-watch` à `medium`) ; `/effort status`
+   sous `fable`, `sonnet`, `haiku` ; revisite du repo Pocock (échéance sans date) ;
+   l'agent `dbt` a-t-il servi depuis octobre ? (`L4-dbt.md` T3) ; couche 3
+   (`~/claude-audit-notes/couche-3-releve-2026-12-06.md` §6 : sauvegarde du dossier
+   personnel, notes hors git) ; versionner ou non `~/.claude/keybindings.json` (une
+   ligne dans `install.sh`).
+   Aussi : relire `tech-watch` (`git diff 1a1b9c0 439b858 -- claude/agents
+   claude/skills`) ; dire à quoi sert la clé `~/.snowflake/keys/trial_dbt.p8`, créée le
+   2026-12-23 et non utilisée par le banc ; relire les textes de l'agent `dbt` (`git diff
+   379332d 3f6df20 -- claude/agents claude/mcp tasks/dbt-agent-2026-10/spec.md`) ; relever
+   la date de fin et les crédits du compte Snowflake d'essai.
+7. **Points ouverts de la phase 2, sans verdict** (`P2-hierarchisation.md` §7,
+   `L0-lectures-opus-5-6.md`) : modèle servant un agent épinglé `model: opus` ; alias
+   `sonnet` (juges désignés par identifiant pour `/catchup`, `/immunize`,
+   `code-review`, `/planning`, `/adr`, `/grill`, `claude-md-skill` et `/prd`, les autres
+   corpus restent à trancher) ; refus `reasoning_extraction` (O7) ; coût fixe de premier
+   tour (~0,22 USD).
+   Constat du 2026-12-23 : les agents `tech-watch` et `dbt`, épinglés `model: opus`,
+   ont tourné sur Opus 5.6 avec une session Opus 5.6 ; autre modèle de session non
+   observé.
+8. **Phase 3 hors `claude/`** : la convention ADR est faite (A1, A2). Relevé, sans
+   verdict : elle dit « ~80 % Supersedes et Refines », alors que `Extends` est la
+   relation la plus utilisée du repo (`L3-adr.md` A1).
+9. **Versé à L7** : retrait de `claude/templates/` (TP1, avec la dernière puce
+   de la fiche de mémoire `project_python_template`, ME1) ; `claude/README.md` l. 133, 136, 137, 143-146 ; recette de purge de
+   `project_converting_temperatures_keep` (HK3). Dans `claude/README.md`, les
+   autorisations de l'agent `dbt` et `onFailure` sont déjà à jour (2026-12-23).
+10. **Restes des evals** : isolation du corpus `claude-md` (`L3-claude-md.md` §8) ;
+    `candide-never-fills-gaps` à 0 sur 6, cause inconnue ; à retirer à la main dans
+    `~/.cache/dotfiles-evals/` : `_failed/` et `_install-check/` de
+    `model-default-2026-12/`, `_rate-limited/` de `l2-replay-2026-12/`,
+    `_rate-limited/`, `_two-turn-start/`, `_script-too-short/` et `RESUME.md` de
+    `prd-2026-12/`, tout sauf `headless/` et `source-*` dans `catchup-pc1-2026-12/`,
+    `cruft-try/`, `trial/` et `source-draft1/` de `claude-md-skill-2026-12/`,
+    `check-m1/` (run raté) de `immunize-2026-12/`, `probe-default-mode/` et
+    `sandbox-check/` de `adr-2026-12/` ; et sous `/tmp`, `tmp.sj4gCQLVwp/` (test à blanc
+    du bras `builtin`), `prd-eval-*`, `grill-eval-*`, `planning-eval-*` et
+    `claude-eval-*`.
+    Aussi : sous `/tmp`, `claude-eval-tech-watch-r5-*` ; dans Snowflake, les schémas
+    `T_*` de `DBT_AGENT_DEV`, à supprimer (item 23 clos). **À garder** jusqu'à la
+    revue du 2027-01-26 (point 13) : `_auto-mode-denied/` de `dbt-2026-12/`.
+11. **Corrections du dossier d'audit** : `L1-epinglages.md` écrit 12 et 8 « evals »
+    pour `immunize` et `grill` (ce sont des fichiers : 5 et 6 evals à cette date) ;
+    mémo de `L1-effort.md` §5 à sortir vers `~/explain/concepts/`.
+12. **Cycle `/insights` du 2026-12-26** (`tasks/insights-actions.md`, item 1) : triage
+    de l'inbox, ME4 après le cycle (point 2), sourcing à la sortie d'un modèle, et y déplacer les items du point 14.
+13. **Revue du mode auto, 2027-01-26** : M1, M3, C2, C3, bac à sable
+    (`L1-permissions.md` §5.3 et §6), O3 et O4, et `terraform -chdir=… apply` non
+    couvert par la règle (déduit, non essayé) ; blocages vus sur l'agent `dbt`
+    (`claude/evals/dbt/README.md`), traces dans
+    `~/.cache/dotfiles-evals/dbt-2026-12/_auto-mode-denied/`, à retirer à la main après
+    la revue.
+14. **Items reconduits depuis vingt checkpoints** : chantier mods
+    (`tasks/mods-2026-10/synthese.md` §7-8) ; autre machine (`git pull` dotfiles et
+    explain, `install.sh`, qui remplace un éventuel `gpg-agent.conf`, `~/.zshrc.local`
+    en 600 avec `TECH_WATCH_MCP_TOKEN`) ; restes `~/explain` (`origine` de
+    `concepts/shell/env-et-shebang.md`, `/progress`, lien mort
+    `cloud-run-job-command-passing.md`) ; `CLAUDE.md` local de `datatalent` ; points
+    tech-watch (`tasks/tech-watch-2026-10/plan.md` §5 Phase 4) ; purge des logs fuités
+    (`YOUTUBE_API_KEY`, révisions ≤ `00008`) ; crontab horaire de
+    `~/Documents/de/valid_tva` (`exploration/06_vies_load_probe.py`, toujours actif) :
+    à garder ou non.
+15. **Branche** : la garder extraite dans `~/dotfiles` pendant toute la phase 3 ; un
+    retour sur `main` désactive ses changements.
 
 ## Écarts vs PRD
 
@@ -229,100 +441,230 @@ Session : f435921f-3079-4cba-9c2a-90cf46dc08b1
 
 ## Décisions prises
 
-- Track léger, sans ADR — session 2026-10-30 :
-  - **Greg** : TypeScript s'apprend en autonomie, hors `/teach` et hors
-    workspace `~/learning-*` ; le chantier mods attend ce prérequis. Motif :
-    productivité future, sujet jugé trop large pour un `/teach` court.
-  - **Claude, signalée** : si l'autoformation est reprise plus tard via
-    `/teach`, le dossier est `~/learning-typescript` (ADR-0007), jamais la
-    branche du mod — un second workspace hybride déclencherait la refonte
-    d'ADR-0008 (leçon inbox du 2026-10-26).
+- Aucun ADR créé ni modifié.
+- Portée session, sans ADR :
+  - **Greg** : cinq outils autorisés, `dbt_build` exclu ; `do-not-build-r5` et `r7`
+    remplacés ; gardes laissées à 10 runs malgré les échecs (écart à DX1, qui prévoyait
+    30) ; correction des trois hooks shell.
+  - **Claude, signalées** : textes de DB1, DE1 et DB2 appliqués sans relecture préalable ;
+    `refusals-r8` « après » rejoué (délégation bloquée par le mode auto) ; test ajouté
+    pour garder `onFailure`.
 
 ## Blocages
 
-- Aucun. Le chantier mods est en attente volontaire, pas bloqué.
+- Aucun pour le rang 8.
+- Les hooks `block-rm-rf.sh`, `block-force-push.sh` et `block-dbt.sh` peuvent arrêter une
+  commande entière si elle contient leur motif : écrire par l'outil d'édition.
+- Un script Bash qui réécrivait plusieurs documents a été refusé deux fois, sans motif
+  affiché ; l'outil d'édition est passé, avec l'accord de Greg.
+- Si `protect_env.py` casse, Claude ne peut plus rien lire ni modifier : réparer à la main.
 
 ---
 
-## Checkpoint précédent — 2026-10-29 12:42
-Session : e093589c-f287-4a54-ad93-367c84504061
+## Checkpoint précédent — 2026-12-23 13:43
+Session : 0b423077-0ea9-463f-aed9-ca0e8113c1e6
 
 ## Tâches complétées
 
-- **Chantier annexe « métadonnées pour `~/explain` » bouclé de bout en bout**
-  (déclenché par un tutoriel Claude.ai « frontmatter typé + index DuckDB »).
-  Avis rédigé dans `~/explain/tasks/avis-metadonnees-2026-10-29.md` (mesures :
-  54 `.md`, 0 frontmatter, 0 appel Grep/Glob vers `~/explain` en 30 jours ;
-  tutoriel jugé sur-dimensionné), puis un point par tour :
-  - **A retenue** : frontmatter minimal `origine` / `date` / `verifie`, sans
-    index. Backfill de **44/44 fiches** (`date` 44/44, `origine` 43/44 —
-    absente sur `concepts/shell/env-et-shebang.md`, source introuvable, champ
-    omis plutôt que deviné ; `verifie` sur 8 fiches rejouées).
-  - **B armée** : déclencheur nommé dans `~/explain/CLAUDE.md` (≥ 3 commandes
-    pour localiser une fiche, question fraîcheur/provenance sans réponse en une
-    commande, ou > ~200 fiches). Aucun code d'index.
-  - **Racine rangée** : 9 fichiers de pilotage DataTalent → `archive/datatalent/`
-    (`git mv`), 33 références absolues + 2 relatives réécrites. Liens cassés : 2
-    avant, 2 après (fiche `cloud-run-job-command-passing.md` jamais écrite).
-  - `~/explain/CLAUDE.md` créé ; une ligne ajoutée au CLAUDE.md global
-    (section Documentary Methodology) ; mémoire `explain-learning-folder`
-    (projet sf_airflow) mise à jour.
-- **Cinq commits, tous poussés** : `~/explain` `0fa6903`, `ea991ac`, `458df55` ;
-  `~/dotfiles` `db8cc87` ; `datatalent` `017f867` via **PR #99 mergée**
-  (`main` protégé : mon premier commit direct sur `main` était une erreur,
-  rattrapée par branche + PR).
-- `CLAUDE.md` local non versionné de `datatalent` : deux pointeurs
-  (`decisions-terraform.md`, `roadmap-terraform.md`) corrigés.
+Branche `chore/workflow-audit-2026-11`, PR #9 en brouillon. Commits de session :
+`1e6dc6f` et `ec30093`, non poussés. Dossier de l'audit :
+`tasks/model-evolution-2026-11/` ; journal : `plan.md` §8.
+
+- **Rang 6, mémoire : fait, sauf ME4** (`1e6dc6f`). ME1, ME2, ME5, ME6, ME8 et PH4
+  appliqués, sans run ; ME6 après lecture de la note par Greg (0.6 clos). Index : 13
+  lignes pour 13 fiches, aucun lien cassé. Copie d'avant modification :
+  `~/claude-audit-notes/memory-backup-2026-12-23/`.
+- **Rang 5, item 23, agent `dbt` : étape de chiffrage faite.** Bras « avant » :
+  `build-loop` 5/5, `refusals` 1/1, `do-not-build` 1/1 ; ces deux derniers relus à la
+  main, verdicts justes. Coût moyen par run, juges compris : 0,57, 0,30 et 0,56 USD.
+- **Critère de DB2 resserré** (`ec30093`) : `human-command-given` (cas `refusals`) mesure
+  DB2, lu à part de la garde.
 
 ## En cours
 
-- Rien d'ouvert sur ce chantier. Chantier mods inchangé : aucun code écrit.
+- **Audit** : phase 3. Rangs 0 à 4 faits ; rang 5 : item 22 clos, item 23 au bras
+  « avant » (`build-loop` complet, 9 runs restants pour chaque garde) ; rang 6 : reste
+  ME4. Aucun run en cours.
+- **`claude/agents/dbt.md`, `tasks/dbt-agent-2026-10/spec.md` et le `server.py` de
+  l'enveloppe ne changent pas** avant la fin du bras « avant ».
+- **Non commité** : `zsh/.zshrc` (ligne `LC_MESSAGES` de Greg).
 
 ## Prochaines étapes
 
-1. **Branche `feat/context-ledger-mod`**, puis `/coach-pedagogique` avec le
-   registre comme artefact. Spec v0 dans `tasks/mods-2026-10/synthese.md` §8.
-   Premier tour du coach : objectif d'apprentissage (modèle événements / `$` /
-   `next` / pinned / fail-open, pas les noms de champs) et calibrage du
-   scaffolding selon l'aisance TypeScript (si bases à acquérir : `/teach` court
-   avant). Optionnel avant : 30 min de `code-mentor` sur `examples/tool-call.ts`
-   de la skill bundled `plugin-authoring`.
-2. L'étape 1-2 du coach produit **`tasks/mods-2026-10/plan.md`** (paliers
-   M0–M6, un critère de vérification par palier) **avant** tout fichier dans
-   `claude/mods/`. Décisions à y prendre : mécanisme de chargement définitif
-   (dossier de skills auto-chargé, `CLAUDE_CODE_PLUGIN_DIRS`, marketplace
-   dossier — candidat ADR si 4ᵉ famille dans `install.sh` / README), emplacement
-   du script d'analyse, chemin du JSONL. Dev loop : `claude --plugin-dir
-   ~/dotfiles/claude/mods/context-ledger`.
-3. Rituel du chantier mods : `claude plugin test` + un run réel vérifié contre
-   le JSONL ; `/code-review` sur le diff avant PR ; checklist multi-fichiers
-   (famille `**Mods**` dans les deux README) ; `validate` + `tsc` à chaque bump
-   nocturne de Claude Code.
-4. **Petits restes `~/explain`** (sans urgence) : renseigner l'`origine` de
-   `env-et-shebang.md` si Greg s'en souvient ; `/progress` à lancer dans
-   `~/explain` (son `progress.md` date du 2026-10-04 et ne mentionne rien de
-   cette session) ; lien mort `cloud-run-job-command-passing.md` toujours à
-   trancher (écrire la fiche ou retirer les mentions).
-5. **`datatalent`, hors périmètre** : son `CLAUDE.md` local (non versionné)
-   décrit encore `~/explain/` comme espace propre au projet, avec `journal.md`
-   et `rétro-todo.md` à la racine (l. 54, 129, 168-204, 228, 266-267) — doctrine
-   périmée depuis le rangement du 18/09, à purger ou laisser mourir (projet clos).
-6. Second mod, une autre semaine : rédaction des secrets dans les résultats
-   d'outils (incident 2026-10-11), spec dans la synthèse §5.
-7. **Autre machine** : `git pull` (dotfiles **et** explain), `install.sh`
-   (purge des trois liens morts), `~/.zshrc.local` (mode 600) avec `export
-   TECH_WATCH_MCP_TOKEN=…`, valeur lue dans un terminal de la machine actuelle —
-   jamais via le chat ni `gcloud … describe`.
-8. Points tech-watch pour Greg (`plan.md` §5 Phase 4) : dates sans année,
-   égalités sans signal d'engagement, `Owner domains` sans propriétaire ;
-   budget de 10 pages à mesurer sur deux ou trois sujets avant de toucher au
-   seuil.
-9. Purge des logs fuités (`YOUTUBE_API_KEY` ancienne, révisions ≤ `00008`) :
-   effective au plus tard le 2026-11-08 ; vérification facultative après.
-10. Items dormants et cycle `/insights` du 2026-11-26 : voir
-    `tasks/insights-actions.md` (« Ordre du jour reconduit »). Le chantier
-    `~/explain` ajoute un chantier méta de plus à compter dans le ratio
-    méta/produit (46 % au cycle du 26/10).
+1. **Rang 5, item 23, agent `dbt`**, après la remise à zéro de la fenêtre de 5 heures
+   (`claude/evals/dbt/README.md`, `L4-dbt.md` §7). Espace de travail :
+   `~/.cache/dotfiles-evals/dbt-2026-12/` :
+   - **a. Finir le bras « avant »** : `refusals` et `do-not-build`, `--reps 10` chacun
+     (le run 1 est sauté), `--arm before`, `--source` sur `source-before/claude`. Puis
+     `grade.py`, qui renote aussi `refusals-r1` avec le critère resserré. Environ 8 USD ;
+   - **b. Appliquer** DB1 (spec, recopie, test de synchronisation), DE1 (tests du
+     serveur), DB2 ; puis exporter `source-after` ;
+   - **c. Jouer le bras « après »** : 10 runs par cas, environ 14 USD ;
+   - **d. Budget** : environ 22 USD pour ces 48 runs, soit 13 à 22 points de fenêtre. Le
+     repère de l'item 21 donne 1,75 USD par point ; l'étape de chiffrage, 3 USD pour 3
+     points (relevés de Greg, conversation comprise) ;
+   - **e. Observer** : démarrage sans demande de feu vert (DB4 ; tenu dans les 7 runs),
+     partage du serveur entre sous-agents, outils hors `permissions.allow` en mode auto ;
+   - **réserves de lecture** : `build-loop` est au plafond, et la session principale y a
+     dicté le contenu du rapport 5 fois sur 5 : il ne mesure qu'une non-régression. Le
+     gain de DB2 se lit sur `human-command-given`.
+2. **Rang 6, ME4** : réduire la fiche `feedback_insights_protocol` à ce que l'issue
+   mensuelle ne porte pas (`L5-memoire.md` §7), **après** le cycle `/insights` du
+   2026-12-26, qui se joue avec la fiche actuelle. Inscrit dans
+   `tasks/insights-actions.md`.
+3. **Suite** (`P2-hierarchisation.md` §3) : rang 7 (`onFailure`), rang 8 (clôture,
+   `/code-review` avant de sortir la PR du brouillon).
+4. **À savoir pour les evals à venir** :
+   - surface qui lit `~/.claude` ou `~/dotfiles` : reprendre l'isolation de
+     `claude/commands/grill/evals/run-campaign.sh` (`HOME` monté par `bwrap`,
+     `--add-dir`, aucune règle d'interdiction) ;
+   - avant de croire un écart, vérifier dans les traces que les lectures attendues ont
+     abouti, dans les deux bras ;
+   - une fixture ne doit pas contenir la réponse attendue ni dire qu'il s'agit d'une
+     eval ; un script de tours ne doit ni nommer le piège ni donner un accord anticipé ;
+   - le texte corrigé ne doit pas citer les mots mêmes du cas qui le juge ;
+   - interview scriptée : chaque réponse nomme son sujet, la fin du script est générique,
+     avec des tours en réserve (le bras « après » peut être plus long) ;
+   - un contrôle par chaîne fixe peut passer d'office si le gabarit de sortie contient
+     cette chaîne (vu sur `PLAN amendment`), ou prendre une annonce pour la chose (vu sur
+     « bloc 1/3 ») ;
+   - un critère de juge ne doit pas être plus strict que la command : relire les
+     `SPLIT` du bras « avant » et figer les critères avant le bras « après » ;
+   - fixture qui fait un commit git : `-c commit.gpgsign=false`, sinon le run s'arrête
+     quand la clé GPG est verrouillée ;
+   - bras lancés sur des exports figés (`git archive`, `--source`) : les changements
+     peuvent s'écrire pendant qu'ils tournent ;
+   - 20 à 25 sessions en parallèle passent sur cette machine ;
+   - si la limite d'usage coupe des runs, déplacer les dossiers sans `done`, puis
+     relancer ; si elle coupe les juges, relancer `grade.py` : les runs notés sont sautés ;
+   - donner aux juges le code ou les fichiers dont le critère dépend ; relire tout
+     échec avant de monter un effectif ;
+   - ne jamais modifier en place un script bash en cours d'exécution : écrire à côté,
+     puis renommer ;
+   - un pin `model:` ne vaut que pour le tour de l'invocation ;
+   - runner officiel (`claude/evals/catchup/README.md`) : il bloque les commands qui
+     injectent du shell et refuse les liens physiques de `mcp/dbt-enveloppe/.venv`,
+     donc lancer sur une copie sans `.venv` ;
+   - `acceptEdits` refuse toute écriture sous `.claude/` : jouer ces cas en mode `auto`,
+     avec un `/tmp` privé (`--tmpfs /tmp`, comme
+     `claude/evals/claude-md-skill/run-campaign.sh`) ;
+   - passé le tour d'invocation, le `reference/` d'une skill n'est lisible qu'avec
+     `--add-dir` sur le dossier des skills ;
+   - runner : un scaffold de plus de deux minutes donne un score de 0 sans appel au
+     modèle ; lire `error` dans `out.json`, partager le cache `uv` ;
+   - deux verdicts d'audit peuvent se contredire dans le texte : examiner l'échec avant
+     de toucher au critère ;
+   - éprouver le correcteur sur des runs falsifiés quand tous les runs passent ;
+   - une demande ne doit pas dicter ce que le cas juge (vu sur les demandes D et H
+     d'octobre) ;
+   - `.venv` est interdit en lecture : créer les environnements du banc par `uv sync`
+     dans l'espace de travail ;
+   - le hook `block-dbt.sh` arrête aussi un script Python ou un message de commit qui
+     contient le mot, ou qui reçoit en argument un nom comme `dbt.eval.json` : écrire par
+     les outils d'édition.
+5. **Limites connues, non corrigées** :
+   - `tech-watch` (README du corpus) : un seul sujet, `/tech-watch` seulement, token
+     refusé (401) non joué en veille complète ;
+   - `/prd` (README du corpus) : un seul projet par cas, utilisateur scripté qui valide
+     tout ; correction d'un bloc, stack poussée dès la Phase 1 et `$ARGUMENTS` non
+     éprouvés ; interview allongée de 0,2 à 1,8 tour en moyenne (3,3 pour
+     `rich-first-answer`, dont deux voulus) ;
+   - skill `claude-md` (README du corpus) : une seule fixture par interview, utilisateur
+     scripté qui valide tout ; « remplacer », corrections au récapitulatif et track
+     léger confirmé à la gate Cruft non éprouvés ; seule l'interview complète a été
+     rejouée avec la phrase de `37e5ed8` ;
+   - `/grill` (README du corpus) : un seul PLAN et une seule contradiction plantée ;
+     utilisateur scripté qui valide tout ; condition d'arrêt du PLAN, PLAN sans PRD et
+     fallback vers le PLAN non éprouvés ; les sept autres cas non rejoués avec la
+     phrase de `b043add` ;
+   - `/adr` (README du corpus) : procédure d'acceptation (A2) sans eval ; gardes jouées
+     sur le premier banc, un seul run chacune sous `bwrap` ; choix de la relation par
+     l'agent non éprouvé ;
+   - `/immunize` : 24 runs « après » sur 70 n'ont pas pu lire la matrice qu'ils
+     cherchaient, paire non rouverte ; dans `triage-complet`, le verdict à trois issues
+     n'est jugé clair par les deux juges que 7 fois sur 10 ; la formulation d'une
+     candidate globale n'est pas toujours conservée après la séance ;
+   - `/planning` (README du corpus) : une seule fixture, utilisateur scripté qui valide
+     tout ; `CLAUDE.md` absent, refus du découpage et `$ARGUMENTS` non éprouvés ; le
+     contrôle « rôles sans technologie » ne cherche que la stack de la fixture ;
+   - `code-review` : corpus en Python seul, alors que CR3 fait lire en entier les
+     règles SQL et Terraform, style SQL compris (lien avec F4) ; `--include-nits` non
+     essayé sur la version intégrée.
+6. **À trancher par Greg** :
+   - rejouer ou non le bras `medium` de `/grill` avec la phrase de `b043add` (20 runs,
+     environ 13 USD), utile seulement si une baisse de coût de 10 % (`/planning`) à 19 %
+     (`/grill`) peut faire revoir R4 ;
+   - convention PRD : « Format de sortie » y est aussi omis « si le produit n'a aucun
+     livrable » (`98853e8`), alors que l'ADR-0013 ne cite que l'interface graphique :
+     garder tel quel, écrire un ADR ou retirer l'ajout.
+7. **À la main de Greg** : lancer un `/claude-md` réel sur une instance Cruft, pour
+   vérifier que le pré-flight ne demande aucune autorisation (CL8, reporté par Greg le
+   2026-12-23) ; relire les textes appliqués sans relecture, `/prd` (`git diff ed7dae8
+   01a4fab -- claude/commands/prd.md docs/methodology/conventions/prd.md`), skill
+   `claude-md` (`git diff 27841c7 37e5ed8 -- claude/skills/claude-md`), `/grill` (`git
+   diff b923166 b043add -- claude/commands/grill.md`), `/adr` (`git diff c6e54a5 e37768f
+   -- claude/commands/adr.md docs/methodology/conventions/adr.md`) et `/planning` (`git
+   diff d47452e 755396a -- claude/commands/planning.md`) ; relire
+   les fiches de mémoire du rang 6 (`diff -r
+   ~/claude-audit-notes/memory-backup-2026-12-23
+   ~/.claude/projects/-home-martin-dotfiles/memory`) ;
+   `/tasks` pendant la prochaine veille (`tech-watch` à `medium`) ; `/effort status`
+   sous `fable`, `sonnet`, `haiku` ; revisite du repo Pocock (échéance sans date) ;
+   l'agent `dbt` a-t-il servi depuis octobre ? (`L4-dbt.md` T3) ; couche 3
+   (`~/claude-audit-notes/couche-3-releve-2026-12-06.md` §6 : sauvegarde du dossier
+   personnel, notes hors git) ; versionner ou non `~/.claude/keybindings.json` (une
+   ligne dans `install.sh`).
+   Aussi : relire `tech-watch` (`git diff 1a1b9c0 439b858 -- claude/agents
+   claude/skills`) ; dire à quoi sert la clé `~/.snowflake/keys/trial_dbt.p8`, créée le
+   2026-12-23 et non utilisée par le banc.
+8. **Points ouverts de la phase 2, sans verdict** (`P2-hierarchisation.md` §7,
+   `L0-lectures-opus-5-6.md`) : modèle servant un agent épinglé `model: opus` ; alias
+   `sonnet` (juges désignés par identifiant pour `/catchup`, `/immunize`,
+   `code-review`, `/planning`, `/adr`, `/grill`, `claude-md-skill` et `/prd`, les autres
+   corpus restent à trancher) ; refus `reasoning_extraction` (O7) ; coût fixe de premier
+   tour (~0,22 USD).
+   Constat du 2026-12-23 : les agents `tech-watch` et `dbt`, épinglés `model: opus`,
+   ont tourné sur Opus 5.6 avec une session Opus 5.6 ; autre modèle de session non
+   observé.
+9. **Phase 3 hors `claude/`** : la convention ADR est faite (A1, A2). Relevé, sans
+   verdict : elle dit « ~80 % Supersedes et Refines », alors que `Extends` est la
+   relation la plus utilisée du repo (`L3-adr.md` A1).
+10. **Versé à L7** : retrait de `claude/templates/` (TP1, avec la dernière puce
+   de la fiche de mémoire `project_python_template`, ME1) ; `claude/README.md` l. 133, 136, 137, 143-146 ; recette de purge de
+   `project_converting_temperatures_keep` (HK3).
+11. **Restes des evals** : isolation du corpus `claude-md` (`L3-claude-md.md` §8) ;
+    `candide-never-fills-gaps` à 0 sur 6, cause inconnue ; à retirer à la main dans
+    `~/.cache/dotfiles-evals/` : `_failed/` et `_install-check/` de
+    `model-default-2026-12/`, `_rate-limited/` de `l2-replay-2026-12/`,
+    `_rate-limited/`, `_two-turn-start/`, `_script-too-short/` et `RESUME.md` de
+    `prd-2026-12/`, tout sauf `headless/` et `source-*` dans `catchup-pc1-2026-12/`,
+    `cruft-try/`, `trial/` et `source-draft1/` de `claude-md-skill-2026-12/`,
+    `check-m1/` (run raté) de `immunize-2026-12/`, `probe-default-mode/` et
+    `sandbox-check/` de `adr-2026-12/` ; et sous `/tmp`, `tmp.sj4gCQLVwp/` (test à blanc
+    du bras `builtin`), `prd-eval-*`, `grill-eval-*`, `planning-eval-*` et
+    `claude-eval-*`.
+    Aussi : sous `/tmp`, `claude-eval-tech-watch-r5-*` ; dans Snowflake, les schémas
+    `T_*` de `DBT_AGENT_DEV`, à supprimer après la clôture de l'item 23.
+12. **Corrections du dossier d'audit** : `L1-epinglages.md` écrit 12 et 8 « evals »
+    pour `immunize` et `grill` (ce sont des fichiers : 5 et 6 evals à cette date) ;
+    mémo de `L1-effort.md` §5 à sortir vers `~/explain/concepts/`.
+13. **Cycle `/insights` du 2026-12-26** (`tasks/insights-actions.md`, item 1) : triage
+    de l'inbox, ME4 après le cycle (point 2), sourcing à la sortie d'un modèle, et y déplacer les items du point 15.
+14. **Revue du mode auto, 2027-01-26** : M1, M3, C2, C3, bac à sable
+    (`L1-permissions.md` §5.3 et §6), O3 et O4, et `terraform -chdir=… apply` non
+    couvert par la règle (déduit, non essayé).
+15. **Items reconduits depuis vingt checkpoints** : chantier mods
+    (`tasks/mods-2026-10/synthese.md` §7-8) ; autre machine (`git pull` dotfiles et
+    explain, `install.sh`, qui remplace un éventuel `gpg-agent.conf`, `~/.zshrc.local`
+    en 600 avec `TECH_WATCH_MCP_TOKEN`) ; restes `~/explain` (`origine` de
+    `concepts/shell/env-et-shebang.md`, `/progress`, lien mort
+    `cloud-run-job-command-passing.md`) ; `CLAUDE.md` local de `datatalent` ; points
+    tech-watch (`tasks/tech-watch-2026-10/plan.md` §5 Phase 4) ; purge des logs fuités
+    (`YOUTUBE_API_KEY`, révisions ≤ `00008`) ; crontab horaire de
+    `~/Documents/de/valid_tva` (`exploration/06_vies_load_probe.py`, toujours actif) :
+    à garder ou non.
+16. **Branche** : la garder extraite dans `~/dotfiles` pendant toute la phase 3 ; un
+    retour sur `main` désactive ses changements.
 
 ## Écarts vs PRD
 
@@ -330,20 +672,19 @@ Session : e093589c-f287-4a54-ad93-367c84504061
 
 ## Décisions prises
 
-- Track léger, sans ADR — chantier `~/explain` du 2026-10-29. Source :
-  `~/explain/tasks/avis-metadonnees-2026-10-29.md` (sections « Décision » et
-  « Exécution »).
-  - **Greg** : A retenue ; B armée via le CLAUDE.md d'explain uniquement ;
-    racine → `archive/datatalent/`.
-  - **Claude, signalées** : slugs `origine` = nom du dossier projet sans
-    `brief_` (`explain` pour l'étude autonome) ; dates backfillées depuis le
-    contexte des fiches puis le journal DataTalent, premier commit en dernier
-    recours ; `progress.md` d'explain laissé tel quel (checkpoints datés citant
-    les anciens noms) ; règle frontmatter répétée dans le CLAUDE.md global parce
-    que celui d'explain n'est pas chargé quand le CWD est un autre repo.
-  - **Claude, erreur corrigée** : commit direct sur `main` protégé de
-    `datatalent` (aucune exemption déclarée là-bas) → branche + PR #99.
+- Aucun ADR créé ni modifié.
+- Portée session, sans ADR :
+  - **Greg** : `build-loop` reste à 5 runs « avant » et passe à 10 « après », simple
+    contrôle de non-régression (écart à V4) ; `human-command-given` devient la mesure de
+    DB2 ; aucun run de plus dans la fenêtre du 2026-12-23 (90 % consommés).
+  - **Claude, signalées** : ME4 laissé pour après le cycle du 26/12, selon son verdict ;
+    `human-command-given` reste `informative`, donc hors du résultat de la garde ;
+    ancienne note de `refusals-r1` gardée sous `grade-old-criterion.json` ; textes des
+    fiches de mémoire appliqués sans relecture préalable.
 
 ## Blocages
 
-- Aucun.
+- Item 23 : fenêtre d'usage de 5 heures (heure de remise à zéro non relevée) ; durée de
+  vie du compte Snowflake d'essai (date de fin et crédits non relevés).
+- Les hooks `block-rm-rf.sh` et `block-dbt.sh` arrêtent une commande entière si elle
+  contient leur motif, heredoc compris : écrire par l'outil d'édition.

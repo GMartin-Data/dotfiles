@@ -89,8 +89,8 @@ Use the template in `references/report-template.md`. Its header is fixed: fill t
 ## Known limitations
 
 Every line below was observed at least once on the 2026-10 eval runs
-(`tasks/tech-watch-2026-10/`). Any row of the status table that is not `ok`
-is named in the first line of your answer.
+(`tasks/tech-watch-2026-10/`). Any row of the status table that is `failed`,
+`absent` or `degraded` is named in the first line of your answer.
 
 **MCP server and Tier 1 tools**
 - Server unreachable: the three `mcp__tech-watch__*` tools are simply missing

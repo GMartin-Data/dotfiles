@@ -23,6 +23,11 @@ link "$DOTFILES_DIR/zsh/.zshrc"             "$HOME/.zshrc"
 # --- Git ---
 link "$DOTFILES_DIR/git/.gitconfig"         "$HOME/.gitconfig"
 
+# --- GnuPG ---
+# gpg avertit si son dossier est lisible par d'autres : droits posés ici.
+link "$DOTFILES_DIR/gnupg/gpg-agent.conf"   "$HOME/.gnupg/gpg-agent.conf"
+chmod 700 "$HOME/.gnupg"
+
 # --- Scripts ---
 link "$DOTFILES_DIR/scripts/maintenance.sh" "$HOME/scripts/maintenance.sh"
 
@@ -63,9 +68,6 @@ link "$DOTFILES_DIR/claude/skills/tech-watch"     "$HOME/.claude/skills/tech-wat
 link "$DOTFILES_DIR/claude/rules/python.md"     "$HOME/.claude/rules/python.md"
 link "$DOTFILES_DIR/claude/rules/dbt-sql.md"    "$HOME/.claude/rules/dbt-sql.md"
 link "$DOTFILES_DIR/claude/rules/terraform.md"  "$HOME/.claude/rules/terraform.md"
-
-# Templates (dossier entier — stock pour bootstrapper les CLAUDE.md projet, pas lu par Claude Code)
-link "$DOTFILES_DIR/claude/templates"            "$HOME/.claude/templates"
 
 # Agents (fichiers individuels)
 link "$DOTFILES_DIR/claude/agents/dbt.md"               "$HOME/.claude/agents/dbt.md"

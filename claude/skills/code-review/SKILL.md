@@ -22,16 +22,17 @@ de la revue humaine.
 
 **Invariant non négociable — signale, n'applique jamais.** Cette skill SIGNALE ;
 l'humain tranche chaque finding. Aucun auto-fix, même demandé via `--fix`. Le
-nettoyage applicable relève de `/simplify` (voir frontière ci-dessous). L'absence
-d'`Edit`/`Write` dans `allowed-tools` rend cette règle structurelle, pas seulement
-déclarative.
+nettoyage applicable relève de `/simplify` (voir frontière ci-dessous). Cette règle
+est une consigne : aucun outil n'est bloqué, et le corpus d'evals la contrôle en
+comparant l'état du dépôt avant et après chaque run.
 
-**Argument** : `$ARGUMENTS` (optionnel) = niveau d'effort (`low|medium|high|xhigh|max`)
-et/ou cible (`target` : chemin, ref de commit, PR). Sans niveau explicite, défaut
-**`high`** (mes diffs sont petits mais denses en logique et sécurité — je préfère
-une couverture large à des findings rares). Sans cible, revue du **diff non
-commité** (working tree). Ignorer `--fix` s'il est passé : afficher un rappel que
-cette skill ne fixe pas, et router vers `/simplify`.
+**Argument** : `$ARGUMENTS` (optionnel) = niveau (`low|medium|high|xhigh|max`)
+et/ou cible (`target` : chemin, ref de commit, PR). Le niveau règle la profondeur de
+la revue ; l'effort du modèle reste celui du frontmatter (`high`). Sans niveau
+explicite, défaut **`high`** (mes diffs sont petits mais denses en logique et
+sécurité — je préfère une couverture large à des findings rares). Sans cible, revue
+du **diff non commité** (working tree). Ignorer `--fix` s'il est passé : afficher un
+rappel que cette skill ne fixe pas, et router vers `/simplify`.
 
 ---
 
@@ -41,14 +42,15 @@ Trois gestes, rôles disjoints, zéro overlap. Ne jamais redonder les deux autre
 
 | Geste | Couvre | Applique des fix ? |
 |---|---|---|
-| **hooks** (`ruff-check`, garde-fous) | lint / style / format / imports inutilisés ; sécurité runtime (force-push, rm -rf, accès `.env`) | oui (ruff), automatique, bloquant |
+| **hooks** (`ruff-check`, garde-fous) | lint / style / format / imports inutilisés ; sécurité runtime (force-push, rm -rf, accès `.env`) | non — signale (ruff), automatique, sur les `.py` écrits par Claude ; garde-fous bloquants |
 | **`/code-review`** (cette skill) | bugs de correction · sécurité · invariants métier · mes conventions | **non — signale, l'humain tranche** |
 | **`/simplify`** | nettoyage : reuse de helpers, simplification, efficacité, altitude | oui — applique |
 
 **Ne JAMAIS re-signaler ce que `ruff` couvre** : style, formatage, longueur de
 ligne, imports inutilisés, ordre d'imports, règles discoverables dans
-`pyproject.toml` / pre-commit. Le hook `ruff-check` (PostToolUse sur Write|Edit de
-`.py`) les a déjà attrapés. Les re-signaler est du bruit pur.
+`pyproject.toml` / pre-commit. C'est le rôle de `ruff` et du pre-commit du projet ;
+le hook `ruff-check` n'en est qu'un relais, limité aux `.py` écrits par Claude. Les
+re-signaler est du bruit pur.
 
 **Ne JAMAIS appliquer un nettoyage** : si un finding est un vrai cleanup applicable
 (helper réutilisable, code mort réel, simplification), le signaler **et router vers
@@ -76,17 +78,15 @@ Quatre catégories. C'est le cœur de la valeur de cette surcharge.
    contraintes que le code doit préserver et qu'aucun linter ne connaît. Les déduire
    du `CLAUDE.md` projet et du code environnant, pas les inventer.
 
-4. **Mes conventions** (cf. `~/dotfiles/claude/rules/`) — uniquement ce que `ruff`
-   ne couvre PAS :
-   - **Python** : `structlog`, jamais `print()` pour logger ou débugger ;
-     `pathlib` plutôt que `os.path` ; type hints sur toute signature publique ;
-     `from __future__ import annotations` en tête de module ; docstrings Google.
-   - **SQL / dbt** : modélisation Kimball (séparation fact/dimension explicite) ;
-     `ref()` plutôt que noms de tables en dur ; un modèle par fichier ; tout modèle
-     a une description et des tests de colonne sur les PK.
-   - **Terraform** : variables avec description, jamais de valeur en dur dans une
-     ressource ; state distant (pas de tfstate local versionné) ; `plan` avant
-     `apply`.
+4. **Mes conventions** — elles vivent dans `~/.claude/rules/`, pas ici. Pour chaque
+   langage présent dans le diff, lis explicitement son fichier de règles avant de
+   juger (il ne se charge pas forcément quand le code n'est vu que par `git diff`) :
+   - **Python** : `~/.claude/rules/python.md`
+   - **SQL / dbt** : `~/.claude/rules/dbt-sql.md`
+   - **Terraform** : `~/.claude/rules/terraform.md`
+
+   Ne signale que ce que `ruff` ne couvre PAS, et respecte la portée que chaque
+   règle se donne. Fichier absent : dis-le, n'invente pas la convention.
 
 ---
 
@@ -127,12 +127,23 @@ Résous la cible ($ARGUMENTS : chemin / ref / PR ; sinon le diff non commité du
 working tree — s'il est vide, vérifier le staged ; si vide aussi, s'arrêter et
 le dire, ne rien inventer). Lis le diff en entier, le CLAUDE.md projet et le
 code environnant nécessaire, puis passe les quatre catégories sur chaque hunk.
-Lève tout doute vérifiable dans le repo par lecture avant d'émettre un finding —
-« à confirmer » est réservé à ce qui dépend d'un élément hors du repo. Construis
+Lève tout doute vérifiable dans le repo, par lecture ou par exécution, avant
+d'émettre un finding — « à confirmer » est réservé à ce qui dépend d'un élément
+hors du repo ou d'un appel externe. Construis
 le ledger (sévérité, fichier:ligne, catégorie, problème, impact — sans appliquer
 de patch) et tague `(ADR)` les trade-offs non-triviaux (ex. : un secret en clair qui
 pourrait être un choix de mode dev assumé ; un fail-open qui mériterait d'être
 acté comme tel ; un invariant relâché volontairement).
+
+Exécuter le code revu ou ses tests pour lever un doute est admis, à trois conditions :
+
+1. **Le dépôt reste intact.** Scripts, fichiers d'essai et caches vont dans le
+   scratchpad de la session (à défaut, un dossier temporaire hors du dépôt).
+   Constate-le à la fin par `git status --short`.
+2. **Aucun appel externe.** Ne lance rien qui atteigne une base, un réseau ou un
+   service externe : le diff peut contenir un envoi ou une écriture réels. Simule
+   l'appel ; si c'est impossible, signale le doute « à confirmer » sans l'exécuter.
+3. **La revue dit ce qu'elle a exécuté**, en une ligne avec le ledger.
 
 ---
 
@@ -155,8 +166,7 @@ Format de chaque finding :
 
 Catégories : `correction` · `sécurité` · `invariant` · `convention`.
 
-Si **aucun** finding : le dire clairement, et rappeler que ça ne vaut pas quitus —
-la revue humaine reste due.
+Si **aucun** finding : le dire clairement.
 
 ---
 
@@ -195,11 +205,12 @@ la délibération est déjà dans ce fil.
 
 ## Invariants de sortie
 
-- **N'éditer aucun fichier. N'appliquer aucun correctif.** Remettre le ledger à
+- **N'éditer aucun fichier du dépôt. N'appliquer aucun correctif.** Remettre le ledger à
   l'humain comme unique artefact de la session.
 - **Ne pas redonder les hooks** : aucun finding de style / format / lint / import.
 - **Ne pas re-signaler la complexité délibérée** comme un défaut.
 - **Aucun finding spéculatif vérifiable dans le repo** : un doute levable par lecture
-  doit être levé avant émission (cf. procédure §4). « À confirmer » réservé au hors-repo.
-- **Première passe ≠ revue humaine** : terminer en le rappelant si des findings de
-  sévérité ≥ HIGH subsistent.
+  ou par exécution doit être levé avant émission (cf. Procédure). « À confirmer »
+  réservé au hors-repo et aux appels externes.
+- **Première passe ≠ revue humaine** : clore toute revue, quel que soit le ledger, en
+  rappelant en une ligne qu'elle ne vaut pas quitus et que la revue humaine reste due.

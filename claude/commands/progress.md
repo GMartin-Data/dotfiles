@@ -1,7 +1,7 @@
 ---
 description: Sauvegarde un checkpoint d'avancement dans progress.md (human-in-the-loop)
-allowed-tools: Read, Write, Bash(git status:*), Bash(git diff:*), Bash(git branch:*)
-model: sonnet
+allowed-tools: Read, Write, Edit, Bash(git status:*), Bash(git diff:*), Bash(git branch:*), Bash(date:*)
+effort: medium
 ---
 
 ## État Git actuel
@@ -10,6 +10,7 @@ model: sonnet
 - Diff vs main : !`git diff --stat main 2>/dev/null || echo "Pas de branche main"`
 
 ## Session
+Date : !`date '+%F %H:%M'`
 ID : ${CLAUDE_SESSION_ID}
 
 ## Ta tâche

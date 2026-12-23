@@ -2,6 +2,7 @@
 
 ## Table des matières
 - [Checklist](#checklist) — sections obligatoires vs conditionnelles à confirmer
+- [Filtre](#filtre) — ce qui ne s'écrit pas
 - [Format du récapitulatif](#format-du-récapitulatif) — template présenté à l'utilisateur
 - [Porte de génération](#porte-de-génération) — pas d'écriture sans « oui » explicite
 
@@ -15,9 +16,10 @@
 ### Sections obligatoires
 
 - [ ] **Vue d'ensemble du projet** — Nom, structure, composants
-- [ ] **Stack** — Langage, framework, package manager, test framework (par composant)
-- [ ] **Conventions de code** — Style, nommage, linter/formatter (par langage)
-- [ ] **Versioning** — Format de commit, workflow
+- [ ] **Track** — Léger ou non, confirmé par l'utilisateur ; léger : section « Track léger » prévue
+- [ ] **Stack** — Langage, framework, package manager, test framework (par composant) ; sur instance Cruft : renvoi à `.cruft.json`, plus les ajouts confirmés
+- [ ] **Conventions de code** — Style, nommage, linter/formatter (par langage) ; en track léger : les seuls écarts au défaut global
+- [ ] **Versioning** — Format de commit, workflow ; en track léger : les seuls écarts
 
 ### Sections conditionnelles
 
@@ -28,14 +30,27 @@ Inclure si discuté :
 - [ ] **CI/CD** — Lint, tests, déploiement
 - [ ] **Workflow IA** — Fichiers de contexte, suivi d'avancement, commandes
 - [ ] **Infrastructure** — Base de données, logging, serveurs MCP
-- [ ] **Fichiers à ignorer** — Règles permissions.deny dans settings.json
+- [ ] **Fichiers à ignorer** — Règles `Read` de `permissions.deny`, dans settings.json
 - [ ] **Points d'attention** — Secrets, quirks d'API, pièges
 
 ### Structure documentaire
 
 - [ ] **Structure diagnostiquée** — Mono / Hiérarchique / Hybride
 - [ ] **Liste des CLAUDE.md composants** — Si hiérarchique ou hybride
-- [ ] **Liste des docs de référence** — Si hybride, avec triggers « When to read »
+- [ ] **Liste des règles `.claude/rules/`** — Chacune avec son `paths:`
+
+---
+
+## Filtre
+
+Avant le récapitulatif, passer chaque ligne prévue à deux questions :
+
+1. Le modèle la trouverait-il en lisant le code ou sa configuration ?
+2. Irait-il regarder de lui-même ?
+
+Deux « oui » : la ligne ne s'écrit pas.
+
+Une exception, hors track léger : le format de commit s'écrit toujours, en une ligne, même si un hook ou le README du projet le dit déjà.
 
 ---
 
@@ -46,7 +61,7 @@ Présenter le résumé ainsi :
 ```
 Récapitulatif avant génération du CLAUDE.md :
 
-1. Projet : [name] — [structure]
+1. Projet : [name] — [structure] — track léger : [oui / non]
 2. Composants : [list]
 3. Stack :
    - [component 1] : [language, framework, pkg manager, tests]
@@ -72,9 +87,9 @@ project/
 ├── [component 2]/
 │   └── CLAUDE.md
 └── .claude/
-    └── reference/
-        ├── [topic-1].md — "When [trigger]"
-        └── [topic-2].md — "When [trigger]"
+    └── rules/
+        ├── [sujet-1].md — paths: [glob]
+        └── [sujet-2].md — paths: [glob]
 
 Confirmez-vous ces éléments ? (oui / corrections)
 ```

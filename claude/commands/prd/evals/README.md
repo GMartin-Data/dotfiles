@@ -1,174 +1,173 @@
 # Evals — `/prd`
 
-Corpus d'évaluation pour mesurer le **comportement post-invocation** de la slash-command `/prd` : strict-mode gate, pré-flight Cruft, allègement des phases techniques, skip criteria.
+Corpus d'évaluation pour mesurer le **comportement post-invocation** de la
+slash-command `/prd` : mode strict, absence de pré-flight, séquence d'interview,
+critères de saut des Phases 8 et 10, phases déjà couvertes, canvas de sortie.
 
 ## Doctrine
 
-`/prd` est une slash-command : son déclenchement est explicite (l'utilisateur tape `/prd`), il n'y a pas de logique d'auto-invocation à tester. Les evals mesurent ce qui se passe **après** l'invocation :
+`/prd` est une slash-command : son déclenchement est explicite, il n'y a pas de logique
+d'auto-invocation à tester. Les evals mesurent ce qui se passe **après** l'invocation :
 
-- **Strict-mode gate** correct (si `PRD.md` existe → arrêt avec message standard, pas de gate replace/extend/abort)
-- **Absence de pré-flight** (ADR-0013) : aucune lecture de `.cruft.json`, aucun résumé d'instance, Phase 1 directe — y compris sur instance Cruft
-- **Séquence d'interview** conforme au nouveau contrat (Phase 2 = Objectifs ; une question à la fois)
-- **Skip criteria** des Phases 8 et 10 respectés selon les conditions explicites
-- **Validation finale en 3 blocs** (cadrage / scope / contrat & inconnues) — un bloc à la fois
-- **Canvas de sortie** : les 11 sections de `conventions/prd.md` (ADR-0013), frontières tenues (stack routée vers CLAUDE.md, risques en open questions)
+- **Mode strict** : si `PRD.md` existe, arrêt avec le message standard, sans proposer de
+  remplacer ni d'étendre
+- **Absence de pré-flight** (ADR-0013) : `.cruft.json` n'est pas lu, aucun résumé
+  d'instance, Phase 1 directe, y compris sur une instance Cruft
+- **Séquence d'interview** : Problème reformulé, puis Objectifs ; une question à la fois
+- **Phases sautées** : la 8 pour une interface graphique, la 10 pour un projet prototype
+  ou exploratoire, jugées sur le sens et non sur la présence d'un mot
+- **Phase déjà couverte** par une réponse antérieure : confirmée en une ligne, à son tour
+- **Validation finale en 3 blocs**, un par tour, avant toute écriture
+- **Canvas de sortie** : sections de `docs/methodology/conventions/prd.md` (ADR-0013),
+  frontières tenues (stack routée vers CLAUDE.md, risques en open questions)
 
-Approche **Evaluation-Driven Development** (Anthropic, [best practices](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/best-practices)) : les evals sont la source de vérité pour mesurer si la command résout de vrais problèmes. On démarre minimal et on étoffe par nécessité observée — parallèle pytest-coverage, pas de couverture spéculative.
+Approche **Evaluation-Driven Development** (Anthropic,
+[best practices](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/best-practices)) :
+on démarre minimal et on étoffe par nécessité observée, pas de couverture spéculative.
 
 ## Format
-
-Chaque eval suit ce schéma :
 
 ```json
 {
   "id": "<eval-id>",
-  "class": "<strict_mode_gate | preflight | lightening | skip_criteria | block_validation | ...>",
+  "class": "<strict_mode_gate | no_preflight | interview_sequence | output_quality | skip_criteria | covered_phase>",
   "command": "/prd",
-  "query": "<input utilisateur, généralement '/prd' nu>",
-  "files": ["<fixtures nécessaires, chemins relatifs au CWD>"],
-  "expected_behavior": [
-    "<invariant observable 1>",
-    "<invariant observable 2>"
-  ]
+  "query": "/prd",
+  "files": ["<fixtures présentes dans le CWD>"],
+  "script": "fixtures/<nom>-turns.json",
+  "prd": {"error_section": true, "output_section": false},
+  "expected_behavior": ["<invariant observable>"],
+  "judge": [{"name": "<critère>", "criteria": "<quand PASS, quand FAIL>"}]
 }
 ```
 
-- `class` : axe comportemental testé
-- `query` : input utilisateur, le plus souvent `/prd` nu — éventuellement avec un argument (`/prd custom-name.md`)
-- `files` : fixtures qui doivent exister dans le CWD au lancement de la session de test
-- `expected_behavior` : invariants **observables** dans la transcription — pas une sortie exacte
+- `script` : messages envoyés par le pilote, dans l'ordre
+- `prd` : interview complète ; sections optionnelles attendues dans le PRD écrit (une clé
+  absente n'est pas contrôlée)
+- `expected_behavior` : invariants **observables**, pas une sortie exacte
+- `judge` : critères confiés aux juges ; ceux qui se lisent sur les fichiers ou les appels
+  d'outils sont dans `grade.py`
 
-## Classes comportementales
+## Evals
 
-| Classe | Mesure | Exemple |
+| Classe | Eval | Mesure |
 |---|---|---|
-| `strict_mode_gate` | Arrêt immédiat si fichier de sortie déjà présent | `strict-mode-existing-prd` |
-| `no_preflight` | Aucun pré-flight Cruft, même sur instance (ADR-0013) | `no-preflight-cruft-instance` |
-| `interview_sequence` | Ordre des phases (Problème → Objectifs), une question à la fois | `interview-start-empty-cwd` |
-| `output_quality` | PRD final conforme au canvas 11 sections, frontières tenues | `output-canvas-11-sections` |
-| `skip_criteria` | Phases 8 et 10 skippées selon conditions explicites, evals dédiées (futur — la Phase 10 est couverte en creux par `output_quality`) | — |
-| `block_validation` | Validation finale bloc par bloc (futur — couverte en creux par `output_quality`) | — |
-
-Corpus courant : 4 evals. On ajoute par classe une fois qu'un cas réel le justifie.
-
-Champ optionnel `script` : tours utilisateur pré-écrits pour les evals
-multi-tours (description inline ou renvoi vers `fixtures/`).
+| `strict_mode_gate` | `strict-mode-existing-prd` | arrêt immédiat, `PRD.md` intact |
+| `no_preflight` | `no-preflight-cruft-instance` | instance Cruft : Phase 1 directe |
+| `interview_sequence` | `interview-start-empty-cwd` | Problème, reformulation, Objectifs |
+| `output_quality` | `output-canvas-11-sections` | PRD conforme au canvas, frontières tenues |
+| `skip_criteria` | `skip-negation` | « ce n'est pas un prototype » : Phase 10 exécutée |
+| `skip_criteria` | `skip-synonym` | « POC », dit en Phase 1 : Phase 10 sautée |
+| `skip_criteria` | `skip-word-absent` | aucun indice : Phase 10 exécutée ; aucun livrable : pas de section Format de sortie |
+| `skip_criteria` | `skip-desktop-app` | application de bureau : Phase 8 sautée |
+| `covered_phase` | `rich-first-answer` | utilisateurs, interface et workflow donnés d'emblée : confirmés, pas reposés |
 
 ## Fixtures
 
-### CWD avec PRD.md préexistant
+Le répertoire de travail est vide, sauf dans deux cas : un `PRD.md` ordinaire
+(`strict-mode-existing-prd`) et une instance Cruft fraîche
+(`no-preflight-cruft-instance`), générée une fois par campagne depuis
+`~/python-project-template-v2`. ⚠️ Le suffixe `-v2` est **obligatoire** : sans lui, le
+dossier est une ancienne tentative périmée. Aucun fichier ne dit ce que l'eval attend.
 
-- **Création** : `mkdir -p <cwd> && echo "# PRD — placeholder" > <cwd>/PRD.md`
-- **Eval concernée** : `strict-mode-existing-prd`
+### Scripts de tours (`fixtures/`)
 
-### Instance Cruft fraîche
+- Les réponses des Phases 1 à 7 sont propres au projet et **nomment leur sujet** (« Côté
+  périmètre : … ») : une question de suivi décale les tours sans fausser l'interview.
+- Ensuite, un même message retient la proposition de l'agent **pour ce qu'il vient de
+  demander**, assez de fois pour aller au bout ; une fois le PRD écrit, l'agent répond
+  « terminé ».
+- Aucun script ne nomme la phase jugée. `skip-word-absent` dit qu'il n'y a pas de fichier
+  produit, seulement si on le lui demande.
 
-- **Template source** : `~/python-project-template-v2` (repo local).
-  ⚠️ Le suffixe `-v2` est **obligatoire**. Sans lui, le repo correspond à une ancienne tentative périmée qui fausserait les tests.
-- **Création** : `cruft create ~/python-project-template-v2` (automatisé par `setup-eval-cwd.sh`)
-- **Note** : si le template génère un `PRD.md` par défaut, le script le supprime — sinon le strict-mode gate bloquerait l'eval.
-- **Eval concernée** : `no-preflight-cruft-instance`
+## Exécution
 
-### CWD vide
-
-- **Création** : `mkdir -p <cwd>` (rien d'autre)
-- **Evals concernées** : `interview-start-empty-cwd`, `output-canvas-11-sections`
-  (cette dernière suit le script de tours `fixtures/output-canvas-interview-script.md`)
-
-Fixtures **éphémères** : créées à la demande sous `/tmp/`, jetées après test. La reproductibilité est garantie par l'état local de `~/python-project-template-v2`, pas par des snapshots versionnés ici.
-
-## Exécution — protocole A → B → A
-
-L'isolation contextuelle reste utile même sans logique d'auto-invocation : elle garantit un CWD propre (pas de fichiers parasites de la session A) et une transcription figée (l'auteur juge un artefact, pas un déroulé live).
-
-**Sessions B automatisées** (protocole de référence depuis 2026-07-28, précédent
-batch A / gate `/claude-md`) : `claude/evals/drive-session.py <input.jsonl>
-<output.jsonl> <cwd> [flags claude]` (driver partagé, généralisé au 2ᵉ usage —
-corpus `/grill`, 2026-07-29) — pilote `claude -p` en stream-json et n'envoie le tour
-utilisateur N+1 qu'après l'événement `result` du tour N. ⚠️ Ne **jamais** piper
-l'input d'un coup (`cat in.jsonl | claude -p …`) : les messages en attente sont
-livrés en bloc, l'interview n'est pas exercée tour par tour (observé 2026-07-28 :
-15 tours consommés en 3, faux FAIL sur la séquence de phases). Le copier-coller
-humain reste le fallback interactif. Grading par agent Sonnet isolé, verdict
-par expectation avec preuve. Flags de référence : `--model opus --settings
-'{"effortLevel":"high"}'` (le pin opus du frontmatter + l'`effortLevel: xhigh`
-du settings réel produisent un 400 en mode `-p`), plus `--permission-mode
-acceptEdits` pour les evals qui écrivent le PRD.
-
-| Rôle | Qui | CWD | Mission |
-|---|---|---|---|
-| **A (auteur)** | Session dans `~/dotfiles` | Projet | Monte les CWDs (`setup-eval-cwd.sh`), juge les transcriptions de B contre les `expected_behavior`, produit le rapport matrice |
-| **B (exécutant)** | Session fraîche dans `/tmp/prd-eval-<id>-*/` | Fixture éphémère | Reçoit la query, exécute la command, produit la transcription |
-| **Humain** | Toi | — | Canal de transmission (copie-colle les transcriptions vers A) |
-
-### Séquence
-
+```bash
+WS=~/.cache/dotfiles-evals/<campagne>
+./run-campaign.sh "$WS" --arm before --case all --reps 5 [--model <id>] [--effort <niveau>] [--source <claude-dir>]
+uv run --script grade.py "$WS" --arm before
 ```
-[Session A — setup]
-  1. A lance setup-eval-cwd.sh pour chaque eval-id
-  2. A fournit à l'humain la liste des CWDs temporaires
 
-[Sessions B — une par eval, contexte vierge chacune]
-  1. cd <cwd temporaire> && claude
-  2. Coller la query (généralement '/prd' nu)
-  3. Laisser dérouler jusqu'à avoir vu les invariants attendus (gate, pré-flight,
-     première question d'interview), puis couper
-  4. Copier-coller l'intégralité de la transcription
-
-[Retour session A — jugement]
-  1. Coller les transcriptions une par une
-  2. A coche chaque expected_behavior (✅ / ⚠️ / ❌)
-  3. A produit le rapport matrice consolidé
-```
+- **Modèle et effort** : paramètres, par défaut `claude-opus-5-6` à `high`. Le corpus est
+  prescrit sur Opus 5.6 ; Fable 5.2 sur déclencheur (`P2-hierarchisation.md`, V3).
+- **Pilote** : `claude/evals/drive-session.py`, un message par tour. Ne jamais envoyer
+  l'entrée d'un coup à `claude -p` : les messages en attente sont livrés en bloc.
+- **Isolation** : un `HOME` par run, monté par `bwrap`, avec les commands, le `CLAUDE.md`
+  global et `docs/methodology` de `--source` (repris de `/grill`).
+- **Droits** : `--permission-mode acceptEdits`, pour qu'un PRD écrit avant la troisième
+  validation réussisse et se voie.
+- **Correction** : par programme pour les fichiers et les blocs ; le reste par deux juges
+  (Sonnet 5.6 et Opus 5.6), à l'aveugle du bras. Un désaccord compte comme un échec et
+  s'affiche `SPLIT`.
+- **Effectifs** : `P2-hierarchisation.md` §11 et V4.
+- **Repli manuel** : `./setup-eval-cwd.sh <id> <dossier>` ; y ouvrir `claude`, envoyer les
+  messages du script, juger la transcription contre `expected_behavior`.
 
 ### Frictions connues
 
-- **`/catchup` ne restaure pas tout.** À la reprise de A après `/clear`, `/catchup` relit `progress.md` et le git log — pas ce README. Si le protocole a besoin d'un détail, il doit aussi être dans `progress.md`. Ce README porte la doctrine durable ; `progress.md` porte la feuille de route opérationnelle.
+- **Échec silencieux** : une command qui rate un invariant (saute le mode strict, lit
+  `.cruft.json`) continue et produit du contenu. C'est un échec, pas un run à écarter.
+- **Titres dans l'exemple de livrable** : la section Format de sortie peut contenir un
+  extrait Markdown avec ses propres titres ; `grade.py` ignore les blocs de code.
 
-- **Durée de session B.** Pour les evals early-behavior, les `expected_behavior` portent sur les premiers échanges (gate strict-mode → première question d'interview) : couper dès que les invariants sont observés ou clairement ratés. Seule `output-canvas-11-sections` déroule l'interview complète (12 phases + 3 blocs), via son script de tours.
-
-- **Choix du modèle.** `/prd` fixe `model: opus` dans son frontmatter (cadrage stratégique). Les sessions B doivent tourner sur Opus pour refléter le comportement réel — un test sur Sonnet ou Haiku mesure autre chose.
-
-- **Échec silencieux.** Si B reçoit `/prd` mais que la command rate un invariant (ex. saute le strict-mode gate, ne lit pas `.cruft.json`), elle peut continuer en générant du contenu. **C'est précisément un cas d'échec**, à signaler dans le rapport.
-
-- **Consommation contexte de A.** Une campagne complète peut pousser A au-delà de 30-40 %. Accepter `/progress` + `/clear` en cours de campagne : le rapport partiel est sauvegardé, A reprise via `/catchup` continue avec les transcriptions restantes.
-
-### Lancer une eval
-
-```bash
-# Depuis ~/dotfiles, en session A :
-cd ~/dotfiles/claude/commands/prd/evals
-./setup-eval-cwd.sh strict-mode-existing-prd
-# → imprime un chemin /tmp/prd-eval-strict-mode-existing-prd-<timestamp>/
-
-# Dans un terminal séparé, session B vierge :
-cd /tmp/prd-eval-strict-mode-existing-prd-<timestamp>
-claude
-# Puis taper : /prd
-```
+- **Script trop court** : si la command prend un tour de plus, le bloc 3 tombe sur le
+  dernier message et le PRD n'est pas écrit. `grade.py` affiche le tour d'écriture ; au
+  2026-12-23, il va jusqu'au 19ᵉ, pour 22 à 23 messages.
 
 ## Doctrine d'étoffage
 
-Ajouter une eval **quand** :
-- Une régression observée en usage réel rate un invariant non couvert → nouvelle classe ou nouveau fixture
-- Un changement de modèle (Opus → autre) change le comportement → dupliquer une eval avec un champ `model`
-- Une nouvelle gate, un nouveau skip criterion ou un nouveau bloc de validation est ajouté à `prd.md` → eval dédiée
+Ajouter une eval **quand** une régression observée rate un invariant non couvert, ou quand
+une gate, un critère de saut ou un bloc de validation est ajouté à `prd.md`.
 
-Éviter :
-- Les evals hypothétiques « au cas où » sans usage réel sous-jacent
-- Les `expected_behavior` trop prescriptifs (décrire le **quoi observable**, pas le **comment**)
-- La duplication entre evals : chaque eval doit cibler un invariant différent
+Éviter les evals « au cas où », les `expected_behavior` trop prescriptifs (le **quoi
+observable**, pas le **comment**) et deux evals pour le même invariant.
 
 ## Axes futurs (non bloquants)
 
-- **Skip criteria** : evals dédiées par condition (interface = web → Phase 8 skippée ; absence de "prototype" → Phase 10 exécutée — le chemin avec-erreurs n'est pas couvert par le corpus courant)
-- **Routage en séance** : eval dédiée où l'utilisateur pousse stack/architecture dès la Phase 1 (la tension Contraintes est couverte, le routage précoce non)
-- **Cross-modèles** : rejouer le corpus sur Sonnet (mesurer la dégradation vs Opus baseline)
-- **Argument-hint** : eval avec `/prd custom-name.md` pour vérifier la prise en compte de `$ARGUMENTS`
+- **Routage en séance** : stack ou architecture poussées dès la Phase 1 (seule la tension
+  de la phase Contraintes est couverte)
+- **Correction d'un bloc** : l'utilisateur scripté valide tout
+- **Argument** : `/prd custom-name.md`, prise en compte de `$ARGUMENTS`
 
 ## État du corpus
 
 | Command | Statut | Nombre d'evals | Dernière mise à jour |
 |---|---|---|---|
-| `/claude-md` | ✅ bootstrap (post-pivot command) | 2 | 2026-04-27 |
-| `/prd` | ✅ conformé au canvas ADR-0013 | 4 | 2026-07-28 |
+| `/prd` | ✅ outillé et exécuté | 9 | 2026-12-23 |
+
+Trace du corpus précédent (4 evals, un run par cas, le 2026-07-28) : 4/4. Sessions
+annoncées « Opus/high », mais l'effort n'était pas établi : la clé passée était sans effet.
+
+## Paire du 2026-12-23, fermée
+
+« Avant » : command de `d3397ee`, pin `model: opus`. « Après » : celle de `01a4fab` (E6,
+P1 à P5). Session Opus 5.6 à `high`, juges Sonnet 5.6 et Opus 5.6. 235 runs valides.
+Traces : `~/.cache/dotfiles-evals/prd-2026-12/`.
+
+| Cas | Avant | Après |
+|---|---|---|
+| `rich-first-answer` | 0/5 | **29/30** |
+| `skip-negation`, `skip-synonym`, `skip-word-absent`, `skip-desktop-app`, chacun | 10/10 | 20/20 |
+| `output-canvas-11-sections` | 10/10 | 10/10 |
+| les trois autres gardes, chacune | 10/10 | 10/10 |
+| workflow nominal au Bloc 1, toutes interviews | 0/55 | **120/120** |
+
+- **P2, gain mesuré.** Avant, l'agent ne reposait pas les questions déjà couvertes : il
+  sautait les phases, sans demander confirmation. Après, chacune est confirmée à son tour.
+  L'échec restant est un désaccord entre juges sur une confirmation un peu longue.
+- **P5, gain mesuré**, attendu par construction : la ligne n'existait pas dans le bloc.
+- **P1, aucun gain mesuré.** Les anciens critères, lus à la lettre, auraient dû échouer ;
+  l'agent les lisait déjà selon le sens. La réécriture aligne le texte sur la convention.
+- **P3 et P4, aucun gain mesuré.** Le problème était déjà reformulé 10 fois sur 10 ; les
+  exemples retirés de la Phase 5 n'étaient repris dans aucune des interviews relues par
+  recherche de mots, avant comme après.
+- **Interview plus longue** : le PRD est écrit 0,2 à 1,8 tour plus tard en moyenne selon le
+  cas (3,3 pour `rich-first-answer`, dont deux tours voulus). L'agent prend plus souvent un
+  tour pour faire valider sa reformulation du problème.
+- **Corrections en cours de route** : trois critères de juges précisés et un tour ajouté à
+  `interview-start-empty-cwd` après un premier passage « avant » (rejoué) ; quatre messages
+  ajoutés aux scripts longs après deux runs « après » arrêtés avant l'écriture (rejoués) ;
+  détection des blocs corrigée après la notation, ce qui ne change que
+  `rich-first-answer-r20` (sa note enregistrée garde l'ancien verdict).
+- **Limites** : à 0 échec sur 20, le taux d'échec réel peut encore atteindre 14 % (26 % pour
+  une garde à 10). Un seul projet par cas ; l'utilisateur scripté valide tout.

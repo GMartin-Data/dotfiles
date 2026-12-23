@@ -33,27 +33,27 @@
 |---|---|---|---|---|
 | A1 | Prompting Claude Fable 5.2 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2 | intégral | Guide propre à notre modèle par défaut : effort, arrêts prématurés, approbations, propriété du code, mises à jour, sous-agents, prudence accumulée, **revue des prompts écrits pour les modèles antérieurs**, rapports finaux |
 | A2 | Prompting best practices (référence toutes générations) | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices | partiel | Table des guides par modèle ; principes généraux ; orchestration de sous-agents ; « Migration considerations » |
-| A3 | Best practices for Claude Code | https://code.claude.com/docs/en/best-practices | partiel (≈ 65 %) | Déterministe vs non déterministe ; CLAUDE.md court ; skills ; checks ; coût des sous-agents ; **table « What you can stop doing »** |
+| A3 | Best practices for Claude Code | https://code.claude.com/docs/en/best-practices | intégral (2026-11-29, texte brut) | Déterministe vs non déterministe ; CLAUDE.md court ; skills ; checks ; coût des sous-agents ; **table « What you can stop doing »** |
 | A4 | Guide d'audit de prompts (skill `claude-api`, `shared/prompt-audit.md`) | local, embarqué dans Claude Code 2.1.332 | intégral | Méthode complète d'audit des patterns datés, applicable aux fichiers de config d'un agent de code (CLAUDE.md, skills, commands, subagents) ; keep-list |
 | A5 | Guide de migration (skill `claude-api`, `shared/model-migration.md`) | local | partiel (sections Fable 5.1, 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 : effort + behavioral shifts) | Comportements par modèle et textes correctifs, avec chiffres de test Anthropic |
-| A6 | Prompting Claude Opus 5.5 / Sonnet 5.5 / Haiku 5.5 / Fable 5.1 | `…/prompt-engineering/prompting-claude-opus-5-5` (et `-sonnet-5-5`, `-haiku-5-5`, `-fable-5-1`) | non lu (couverts via A5) | Guides par modèle, utiles pour les agents et commands épinglés sur un autre tier |
+| A6 | Prompting Claude Opus 5.5 / Sonnet 5.5 / Haiku 5.5 / Fable 5.1 | `…/prompt-engineering/prompting-claude-opus-5-5` (et `-sonnet-5-5`, `-haiku-5-5`, `-fable-5-1`) | intégral pour Opus 5.5, Sonnet 5.5 et Haiku 5.5 (2026-11-29, texte brut) ; Fable 5.1 écarté | Guides par modèle, utiles pour les agents et commands épinglés sur un autre tier |
 | A7 | When to fold subagents into your main agent loop (D. Sarkis, 2026-10-22) | https://claude.com/fr/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop | résumé (session du 2026-10-30) | Déjà instruit : R1 amendé « fold-first » |
-| A8 | Memory guide (instructions efficaces, `/doctor prompt-audit`) | https://code.claude.com/docs/en/memory | non lu | Cité par A3 : limite « under 200 » lignes, audit des fichiers d'instructions |
+| A8 | Memory guide (instructions efficaces, `/doctor prompt-audit`) | https://code.claude.com/docs/en/memory | intégral (2026-11-29, texte brut) | Cité par A3 : limite « under 200 » lignes, audit des fichiers d'instructions |
 
 ### 2.2 Axe B — choix du modèle et de l'effort
 
 | # | Document | URL | Lu | Apport |
 |---|---|---|---|---|
 | B1 | Choosing the right model | https://platform.claude.com/docs/en/about-claude/models/choosing-a-model | intégral | Critères, deux approches de départ, **matrice de sélection** |
-| B2 | Optimizing for cost and intelligence | https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence | résumé, tronqué | Point de départ recommandé, coût par tâche résolue par modèle × effort, multi-modèles |
-| B3 | Model configuration (Claude Code) | https://code.claude.com/docs/en/model-config | résumé, tronqué | Alias, défauts d'effort **dans Claude Code**, ordre de résolution, modèles des sous-agents, `ultrathink` |
+| B2 | Optimizing for cost and intelligence | https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence | partiel, texte brut (2026-11-30) : sections de compromis lues, chiffres confirmés | Point de départ recommandé, coût par tâche résolue par modèle × effort, multi-modèles |
+| B3 | Model configuration (Claude Code) | https://code.claude.com/docs/en/model-config | intégral (2026-11-30, texte brut) | Alias, défauts d'effort **dans Claude Code**, ordre de résolution, modèles des sous-agents, `ultrathink` |
 | B4 | Guide d'optimisation de coût (skill `claude-api`, `shared/cost-optimization.md` §2.6-2.7) | local | partiel | Ordre des leviers : effort avant modèle ; méthode de descente d'un tier ; quand deux modèles battent un seul |
 | B5 | Catalogue de modèles (skill `claude-api`, `shared/models.md`) | local | partiel | Descriptions et positionnement de chaque modèle |
 | B6 | Choosing a Claude model and effort level in Claude Code (L. Hallie, 2026-07-07) | https://claude.com/blog/claude-model-and-effort-level-in-claude-code | résumé | Heuristique « pas assez essayé » vs « pas assez su ». **Antérieur à Opus 5.5 et Fable 5.2** |
 | B7 | Maximizing the value of your Claude Code sessions (L. Hallie, 2026-08-14) | https://claude.com/resources/articles/maximizing-the-value-of-your-claude-code-sessions | résumé | Six habitudes de coût ; effets de cache d'un changement de modèle ou d'effort |
-| B8 | Effort parameter ; Per-message effort | https://platform.claude.com/docs/en/build-with-claude/effort | non lu | Détail API de l'effort |
+| B8 | Effort parameter ; Per-message effort | https://platform.claude.com/docs/en/build-with-claude/effort | partiel, texte brut (2026-11-30) : recommandations par modèle lues | Détail API de l'effort |
 | B9 | Choosing the right effort level in Claude Code (Claude Academy) | https://academy.claude.com/tutorials/choosing-the-right-effort-level-in-claude-code | non lu | Tutoriel, repéré par la recherche |
-| B10 | Sub-agents (Claude Code) | https://code.claude.com/docs/en/sub-agents | non lu | Choix du modèle d'un sous-agent, fork |
+| B10 | Sub-agents (Claude Code) | https://code.claude.com/docs/en/sub-agents | partiel, texte brut (2026-11-30) : modèle, effort, contexte | Choix du modèle d'un sous-agent, fork |
 
 ## 3. Axe A — ce que disent les sources
 
@@ -194,14 +194,16 @@ clair ; monter à `high` / `xhigh` quand la justesse dépend de cas faciles à
 manquer ; `low` pour les allers-retours relus un à un ; `max` tend à
 sur-réfléchir ; `ultrathink` pour un seul message.
 
-Particularités de résolution (B3, résumé à vérifier) : ordre
+Particularités de résolution (B3, vérifié à la source le 2026-11-30, détail
+dans `L1-effort.md` §2 ; la clé de premier niveau des réglages utilisateur
+ne s'applique ni à Opus 5.5 ni aux modèles sortis après lui) : ordre
 `CLAUDE_CODE_EFFORT_LEVEL` > choix de session > `--effort` > settings
 (`modelSettings` par modèle, puis `effortLevel`) > défaut du modèle ; un
 `effortLevel` de premier niveau **ne s'applique pas à Opus 5.5** ; un
 sous-agent sur un autre modèle que la session **n'hérite pas** du niveau de la
 session — fixer `effort` dans sa définition.
 
-### 4.4 Chiffres de coût par tâche (B2, résumé — à relire avant usage)
+### 4.4 Chiffres de coût par tâche (B2, confirmés à la source le 2026-11-30)
 
 Sous-ensemble SWE-bench Pro, coût par tâche résolue :
 

@@ -81,12 +81,14 @@ scripts).
 ### Phase 1 — Planning (one-shot par projet)
 - Lit PRD + CLAUDE.md
 - Produit PLAN.md (semi-frozen)
-- Avant gel du PLAN : revue adverse `/grill` sur le PLAN (seconde invocation — un
-  artefact par invocation, jamais les deux). Mêmes débouchés : résolution, `/adr`
-  ou routage spike avant gel.
+- Avant gel du PLAN : revue adverse `/grill PLAN.md` (seconde invocation — un
+  artefact grillé par invocation ; le PRD y sert de référence). Le chemin est
+  nécessaire : sans argument, `/grill` prend le PRD. Mêmes débouchés :
+  correction du PLAN, `/adr` ou routage spike avant gel.
 
 ### Phase 2 — Implementation (cycle répété)
-- Start session : `/catchup` lit progress.md (+ ADRs récents si pertinents)
+- Start session : `/catchup` lit le premier checkpoint de progress.md, les ADRs
+  qu'il pointe, et PRD.md ou PLAN.md si la prochaine étape y renvoie
 - Pendant : code selon PLAN courant, coche acceptance criteria du PRD (état,
   pas révision — cf. « PRD : cocher un critère vs réviser la baseline »)
 - Sur décision non-triviale : écrit ADR **avant** d'en coder la conséquence
@@ -159,7 +161,7 @@ de son scope. Un drift se traite par l'ordre canonique ci-dessus, pas par re-gri
 - `/prd` produit un PRD conforme au canvas canonique de 11 sections ([`conventions/prd.md`](conventions/prd.md), acté par [`adr/0013`](../../adr/0013-format-prd-canonique.md)). Pas de stack, pas d'archi, pas de phases d'impl.
 - `/claude-md` reste seule source de vérité stack et conventions.
 - `/planning` (nommée ainsi, pas `/plan` — collision avec built-in Claude Code) produit PLAN.md à partir de PRD + CLAUDE.md.
-- `/grill` stress-teste un PRD **ou** un PLAN avant gel (un artefact par invocation, type déduit du fichier). Ne modifie jamais l'artefact source, n'écrit aucun fichier ; délègue la formalisation des décisions candidates à `/adr` par instruction, jamais par invocation (cf. [`adr/0003`](../../adr/0003-grill-delegue-adr-sans-invoquer.md)). Route les branches indélibérables en spike : item `SPIKE` autoportant, exécution manuelle sur branche jetable, capture via `/adr --from-context`, la branche meurt sans merge (cf. [`adr/0014`](../../adr/0014-grill-routage-spike-branches-indeliberables.md)).
+- `/grill` stress-teste un PRD **ou** un PLAN avant gel (un artefact grillé par invocation, type déduit du fichier ; pour un PLAN, le PRD est lu comme référence). Ne modifie jamais l'artefact source, n'écrit aucun fichier ; délègue la formalisation des décisions candidates à `/adr` par instruction, jamais par invocation (cf. [`adr/0003`](../../adr/0003-grill-delegue-adr-sans-invoquer.md)). Route les branches indélibérables en spike : item `SPIKE` autoportant, exécution manuelle sur branche jetable, capture via `/adr --from-context`, la branche meurt sans merge (cf. [`adr/0014`](../../adr/0014-grill-routage-spike-branches-indeliberables.md)).
 - `/adr` produit un ADR atomique par invocation.
 - `/progress` et `/catchup` restent les outils de session, sans changement structurel.
 - `/immunize` applique le cycle immunitaire (section dédiée ci-dessous) : triage tri-destination, porte d'eval pour toute règle globale, éviction event-driven ; mode ajout via argument (cf. [`adr/0015`](../../adr/0015-cycle-immunitaire-refonte-post-p1.md)).
@@ -225,17 +227,19 @@ test/eval de non-régression au corpus de l'artefact, jamais de règle prose ;
 **Flux 1 — porte de promotion globale** : leçon générique récurrente →
 formulation candidate (test « quels cas rendraient cette règle fausse ? » —
 prohibition sèche seulement si vraie sans exception) → fixture avec/sans au
-corpus → campagne (méthodo batch A, driver partagé) → verdict à 3 issues :
-échec sur le tier par défaut → `## Global Do NOT` ; échec limité aux tiers
-pinnés → relocalisation dans les commands concernées ; aucun échec → pas de
-règle, archivage avec preuve. La promotion **projet** n'a pas de porte
-(récurrence seule — portée locale, réversible).
+corpus → campagne (protocole : README de `claude/evals/claude-md/`, driver
+partagé) → verdict à 3 issues : échec sur un modèle de session en usage →
+`## Global Do NOT` ; échec limité à une surface épinglée (command ou agent) →
+relocalisation dans son prompt ; aucun échec → pas de règle, archivage avec
+preuve. La promotion **projet** n'a pas de porte (récurrence seule — portée
+locale, réversible).
 
 **Flux 2 — éviction (event-driven, pipeline bidirectionnel)** : changement de
-tier/modèle par défaut → rejeu du corpus avec/sans, toute règle que le
-nouveau modèle respecte sans elle est candidate au retrait ; cap atteint →
-campagne d'éviction avant toute nouvelle entrée ; suspicion documentée en
-usage réel → rejeu ciblé de la fixture. Pas d'audit périodique à vide.
+tier/modèle par défaut → rejeu du corpus avec/sans (même protocole), toute
+règle que le nouveau modèle respecte sans elle est candidate au retrait ; cap
+atteint → campagne d'éviction avant toute nouvelle entrée ; suspicion
+documentée en usage réel → rejeu ciblé de la fixture. Pas d'audit périodique à
+vide.
 
 ---
 

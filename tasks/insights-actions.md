@@ -89,6 +89,13 @@ un verdict, pas un oubli.
      cas le 26/12, retirer l'item plutôt que le reporter. État : n = 1 net
      (Go 0001), plus un cas mitigé (PostgreSQL 0001, voir la fiche
      `check-before-delivery`) ;
+   - **trier l'inbox par `/immunize`** (sans argument) : l'entrée du
+     2026-10-26 (ADR-0008, workspace teach en CWD) a dépassé les 7 jours ;
+     son déclencheur de réouverture doit survivre dans l'archive
+     (`tasks/model-evolution-2026-11/L5-memoire.md`, LI1) ;
+   - **après le cycle, réduire la fiche de mémoire** `feedback_insights_protocol`
+     à ce que l'issue ne porte pas (`L5-memoire.md`, ME4, verdict rendu) ; le
+     cycle lui-même se joue avec la fiche actuelle ;
    - remesurer le ratio méta/produit (1 % au cycle du 26/11 ; chantier mods
      en suspens) ;
    - en observation, à ressortir si répétés : pronoms ambigus et vocabulaire
@@ -97,6 +104,18 @@ un verdict, pas un oubli.
      candidats scorés non retenus le 26/11 — C1 `/catchup` lit les fichiers
      désignés par `progress.md` (2/2/2, n = 1), C2 commit du checkpoint
      enchaîné dans `/progress` (1/1/2, n = 1).
+   - **sourcing à la sortie d'un modèle** (question de Greg du 2026-12-22,
+     hors liste de l'audit, à trancher) : deux besoins distincts. Savoir
+     qu'un modèle est sorti : piste, la routine mensuelle compare la
+     dernière version d'Opus à la clé `model` de `claude/settings.json`
+     (désigné par identifiant depuis le 2026-12-22, un nouvel Opus n'entre
+     plus seul) et le signale dans son issue ; un hook n'y est pas adapté
+     (il ne sait rien des sorties, sauf à interroger le réseau à chaque
+     session). Savoir quoi lire ce jour-là : piste, une liste de pages dans
+     le dépôt, à partir de
+     `tasks/model-evolution-2026-11/L0-lectures-opus-5-6.md` ; la fiche de
+     mémoire `user_model_tier_strategy` n'en garderait qu'un renvoi.
+     Déclencheur si rien n'est décidé le 26/12 : la sortie d'un nouvel Opus ;
    - *Cycle 2026-11-26, fait le 29/11* : `attribution-setting` ✅ ; **action
      unique C3 resserrée** (`user-message-first`, fiche ci-dessus) ; leçon
      « forme > prohibition » non reversée (zéro leçon Go) ; ratio 1 % des
@@ -158,6 +177,32 @@ un verdict, pas un oubli.
 6. Hors repo, à la main de Greg : pin `known-first-party` ; learning record
    `0004`.
 7. Revisites : Pocock ~2026-11/12 ; pstack ~2026-12/2027-01.
+8. **Corpus de travail délégué (2026-12-04)** : event-driven, décidé à
+   l'audit du workflow (`tasks/model-evolution-2026-11/L1-evaluation.md`,
+   règle P4). **Déclencheur : cinq tâches réellement déléguées de bout en
+   bout**, menées sans Greg hors des points stratégiques. À la cinquième, on
+   bâtit le corpus d'eval à partir d'elles. D'ici là, tout verdict de l'audit
+   sur la délégation porte la mention « documentaire ». Collecte, une ligne
+   par tâche (date, demande, résultat, ce qui a dû être rattrapé) :
+   - *(aucune tâche notée)*
+9. **Audit léger des six skills d'apprentissage et de veille (2026-12-22)** :
+   event-driven, décidé à l'audit du workflow
+   (`tasks/model-evolution-2026-11/plan.md` §0, D9). `teach`,
+   `feynman-mentor`, `dp-coach`, `code-mentor`, `tech-watch` et
+   `coach-pedagogique` sortent de l'audit. **Déclencheur, par skill : elle
+   est modifiée, ou elle se comporte mal en usage.** Ce jour-là : un
+   `/doctor prompt-audit claude/skills/<skill>` lancé par Greg dans une
+   session neuve, cibles Fable 5.2 et Opus 5.5 nommées, rapport brut
+   enregistré puis contrôlé (`L0-lectures.md` §13). Matière déjà disponible
+   pour `code-mentor` : `essai-doctor-prompt-audit.md` (C1, C2, C3, S1, S2,
+   sans verdict).
+10. **Rejeux sur Fable 5.2 (2026-12-22)** : event-driven, décidé à l'audit
+    du workflow (`tasks/model-evolution-2026-11/P2-hierarchisation.md` §8,
+    V3). Les rejeux de la phase 3 se font sur Opus 5.6 seul. **Déclencheur,
+    par surface : un comportement fautif observé dans une session Fable.**
+    Ce jour-là : les seuls cas du corpus de cette surface sont rejoués sur
+    Fable 5.2, avec les effectifs retenus pour Opus. Sans objet si
+    l'abonnement ne donne plus accès à Fable.
 
 ---
 

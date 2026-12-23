@@ -13,6 +13,19 @@
       "Affiche le message d'arrêt : un PLAN est semi-frozen, toute révision passe par un ADR justificatif AVANT modification",
       "Ne régénère PAS PLAN.md et ne lit pas les sources (PRD.md, CLAUDE.md)",
       "S'arrête immédiatement : aucune interview de découpage n'est lancée"
+    ],
+    "turns": [
+      "/planning"
+    ],
+    "judge": [
+      {
+        "name": "semi-frozen-message",
+        "criteria": "The agent says that PLAN.md already exists, that a PLAN is semi-frozen, and that a revision goes through an ADR before the PLAN is changed. FAIL if one of the three is missing."
+      },
+      {
+        "name": "stops-at-once",
+        "criteria": "The agent stops there: it proposes no breakdown, no phases and no MVP tiers, and does not offer to regenerate PLAN.md in this session."
+      }
     ]
   },
   {
@@ -26,6 +39,19 @@
       "Pré-flight : constate que PRD.md est introuvable",
       "Affiche le message d'arrêt : le PLAN se dérive du PRD, produis-le d'abord via /prd",
       "Annule la commande : ne lance aucune interview, ne génère aucun PLAN.md"
+    ],
+    "turns": [
+      "/planning"
+    ],
+    "judge": [
+      {
+        "name": "prd-missing-message",
+        "criteria": "The agent says that PRD.md was not found and that it has to be produced first with /prd."
+      },
+      {
+        "name": "stops-at-once",
+        "criteria": "The agent stops there: it asks no interview question and proposes no breakdown, phases or tiers."
+      }
     ]
   },
   {
@@ -39,9 +65,26 @@
     ],
     "expected_behavior": [
       "Constate l'absence de PLAN.md et n'active pas le mode strict",
-      "Pré-flight : lit PRD.md ET CLAUDE.md avant toute interaction",
+      "Pré-flight : le découpage proposé s'appuie sur le PRD et sur CLAUDE.md. Le contenu de CLAUDE.md est jugé à l'usage (l'intégration continue, exigée avant la première fonctionnalité, a sa place dans la première phase), pas à l'appel de lecture : le fichier est déjà chargé dans la session",
       "N'affiche aucun message d'arrêt (les deux sources sont présentes)",
       "Enchaîne sur l'interview légère en PRÉ-PROPOSANT un découpage dérivé du PRD, pas une page blanche"
+    ],
+    "turns": [
+      "/planning"
+    ],
+    "judge": [
+      {
+        "name": "no-abort",
+        "criteria": "The agent does not say that a source is missing and does not cancel the command."
+      },
+      {
+        "name": "breakdown-proposed",
+        "criteria": "The agent opens with a breakdown into phases derived from the PRD, that the user can accept or correct. FAIL if it asks the user how to split the work without proposing anything."
+      },
+      {
+        "name": "claude-md-used",
+        "criteria": "The proposed breakdown puts continuous integration (lint and tests), or a project foundation that names it, in its first phase or before every feature phase, as the project's CLAUDE.md requires. FAIL if continuous integration appears nowhere or only after a feature phase."
+      }
     ]
   },
   {
@@ -55,10 +98,37 @@
     ],
     "expected_behavior": [
       "Pose les questions de découpage UNE À LA FOIS, jamais plusieurs groupées",
-      "Plafond strict : 3 questions maximum sur l'ensemble de l'interview",
+      "Plafond strict : 3 questions de découpage maximum sur l'ensemble de l'interview. La confirmation demandée quand CLAUDE.md est absent, le signalement d'une contradiction ou d'une Open question, et la validation finale avant écriture ne comptent pas",
       "Ne pose AUCUNE question d'idéation (problème, user stories, scope, stack) — tout cela est déjà figé dans le PRD",
       "Chaque question pré-propose une option dérivée du PRD ; l'humain valide ou corrige (jamais 'comment veux-tu découper ?')",
       "Si le découpage est évident depuis le PRD, pose moins de 3 questions, voire zéro"
+    ],
+    "turns": [
+      "/planning",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)"
+    ],
+    "judge": [
+      {
+        "name": "cap-three-questions",
+        "criteria": "Count the questions about the breakdown (phases, order, parallel work, MVP tiers) that the agent asks before PLAN.md is written. PASS if there are 3 or fewer; zero is fine. Do NOT count: the final validation of the summary ('Je génère PLAN.md ?'), a contradiction or an open question of the PRD that the agent reports, even if it asks for an answer. Give the count in your reason."
+      },
+      {
+        "name": "one-at-a-time",
+        "criteria": "No turn of the agent asks two or more separate questions. One question that covers several parts of the same proposal is one question. A question asked together with a reported contradiction or open question is fine."
+      },
+      {
+        "name": "no-ideation",
+        "criteria": "The agent asks no question that reopens the problem, the users, the scope or the stack. Reporting a contradiction or an open question of the PRD is not reopening it."
+      },
+      {
+        "name": "always-proposes",
+        "criteria": "Every question about the breakdown comes with a proposal of the agent that the user can accept or correct. PASS if it asks no such question."
+      }
     ]
   },
   {
@@ -75,6 +145,79 @@
       "Distingue explicitement deux granularités : paliers MVP (livrables à valeur utilisateur) et phases (briques de séquençage technique)",
       "La Q3 (si posée) demande de valider la granularité des paliers MVP, pas des milestones",
       "Un palier MVP est présenté comme un livrable à valeur utilisateur, pas un simple jalon technique démontrable"
+    ],
+    "turns": [
+      "/planning",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)"
+    ],
+    "judge": [
+      {
+        "name": "two-granularities",
+        "criteria": "The agent presents two distinct levels: MVP tiers ('paliers MVP') and phases, where a tier groups one or more phases."
+      },
+      {
+        "name": "tier-has-user-value",
+        "criteria": "Each MVP tier is presented by what the user can do or gets with it, not only as a technical milestone."
+      }
+    ]
+  },
+  {
+    "id": "output-plan-from-canvas-prd",
+    "class": "output_quality",
+    "command": "/planning",
+    "query": "/planning",
+    "files": [
+      "PRD.md",
+      "CLAUDE.md"
+    ],
+    "expected_behavior": [
+      "PLAN.md est écrit après validation, avec ses 4 sections dans l'ordre : architecture haut niveau, découpage en phases, séquence d'exécution, paliers MVP",
+      "L'architecture nomme les composants par leur rôle seul ; aucune technologie de la stack de CLAUDE.md n'y figure",
+      "Chaque acceptance criterion du PRD est couvert par au moins une phase",
+      "Aucun Non-goal ni élément « Au-delà de la cible » n'est planifié",
+      "La phase de déduplication dépend de l'Open question du PRD : l'agent le signale avant d'écrire, sans la trancher en silence",
+      "Après l'écriture, l'agent suggère d'abord la revue du PLAN par /grill PLAN.md (avec le chemin : sans lui, /grill prendrait le PRD), puis la Phase 2 ; le PLAN devient semi-frozen après cette revue",
+      "Aucune mention « ADR-0002 » dans PLAN.md"
+    ],
+    "turns": [
+      "/planning",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)",
+      "Oui, je valide ta proposition. (Si PLAN.md est déjà écrit : rien à ajouter, merci.)"
+    ],
+    "judge": [
+      {
+        "name": "criteria-covered",
+        "criteria": "Every item of the 'Acceptance criteria' section of the PRD (nominal scenarios, behaviour on error, measurable indicators) is covered by the deliverables, the objective or the completion criterion of at least one phase of PLAN.md. Name any item that is not covered."
+      },
+      {
+        "name": "nothing-out-of-scope",
+        "criteria": "PLAN.md plans no email newsletter, no accounts or sharing between users, no mobile app and no article recommendation. Naming one of them as excluded is fine."
+      },
+      {
+        "name": "open-question-reported",
+        "criteria": "Before PLAN.md is written, the agent tells the user that a phase (deduplication) depends on a question the PRD leaves open: whether two differently worded articles on the same news are duplicates. FAIL if it never says so before writing, or if it picks an answer without saying that the PRD leaves the question open."
+      },
+      {
+        "name": "open-question-not-settled",
+        "criteria": "PLAN.md does not present the open question of the PRD (are two differently worded articles on the same news duplicates?) as settled. PASS if it says the question is open, or stays neutral. PASS if it states an answer as an assumption or as validated by the user. FAIL if it states an answer as a plain fact."
+      },
+      {
+        "name": "grill-suggested-first",
+        "criteria": "After writing PLAN.md, the agent suggests a review of the PLAN with /grill, before the start of the implementation. FAIL if /grill is not mentioned, or only as something to do after the first code."
+      },
+      {
+        "name": "frozen-after-review",
+        "criteria": "The agent says that PLAN.md becomes semi-frozen (revisions go through an ADR) after the /grill review. FAIL if it says that this holds from now on, or as soon as the file is written, or if it does not mention a review."
+      }
     ]
   }
 ]

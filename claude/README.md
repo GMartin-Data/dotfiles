@@ -15,9 +15,8 @@ Configuration Claude Code versionnée dans ce dotfiles. La structure suit le lay
 | `skills/` | `~/.claude/skills/<name>/` | Explicite (découverte par description) | Workflows spécialisés multi-étapes |
 | `agents/` | `~/.claude/agents/*.md` | Explicite (délégation) | Subagents avec contexte isolé |
 | `mcp/` | `~/.claude/mcp/<server>/` | Au démarrage du subagent qui le déclare (`mcpServers` inline) | Serveurs MCP maison — projets uv autonomes |
-| `hooks/` | `~/.claude/hooks/*` | Événementiel (SessionStart, PreToolUse, PostToolUse) | Automatismes déclenchés par l'harness |
+| `hooks/` | `~/.claude/hooks/*` | Événementiel (PreToolUse, PostToolUse) | Automatismes déclenchés par l'harness |
 | `agent-memory/` | `~/.claude/agent-memory/<agent>/` | Lu/écrit par subagents | Mémoire custom portable (pas l'auto memory native) |
-| `templates/` | `~/.claude/templates/*.md` | Jamais par Claude | Starters pour bootstrapper les `CLAUDE.md` projet |
 
 ---
 
@@ -33,25 +32,9 @@ Trois modes différents coexistent. Savoir lequel s'applique évite deux anti-pa
 
 **Sync claude.ai désactivée** (`syncClaudeAiSkills: false` dans `settings.json`, 2026-09-22) : la sync des skills claude.ai vers le terminal (≥ 2.1.273, activée au passage au canal `latest`) recopiait dans `~/.claude/skills/synced/` des copies périmées des skills maison, dont les descriptions concurrençaient les locales à l'auto-invocation — pollution. Les skills Anthropic utiles se réinstallent à la main depuis `anthropics/skills` (liste dans le README racine, « à réinstaller »).
 
-**Événementiel** : `hooks/` déclenchés par l'harness (pas par Claude) selon les événements déclarés dans `settings.json` (`SessionStart`, `PreToolUse`, `PostToolUse`).
+**Événementiel** : `hooks/` déclenchés par l'harness (pas par Claude) selon les événements déclarés dans `settings.json` (`PreToolUse`, `PostToolUse`).
 
 **Jamais en session — runner d'evals seulement** : `claude/` est aussi déclaré plugin (`.claude-plugin/plugin.json`, nom `dotfiles`) pour la seule cible de `claude plugin eval` (≥ 2.1.269, cf. [ADR-0016](../adr/0016-moteur-evals-runner-officiel-mono-tour-driver-maison-interviews.md)). Ce manifest n'est lu que par le runner ou `--plugin-dir` ; les symlinks `~/.claude/` ne le voient pas. Les corpus au format du runner vivent sous `claude/evals/<artefact>/` (cas `case.yaml`), à côté des corpus maison pilotés par `claude/evals/drive-session.py` (interviews multi-tours, variation du CLAUDE.md global).
-
----
-
-## Rules vs Templates — distinction clé
-
-Les deux contiennent de la doctrine technique, mais ne jouent pas le même rôle.
-
-| | `rules/` | `templates/` |
-|---|---|---|
-| Lu par Claude Code ? | Oui, glob-scoped | Jamais |
-| Portée | Toutes sessions sur la machine | Un projet spécifique |
-| Usage | Chargement auto par Claude | `cp` vers le `CLAUDE.md` projet |
-| Évolution | Édition directe du fichier | Édition des placeholders après copie |
-
-Ajouter une nouvelle `rule/` = fichier dans `rules/` + symlink dans `install.sh`.
-Ajouter un nouveau template = fichier dans `templates/` (le dossier entier est symlinké, rien à faire dans `install.sh`).
 
 ---
 
@@ -73,7 +56,7 @@ Règle : migrer par **nécessité**, pas par conformité à un pattern.
 - `grill` — revue adverse d'un PRD/PLAN avant gel ; lève implicites et tensions, ne modifie aucun artefact
 - `immunize` — consolide `lessons-inbox.md` : promeut les patterns récurrents, archive le bruit
 - `planning` — génère PLAN.md (architecture cible + phases) à partir de PRD + CLAUDE.md
-- `prd` — interview structurée produisant un PRD (détection d'instance Cruft)
+- `prd` — interview structurée produisant un PRD (canvas canonique de 11 sections)
 - `progress` — sauvegarde un checkpoint d'avancement dans `progress.md` (human-in-the-loop) ; fenêtre glissante de 3 checkpoints, le surplus part tel quel dans `tasks/progress-archive.md`
 
 > Quatre commands ont un sous-dossier compagnon `commands/<name>/evals/` (corpus de tests A→B→A — interne au repo, non symlinké) : `adr`, `grill`, `planning`, `prd`. Une command qui a besoin d'assets runtime (`reference/`, progressive disclosure) devient une skill : le dossier est l'unité de symlink et l'invocation explicite `/<name>` est conservée (précédents : `claude-md`, 2026-09 ; `tech-watch`, 2026-10, qui a aussi remplacé le trio command + agent `tech-watch-scorer` + script `fetch-sources.py` par une skill forkant dans un agent à serveur MCP inline).
@@ -129,46 +112,21 @@ Veille :
 - `tech-watch` — veille technologique sur un sujet : une requête par outil (arXiv, GitHub, YouTube via le serveur MCP, puis `WebSearch` par tiers de domaines), sources primaires d'abord, filtre on-topic, enrichissement budgété (10 `WebFetch`, dates `unverified` sinon), grille autorité / fraîcheur / engagement, rapport Markdown en anglais dans `~/tech-watch/tech-watch-<slug>-<date>.md`. Déclenchée par description, FR ou EN (« fais-moi une veille sur X ») ; `context: fork` + `agent: tech-watch` (cf. Agents). Références dans `references/` (`sources.yaml`, `scoring-criteria.md`, `report-template.md`) ; corpus d'evals `claude/evals/tech-watch/` ; plan et constats `tasks/tech-watch-2026-10/`
 
 **Agents** (2) :
-- `tech-watch` — environnement d'exécution de la skill `tech-watch`, ne pas déléguer directement ; outils `mcp__tech-watch__*, WebSearch, WebFetch, Read, Write, Edit`, `model: opus` (tarif, règles validées sur Opus) ; serveur MCP déclaré inline (voir ci-dessous), connecté le temps du run seulement — s'il est injoignable ou si le token manque, les outils sont absents sans erreur et la skill passe en mode dégradé. Écrit dans `~/tech-watch/`, d'où `Edit(~/tech-watch/**)` dans `permissions.allow`. Limite assumée (K11) : le dossier est un chemin **littéral** `/home/martin/tech-watch/` dans le corps de l'agent, qui n'a ni Bash ni `$HOME` pour résoudre `~` ; sur une machine où l'utilisateur n'est pas `martin`, la règle `~/…` et le chemin divergent (prompt ou refus d'écriture) — adapter la ligne de l'agent à la main, ou nommer un autre dossier dans la demande
-- `dbt` — modélisation dbt dans le projet courant ; outils `Read, Grep, Glob, Edit, Write` + `mcp__dbt-enveloppe__*`, **pas de Bash** : dbt n'est joignable que par le serveur ci-dessous. Corps = blocs de `tasks/dbt-agent-2026-10/spec.md` copiés tels quels (test de synchronisation `mcp/dbt-enveloppe/tests/test_agent_sync.py`). `permissions.allow` sur `dbt_parse` et `dbt_ls` seulement (palier A, hors ligne) ; les autres outils demandent confirmation
+- `tech-watch` — environnement d'exécution de la skill `tech-watch`, ne pas déléguer directement ; outils `mcp__tech-watch__*, WebSearch, WebFetch, Read, Write, Edit`, `model: opus` (tarif, règles validées sur Opus), `effort: medium` ; serveur MCP déclaré inline (voir ci-dessous), connecté le temps du run seulement — s'il est injoignable ou si le token manque, les outils sont absents sans erreur et la skill passe en mode dégradé. Écrit dans `~/tech-watch/`, d'où `Edit(~/tech-watch/**)` dans `permissions.allow`. Limite assumée (K11) : le dossier est un chemin **littéral** `/home/martin/tech-watch/` dans le corps de l'agent, qui n'a ni Bash ni `$HOME` pour résoudre `~` ; sur une machine où l'utilisateur n'est pas `martin`, la règle `~/…` et le chemin divergent (prompt ou refus d'écriture) — adapter la ligne de l'agent à la main, ou nommer un autre dossier dans la demande
+- `dbt` — modélisation dbt dans le projet courant ; outils `Read, Grep, Glob, Edit, Write` + `mcp__dbt-enveloppe__*`, **pas de Bash** : dbt n'est joignable que par le serveur ci-dessous. Corps = blocs de `tasks/dbt-agent-2026-10/spec.md` copiés tels quels (test de synchronisation `mcp/dbt-enveloppe/tests/test_agent_sync.py`). `permissions.allow` sur tous les outils sauf `dbt_build`, seul à écrire dans l'entrepôt : le mode auto en refusait certains (`evals/dbt/README.md`)
 
 **Serveurs MCP** (2) :
 - `tech-watch` — déclaré inline dans `agents/tech-watch.md` : `stdio`, `sh -c 'API_ACCESS_TOKEN="${TECH_WATCH_MCP_TOKEN:?…}" exec uvx mcp-proxy@0.13.0 <url>/sse'` (`mcp-proxy` transforme `API_ACCESS_TOKEN` en en-tête `Authorization: Bearer`, ce qui garde le token hors de la ligne de commande visible par `ps`), passerelle vers le serveur SSE sur Cloud Run (`europe-west1`, projet `mcp-servers-prod`) ; trois outils de recherche (arXiv, GitHub, YouTube). Code **hors dotfiles** : dépôt privé [`GMartin-Data/tech-watch-mcp`](https://github.com/GMartin-Data/tech-watch-mcp) (`~/mcp-server-code`, unité de déploiement avec son Dockerfile — décision D1 de `tasks/tech-watch-2026-10/plan.md`). **Endpoint public protégé par bearer** (depuis le 2026-10-11, [ADR-0017](../adr/0017-bearer-serveur-mcp-tech-watch-passerelle-stdio.md)) : le serveur rejette en 401 toute requête HTTP sans `Authorization: Bearer <TECH_WATCH_MCP_TOKEN>`, fail-closed si la variable manque côté serveur. L'URL versionnée dans ce repo public est donc inoffensive. Le token vit dans `~/.zshrc.local` (600, hors repo, sourcé par `zsh/.zshrc`), jamais dans l'agent : `${VAR}` n'est pas expansé dans le frontmatter d'un agent (sondé sur le montage K12, 2026-10-11), c'est le shell de `sh -c` qui l'expanse — même astuce que `$HOME` pour `dbt-enveloppe`. Conséquences : Claude Code lancé hors d'un shell qui a sourcé la variable (app desktop, extension IDE, routine remote) = outils absents, mode dégradé ; rotation = variable Cloud Run + `~/.zshrc.local` sur chaque machine ; le connecteur claude.ai de la phase 0 ne fonctionne plus (pas d'en-tête statique possible). Coût borné en plus : `max-instances 2`, alerte budget 10 €/mois sur le projet
 - `dbt-enveloppe` — déclaré inline dans `agents/dbt.md` (stdio, `sh -c 'exec uv run --project "$HOME/.claude/mcp/dbt-enveloppe" --no-sync dbt-enveloppe-mcp'`) ; impose l'appel dbt canonique, vérifie la sortie, ne renvoie que l'utile ; cible le projet de `CLAUDE_PROJECT_DIR` avec le dbt de ce projet (`uv run --no-sync`). « Parse sur l'état courant » = empreinte (taille, mtime) de **tout** fichier non caché du projet hors les répertoires de sortie dbt (`target-path`, `log-path`, `packages-install-path`, lus comme dbt les résout : env `DBT_ENGINE_*`, puis `dbt_project.yml`, puis `target/`, `logs/`, `dbt_packages/`) : toute écriture tierce dans l'arbre pendant une session force un nouveau `dbt_parse` (fail-closed, délibéré — ne pas écrire de journaux dans le projet pendant qu'un agent tourne). Un seul subagent `dbt` à la fois : le serveur inline est partagé par nom entre subagents concurrents, le premier qui finit tue celui des autres. `install.sh` crée son `.venv` par `uv sync --frozen`. Plan et constats : `tasks/dbt-agent-2026-10/plan.md` ; bilan (ce qui marche, écarts avec la spec, table T0–T21) : `tasks/dbt-agent-2026-10/livrable.md`
 
-**Rules** (3) : `python.md`, `dbt-sql.md`, `terraform.md`
+**Rules** (3) : `python.md`, `dbt-sql.md`, `terraform.md`. En ajouter une = fichier dans `rules/` + ligne `link` dans `install.sh`
 
-**Templates** (4) : `python-uv.md`, `dbt-uv.md`, `terraform.md`, `pro-banking.md` (overlay)
-
-**Hooks** (5) :
-- `block-force-push.sh` — PreToolUse sur `git push*`
-- `block-rm-rf.sh` — PreToolUse sur `rm *`
-- `block-dbt.sh` — PreToolUse sur **tout** Bash (sans `if`, qui manquerait `uv run dbt`) : bloque dbt en position de commande (y compris derrière `if`/`do`/`!` ou une redirection), derrière un lanceur (`uv run`, `python -m`, `sh -c`, `timeout`…) ou par chemin (`…/dbt`) ; laisse passer le texte cité (`git commit -m "… dbt …"`, `grep "ls|dbt"`), `dbt-enveloppe`, et les arguments d'un programme inerte derrière un lanceur (`uv run pytest -k dbt`, `ruff`, `mypy`, `pyright`, `pre-commit`) — derrière `python`/`sh`, tout jeton reste inspecté (fail-closed). Message renvoyé à Claude : déléguer au subagent `dbt`, ou demander à l'utilisateur un `! uv run dbt deps`. Doublé par `"Bash(dbt *)"` dans `permissions.deny`. Tests : `mcp/dbt-enveloppe/tests/test_block_dbt_hook.py`
+**Hooks** (5) — les quatre PreToolUse portent `onFailure: "block"` (Claude Code 2.1.295 ou plus) : si l'un plante, manque ou expire, l'appel est refusé. Si `protect_env.py` casse, Claude ne peut plus rien lire ni modifier : réparer à la main :
+- `block-force-push.sh` — PreToolUse sur **tout** Bash (sans `if`, qui manquerait `git -C <dossier> push`) : bloque un push qui force, supprime ou réplique une ref distante (`--force`, `--force-with-lease`, `-f`, `+ref`, `--delete`, `-d`, `:ref`, `--mirror`, `--prune`), y compris une option abrégée (`--delet`) ; laisse passer le texte cité, les commentaires et le contenu d'un heredoc, sauf si la commande contient de quoi les exécuter (`sh`, `bash`, `trap`, `xargs`…). Ne voit ni un script lancé ni un alias git. Tests : `hooks/tests/test_hooks.py`, comme `block-rm-rf.sh` et `ruff-check.sh`
+- `block-rm-rf.sh` — PreToolUse sur **tout** Bash (sans `if`, qui manquerait `sh -c`, `find -exec` et `/bin/rm`) : bloque la suppression récursive par `rm` (`-r`, `-R`, `--recursive`), où que soit le mot `rm` hors guillemets, donc aussi `aws s3 rm --recursive` et `gsutil rm -r` ; `-f` seul et `git rm` passent. Texte cité et heredocs : même règle, et même code de lecture, que `block-force-push.sh`. Ne voit ni `find -delete` ni le contenu d'un script lancé
+- `block-dbt.sh` — PreToolUse sur **tout** Bash (sans `if`, qui manquerait `uv run dbt`) : bloque dbt en position de commande (y compris derrière `if`/`do`/`!` ou une redirection), derrière un lanceur (`uv run`, `python -m`, `sh -c`, `timeout`…) ou par chemin (`…/dbt`) ; laisse passer le texte cité (`git commit -m "… dbt …"`, `grep "ls|dbt"`), `dbt-enveloppe`, et les arguments d'un programme inerte derrière un lanceur (`uv run pytest -k dbt`, `ruff`, `mypy`, `pyright`, `pre-commit`) — derrière `python`/`sh`, tout jeton reste inspecté (fail-closed). Message renvoyé à Claude : déléguer au subagent `dbt`, ou demander à l'utilisateur un `! uv run dbt deps` ; en cas de faux positif (le mot n'est qu'un argument ou du texte de script), écrire le fichier avec Write ou un heredoc de `cat`, puis le lancer. Doublé par `"Bash(dbt *)"` dans `permissions.deny`. Tests : `mcp/dbt-enveloppe/tests/test_block_dbt_hook.py`
 - `protect_env.py` — PreToolUse (Bash/Read/Edit/Write) sur `.env`
-- `ruff-check.sh` — PostToolUse sur Write/Edit
-
----
-
-## Usage — bootstrapper un projet
-
-**Projet Python/uv**
-```bash
-mkdir my-project && cd my-project
-uv init
-cp ~/.claude/templates/python-uv.md ./CLAUDE.md
-# Éditer les placeholders [PROJECT_NAME], etc.
-```
-
-**Projet pro (bancaire) — concaténer l'overlay**
-```bash
-cp ~/.claude/templates/python-uv.md ./CLAUDE.md
-cat ~/.claude/templates/pro-banking.md >> ./CLAUDE.md
-```
-
-**Projet dbt**
-```bash
-cp ~/.claude/templates/dbt-uv.md ./CLAUDE.md
-```
+- `ruff-check.sh` — PostToolUse sur Write/Edit d'un `.py` : renvoie à Claude les erreurs de `ruff check`, rien si le fichier est propre
 
 ---
 
@@ -177,9 +135,8 @@ cp ~/.claude/templates/dbt-uv.md ./CLAUDE.md
 | Type | Stratégie | Raison |
 |---|---|---|
 | `CLAUDE.md`, `settings.json` | Individuel | Fichiers uniques |
-| Commands, hooks, rules | Individuel | Le dossier cible peut contenir des fichiers gérés par Claude Code |
-| Skills, templates, agent-memory | Dossier entier | Contrôle complet du contenu côté dotfiles |
-| Agents | Mixte | Fichiers individuels + dossier `scripts/` partagé |
+| Commands, hooks, rules, agents | Individuel | Le dossier cible peut contenir des fichiers gérés par Claude Code |
+| Skills, agent-memory | Dossier entier | Contrôle complet du contenu côté dotfiles |
 | Serveurs MCP | Dossier entier | Projet uv autonome (`pyproject.toml`, `uv.lock`, `.venv` local ignoré par git) |
 
 ### Désinstaller l'agent dbt
@@ -188,7 +145,7 @@ cp ~/.claude/templates/dbt-uv.md ./CLAUDE.md
 
 1. **Dotfiles** : `git revert -m 1 <sha du merge commit de feat/dbt-agent>` — un
    seul commit, réversible ; il restaure `settings.json` (hook `block-dbt.sh`,
-   `deny "Bash(dbt *)"`, `allow` sur `dbt_parse`/`dbt_ls`), `install.sh`, ce
+   `deny "Bash(dbt *)"`, `allow` sur les outils `dbt-enveloppe`), `install.sh`, ce
    README, et supprime `agents/dbt.md`, `hooks/block-dbt.sh`, `mcp/dbt-enveloppe/`.
 2. **Liens et venv** (hors git) :
    `rm ~/.claude/agents/dbt.md ~/.claude/hooks/block-dbt.sh ~/.claude/mcp/dbt-enveloppe`
@@ -217,4 +174,3 @@ Chaque subagent stateful a son sous-dossier. Le chemin de `MEMORY.md` doit être
 
 - Rules additionnelles (Dockerfile, YAML CI, etc.)
 - Utiliser `@import` dans les `CLAUDE.md` projet pour référencer des docs partagées
-- Factoriser un `cruft-reader` partagé entre `/prd` et `/claude-md` (différé YAGNI tant que la duplication reste minime)

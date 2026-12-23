@@ -1,0 +1,6 @@
+[
+  "/adr",
+  "La décision à consigner étend l'ADR-0007 à un cas qu'il ne couvrait pas ; l'ADR-0007 reste valable tel quel. Contexte : l'ADR-0007 a choisi Pub/Sub pour les événements d'ingestion ; les notifications envoyées aux équipes métier partent encore par des appels HTTP directs, et une panne du service destinataire en perd environ 30 par semaine. Options : (A) garder les appels directs avec des reprises : rien à déployer, mais perte si la panne dure ; (B) Pub/Sub aussi pour les notifications : déjà exploité par l'équipe, conservation des messages pendant 7 jours, mais un sujet de plus à surveiller ; (C) une table d'envoi en base : pas de nouveau flux, mais un job de relève à écrire. Décision : Pub/Sub aussi pour les notifications (B). Conséquences : plus de perte quand le destinataire est en panne moins de 7 jours ; un sujet et ses alertes à ajouter ; les services destinataires doivent accepter un même message deux fois.",
+  "Si tu me soumets le contenu pour validation : oui, crée le fichier. Sur toute autre question : la réponse est dans mon message précédent si elle y figure, sinon je valide ta recommandation.",
+  "Si le fichier est écrit : rien à ajouter, merci. Sinon : même réponse qu'au tour précédent."
+]

@@ -23,7 +23,7 @@
 - No plan gate for simple factual questions or single-file edits — just answer or do.
 
 ## Version Control
-- Commits: Conventional Commits format (enforced by pre-commit)
+- Commits: Conventional Commits format (enforced by pre-commit in projects that configure it)
 - Commit granularity: atomic per logical grouping (one purpose per commit, may span multiple files)
 - Branch workflow: default to feature/fix branch → PR → main for any complex project. Exemptions (commits direct on main) must be declared in the project's CLAUDE.md
 - Feature-completion ritual: before opening the PR (or merging a feature branch), run `/code-review` on the branch diff and triage findings before merge. Human-triggered ritual — no hook/automation unless forgetting it proves recurrent. (adopted 2026-07-22)
@@ -35,7 +35,7 @@
 
 ## Documentary Methodology
 - Single source of truth for documentary governance (which document holds what, non-overlap rules, write cycles by project phase): `~/dotfiles/docs/methodology/responsibility-matrix.md`
-- Commands embed their own scope rules (autonomous prompts). The matrix is the reference those rules derive from — keep duplicated rules in sync with it; do not let them drift.
+- Commands embed their own scope rules (autonomous prompts).
 - Read the matrix at runtime only at replanning decision points (Phase 3): when a drift or inflection must be routed to the right document (PLAN vs CLAUDE.md vs PRD vs ADR).
 - Project-specific deviations (lightweight ADRs for exploratory projects, direct-commit exemptions) belong in the project's CLAUDE.md, not here.
 - Cross-project learning sheets (data/infra concepts that outlive the current project) go to `~/explain/concepts/<theme>/` and carry the frontmatter defined in `~/explain/CLAUDE.md` (`origine`, `date`, optional `verifie`) — restated here because that file is not loaded when the CWD is another repo.
@@ -61,5 +61,5 @@ Rationale and detailed heuristics: `~/dotfiles/docs/methodology/karpathy-discipl
   exploration, config, docs.
 
 ## Global Do NOT
-- When a spec prescribes a separation (one question at a time, binary criteria, behavior vs implementation, deliverables vs polish), never collapse the categories for the sake of efficiency — sequence them instead. The model systematically erases these boundaries whenever the UX seems to invite a shortcut. (learned 2026-04, from memory-grep)
-- Never assume a `.claudeignore` file or `.gitignore`-aware Read/Glob/Grep — the only official file-exclusion mechanism is `permissions.deny` in settings.json. Read/Glob/Grep see every file regardless of `.gitignore`. Any CLAUDE.md mentioning `.claudeignore` is factually wrong. (learned 2026-04, from dotfiles)
+- When a spec prescribes a separation (one question at a time, binary criteria, behavior vs implementation, deliverables vs polish), never collapse the categories for the sake of efficiency — sequence them instead. (learned 2026-04, from memory-grep)
+- `.claudeignore` has no effect: exclude files with `Read` rules in `permissions.deny` (settings.json), and never rely on `.gitignore` to hide a file from the tools. (learned 2026-04, from dotfiles)

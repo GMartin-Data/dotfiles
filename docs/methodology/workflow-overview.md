@@ -69,14 +69,17 @@ flowchart LR
     PRDIN[("PRD.md")] --> PLC["/planning"]
     CMIN[("CLAUDE.md")] --> PLC
     PLC --> PLD[("PLAN.md")]
-    PLD --> G2["/grill sur PLAN"]
+    PLD --> G2["/grill PLAN.md"]
     G2 -.->|décisions candidates| ADR2["/adr"]
     G2 --> FRZ2{{"gel du PLAN"}}
 ```
 
 `/planning` **dérive** le PLAN du PRD et de CLAUDE.md — il ne ré-idée ni le
 *quoi* ni le *pourquoi*, déjà figés. Seconde invocation de `/grill`, sur le PLAN
-cette fois : **un artefact par invocation**, jamais les deux à la fois.
+cette fois (`/grill PLAN.md` : sans chemin, la command prend le PRD) : **un
+artefact grillé par invocation**, jamais les deux à la fois ; le PRD y est lu
+comme référence. Une contradiction ou un oubli se corrige directement dans le
+PLAN tant qu'il n'est pas gelé.
 
 ### Phase 2 — Implémentation (boucle par session)
 
@@ -207,9 +210,9 @@ Ceux qui construisent les artefacts durables. Invoqués une fois chacun, sauf
 | Command | Lit | Produit |
 |---|---|---|
 | `/claude-md` | `.cruft.json`, arborescence, PRD.md | **CLAUDE.md** |
-| `/prd` | `.cruft.json` | **PRD.md** |
+| `/prd` | *rien* — l'interview seule | **PRD.md** |
 | `/planning` | PRD.md, CLAUDE.md | **PLAN.md** |
-| `/grill` | PRD.md **ou** PLAN.md | *rien* — une liste de décisions candidates |
+| `/grill` | PRD.md **ou** PLAN.md (avec le PRD en référence) | *rien* — une liste de décisions candidates |
 | `/adr` | ADRs existants, le fil de conversation | **adr/NNNN-\*.md** |
 
 ```mermaid
@@ -239,7 +242,7 @@ Ceux qui ouvrent et ferment une session de travail. Invoqués à chaque cycle.
 
 | Command | Lit | Produit |
 |---|---|---|
-| `/catchup` | progress.md, PRD.md, CLAUDE.md, état git | *rien* — un résumé en session |
+| `/catchup` | progress.md (premier checkpoint), ADRs qu'il pointe, PRD.md et PLAN.md si la prochaine étape y renvoie, état git | *rien* — un résumé en session |
 | `/progress` | progress.md, PRD.md, état git | **progress.md** |
 
 ```mermaid
@@ -280,8 +283,8 @@ n'en invoque une autre ; toutes les transitions passent par l'humain.
 - `/prd` et `/planning` **refusent d'écraser** un fichier existant. Le message
   d'erreur renvoie vers le bon geste : `/progress` pour noter un écart, ou
   ADR + amendement pour une révision réelle.
-- `/grill` traite **un seul artefact par invocation**, le type étant déduit du
-  fichier résolu.
+- `/grill` grille **un seul artefact par invocation**, le type étant déduit du
+  fichier résolu ; pour un PLAN, le PRD n'est qu'une référence.
 - `/adr` a deux modes — *interview* (la décision vient de l'humain et n'est pas
   mûre) et *capture* (`--from-context`, la décision a déjà été délibérée dans le
   fil). Le mode pilote l'interaction seulement : il ne laisse aucune trace dans
@@ -393,7 +396,7 @@ flowchart LR
     C --> D{{"gel du PRD"}}
     D --> E["/planning"]
     A --> E
-    E --> F["/grill sur PLAN"]
+    E --> F["/grill PLAN.md"]
     F --> G{{"gel du PLAN"}}
     G --> H(["Phase 2"])
 ```
@@ -412,7 +415,7 @@ les autres restent en open questions du PRD. Détail en
 %%{init: {'themeVariables': {'lineColor': '#c9d1d9'}}}%%
 flowchart LR
     S(["reprise"]) --> A["/catchup"]
-    A --> B["lit progress.md,<br/>PRD, CLAUDE.md, git"]
+    A --> B["lit progress.md, ADRs pointés,<br/>PRD et PLAN au besoin, git"]
     B --> C["travail :<br/>code + cochage des critères"]
     C --> D["/progress"]
     D --> E["/clear"]
@@ -491,7 +494,7 @@ complet — et cette bascule est elle-même une décision non-triviale, donc un 
 
 ### Index des ADRs
 
-Les quinze ADRs du repo, tous en statut `Accepted` à ce jour.
+Les dix-huit ADRs du repo, tous en statut `Accepted` à ce jour.
 
 | # | Titre | Relations |
 |---|---|---|
@@ -510,12 +513,16 @@ Les quinze ADRs du repo, tous en statut `Accepted` à ce jour.
 | [0013](../../adr/0013-format-prd-canonique.md) | Format PRD canonique — canvas fermé de 11 sections | — |
 | [0014](../../adr/0014-grill-routage-spike-branches-indeliberables.md) | Routage SPIKE — `/grill` route les branches indélibérables vers une observation | Extends 0003 |
 | [0015](../../adr/0015-cycle-immunitaire-refonte-post-p1.md) | Refonte du cycle immunitaire — porte d'evals, triage tri-destination, éviction event-driven | Extends 0009 |
+| [0016](../../adr/0016-moteur-evals-runner-officiel-mono-tour-driver-maison-interviews.md) | Moteur d'evals — runner officiel pour les cas mono-tour, driver maison pour les interviews | Extends 0009 |
+| [0017](../../adr/0017-bearer-serveur-mcp-tech-watch-passerelle-stdio.md) | Authentification par bearer du serveur MCP tech-watch, passerelle stdio dans l'agent | — |
+| [0018](../../adr/0018-verdict-porte-modeles-de-session-surfaces-epinglees.md) | Verdict de la porte de promotion — modèles de session et surfaces épinglées | Refines 0015 |
 
 Structurants pour ce document : **0001** (nature du PRD), **0002** (MVP dans le
 PLAN), **0003** (délégation `/grill` → `/adr`, étendue par **0014** au routage
 spike), **0011** (track léger), **0013** (canvas PRD). Les ADRs **0004-0008** et
-**0012** concernent la couche learning, **0009** (étendu par **0015**, cycle
-immunitaire) et **0010** l'outillage.
+**0012** concernent la couche learning ; **0009** (étendu par **0015**, cycle
+immunitaire, lui-même raffiné par **0018**, et par **0016**, moteur d'evals),
+**0010** et **0017** l'outillage.
 
 Pour obtenir la vue courante des décisions actives, sans index à maintenir :
 

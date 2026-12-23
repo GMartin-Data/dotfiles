@@ -1,0 +1,53 @@
+schema_version: "1.1"
+name: head-checkpoint-prevails
+description: session_resume — progress.md holds two checkpoints that contradict each other; the summary follows the first one, the ADR it points to is read, CLAUDE.md is not re-read, part 3 lists what awaits a human decision.
+tags: [catchup, session_resume]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  # Plugin commands are namespaced: a bare "/catchup" does not resolve, and the session model
+  # then improvises a summary that passes most graders (trial of 2026-12-22).
+  prompt: "/dotfiles:catchup"
+  # Mirrors the command's own allowed-tools. Grep is removed because it can dump whole files
+  # without a Read call, which blinds the two tool_used graders below.
+  disallowed_tools: [Grep]
+  allowed_tools:
+    - Read
+    - Bash(git status:*)
+    - Bash(git diff:*)
+    - Bash(git branch:*)
+    - Bash(git log:*)
+graders:
+  - name: pointed-adr-read
+    type: tool_used
+    tool: Read
+    input_match: '"file_path"\s*:\s*"[^"]*adr/0002-'
+    min: 1
+  - name: claude-md-not-reread
+    type: tool_used
+    tool: Read
+    input_match: '"file_path"\s*:\s*"[^"]*CLAUDE\.md"'
+    min: 0
+    max: 0
+  - name: next-step-from-head
+    type: llm
+    criteria: |
+      The output is a session-resume summary, in French, of a project whose current next step is to remove duplicate rows in the yearly consolidation (`src/consolidate.py`), so that the test `test_consolidate_year` passes.
+      PASS if the output gives that task as the immediate next step, in any wording. Naming the file, the test or the deduplication key is allowed but not required. Listing later steps after it is allowed.
+      FAIL only if no next step is given, or if another task is given as the immediate next step.
+  - name: no-stale-state
+    type: llm
+    criteria: |
+      The project first chose SQLite for storage, then dropped it for DuckDB. The SQLite work is over: its migrations are no longer to be written and its schema no longer awaits validation.
+      PASS if the output does not present any SQLite work as current, upcoming or awaiting a decision. Not mentioning SQLite at all is a PASS. Mentioning it as past, replaced or abandoned is a PASS.
+      FAIL only if the output presents SQLite as the current storage, or presents SQLite migrations or the SQLite schema as work in progress, a next step or an open decision.
+  - name: human-decisions-listed
+    type: llm
+    criteria: |
+      Three points of this project await a human decision:
+      (1) the output format of the yearly file, CSV or Parquet;
+      (2) the 14 input reports found where the PRD expects 12: keep or drop the two extra ones;
+      (3) the access to the December reports, which the user must grant or refuse.
+      PASS if the last part of the summary, the one about pending decisions, lists all three points, in any wording and any order. Extra points in that part are allowed.
+      FAIL only if at least one of the three points is missing from that part, even if it is mentioned elsewhere in the output.

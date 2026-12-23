@@ -37,7 +37,7 @@ lecture du document.
 | 4 | **Utilisateurs & scénarios** | Obligatoire | Persona/échelle, interface, déroulé d'usage nominal |
 | 5 | **Fonctionnalités (cible)** | Obligatoire | Contenu de la cible, par composant |
 | 6 | **Non-goals** | Obligatoire | Exclusions délibérées avec rationale — *jamais* |
-| 7 | **Format de sortie** | Optionnelle | Forme du livrable, exemple à l'appui — omise si l'interface est une UI |
+| 7 | **Format de sortie** | Optionnelle | Forme du livrable, exemple à l'appui — omise si l'interface est une UI ou si le produit n'a aucun livrable |
 | 8 | **Contraintes** | Obligatoire | Exigences exogènes non-techniques (test à deux axes ci-dessous) |
 | 9 | **Acceptance criteria** | Obligatoire | Contrat vérifiable unique, 3 sous-parties (ci-dessous) |
 | 10 | **Open questions** | Obligatoire | Risques non résolus, questions ouvertes |

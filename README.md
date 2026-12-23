@@ -11,15 +11,15 @@ Optimisé pour **Crostini (ChromeOS, Debian 12 bookworm)** et **Ubuntu 22.04**.
 |---|---|---|
 | `zsh/.zshrc` | `~/.zshrc` | Shell Zsh + Oh My Zsh, plugins, aliases |
 | `git/.gitconfig` | `~/.gitconfig` | Identité Git, GPG signing, aliases |
+| `gnupg/gpg-agent.conf` | `~/.gnupg/gpg-agent.conf` | Clé de signature déverrouillée 8 h |
 | `scripts/maintenance.sh` | `~/scripts/maintenance.sh` | Maintenance automatisée du conteneur |
 | `vscode/settings.json` | `~/.config/Code/User/settings.json` | Configuration VS Code |
 | `vscode/extensions.txt` | — | Liste des extensions VS Code (installées par `bootstrap.sh`) |
 | `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | Conventions universelles Claude Code |
 | `claude/settings.json` | `~/.claude/settings.json` | Configuration Claude Code |
 | `claude/rules/*.md` | `~/.claude/rules/` | Conventions techniques glob-scoped (Python, dbt, Terraform) |
-| `claude/templates/*.md` | `~/.claude/templates/` | Starters pour CLAUDE.md projet (non lu par Claude Code) |
 | `claude/commands/*.md` | `~/.claude/commands/` | Slash commands personnalisées |
-| `claude/hooks/*` | `~/.claude/hooks/` | Hooks SessionStart / PreToolUse / PostToolUse (dashboard, protection, lint) |
+| `claude/hooks/*` | `~/.claude/hooks/` | Hooks PreToolUse / PostToolUse (protection, lint) |
 | `claude/skills/` | `~/.claude/skills/` | Skills personnalisées (dossiers symlinkés) |
 | `claude/agents/` | `~/.claude/agents/` | Subagents (fichiers individuels) |
 | `claude/agent-memory/` | `~/.claude/agent-memory/` | Mémoire persistante des subagents |
@@ -42,8 +42,9 @@ réénoncé ici :
 - **`adr/`** — décisions d'architecture du workflow (ADR atomiques, index dans
   l'overview §6).
 - **Evals** — corpus par command dans `claude/commands/<cmd>/evals/` (README
-  dédié par corpus), corpus des skills dans `claude/evals/<skill>/`
-  (`feynman-mentor`, `claude-md-skill`, `tech-watch`), corpus CLAUDE.md global dans
+  dédié par corpus) ou dans `claude/evals/<nom>/` (`catchup`, `immunize`), corpus
+  des skills et agents dans `claude/evals/<nom>/` (`feynman-mentor`,
+  `claude-md-skill`, `code-review`, `tech-watch`, `dbt`), corpus CLAUDE.md global dans
   `claude/evals/claude-md/`, driver partagé `claude/evals/drive-session.py`.
 - **`tasks/`** — documents de travail datés (audits, lessons-inbox) ; voir
   chaque fichier.
@@ -119,7 +120,6 @@ Configuration versionnée et portable entre machines. Architecture détaillée e
 | User CLAUDE.md | `claude/CLAUDE.md` | Chaque session | Identité, langue, session discipline |
 | Settings | `claude/settings.json` | Démarrage | Permissions, hooks, plugins |
 | Rules | `claude/rules/*.md` | À la demande (glob-scoped) | Conventions Python, dbt, Terraform |
-| Templates | `claude/templates/*.md` | Jamais (stock pour `cp`) | Starters pour CLAUDE.md projet |
 | Commands | `claude/commands/*.md` | Explicite (`/nom`) | Gestes rituels en contexte principal |
 | Skills | `claude/skills/<name>/` | Explicite | Workflows spécialisés |
 | Agents | `claude/agents/*.md` | Délégation | Subagents en contexte isolé |
