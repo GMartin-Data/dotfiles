@@ -128,18 +128,22 @@ Pousser vers un périmètre cohérent en **trois listes distinctes** :
 Test pour classer une exclusion : « une révision future de la cible
 pourrait-elle raisonnablement l'inclure ? » Oui → au-delà. Non → non-goal.
 
-**À noter pour le critère de skip de Phase 10** : capturer si le projet est
-décrit comme "prototype" ou "exploration" dans la réponse.
+**À noter pour le critère de skip de Phase 10** : le projet est-il un prototype
+ou une exploration, d'après ce que l'utilisateur en a dit depuis la Phase 1 ?
 
 ### Phase 8 — Format de sortie
 
-**Critère de skip** : skipper cette phase si la réponse en Phase 4 (Interface) est "application web" ou "extension" (le format UI est défini par le framework, pas par l'utilisateur).
+**Critère de skip** : skipper cette phase si l'interface retenue en Phase 4 est
+graphique, quelle qu'en soit la forme (web, extension, bureau, mobile…) : le
+format est alors celui de l'interface.
 
-Si le projet produit des fichiers/données de sortie :
+Sinon :
 
 "À quoi doit ressembler le livrable de sortie ?"
 
-Demander un exemple ou proposer une structure selon le contexte.
+Demander un exemple ou proposer une structure selon le contexte. Si
+l'utilisateur répond que le projet ne produit aucun livrable, passer à la
+suite : la section est omise du PRD.
 
 ### Phase 9 — Contraintes
 
@@ -157,7 +161,11 @@ Annoncer explicitement chaque routage vers CLAUDE.md pour que rien ne se perde.
 
 ### Phase 10 — Comportement sur erreur
 
-**Critère de skip** : skipper cette phase si la Phase 7 (Périmètre) contient les mots "prototype" ou "exploration" dans la description du projet.
+**Critère de skip** : skipper cette phase si l'utilisateur a décrit le projet
+comme un prototype ou une exploration, où que ce soit dans l'interview et quels
+que soient ses mots (POC, maquette, essai…). Juger sur le sens : « ce n'est pas
+un prototype » ne déclenche pas le skip. Sans indication, poser la question de
+la phase.
 
 "Qu'est-ce qui peut mal se passer ? Que doit-il se passer alors, du point de vue de l'utilisateur ?"
 
@@ -242,7 +250,7 @@ Validation bloc 2/3 — Scope
 
 5. Fonctionnalités cibles : [items clés]
 6. Non-goals : [exclusions] / Au-delà de la cible : [différés]
-7. Format de sortie : [résumé, ou "skippé (UI)"]
+7. Format de sortie : [résumé, "skippé (UI)" ou "aucun livrable"]
 
 Confirmes-tu ce bloc ? (oui / corrections)
 ```
@@ -303,7 +311,7 @@ section obligatoire sans contenu s'écrit explicitement (« Aucune »).
 - [Exclusion délibérée] — [rationale en une ligne]
 
 ## Format de sortie
-[Uniquement si Phase 8 exécutée : forme du livrable, exemple à l'appui]
+[Uniquement s'il y a un livrable (Phase 8) : sa forme, exemple à l'appui]
 
 ## Contraintes
 - [Exigence exogène non-technique]
