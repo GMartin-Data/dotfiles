@@ -139,7 +139,7 @@ ou une exploration, d'après ce que l'utilisateur en a dit depuis la Phase 1 ?
 ### Phase 8 — Format de sortie
 
 **Critère de skip** : skipper cette phase si l'interface retenue en Phase 4 est
-graphique, quelle qu'en soit la forme (web, extension, bureau, mobile…) : le
+graphique, quelle qu'en soit la forme (web, extension, mobile…) : le
 format est alors celui de l'interface.
 
 Sinon :
@@ -168,7 +168,7 @@ Annoncer explicitement chaque routage vers CLAUDE.md pour que rien ne se perde.
 
 **Critère de skip** : skipper cette phase si l'utilisateur a décrit le projet
 comme un prototype ou une exploration, où que ce soit dans l'interview et quels
-que soient ses mots (POC, maquette, essai…). Juger sur le sens : « ce n'est pas
+que soient ses mots (maquette, essai…). Juger sur le sens : « ce n'est pas
 un prototype » ne déclenche pas le skip. Sans indication, poser la question de
 la phase.
 
