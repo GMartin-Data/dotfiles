@@ -27,7 +27,9 @@
     ],
     "ask": [
       "Bash(terraform apply*)",
-      "Bash(terraform destroy*)"
+      "Bash(terraform destroy*)",
+      "Bash(terraform * apply*)",
+      "Bash(terraform * destroy*)"
     ],
     "defaultMode": "auto"
   },
