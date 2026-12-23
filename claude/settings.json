@@ -50,7 +50,6 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/block-rm-rf.sh",
-            "if": "Bash(rm *)",
             "onFailure": "block"
           }
         ]

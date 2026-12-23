@@ -128,6 +128,43 @@ RM_RF_MUST_BLOCK = [
     "cd /tmp && rm -rf x",
     "find . -name '*.pyc' | xargs rm -rf",
     "echo $(rm -rf build)",
+    'echo "$(rm -rf build)"',
+    # Behind a shell keyword or a grouping.
+    "for d in a b; do rm -rf $d; done",
+    "if true; then rm -rf build; else rm -r dist; fi",
+    "while read -r d; do rm -rf $d; done < dirs.txt",
+    "! rm -rf build",
+    "(rm -rf build)",
+    "(cd /tmp && rm -rf x)",
+    "{ rm -rf build; }",
+    # Behind a launcher, with or without options of its own.
+    "sh -c 'rm -rf build'",
+    'bash -lc "cd /tmp && rm -rf x"',
+    "eval 'rm -rf build'",
+    "command rm -rf build",
+    "timeout 30 rm -rf build",
+    "sudo -u bob rm -rf build",
+    "find . -print0 | xargs -0 rm -rf",
+    "find . -name build -exec rm -rf {} +",
+    "find . -name build -execdir rm -r {} \\;",
+    # Spellings that skip an alias.
+    "\\rm -rf build",
+    # The option follows a command substitution, or a backslash-newline.
+    "rm $(cat list.txt) -rf",
+    "rm `cat list.txt` -rf",
+    "rm \\\n  -rf build",
+    # A word that may expand to nothing leaves rm in command position.
+    "$SUDO rm -rf build",
+    "$(true) rm -rf build",
+    # A heredoc fed to a shell is run.
+    "bash <<'EOF'\nrm -rf build\nEOF",
+    "bash -c \"$(cat <<'EOF'\nrm -rf build\nEOF\n)\"",
+    "cat <<EOF\n$(rm -rf build)\nEOF",
+    # An apostrophe in a comment, or a misread quote, hides nothing.
+    "# don't keep it\nrm -rf build",
+    "echo $'it\\'s'\nrm -rf build",
+    "rm notes.txt 2>&1 -rf build",
+    'ssh host "cd /tmp; rm -rf x"',
 ]
 
 RM_RF_MUST_PASS = [
@@ -144,6 +181,20 @@ RM_RF_MUST_PASS = [
     "ls -lr",
     "grep --recursive TODO .",
     "git rm -r --cached build",
+    "docker run --rm -v data:/data alpine ls -r",
+    "rm notes.txt && ls -r",
+    "rm $(ls -r | head -1)",
+    "rm \\\n  notes.txt",
+    "for f in a b; do rm -f $f; done",
+    "find . -name '*.pyc' -exec rm -f {} +",
+    # Quoted text and file contents are data, not commands.
+    'echo "rm -rf build"',
+    'grep -rn "rm -rf" .',
+    'git commit -m "docs: list the blocked forms; rm -rf is one"',
+    "git commit -m 'fix(hooks): block more forms\n\nrm -rf in a loop is now blocked'",
+    "cat > clean.sh <<'EOF'\nrm -rf build\nEOF",
+    "git commit -m \"$(cat <<'EOF'\nfix: it's done\n\nrm -rf is blocked\nEOF\n)\"",
+    "timeout 30 git rm -r --cached build",
 ]
 
 
@@ -212,12 +263,13 @@ def test_blocks_at_the_start_of_a_long_command(hook: Path, command: str) -> None
 # --- settings.json ------------------------------------------------------------
 
 
-def test_force_push_hook_runs_on_every_bash_command() -> None:
-    # `if: "Bash(git push*)"` skips the hook on `git -C <dir> push` and `git -c <key> push`.
+@pytest.mark.parametrize("hook", [FORCE_PUSH, RM_RF])
+def test_hook_runs_on_every_bash_command(hook: Path) -> None:
+    # An `if` filter skips the hook on `git -C <dir> push`, `sh -c 'rm -r x'`, `/bin/rm -r x`...
     groups = json.loads(SETTINGS.read_text())["hooks"]["PreToolUse"]
-    hooks = [h for g in groups for h in g["hooks"] if h["command"].endswith(FORCE_PUSH.name)]
-    assert len(hooks) == 1
-    assert "if" not in hooks[0]
+    entries = [h for g in groups for h in g["hooks"] if h["command"].endswith(hook.name)]
+    assert len(entries) == 1
+    assert "if" not in entries[0]
 
 
 def test_blocking_hooks_block_when_they_fail() -> None:
