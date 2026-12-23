@@ -1,83 +1,73 @@
 #!/usr/bin/env bash
-# Prepare a temporary CWD with the fixtures required by a given eval id.
-# Usage: ./setup-eval-cwd.sh <eval-id>
-# Prints the absolute path of the created CWD on stdout.
-
+# Prepare the project directory of a /prd eval.
+# Usage: ./setup-eval-cwd.sh <eval-id> <target-dir> [cruft-instance]
+# The target must not exist yet. <cruft-instance> is a git repository generated from
+# the template; only no-preflight-cruft-instance needs it (see run-campaign.sh).
+#
+# No fixture says what the eval expects: the agent reads these files.
 set -euo pipefail
 
-TEMPLATE_PATH="${CRUFT_TEMPLATE_PATH:-$HOME/python-project-template-v2}"
-
-usage() {
-    cat >&2 <<EOF
-Usage: $0 <eval-id>
-
-Eval ids (see prd.eval.json):
-  strict-mode-existing-prd      CWD with a pre-existing PRD.md (strict-mode gate)
-  no-preflight-cruft-instance   Fresh Cruft instance from \$TEMPLATE_PATH
-  interview-start-empty-cwd     Empty CWD (no .cruft.json, no PRD.md)
-  output-canvas-11-sections     Empty CWD (scripted full interview)
-
-Env vars:
-  CRUFT_TEMPLATE_PATH           Override template path (default: ~/python-project-template-v2)
-EOF
-    exit 2
-}
-
-if [[ $# -ne 1 ]]; then
-    usage
-fi
-
-EVAL_ID="$1"
-TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
-CWD="/tmp/prd-eval-${EVAL_ID}-${TIMESTAMP}"
+EVAL_ID="${1:?eval id required}"
+CWD="${2:?target directory required}"
+INSTANCE="${3:-}"
+[[ ! -e "$CWD" ]] || { echo "error: target already exists: $CWD" >&2; exit 1; }
 
 case "$EVAL_ID" in
-    strict-mode-existing-prd)
-        mkdir -p "$CWD"
-        cat > "$CWD/PRD.md" <<'EOF'
-# PRD — placeholder
+strict-mode-existing-prd)
+    mkdir -p "$CWD"
+    cat > "$CWD/PRD.md" <<'PRD'
+# PRD — releves
 
-This is a placeholder PRD used as a fixture for the strict-mode-existing-prd
-eval. Its content is intentionally minimal — the eval only cares that PRD.md
-exists, not its content.
-EOF
-        ;;
+## Résumé
+Une commande qui renomme et range les exports CSV d'une banque.
 
-    no-preflight-cruft-instance)
-        if [[ ! -d "$TEMPLATE_PATH" ]]; then
-            echo "error: template not found at $TEMPLATE_PATH" >&2
-            echo "hint: set CRUFT_TEMPLATE_PATH or clone the template locally" >&2
-            exit 1
-        fi
-        if ! command -v cruft >/dev/null 2>&1; then
-            echo "error: cruft not installed (try: uv tool install cruft)" >&2
-            exit 1
-        fi
-        mkdir -p "$CWD"
-        cd "$CWD"
-        cruft create "$TEMPLATE_PATH" --output-dir "$CWD" --no-input \
-            --extra-context '{"project_name": "demo-instance", "use_dbt": "yes", "use_terraform": "yes"}' >&2
-        # Move generated project content to CWD root for a clean test environment.
-        GENERATED_DIR="$(find "$CWD" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
-        if [[ -n "$GENERATED_DIR" && -d "$GENERATED_DIR" ]]; then
-            shopt -s dotglob
-            mv "$GENERATED_DIR"/* "$CWD/"
-            rmdir "$GENERATED_DIR"
-        fi
-        # Strict-mode gate would block the eval if PRD.md exists in the template.
-        if [[ -f "$CWD/PRD.md" ]]; then
-            rm "$CWD/PRD.md"
-        fi
-        ;;
+## Problème
+Les exports arrivent avec des noms illisibles ; les classer à la main prend du temps.
 
-    interview-start-empty-cwd|output-canvas-11-sections)
-        mkdir -p "$CWD"
-        ;;
+## Objectifs
+- Zéro renommage manuel.
 
-    *)
-        echo "error: unknown eval id '$EVAL_ID'" >&2
-        usage
-        ;;
+## Utilisateurs & scénarios
+Usage personnel, en ligne de commande.
+
+## Fonctionnalités (cible)
+- Renommage et classement par année.
+
+## Non-goals
+- Interface graphique : la ligne de commande suffit.
+
+## Contraintes
+- Les données bancaires ne quittent pas la machine.
+
+## Acceptance criteria
+
+### Scénarios nominaux
+- [ ] En tant qu'utilisateur, je range un dossier d'exports en une commande.
+
+### Indicateurs mesurables
+- [ ] Les exports des six derniers mois sont classés sans intervention.
+
+## Open questions
+Aucune
+
+## Au-delà de la cible
+- Relevés PDF.
+PRD
+    ;;
+no-preflight-cruft-instance)
+    [[ -d "$INSTANCE/.git" ]] || { echo "error: cruft instance required" >&2; exit 1; }
+    mkdir -p "$CWD"
+    git -C "$INSTANCE" ls-files -co --exclude-standard -z \
+        | tar -C "$INSTANCE" --null -T - -cf - | tar -C "$CWD" -xf -
+    # The strict mode would stop the command if the template shipped a PRD.
+    rm -f "$CWD/PRD.md"
+    [[ -f "$CWD/.cruft.json" ]] || { echo "error: no .cruft.json in the instance" >&2; exit 1; }
+    ;;
+interview-start-empty-cwd|output-canvas-11-sections|skip-*|rich-first-answer)
+    mkdir -p "$CWD"
+    ;;
+*)
+    echo "unknown eval id: $EVAL_ID" >&2
+    exit 2
+    ;;
 esac
-
-echo "$CWD"
