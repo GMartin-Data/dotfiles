@@ -69,9 +69,6 @@ link "$DOTFILES_DIR/claude/rules/python.md"     "$HOME/.claude/rules/python.md"
 link "$DOTFILES_DIR/claude/rules/dbt-sql.md"    "$HOME/.claude/rules/dbt-sql.md"
 link "$DOTFILES_DIR/claude/rules/terraform.md"  "$HOME/.claude/rules/terraform.md"
 
-# Templates (dossier entier — stock pour bootstrapper les CLAUDE.md projet, pas lu par Claude Code)
-link "$DOTFILES_DIR/claude/templates"            "$HOME/.claude/templates"
-
 # Agents (fichiers individuels)
 link "$DOTFILES_DIR/claude/agents/dbt.md"               "$HOME/.claude/agents/dbt.md"
 link "$DOTFILES_DIR/claude/agents/tech-watch.md"        "$HOME/.claude/agents/tech-watch.md"

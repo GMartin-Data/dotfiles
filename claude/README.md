@@ -17,7 +17,6 @@ Configuration Claude Code versionnée dans ce dotfiles. La structure suit le lay
 | `mcp/` | `~/.claude/mcp/<server>/` | Au démarrage du subagent qui le déclare (`mcpServers` inline) | Serveurs MCP maison — projets uv autonomes |
 | `hooks/` | `~/.claude/hooks/*` | Événementiel (SessionStart, PreToolUse, PostToolUse) | Automatismes déclenchés par l'harness |
 | `agent-memory/` | `~/.claude/agent-memory/<agent>/` | Lu/écrit par subagents | Mémoire custom portable (pas l'auto memory native) |
-| `templates/` | `~/.claude/templates/*.md` | Jamais par Claude | Starters pour bootstrapper les `CLAUDE.md` projet |
 
 ---
 
@@ -36,22 +35,6 @@ Trois modes différents coexistent. Savoir lequel s'applique évite deux anti-pa
 **Événementiel** : `hooks/` déclenchés par l'harness (pas par Claude) selon les événements déclarés dans `settings.json` (`SessionStart`, `PreToolUse`, `PostToolUse`).
 
 **Jamais en session — runner d'evals seulement** : `claude/` est aussi déclaré plugin (`.claude-plugin/plugin.json`, nom `dotfiles`) pour la seule cible de `claude plugin eval` (≥ 2.1.269, cf. [ADR-0016](../adr/0016-moteur-evals-runner-officiel-mono-tour-driver-maison-interviews.md)). Ce manifest n'est lu que par le runner ou `--plugin-dir` ; les symlinks `~/.claude/` ne le voient pas. Les corpus au format du runner vivent sous `claude/evals/<artefact>/` (cas `case.yaml`), à côté des corpus maison pilotés par `claude/evals/drive-session.py` (interviews multi-tours, variation du CLAUDE.md global).
-
----
-
-## Rules vs Templates — distinction clé
-
-Les deux contiennent de la doctrine technique, mais ne jouent pas le même rôle.
-
-| | `rules/` | `templates/` |
-|---|---|---|
-| Lu par Claude Code ? | Oui, glob-scoped | Jamais |
-| Portée | Toutes sessions sur la machine | Un projet spécifique |
-| Usage | Chargement auto par Claude | `cp` vers le `CLAUDE.md` projet |
-| Évolution | Édition directe du fichier | Édition des placeholders après copie |
-
-Ajouter une nouvelle `rule/` = fichier dans `rules/` + symlink dans `install.sh`.
-Ajouter un nouveau template = fichier dans `templates/` (le dossier entier est symlinké, rien à faire dans `install.sh`).
 
 ---
 
@@ -136,9 +119,7 @@ Veille :
 - `tech-watch` — déclaré inline dans `agents/tech-watch.md` : `stdio`, `sh -c 'API_ACCESS_TOKEN="${TECH_WATCH_MCP_TOKEN:?…}" exec uvx mcp-proxy@0.13.0 <url>/sse'` (`mcp-proxy` transforme `API_ACCESS_TOKEN` en en-tête `Authorization: Bearer`, ce qui garde le token hors de la ligne de commande visible par `ps`), passerelle vers le serveur SSE sur Cloud Run (`europe-west1`, projet `mcp-servers-prod`) ; trois outils de recherche (arXiv, GitHub, YouTube). Code **hors dotfiles** : dépôt privé [`GMartin-Data/tech-watch-mcp`](https://github.com/GMartin-Data/tech-watch-mcp) (`~/mcp-server-code`, unité de déploiement avec son Dockerfile — décision D1 de `tasks/tech-watch-2026-10/plan.md`). **Endpoint public protégé par bearer** (depuis le 2026-10-11, [ADR-0017](../adr/0017-bearer-serveur-mcp-tech-watch-passerelle-stdio.md)) : le serveur rejette en 401 toute requête HTTP sans `Authorization: Bearer <TECH_WATCH_MCP_TOKEN>`, fail-closed si la variable manque côté serveur. L'URL versionnée dans ce repo public est donc inoffensive. Le token vit dans `~/.zshrc.local` (600, hors repo, sourcé par `zsh/.zshrc`), jamais dans l'agent : `${VAR}` n'est pas expansé dans le frontmatter d'un agent (sondé sur le montage K12, 2026-10-11), c'est le shell de `sh -c` qui l'expanse — même astuce que `$HOME` pour `dbt-enveloppe`. Conséquences : Claude Code lancé hors d'un shell qui a sourcé la variable (app desktop, extension IDE, routine remote) = outils absents, mode dégradé ; rotation = variable Cloud Run + `~/.zshrc.local` sur chaque machine ; le connecteur claude.ai de la phase 0 ne fonctionne plus (pas d'en-tête statique possible). Coût borné en plus : `max-instances 2`, alerte budget 10 €/mois sur le projet
 - `dbt-enveloppe` — déclaré inline dans `agents/dbt.md` (stdio, `sh -c 'exec uv run --project "$HOME/.claude/mcp/dbt-enveloppe" --no-sync dbt-enveloppe-mcp'`) ; impose l'appel dbt canonique, vérifie la sortie, ne renvoie que l'utile ; cible le projet de `CLAUDE_PROJECT_DIR` avec le dbt de ce projet (`uv run --no-sync`). « Parse sur l'état courant » = empreinte (taille, mtime) de **tout** fichier non caché du projet hors les répertoires de sortie dbt (`target-path`, `log-path`, `packages-install-path`, lus comme dbt les résout : env `DBT_ENGINE_*`, puis `dbt_project.yml`, puis `target/`, `logs/`, `dbt_packages/`) : toute écriture tierce dans l'arbre pendant une session force un nouveau `dbt_parse` (fail-closed, délibéré — ne pas écrire de journaux dans le projet pendant qu'un agent tourne). Un seul subagent `dbt` à la fois : le serveur inline est partagé par nom entre subagents concurrents, le premier qui finit tue celui des autres. `install.sh` crée son `.venv` par `uv sync --frozen`. Plan et constats : `tasks/dbt-agent-2026-10/plan.md` ; bilan (ce qui marche, écarts avec la spec, table T0–T21) : `tasks/dbt-agent-2026-10/livrable.md`
 
-**Rules** (3) : `python.md`, `dbt-sql.md`, `terraform.md`
-
-**Templates** (4) : `python-uv.md`, `dbt-uv.md`, `terraform.md`, `pro-banking.md` (overlay)
+**Rules** (3) : `python.md`, `dbt-sql.md`, `terraform.md`. En ajouter une = fichier dans `rules/` + ligne `link` dans `install.sh`
 
 **Hooks** (5) — les quatre PreToolUse portent `onFailure: "block"` (Claude Code 2.1.295 ou plus) : si l'un plante, manque ou expire, l'appel est refusé. Si `protect_env.py` casse, Claude ne peut plus rien lire ni modifier : réparer à la main :
 - `block-force-push.sh` — PreToolUse sur `git push*`
@@ -149,36 +130,13 @@ Veille :
 
 ---
 
-## Usage — bootstrapper un projet
-
-**Projet Python/uv**
-```bash
-mkdir my-project && cd my-project
-uv init
-cp ~/.claude/templates/python-uv.md ./CLAUDE.md
-# Éditer les placeholders [PROJECT_NAME], etc.
-```
-
-**Projet pro (bancaire) — concaténer l'overlay**
-```bash
-cp ~/.claude/templates/python-uv.md ./CLAUDE.md
-cat ~/.claude/templates/pro-banking.md >> ./CLAUDE.md
-```
-
-**Projet dbt**
-```bash
-cp ~/.claude/templates/dbt-uv.md ./CLAUDE.md
-```
-
----
-
 ## Conventions de symlink
 
 | Type | Stratégie | Raison |
 |---|---|---|
 | `CLAUDE.md`, `settings.json` | Individuel | Fichiers uniques |
 | Commands, hooks, rules | Individuel | Le dossier cible peut contenir des fichiers gérés par Claude Code |
-| Skills, templates, agent-memory | Dossier entier | Contrôle complet du contenu côté dotfiles |
+| Skills, agent-memory | Dossier entier | Contrôle complet du contenu côté dotfiles |
 | Agents | Mixte | Fichiers individuels + dossier `scripts/` partagé |
 | Serveurs MCP | Dossier entier | Projet uv autonome (`pyproject.toml`, `uv.lock`, `.venv` local ignoré par git) |
 

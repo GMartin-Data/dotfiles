@@ -18,7 +18,6 @@ Optimisé pour **Crostini (ChromeOS, Debian 12 bookworm)** et **Ubuntu 22.04**.
 | `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | Conventions universelles Claude Code |
 | `claude/settings.json` | `~/.claude/settings.json` | Configuration Claude Code |
 | `claude/rules/*.md` | `~/.claude/rules/` | Conventions techniques glob-scoped (Python, dbt, Terraform) |
-| `claude/templates/*.md` | `~/.claude/templates/` | Starters pour CLAUDE.md projet (non lu par Claude Code) |
 | `claude/commands/*.md` | `~/.claude/commands/` | Slash commands personnalisées |
 | `claude/hooks/*` | `~/.claude/hooks/` | Hooks SessionStart / PreToolUse / PostToolUse (dashboard, protection, lint) |
 | `claude/skills/` | `~/.claude/skills/` | Skills personnalisées (dossiers symlinkés) |
@@ -120,7 +119,6 @@ Configuration versionnée et portable entre machines. Architecture détaillée e
 | User CLAUDE.md | `claude/CLAUDE.md` | Chaque session | Identité, langue, session discipline |
 | Settings | `claude/settings.json` | Démarrage | Permissions, hooks, plugins |
 | Rules | `claude/rules/*.md` | À la demande (glob-scoped) | Conventions Python, dbt, Terraform |
-| Templates | `claude/templates/*.md` | Jamais (stock pour `cp`) | Starters pour CLAUDE.md projet |
 | Commands | `claude/commands/*.md` | Explicite (`/nom`) | Gestes rituels en contexte principal |
 | Skills | `claude/skills/<name>/` | Explicite | Workflows spécialisés |
 | Agents | `claude/agents/*.md` | Délégation | Subagents en contexte isolé |
