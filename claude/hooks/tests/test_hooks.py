@@ -70,6 +70,28 @@ FORCE_PUSH_MUST_BLOCK = [
     "git push \\\n  --force origin main",
     "git push origin \\\n  main \\\n  --delete",
     "git \\\n  push -f",
+    # --prune deletes the remote branches that have no local counterpart.
+    "git push --prune origin",
+    "git push origin --prune 'refs/heads/*'",
+    # git accepts any unambiguous prefix of a long option.
+    "git push --delet origin old-branch",
+    "git push --de origin old-branch",
+    "git push --mirr backup",
+    "git push --pru origin",
+    # A global option whose value holds spaces, or that takes a separate value.
+    'git -C "/tmp/my dir" push --force',
+    "git -C '/tmp/my other dir' push -f",
+    "git -C /tmp/my\\ dir push --force",
+    'git --git-dir="/tmp/my dir/.git" push --force',
+    'git -c "user.name=A B" push --force',
+    "git --config-env http.extraHeader=HEADER push -f",
+    "sh -c 'git -C /tmp/x push -f'",
+    # A redirection ends nothing: what follows still belongs to the push.
+    "git push origin main 2>&1 --force",
+    "git push origin main >&2 --force",
+    "git push origin main &>push.log --force",
+    # A digit in a short group (-4 is --ipv4).
+    "git push -4f origin main",
 ]
 
 FORCE_PUSH_MUST_PASS = [
@@ -94,6 +116,18 @@ FORCE_PUSH_MUST_PASS = [
     # Continued line without a forbidden option; a plain newline ends the command.
     "git push \\\n  origin main",
     "git push origin main\nls -f",
+    # Long options close to the forbidden ones.
+    "git push --dry-run origin main",
+    "git push --progress origin main",
+    "git push --follow-tags origin main",
+    "git push --no-verify origin main",
+    # A redirection, then a real separator.
+    "git push origin main 2>&1 | tail -f push.log",
+    "git push origin main >push.log 2>&1 && ls -f",
+    "git push origin main & ls -f",
+    # A quoted value with spaces, without a forbidden option.
+    'git -C "/tmp/my dir" push origin main',
+    'git -C "/tmp/my dir" status && ls -f',
 ]
 
 
