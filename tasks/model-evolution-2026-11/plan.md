@@ -1258,7 +1258,7 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     Même hook absent sans `onFailure` : l'appel passe. Les filtres `if` limitent bien le
     blocage aux commandes visées.
   - **Trou fermé** : sur une commande de plusieurs dizaines de Ko contenant une forme
-    interdite, les trois hooks shell sortent en 141 (`SIGPIPE`) au lieu de 2. L'action
-    passait ; elle est maintenant refusée, sans le message d'explication du hook. Cause
-    non corrigée.
+    interdite, les trois hooks shell sortaient en 141 (`SIGPIPE`) au lieu de 2, et l'action
+    passait. Cause corrigée le même jour (`awk` lit toute l'entrée avant de sortir), avec un
+    test sur commande longue par hook, vu en échec avant la correction.
   - **Risque accepté** : `protect_env.py` cassé bloque aussi Read, Edit et Write.
