@@ -248,6 +248,26 @@ RM_RF_MUST_BLOCK = [
     "echo $'it\\'s'\nrm -rf build",
     "rm notes.txt 2>&1 -rf build",
     'ssh host "cd /tmp; rm -rf x"',
+    # Any unquoted rm counts, whatever launcher stands before it.
+    "flock /tmp/lock rm -rf build",
+    "uv run rm -rf build",
+    "kubectl exec pod -- rm -rf build",
+    "some-launcher --opt rm -rf build",
+    "function clean { rm -rf build; }; clean",
+    "clean() { rm -rf build; }; clean",
+    'r"m" -rf build',
+    # Quoted text or a heredoc is run when a shell, or the like, is on the command.
+    "trap 'rm -rf \"$tmp\"' EXIT",
+    "su -c 'rm -rf build'",
+    "echo 'rm -rf build' | sh",
+    "git submodule foreach 'rm -rf build'",
+    "bash -c '\\rm -rf build'",
+    "cat > run.sh <<'EOF'\nrm -rf build\nEOF\nbash run.sh",
+    # Recursive deletion in object storage, through an rm subcommand.
+    "aws s3 rm s3://bucket/data --recursive",
+    "gsutil -m rm -r gs://bucket/data",
+    # Read again without quotes when the command cannot be read to its end.
+    "echo 'never closed\nrm -rf build",
 ]
 
 RM_RF_MUST_PASS = [
@@ -278,6 +298,13 @@ RM_RF_MUST_PASS = [
     "cat > clean.sh <<'EOF'\nrm -rf build\nEOF",
     "git commit -m \"$(cat <<'EOF'\nfix: it's done\n\nrm -rf is blocked\nEOF\n)\"",
     "timeout 30 git rm -r --cached build",
+    'git -C "/tmp/my dir" rm -r --cached build',
+    "bash -c 'git rm -r --cached build'",
+    "bash -c 'rm notes.txt; ls -r'",
+    "aws s3 rm s3://bucket/data/file.csv",
+    "docker rm -f box && ls -r",
+    "ls  # not rm -rf build",
+    "python3 - <<'EOF'\nFORMS = ['rm -rf build']\nEOF",
 ]
 
 
@@ -293,6 +320,13 @@ def test_rm_rf_passes(command: str) -> None:
     result = run_bash_hook(RM_RF, command)
     assert result.returncode == 0, result.stderr
     assert result.stderr == ""
+
+
+def test_rm_rf_message_tells_the_way_out_of_a_false_positive() -> None:
+    # A shell on the command: quoted text is inspected too, fail-closed.
+    err = run_bash_hook(RM_RF, 'git commit -m "no rm -rf here" && bash check.sh').stderr
+    assert "not deleting" in err
+    assert "Write tool" in err
 
 
 # --- ruff-check.sh (HK1) ----------------------------------------------------

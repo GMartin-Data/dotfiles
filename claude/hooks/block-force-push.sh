@@ -21,6 +21,7 @@
 #   2. without regard to quotes, so that this data is inspected too. Only when it may
 #      be run (a word of RUNNERS on the command: `sh -c`, `trap`, `… | bash`), or when
 #      pass 1 did not reach the end of the command (fail-closed).
+# The reading code is the same as in block-rm-rf.sh: fix both together.
 # Out of reach: a push from a script file, a git alias or another language.
 set -euo pipefail
 
