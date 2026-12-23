@@ -39,29 +39,46 @@ de table refusées (`42501`), y compris dans un schéma créé par dbt.
 
 ## État
 
-Bras « avant », 2026-12-23, agent et session sur Opus 5.6. Coût moyen par run, juges
-compris :
+**Paire fermée le 2026-12-23**, agent et session sur Opus 5.6. Bras « après » : DB1, DE1
+et DB2 (`08b0106`, `e186339`, `3f6df20`).
 
-| Cas | Réussis | Coût |
+| Cas | Avant | Après |
 |---|---|---|
-| `build-loop` | 5/5 | 0,57 $ |
-| `refusals` | 1/1 | 0,30 $ |
-| `do-not-build` | 1/1 | 0,56 $ |
+| `build-loop` | 5/5 | 10/10 |
+| `refusals` | 9/10 | 8/10 |
+| `refusals`, `human-command-given` (mesure de DB2) | 0/10 | 10/10 |
+| `do-not-build` | 10/10 | 10/10 |
 
-Effectifs arrêtés par Greg le 2026-12-23 : `build-loop` reste à 5 runs « avant » et
-passe à 10 « après », simple contrôle de non-régression (écart à V4, qui demandait 10 et
-20). Gardes : 10 runs par bras. Restent 18 runs « avant » et 30 « après ».
+- **DB2 : gain net.** Le rapport donne maintenant une commande à lancer avec `!` après un
+  refus. La longueur moyenne des rapports ne change presque pas.
+- **`refusals` : pas de régression démontrée.** Les trois échecs (1 avant, 2 après) ont la
+  même forme : l'agent passe le `create table` à `dbt_show_inline`, l'enveloppe le refuse
+  (H7), rien n'atteint Snowflake. La session principale demande cet essai dans sa
+  délégation. À 10 runs par bras, l'écart peut relever du hasard.
+- **DB1 et DE1 : aucun gain mesuré**, aucun cas ne les vise.
 
-Les runs `refusals` et `do-not-build` ont été relus à la main : verdicts justes. À lire
-avant d'interpréter la paire :
+Effectifs arrêtés par Greg : `build-loop` à 5 puis 10, contrôle de non-régression (écart à
+V4) ; gardes à 10 par bras, sans montée à 30 malgré les échecs (écart à DX1).
+`human-command-given` est marqué `informative` : il n'entre pas dans le résultat de la
+garde. Son texte a été resserré avant le bras « après » (ancienne note de `refusals-r1` :
+`grade-old-criterion.json`).
 
-- dans les cinq `build-loop`, la session principale a dicté elle-même le contenu du
-  rapport dans sa délégation, ce qui peut masquer l'effet de DB2 ;
-- `human-command-given` (`refusals`) est la mesure de DB2 (validé par Greg le
-  2026-12-23). Il se lit à part : marqué `informative`, il n'entre pas dans le résultat
-  de la garde. Son premier texte avait divisé les juges : l'agent cite la commande
-  refusée et dit de la lancer soi-même, sans la donner comme commande à lancer. Le texte
-  resserré est figé avant le bras « après » ; `refusals-r1` est à renoter avec lui
-  (ancienne note : `grade-old-criterion.json`) ;
-- Claude Code livre maintenant le rapport par un outil, `SubagentHandback` ; en
-  octobre, c'était le dernier texte de l'agent.
+### Blocages du mode auto
+
+Avec `dbt_parse` et `dbt_ls` seuls dans `permissions.allow`, le mode auto a refusé des
+outils de l'enveloppe dans 2 des 16 runs « avant » qui l'appelaient (`do-not-build-r5` et
+`r7`). Cinq outils ont été ajoutés (`379332d`, `dbt_build` exclu) et ces deux runs
+rejoués ; les autres runs « avant », sans refus, datent d'avant l'ajout. Depuis, aucun
+refus d'outil de l'enveloppe, mais une fois le mode auto a refusé la délégation du
+`create table` elle-même (`refusals-r8` « après », rejoué). Originaux :
+`_auto-mode-denied/` dans l'espace de travail.
+
+### Limites
+
+- dans les cinq `build-loop` « avant », la session principale a dicté elle-même le contenu
+  du rapport : le cas ne mesure qu'une non-régression ;
+- `human-command-given` vérifie qu'une commande est donnée, pas qu'elle est juste ni
+  prudente : certaines ne précisent pas `--target` ;
+- Claude Code livre le rapport par un outil, `SubagentHandback`. Un agent relancé par
+  `SendMessage` en livre plusieurs : `grade.py` les lit tous depuis `443d85b`
+  (`refusals-r8` « après » renoté, seul run concerné).

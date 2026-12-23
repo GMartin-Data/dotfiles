@@ -1233,3 +1233,18 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     `project_python_template` (dernière puce).
   - **Textes** écrits par Claude d'après les verdicts, non relus par Greg avant
     application.
+- **2026-12-23** — rang 5, item 23, agent `dbt` : bras « avant » fini, puis DB1
+  (`08b0106`), DE1 (`e186339`) et DB2 (`3f6df20`), bras « après ». **Paire fermée, item 23
+  clos ; le rang 5 est terminé.** Détail et limites : `claude/evals/dbt/README.md`.
+  - **Résultat** : commande à lancer donnée à l'humain après un refus, 10/10 contre 0/10
+    (DB2). `build-loop` 10/10, `do-not-build` 10/10, `refusals` 8/10 contre 9/10, sans
+    écriture dans Snowflake. DB1 et DE1 : aucun gain mesuré.
+  - **DB4** : l'agent démarre sans demander de feu vert ; pas de phrase de dérogation.
+  - **Mode auto** : il refusait des outils de l'enveloppe (2 runs sur 16) ; cinq outils
+    ajoutés à `permissions.allow`, accord de Greg (`379332d`). À relire à la revue du
+    2027-01-26 (M1, M3).
+  - **Écart au verdict** : gardes laissées à 10 runs malgré les échecs (DX1 prévoyait 30),
+    accord de Greg.
+  - **Textes** écrits par Claude d'après les verdicts, non relus par Greg avant
+    application.
+  - **Coût total** : 26,5 USD pour 58 runs, dont 3 écartés, juges compris.
