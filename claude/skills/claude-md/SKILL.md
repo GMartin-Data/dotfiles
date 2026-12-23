@@ -22,11 +22,16 @@ S'il est **absent** (Read échoue), enchaîner directement sur le pré-flight.
 
 **Ne pas lancer le pré-flight ni l'interview avant la décision de l'utilisateur** quand la gate est ouverte.
 
+- **Remplacer** : l'interview entière, puis un fichier neuf.
+- **Étendre** : comparer le fichier aux sections de `reference/output-format.md`, en jugeant sur le contenu et non sur le titre. Annoncer les sections absentes et ne mener que leurs phases, sans les deux blocs du pré-flight, jusqu'à la validation finale. Le texte existant reste tel quel : l'ajout se fait par `Edit`, jamais en réécrivant le fichier.
+- **Abandonner** : s'arrêter, sans rien écrire.
+
 #### Test
 - `CLAUDE.md` absent → aucune question ; le pré-flight enchaîne directement.
 - `CLAUDE.md` présent et vide → signalé comme vide, question remplacer / étendre / abandonner ; ni pré-flight ni Phase 1 avant la réponse.
 - `CLAUDE.md` présent et non vide → résumé de son contenu, même question, même attente.
 - Réponse « abandonner » → arrêt propre, fichier existant intouché.
+- Réponse « étendre » → seules les sections absentes sont interrogées ; après validation, elles sont ajoutées par `Edit`, le texte existant intact.
 
 ---
 
