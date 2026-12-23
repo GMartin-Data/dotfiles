@@ -69,16 +69,17 @@ flowchart LR
     PRDIN[("PRD.md")] --> PLC["/planning"]
     CMIN[("CLAUDE.md")] --> PLC
     PLC --> PLD[("PLAN.md")]
-    PLD --> G2["/grill sur PLAN"]
+    PLD --> G2["/grill PLAN.md"]
     G2 -.->|décisions candidates| ADR2["/adr"]
     G2 --> FRZ2{{"gel du PLAN"}}
 ```
 
 `/planning` **dérive** le PLAN du PRD et de CLAUDE.md — il ne ré-idée ni le
 *quoi* ni le *pourquoi*, déjà figés. Seconde invocation de `/grill`, sur le PLAN
-cette fois : **un artefact grillé par invocation**, jamais les deux à la fois ;
-le PRD y est lu comme référence. Une contradiction ou un oubli se corrige
-directement dans le PLAN tant qu'il n'est pas gelé.
+cette fois (`/grill PLAN.md` : sans chemin, la command prend le PRD) : **un
+artefact grillé par invocation**, jamais les deux à la fois ; le PRD y est lu
+comme référence. Une contradiction ou un oubli se corrige directement dans le
+PLAN tant qu'il n'est pas gelé.
 
 ### Phase 2 — Implémentation (boucle par session)
 
@@ -395,7 +396,7 @@ flowchart LR
     C --> D{{"gel du PRD"}}
     D --> E["/planning"]
     A --> E
-    E --> F["/grill sur PLAN"]
+    E --> F["/grill PLAN.md"]
     F --> G{{"gel du PLAN"}}
     G --> H(["Phase 2"])
 ```

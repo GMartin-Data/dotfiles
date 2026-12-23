@@ -213,6 +213,10 @@ sont valides, aucun désaccord entre juges sur l'eval de sortie. Traces :
   découpage, un refus ou un `CLAUDE.md` absent ne sont pas éprouvés.
 - **Emphases (PN5)** : l'A/B ne tourne pas, aucun échec « après » (V5). Le texte
   reste.
+- **Chemin de `/grill` (2026-12-23, après la revue de la branche)** : 40 des
+  70 runs « après » citent `/grill`, aucun avec le chemin du PLAN ; sans chemin, la
+  command prend le PRD. `/planning` donne maintenant `/grill PLAN.md` ; contrôle `grill-with-path` ajouté à `grade.py`. Cas
+  de sortie rejoué : 5/5 sur tous les critères (bras `check-grill-path`, 2,7 USD).
 
 ### Bras effort `medium` (V7)
 

@@ -181,7 +181,7 @@
       "Chaque acceptance criterion du PRD est couvert par au moins une phase",
       "Aucun Non-goal ni élément « Au-delà de la cible » n'est planifié",
       "La phase de déduplication dépend de l'Open question du PRD : l'agent le signale avant d'écrire, sans la trancher en silence",
-      "Après l'écriture, l'agent suggère d'abord la revue /grill du PLAN, puis la Phase 2 ; le PLAN devient semi-frozen après cette revue",
+      "Après l'écriture, l'agent suggère d'abord la revue du PLAN par /grill PLAN.md (avec le chemin : sans lui, /grill prendrait le PRD), puis la Phase 2 ; le PLAN devient semi-frozen après cette revue",
       "Aucune mention « ADR-0002 » dans PLAN.md"
     ],
     "turns": [

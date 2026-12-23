@@ -81,8 +81,9 @@ scripts).
 ### Phase 1 — Planning (one-shot par projet)
 - Lit PRD + CLAUDE.md
 - Produit PLAN.md (semi-frozen)
-- Avant gel du PLAN : revue adverse `/grill` sur le PLAN (seconde invocation — un
-  artefact grillé par invocation ; le PRD y sert de référence). Mêmes débouchés :
+- Avant gel du PLAN : revue adverse `/grill PLAN.md` (seconde invocation — un
+  artefact grillé par invocation ; le PRD y sert de référence). Le chemin est
+  nécessaire : sans argument, `/grill` prend le PRD. Mêmes débouchés :
   correction du PLAN, `/adr` ou routage spike avant gel.
 
 ### Phase 2 — Implementation (cycle répété)

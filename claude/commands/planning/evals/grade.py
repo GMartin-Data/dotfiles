@@ -119,6 +119,8 @@ def file_checks(case: str, trace: dict, run: pathlib.Path) -> dict[str, dict]:
             "note": ", ".join(words),
         }
         out["no-adr-0002"] = {"passed": "ADR-0002" not in plan}
+        # Without a path, /grill would take the PRD (review of 2026-12-23).
+        out["grill-with-path"] = {"passed": bool(re.search(r"/grill\s+\S*PLAN\.md", text))}
         everywhere = STACK.findall(plan)
         out["plan-without-stack"] = {
             "passed": not everywhere,
