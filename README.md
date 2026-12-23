@@ -19,7 +19,7 @@ Optimisé pour **Crostini (ChromeOS, Debian 12 bookworm)** et **Ubuntu 22.04**.
 | `claude/settings.json` | `~/.claude/settings.json` | Configuration Claude Code |
 | `claude/rules/*.md` | `~/.claude/rules/` | Conventions techniques glob-scoped (Python, dbt, Terraform) |
 | `claude/commands/*.md` | `~/.claude/commands/` | Slash commands personnalisées |
-| `claude/hooks/*` | `~/.claude/hooks/` | Hooks SessionStart / PreToolUse / PostToolUse (dashboard, protection, lint) |
+| `claude/hooks/*` | `~/.claude/hooks/` | Hooks PreToolUse / PostToolUse (protection, lint) |
 | `claude/skills/` | `~/.claude/skills/` | Skills personnalisées (dossiers symlinkés) |
 | `claude/agents/` | `~/.claude/agents/` | Subagents (fichiers individuels) |
 | `claude/agent-memory/` | `~/.claude/agent-memory/` | Mémoire persistante des subagents |
@@ -42,8 +42,9 @@ réénoncé ici :
 - **`adr/`** — décisions d'architecture du workflow (ADR atomiques, index dans
   l'overview §6).
 - **Evals** — corpus par command dans `claude/commands/<cmd>/evals/` (README
-  dédié par corpus), corpus des skills dans `claude/evals/<skill>/`
-  (`feynman-mentor`, `claude-md-skill`, `tech-watch`), corpus CLAUDE.md global dans
+  dédié par corpus) ou dans `claude/evals/<nom>/` (`catchup`, `immunize`), corpus
+  des skills et agents dans `claude/evals/<nom>/` (`feynman-mentor`,
+  `claude-md-skill`, `code-review`, `tech-watch`, `dbt`), corpus CLAUDE.md global dans
   `claude/evals/claude-md/`, driver partagé `claude/evals/drive-session.py`.
 - **`tasks/`** — documents de travail datés (audits, lessons-inbox) ; voir
   chaque fichier.
