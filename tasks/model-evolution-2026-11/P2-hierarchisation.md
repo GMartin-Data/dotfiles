@@ -158,10 +158,10 @@ attendre la fin des rangs 4 et 5.
 
 | # | Item | Source |
 |---|---|---|
-| 31 | Retrait de `claude/templates/`, l. 68 de `install.sh`, lien, deux README ; phrase de la fiche fondue par ME1 | skill:TP1, ME1 |
-| 32 | `claude/README.md` l. 133, 136, 137, 143-146 | L4, L6 |
-| 33 | Recette de purge de la fiche `project_converting_temperatures_keep` | HK3 |
-| 34 | `grep` : aucune mention d'une règle ou d'un réglage retiré | `plan.md` §5.2 |
+| 31 | Retrait de `claude/templates/`, l. 68 de `install.sh`, lien, deux README ; phrase de la fiche fondue par ME1 — **fait le 2026-12-23 (`6d14165`)** | skill:TP1, ME1 |
+| 32 | `claude/README.md` l. 133, 136, 137, 143-146 — **fait le 2026-12-23 (`2fc53b1`)** | L4, L6 |
+| 33 | Recette de purge de la fiche `project_converting_temperatures_keep` — **fait le 2026-12-23** | HK3 |
+| 34 | `grep` : aucune mention d'une règle ou d'un réglage retiré — **fait le 2026-12-23, hors historique (`tasks/`, `adr/`, `progress.md`, evals)** | `plan.md` §5.2 |
 | 35 | `/code-review` sur le diff, avant de sortir la PR du brouillon | `plan.md` §0 bis |
 
 ## 4. Hors liste

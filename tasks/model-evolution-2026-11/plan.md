@@ -1262,3 +1262,15 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     passait. Cause corrigée le même jour (`awk` lit toute l'entrée avant de sortir), avec un
     test sur commande longue par hook, vu en échec avant la correction.
   - **Risque accepté** : `protect_env.py` cassé bloque aussi Read, Edit et Write.
+- **2026-12-23** — rang 8 (L7), items 31 à 34 appliqués ; reste l'item 35 (`/code-review`).
+  - **TP1** (`6d14165`) : `claude/templates/`, sa ligne de `install.sh`, ses mentions dans
+    les deux README et le lien `~/.claude/templates` de cette machine sont retirés, avec
+    la dernière puce de `project_python_template`. Sur une autre machine, le lien mort est
+    à retirer à la main : la purge de `install.sh` ne couvre pas la racine de `~/.claude`.
+  - **README et vue d'ensemble** (`2fc53b1`) : hooks, `effort: medium` de `tech-watch`,
+    et dans `workflow-overview.md` les lectures de `/catchup` et de `/grill` et l'index
+    des ADR (18). Le `grep` a aussi relevé des restes antérieurs à l'audit, corrigés :
+    hook `SessionStart`, dossier `agents/scripts/`, lecture de `.cruft.json` par `/prd`.
+  - **Contrôle** : parité commands et skills avec `install.sh`, liens relatifs des
+    documents, 235 tests de l'enveloppe et 63 tests des hooks verts.
+  - **Textes** écrits par Claude, non relus par Greg.
