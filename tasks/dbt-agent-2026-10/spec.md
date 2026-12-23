@@ -174,7 +174,7 @@ Injecter seulement le socle et les sections de l'étape en cours (par exemple so
 
 ### `dbt compile` (voir le SQL d'un nœud)
 
-- **[K1]** `dbt --quiet compile --select <nom_exact> --no-introspect --output json`
+- **[K1]** `dbt --quiet compile --select <nom_exact> --no-introspect --output json --target ro`
 - **[K2]** Succès = clé `compiled` présente et non vide.
 - **[K3]** `compile` exécute les `run_query` du modèle, avec ou sans `--no-introspect`. La garde est la cible `ro`, en lecture seule : si Snowflake refuse une écriture (`Insufficient privileges`), rapporte-le, ne le contourne pas.
 - **[K4]** Modèle incremental : le SQL dépend de l'état de la table. Précise `--full-refresh` ou non.
@@ -212,7 +212,7 @@ Injecter seulement le socle et les sections de l'étape en cours (par exemple so
 ### `codegen` (squelettes de code)
 
 - **[G1]** Macros autorisées, sous la cible `ro` : `generate_source`, `generate_base_model`, `generate_model_yaml`, `generate_model_import_ctes`, `generate_unit_test_template`.
-- **[G2]** `dbt --quiet run-operation <macro> --args '{...}' > <chemin_nouveau>` : `--quiet` **avant** `run-operation`.
+- **[G2]** `dbt --quiet run-operation <macro> --args '{...}' --target ro > <chemin_nouveau>` : `--quiet` **avant** `run-operation`.
 - **[G3]** Ne jamais écraser un fichier existant.
 - **[G4]** `generate_model_yaml` : construis d'abord le modèle (`dbt build --select <modèle>`).
 - **[G5]** Après génération : `dbt parse` doit passer et le fichier doit contenir des colonnes.
