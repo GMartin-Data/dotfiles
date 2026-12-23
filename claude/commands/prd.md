@@ -2,7 +2,6 @@
 description: Interview structurée pour produire un PRD conforme au canvas canonique de 11 sections
 argument-hint: [output-filename]
 allowed-tools: Read, Write, Glob
-model: opus
 ---
 
 # PRD Interview
