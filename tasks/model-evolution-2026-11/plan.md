@@ -1274,8 +1274,13 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   - **Contrôle** : parité commands et skills avec `install.sh`, liens relatifs des
     documents, 235 tests de l'enveloppe et 63 tests des hooks verts.
   - **Textes** écrits par Claude, non relus par Greg.
-- **2026-12-23** — rang 8, item 35 : `/code-review high` sur `main...HEAD`, 8 constats, tous
-  traités un par un avec l'accord de Greg. **Rang 8 clos ; ME4 (rang 6) reste seul ouvert.**
+- **2026-12-23** — rang 8, item 35 : revue de `main...HEAD` (niveau `high`), 8 constats, tous
+  traités un par un avec l'accord de Greg. **Restent la revue par la skill maison et ME4
+  (rang 6).**
+  - **Revue intégrée, pas la skill maison** : lancée par Claude, elle a pris la version
+    intégrée de Claude Code, car la skill `code-review` porte `disable-model-invocation: true`.
+    Conventions et invariants de la skill non passés sur la branche : à lancer par Greg avant
+    la fusion.
   - **`block-force-push.sh`** (`d32f4d5`, `8bfb525`) : la réécriture du rang 1 laissait passer
     une option placée après une substitution ou à la ligne suivante, que l'ancien hook
     bloquait. Filtre `if` retiré : en session réelle, il manquait `git -C … push`.
