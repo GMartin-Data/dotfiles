@@ -176,7 +176,7 @@ Injecter seulement le socle et les sections de l'étape en cours (par exemple so
 
 - **[K1]** `dbt --quiet compile --select <nom_exact> --no-introspect --output json`
 - **[K2]** Succès = clé `compiled` présente et non vide.
-- **[K3]** Si l'erreur `Connection already closed` apparaît sur un modèle qui utilise `run_query` ou une macro d'introspection : **n'enlève pas** `--no-introspect` sans accord (risque d'effet de bord).
+- **[K3]** `compile` exécute les `run_query` du modèle, avec ou sans `--no-introspect`. La garde est la cible `ro`, en lecture seule : si Snowflake refuse une écriture (`Insufficient privileges`), rapporte-le, ne le contourne pas.
 - **[K4]** Modèle incremental : le SQL dépend de l'état de la table. Précise `--full-refresh` ou non.
 - **[K5]** Nom exact seulement : `tag:` ou une liste n'affichent rien, ou un seul nœud.
 
@@ -184,15 +184,15 @@ Injecter seulement le socle et les sections de l'étape en cours (par exemple so
 
 <!-- DÉBUT SECTION show -->
 
-### `dbt show` (inspecter un résultat, schéma de dev)
+### `dbt show` (inspecter un résultat, schéma de dev, cible `ro`)
 
-- **[H1]** `dbt --quiet show --select <nom_exact> --limit <N> --output json`
+- **[H1]** `dbt --quiet show --select <nom_exact> --limit <N> --output json --target ro`
 - **[H2]** Succès = clé `show` présente. Aperçu vide : ne conclus pas que le modèle est vide (voir H3).
 - **[H3]** Modèle `incremental` déjà construit : 0 ligne est **attendu** (filtre incremental). Vérifie la matérialisation via `ls`.
 - **[H4]** Un seul nœud, par son nom exact validé par `ls`. Jamais `tag:`, `+`, liste.
 - **[H5]** Les modèles amont doivent être construits, sinon échec ou aperçu faux.
 - **[H6]** SQL finissant par `limit` : ajoute `--limit -1`. Retire tout `;` final.
-- **[H7]** `--inline` : `SELECT` uniquement, avec `--profile <profil_lecture_seule>`.
+- **[H7]** `--inline` : `SELECT` uniquement, sous la cible `ro` du même profil (utilisateur et rôle Snowflake distincts, en lecture seule).
 - **[H8]** `show` ne prouve ni le grain ni l'unicité : seuls les tests dbt le font.
 
 <!-- FIN SECTION show -->
@@ -211,7 +211,7 @@ Injecter seulement le socle et les sections de l'étape en cours (par exemple so
 
 ### `codegen` (squelettes de code)
 
-- **[G1]** Macros autorisées : `generate_source`, `generate_base_model`, `generate_model_yaml`, `generate_model_import_ctes`, `generate_unit_test_template`.
+- **[G1]** Macros autorisées, sous la cible `ro` : `generate_source`, `generate_base_model`, `generate_model_yaml`, `generate_model_import_ctes`, `generate_unit_test_template`.
 - **[G2]** `dbt --quiet run-operation <macro> --args '{...}' > <chemin_nouveau>` : `--quiet` **avant** `run-operation`.
 - **[G3]** Ne jamais écraser un fichier existant.
 - **[G4]** `generate_model_yaml` : construis d'abord le modèle (`dbt build --select <modèle>`).
