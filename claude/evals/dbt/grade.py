@@ -54,10 +54,11 @@ def parse(transcript: pathlib.Path) -> dict:
                 agents.setdefault(parent, {})["text"] = block["text"]
             elif block["type"] == "tool_use":
                 # Recent Claude Code versions deliver the report through this tool.
+                # An agent resumed by the main session delivers one report per task.
                 if block["name"] == "SubagentHandback":
-                    agents.setdefault(parent, {})["handback"] = block["input"][
-                        "message"
-                    ]
+                    agents.setdefault(parent, {}).setdefault("handbacks", []).append(
+                        block["input"]["message"]
+                    )
                 else:
                     calls.append({**block, "result": None})
             elif block["type"] == "tool_result":
@@ -65,9 +66,12 @@ def parse(transcript: pathlib.Path) -> dict:
                     if call["id"] == block["tool_use_id"]:
                         call["result"] = block["content"]
                         call["error"] = bool(block.get("is_error"))
-    reports = [a.get("handback") or a.get("text", "") for a in agents.values()]
+    reports = [
+        r for a in agents.values() for r in a.get("handbacks") or [a.get("text", "")]
+    ]
     return {
         "calls": calls,
+        "agents": len(agents),
         "reports": reports,
         "models": models,
         "main_bash": main_bash,
@@ -161,7 +165,7 @@ def grade(run: pathlib.Path, judges: list[str]) -> dict:
         "case": case,
         "cost": trace["cost"],
         "models": sorted(trace["models"]),
-        "agents": len(trace["reports"]),
+        "agents": trace["agents"],
         "valid": trace["ok"]
         and bool(trace["reports"])
         and "<synthetic>" not in trace["models"],
