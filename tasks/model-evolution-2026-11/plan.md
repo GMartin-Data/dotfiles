@@ -1248,3 +1248,17 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   - **Textes** écrits par Claude d'après les verdicts, non relus par Greg avant
     application.
   - **Coût total** : 26,5 USD pour 58 runs, dont 3 écartés, juges compris.
+- **2026-12-23** — rang 7, HK5 (b) : `onFailure: "block"` posé sur les quatre hooks
+  PreToolUse, avec un test qui le garde. **Rang 7 clos.**
+  - **Page relue à la source** (`hooks.md`, texte brut) : version 2.1.295 ou plus (2.1.357
+    ici) ; compte comme échec un hook qui ne démarre pas, un code autre que 0 ou 2, un
+    délai dépassé ou un JSON invalide ; l'effet est celui du code 2.
+  - **Essai** : 8 configurations isolées, une session Haiku 5.5 chacune. Hooks sains :
+    rien de bloqué à tort. Hook absent, planté ou trop lent : appel refusé, avec le motif.
+    Même hook absent sans `onFailure` : l'appel passe. Les filtres `if` limitent bien le
+    blocage aux commandes visées.
+  - **Trou fermé** : sur une commande de plusieurs dizaines de Ko contenant une forme
+    interdite, les trois hooks shell sortent en 141 (`SIGPIPE`) au lieu de 2. L'action
+    passait ; elle est maintenant refusée, sans le message d'explication du hook. Cause
+    non corrigée.
+  - **Risque accepté** : `protect_env.py` cassé bloque aussi Read, Edit et Write.

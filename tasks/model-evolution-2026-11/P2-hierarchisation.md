@@ -152,7 +152,7 @@ attendre la fin des rangs 4 et 5.
 
 | # | Id | Changement | I / C / R | Condition |
 |---|---|---|---|---|
-| 30 | HK5 (`onFailure`) | `onFailure: "block"` sur les quatre hooks bloquants | 2 / 1 / 3 | relecture de la page des hooks à la source, puis essai |
+| 30 | HK5 (`onFailure`) | `onFailure: "block"` sur les quatre hooks bloquants — **fait le 2026-12-23** | 2 / 1 / 3 | relecture de la page des hooks à la source, puis essai |
 
 ### Rang 8 — Clôture (L7)
 
