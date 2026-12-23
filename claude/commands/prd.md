@@ -50,6 +50,10 @@ Puis s'arrêter. Ne pas continuer l'interview.
 4. **YAGNI** — challenger le scope creep, distinguer ce qui est dans la cible de ce qui la dépasse
 5. **Expliquer les trade-offs** — quand l'utilisateur hésite, fournir le contexte de décision
 6. **Langue** — interview et PRD produits en français
+7. **Phase déjà couverte** — si une réponse antérieure répond déjà à la question
+   d'une phase, énoncer en une ligne ce qui en est retenu et demander
+   confirmation, au lieu de reposer la question. La phase garde son tour : ne
+   pas la fusionner avec une autre ni la tenir pour acquise
 
 **Frontière du PRD** (non négociable, cf. convention) : le PRD dit le *quoi*
 et le *pourquoi*, jamais le *comment*. Si l'utilisateur apporte de la stack,
