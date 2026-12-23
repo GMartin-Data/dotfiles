@@ -15,9 +15,10 @@
 ### Sections obligatoires
 
 - [ ] **Vue d'ensemble du projet** — Nom, structure, composants
-- [ ] **Stack** — Langage, framework, package manager, test framework (par composant)
-- [ ] **Conventions de code** — Style, nommage, linter/formatter (par langage)
-- [ ] **Versioning** — Format de commit, workflow
+- [ ] **Track** — Léger ou non, confirmé par l'utilisateur ; léger : section « Track léger » prévue
+- [ ] **Stack** — Langage, framework, package manager, test framework (par composant) ; sur instance Cruft : renvoi à `.cruft.json`, plus les ajouts confirmés
+- [ ] **Conventions de code** — Style, nommage, linter/formatter (par langage) ; en track léger : les seuls écarts au défaut global
+- [ ] **Versioning** — Format de commit, workflow ; en track léger : les seuls écarts
 
 ### Sections conditionnelles
 
@@ -46,7 +47,7 @@ Présenter le résumé ainsi :
 ```
 Récapitulatif avant génération du CLAUDE.md :
 
-1. Projet : [name] — [structure]
+1. Projet : [name] — [structure] — track léger : [oui / non]
 2. Composants : [list]
 3. Stack :
    - [component 1] : [language, framework, pkg manager, tests]

@@ -20,15 +20,8 @@ Générer avec ces sections (omettre si N/A) :
 ## Vue d'ensemble
 [Brief description + pointers to key docs]
 
-## Structure du projet
-[Tree structure if relevant]
-
-## Reference Documentation
-[If hybrid approach — routing table]
-
-| Document | When to Read |
-|----------|--------------|
-| `.claude/reference/[topic].md` | [trigger] |
+## Track léger
+[Only if confirmed: the criterion in one sentence (single user, no collaborators, no public distribution, non-critical lifetime), then the full path of the rule: `~/dotfiles/adr/0011-track-leger-petits-projets.md`]
 
 ## Conventions [Language] ([component])
 ### Environnement

@@ -72,8 +72,8 @@ Puis s'arrêter et attendre. Deux issues :
 
 - L'utilisateur relance après `/prd` : parcours nominal.
 - L'utilisateur confirme **track léger** : poursuivre le pré-flight sans PRD et
-  consigner la classification dans le CLAUDE.md généré (section renvoyant à
-  ADR-0011) — c'est la déclaration que l'ADR exige. Ne jamais activer cet
+  consigner la classification dans le CLAUDE.md généré (section « Track léger »
+  du gabarit) — c'est la déclaration que l'ADR exige. Ne jamais activer cet
   override sans confirmation humaine explicite.
 
 Si `.cruft.json` est **absent** : pas de gate, le scénario est hors workflow Cruft (projet existant, dotfiles, tooling, scripts) — poursuivre normalement, même sans PRD.
@@ -121,7 +121,7 @@ Principe : ce que les artefacts disent déjà n'est pas redemandé.
 L'interview ne porte que sur ce qui mérite délibération humaine.
 ```
 
-**Pour les Phases 1, 2, 8 et 11, suivre `reference/instance-aware-flow.md` au lieu du texte standard ci-dessous.** Les Phases 3, 4, 5, 6, 7, 9, 10 restent telles que définies ci-dessous, **même si leur contenu paraît partiellement déductible depuis l'instance** : ce sont des conventions AI-driven qui méritent délibération.
+**Pour les Phases 1, 2 et 8, suivre `reference/instance-aware-flow.md` au lieu du texte standard ci-dessous.** Les Phases 3, 4, 5, 6, 7, 9, 10 restent telles que définies ci-dessous, **même si leur contenu paraît partiellement déductible depuis l'instance** : ce sont des conventions AI-driven qui méritent délibération. La forme des Phases 3, 5 et 6 dépend du track (question posée avant la Phase 3), pas de l'instance.
 
 #### Test
 - Instance détectée → bloc reproduit mot pour mot : Phases 1, 2, 8, 11 annoncées allégées, aucune autre ; `reference/instance-aware-flow.md` nommé.
@@ -171,6 +171,22 @@ Pour chaque composant :
 - Framework
 - Package manager
 - Framework de test
+
+### Track léger — question posée une fois, avant la Phase 3
+
+Avec ou sans Cruft, sauf si la réponse est déjà donnée : à la gate Cruft, ou par le CLAUDE.md existant en mode « étendre ».
+
+« Ce projet est-il en track léger ? Il faut les quatre conditions : un seul utilisateur, aucun collaborateur, aucune distribution publique, durée de vie non critique. »
+
+Quand les artefacts laissent deviner la réponse, la proposer ; l'utilisateur confirme toujours. Elle fixe la forme des Phases 3, 5 et 6 :
+
+- **Track léger** : ouvrir la phase sur le défaut global déjà en vigueur (CLAUDE.md global, `~/.claude/rules/`) et ne demander que la dérogation. Le CLAUDE.md produit ne porte que les écarts, jamais une reprise de la règle globale.
+- **Hors track léger** : poser la phase en entier. Le CLAUDE.md produit se suffit, pour un lecteur qui n'a pas `~/.claude`.
+
+#### Test
+- Projet sans Cruft → question du track léger posée avant la Phase 3 ; track léger déjà confirmé à la gate Cruft → question non reposée.
+- Track léger confirmé → Phases 3, 5 et 6 ouvertes sur le défaut global, seule la dérogation est demandée ; le fichier produit déclare le track léger et ne reprend aucune règle globale.
+- Hors track léger → Phases 3, 5 et 6 posées en entier ; le fichier produit porte lui-même ces conventions.
 
 ### Phase 3 — Conventions de code (par langage)
 
