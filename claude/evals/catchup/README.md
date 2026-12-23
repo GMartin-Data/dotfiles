@@ -57,7 +57,9 @@ uv run --script grade.py "$WS" --arm before --judge "$JUDGE"
 - **Run invalide** : la session tourne sur Opus 5.6 et la command épingle Haiku
   5.5. Une réponse servie par un autre modèle que Haiku prouve que la command
   n'a pas été exécutée ; le run n'est alors compté ni en succès ni en échec.
-  Précaution née d'un run du runner noté 0,8 sans la command.
+  Précaution née d'un run du runner noté 0,8 sans la command. Un run sans
+  résultat final (délai dépassé, plantage) est invalide lui aussi ; sans fichier
+  `done`, il arrête la relance jusqu'à son retrait à la main.
 - **Juge** : un appel par critère, raison donnée avant le verdict. Le runner
   fait voter trois fois un juge sans raisonnement : les deux ne se comparent pas.
 - Effectifs : `P2-hierarchisation.md` §11 (5 runs « avant », montée à 10 s'ils

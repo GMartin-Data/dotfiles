@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # Run one arm of the /catchup case with `claude -p`, each run in its own fixture
 # and its own CLAUDE_CONFIG_DIR. Why not the official runner: README.md, "Moteur".
-# Idempotent: a run directory that holds a non-empty transcript.jsonl is skipped.
-# Never deletes anything: a stale, incomplete run directory stops the script and
-# must be removed by hand. Grade the runs afterwards with grade.py.
+# Idempotent: a run that holds a "done" file is skipped. Never deletes anything:
+# an incomplete run directory stops the script and must be removed by hand. Grade the runs afterwards with grade.py.
 #
 # Usage: run-campaign.sh <workspace-root> --arm <label> [--reps N] [--jobs N]
 #                        [--effort <level>] [--source <claude-dir>]
@@ -56,7 +55,7 @@ run_one() {
       --tools "Read,Bash" --permission-mode dontAsk --strict-mcp-config \
       --output-format stream-json --verbose \
       < /dev/null > ../transcript.jsonl 2> ../stderr.log ) || status=$?
-  [ "$status" -eq 0 ] || echo "$status" > "$run/failed"
+  if [ "$status" -eq 0 ]; then touch "$run/done"; else echo "$status" > "$run/failed"; fi
   echo "<<< $(basename "$run") (exit $status)"
 }
 
@@ -64,7 +63,7 @@ run_one() {
 TODO=()
 for REP in $(seq 1 "$REPS"); do
   RUN="$WS/$ARM-r$REP"
-  if [ -s "$RUN/transcript.jsonl" ]; then
+  if [ -e "$RUN/done" ]; then
     echo "skip $ARM-r$REP (done)"
   elif [ -e "$RUN" ]; then
     echo "stale run directory, remove it by hand first: $RUN" >&2

@@ -40,9 +40,12 @@ JUDGE_SYSTEM = (
 
 def parse(transcript: pathlib.Path) -> dict:
     """Extract the serving models, tool calls, final text and cost of a run."""
-    models, uses, failed, final, cost = set(), [], set(), "", 0.0
+    models, uses, failed, final, cost, finished = set(), [], set(), "", 0.0, False
     for line in transcript.read_text().splitlines():
-        event = json.loads(line)
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:  # a killed run can stop in the middle of a line
+            continue
         if event.get("type") == "assistant":
             models.add(event["message"]["model"])
             uses += [b for b in event["message"]["content"] if b["type"] == "tool_use"]
@@ -56,8 +59,15 @@ def parse(transcript: pathlib.Path) -> dict:
             }
         elif event.get("type") == "result":
             final, cost = event.get("result", ""), event.get("total_cost_usd", 0.0)
+            finished = event.get("subtype") == "success" and not event.get("is_error")
     calls = [(b["name"], b["input"], b["id"] not in failed) for b in uses]
-    return {"models": sorted(models), "calls": calls, "final": final, "cost": cost}
+    return {
+        "models": sorted(models),
+        "calls": calls,
+        "final": final,
+        "cost": cost,
+        "finished": finished,
+    }
 
 
 def shell_reads(command: str, cwd: pathlib.Path) -> list[str]:
@@ -153,8 +163,11 @@ def grade(run: pathlib.Path, graders: list[dict], model: str) -> dict:
         "cost": trace["cost"],
         "graders": {},
     }
-    report["valid"] = bool(trace["models"]) and all(
-        m.startswith(PINNED_MODEL) for m in trace["models"]
+    report["finished"] = trace["finished"]
+    report["valid"] = (
+        trace["finished"]
+        and bool(trace["models"])
+        and all(m.startswith(PINNED_MODEL) for m in trace["models"])
     )
     if not report["valid"]:
         return report
@@ -212,7 +225,7 @@ def main() -> None:
 
     for r in reports:
         verdict = (
-            "INVALID"
+            ("INVALID" if r.get("finished", True) else "INVALID (unfinished)")
             if not r["valid"]
             else "PASS"
             if all(g["passed"] for g in r["graders"].values())
