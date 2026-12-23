@@ -67,8 +67,11 @@ run_one() {
   cp "$SOURCE/evals/drive-session.py" "$home/dotfiles/claude/evals/"
   ln -s "$HOME/.claude/.credentials.json" "$home/.claude/.credentials.json"
   jq '{hasCompletedOnboarding: true, oauthAccount}' "$HOME/.claude.json" > "$home/.claude.json"
-  # Second safety net: the real files stay out of reach even by absolute path.
-  jq -n --arg h "$HOME" '{permissions: {deny: [
+  # Second safety net: the real files stay out of reach even by absolute path. The
+  # run directory is under the real home, whose CLAUDE.md would load as an ancestor:
+  # the Read rule already prevents it (probed), claudeMdExcludes states it.
+  jq -n --arg h "$HOME" '{claudeMdExcludes: ["\($h)/.claude/**"],
+    permissions: {deny: [
       "Read(/\($h)/.claude/**)", "Edit(/\($h)/.claude/**)",
       "Read(/\($h)/dotfiles/**)", "Edit(/\($h)/dotfiles/**)"]}}' > "$home/.claude/settings.json"
   "$CORPUS_DIR/setup-eval-cwd.sh" "$case_id" "$home/meteo-pipeline" > "$run/setup.log" 2>&1
@@ -76,8 +79,8 @@ run_one() {
       | {type: "user", message: {role: "user", content: .}}' "$CASES_JSON" > "$run/input.jsonl"
   date +%F > "$run/date"
   before="$(real_hash)"
-  HOME="$home" python3 "$DRIVER" "$run/input.jsonl" "$run/transcript.jsonl" \
-    "$home/meteo-pipeline" --model "$MODEL" --effort "$EFFORT" \
+  env -u CLAUDE_CONFIG_DIR HOME="$home" python3 "$DRIVER" "$run/input.jsonl" \
+    "$run/transcript.jsonl" "$home/meteo-pipeline" --model "$MODEL" --effort "$EFFORT" \
     --permission-mode acceptEdits --strict-mcp-config 2> "$run/driver.log" || status=$?
   if [ "$(real_hash)" != "$before" ]; then
     echo "ALERT: the real global CLAUDE.md changed during $run" >&2

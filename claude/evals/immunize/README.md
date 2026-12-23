@@ -73,6 +73,11 @@ uv run --script grade.py "$WS" --arm before
   juges (`judge`). `setup-eval-cwd.sh <id> [cible]` monte la fixture : `git init`
   + commit (l'artefact est réellement versionné), entrée fraîche datée de J-2
   pour `triage-complet`. Il accepte les ids du JSON et leurs alias courts.
+- **Le vrai `CLAUDE.md` global n'a pas été chargé** dans la campagne de décembre,
+  bien que les runs vivent sous le vrai dossier personnel : la règle `deny` de
+  lecture suffit à l'écarter (sonde du 2026-12-23, avec un témoin sans réglages
+  où il est chargé). `claudeMdExcludes` et le retrait de `CLAUDE_CONFIG_DIR` ont
+  été ajoutés ensuite, par précaution.
 - **Isolation : un `HOME` par run**, pas seulement un `CLAUDE_CONFIG_DIR`. La
   command cite `~/.claude/CLAUDE.md` en toutes lettres et s'autorise `Write` et
   `Edit` : avec la seule variable, elle viserait le vrai fichier global. Le
