@@ -50,6 +50,8 @@ Avant le récapitulatif, passer chaque ligne prévue à deux questions :
 
 Deux « oui » : la ligne ne s'écrit pas.
 
+Une exception, hors track léger : le format de commit s'écrit toujours, en une ligne, même si un hook ou le README du projet le dit déjà.
+
 ---
 
 ## Format du récapitulatif
