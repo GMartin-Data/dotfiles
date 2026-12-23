@@ -74,7 +74,8 @@ phases sont obligatoires.**
 
 "Quel problème ce projet résout-il ? (Problème utilisateur, pas solution technique)"
 
-Reformuler pour valider la compréhension.
+Reformuler pour valider la compréhension, même si la réponse est claire
+(exception voulue à la règle 3 : tout le reste en découle).
 
 ### Phase 2 — Objectifs
 
