@@ -22,6 +22,7 @@ COMMAND=$(jq -r '.tool_input.command // empty')
 verdict=$(printf '%s\n' "$COMMAND" \
     | sed -E 's/\$\(/\n/g; s/`/\n/g; s/[;&|]+/\n/g' \
     | awk '
+    function block() { print "BLOCK"; while ((getline rest) > 0) {} exit }   # drain stdin: no SIGPIPE upstream
     function clean(t) { gsub(/^[\042\047(]+|[\042\047)]+$/, "", t); return t }
     {
         n = split($0, tok, /[[:space:]]+/)
@@ -40,9 +41,9 @@ verdict=$(printf '%s\n' "$COMMAND" \
             for (k = j + 1; k <= n; k++) {
                 f = clean(tok[k])
                 if (f == "") continue
-                if (f ~ /^--force/ || f == "--delete" || f == "--mirror") { print "BLOCK"; exit }
-                if (f ~ /^-[A-Za-z]*[fd][A-Za-z]*$/) { print "BLOCK"; exit }
-                if (f ~ /^[+:]/) { print "BLOCK"; exit }              # +ref, :ref
+                if (f ~ /^--force/ || f == "--delete" || f == "--mirror") block()
+                if (f ~ /^-[A-Za-z]*[fd][A-Za-z]*$/) block()
+                if (f ~ /^[+:]/) block()              # +ref, :ref
             }
         }
     }')

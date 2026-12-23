@@ -30,7 +30,7 @@ verdict=$(printf '%s\n' "$COMMAND" | awk '
         split("", seg)
         skip = ""; inspect = 0
     }
-    function block() { print "BLOCK"; exit }
+    function block() { print "BLOCK"; while ((getline rest) > 0) {} exit }   # drain stdin: no SIGPIPE upstream
     function clean(t) { gsub(/^[\042\047({]+|[\042\047)}]+$/, "", t); return t }
     function is_launcher(t) { return (t in LAUNCHERS) || t ~ /(^|\/)python[0-9.]*$/ }
     function dbtish(t, loose) { return t == "dbt" || t ~ /\/dbt$/ || (loose && t ~ /^dbt\./) }

@@ -21,6 +21,7 @@ COMMAND=$(jq -r '.tool_input.command // empty')
 verdict=$(printf '%s\n' "$COMMAND" \
     | sed -E 's/\$\(/\n/g; s/`/\n/g; s/[;&|]+/\n/g' \
     | awk '
+    function block() { print "BLOCK"; while ((getline rest) > 0) {} exit }   # drain stdin: no SIGPIPE upstream
     {
         n = split($0, tok, /[[:space:]]+/)
         rmi = 0
@@ -37,8 +38,8 @@ verdict=$(printf '%s\n' "$COMMAND" \
         for (j = rmi + 1; j <= n; j++) {
             f = tok[j]
             if (f == "") continue
-            if (f == "--recursive") { print "BLOCK"; exit }
-            if (f ~ /^-[A-Za-z]*[rR][A-Za-z]*$/) { print "BLOCK"; exit }
+            if (f == "--recursive") block()
+            if (f ~ /^-[A-Za-z]*[rR][A-Za-z]*$/) block()
         }
     }')
 

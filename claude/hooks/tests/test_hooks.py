@@ -176,6 +176,19 @@ def test_ruff_check_ignores_a_non_python_file(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
+# --- long commands -------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("hook", "command"), [(FORCE_PUSH, "git push --force"), (RM_RF, "rm -r build")]
+)
+def test_blocks_at_the_start_of_a_long_command(hook: Path, command: str) -> None:
+    # Longer than a pipe buffer: awk must read it all, or the writer dies of SIGPIPE (exit 141).
+    result = run_bash_hook(hook, command + "\necho filler" * 30_000)
+    assert result.returncode == 2, result.stderr
+    assert result.stderr.startswith("BLOCKED")
+
+
 # --- settings.json ------------------------------------------------------------
 
 

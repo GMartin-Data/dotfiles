@@ -118,6 +118,13 @@ def test_passes(command: str) -> None:
     assert result.stderr == ""
 
 
+def test_blocks_at_the_start_of_a_long_command() -> None:
+    # Longer than a pipe buffer: awk must read it all, or printf dies of SIGPIPE (exit 141).
+    result = run_hook("dbt build" + "\necho filler" * 30_000)
+    assert result.returncode == 2, result.stderr
+    assert result.stderr.startswith("BLOCKED")
+
+
 def test_block_message_tells_claude_the_two_ways_out() -> None:
     err = run_hook("uv run dbt deps").stderr
     assert "`dbt` subagent" in err
