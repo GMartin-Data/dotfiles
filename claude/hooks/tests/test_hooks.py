@@ -58,6 +58,18 @@ FORCE_PUSH_MUST_BLOCK = [
     "git push origin :old-branch",
     "git push --mirror",
     "git push --mirror backup",
+    # The option follows a command substitution: it still belongs to the outer push.
+    "git push origin $(git branch --show-current) --force",
+    'git push origin "$(git branch --show-current)" --force',
+    "git push origin `git branch --show-current` --force",
+    "git push origin $(git branch | head -1) --force",
+    "git push origin $(basename $(pwd)) --force",
+    # A push inside a substitution is a push too.
+    "echo $(git push --force) done",
+    # Backslash-newline continues the same command.
+    "git push \\\n  --force origin main",
+    "git push origin \\\n  main \\\n  --delete",
+    "git \\\n  push -f",
 ]
 
 FORCE_PUSH_MUST_PASS = [
@@ -74,6 +86,14 @@ FORCE_PUSH_MUST_PASS = [
     "git push origin main && ls -f",
     "echo push done && tail -f build.log",
     'git commit -m "docs: never push --force here"',
+    # The option belongs to the command inside the substitution, or to the next one.
+    "git push origin $(ls -f | head -1)",
+    "git push origin $(git branch --show-current):main",
+    "git push origin `ls -f`",
+    "git push origin $(git branch --show-current) && ls -f",
+    # Continued line without a forbidden option; a plain newline ends the command.
+    "git push \\\n  origin main",
+    "git push origin main\nls -f",
 ]
 
 
