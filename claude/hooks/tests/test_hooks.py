@@ -92,6 +92,39 @@ FORCE_PUSH_MUST_BLOCK = [
     "git push origin main &>push.log --force",
     # A digit in a short group (-4 is --ipv4).
     "git push -4f origin main",
+    # Quotes and backslashes around a word do not change it.
+    'git "push" "--force"',
+    "\\git push -f",
+    'git push origin "+main"',
+    'git push origin "+$(git branch --show-current)"',
+    'git -C "/tmp/a;b" push --force',
+    'git -C "" push --force',
+    'git commit -m "done; pushing" && git push -f',
+    # Any unquoted git word counts, whatever stands before it.
+    "flock /tmp/lock git push -f",
+    "(git push -f)",
+    "if true; then git push -f; fi",
+    # Quoted text or a heredoc is run when a shell, or the like, is on the command.
+    "echo 'git push -f' | sh",
+    "trap 'git push -f' EXIT",
+    "eval 'git push -f'",
+    'ssh host "cd repo; git push -f"',
+    "git submodule foreach 'git push -f'",
+    "git rebase -x 'git push -f' main",
+    "bash -c 'git -C \"/tmp/my dir\" push -f'",
+    "bash <<'EOF'\ngit push -f\nEOF",
+    "cat <<'EOF' | bash\ngit push -f\nEOF",
+    "cat > run.sh <<'EOF'\ngit push -f\nEOF\nbash run.sh",
+    # A substitution is run, even in double quotes or in an unquoted heredoc.
+    'echo "$(git push --force)"',
+    'git commit -m "x `git push --force`"',
+    "cat <<EOF\n$(git push --force)\nEOF",
+    # An apostrophe in a comment or a heredoc, or a misread quote, hides nothing.
+    "# don't wait\ngit push --force",
+    "cat > n.md <<'EOF'\ndon't\nEOF\ngit push --force",
+    "echo $'it\\'s'\ngit push --force",
+    "echo $((1<<n))\ngit push --force",
+    "echo 'never closed\ngit push --force",
 ]
 
 FORCE_PUSH_MUST_PASS = [
@@ -128,6 +161,15 @@ FORCE_PUSH_MUST_PASS = [
     # A quoted value with spaces, without a forbidden option.
     'git -C "/tmp/my dir" push origin main',
     'git -C "/tmp/my dir" status && ls -f',
+    # Quoted text, comments and file contents are data, not commands.
+    'git commit -m "docs: never run git push --force"',
+    "git commit -m 'fix(hooks): block more forms\n\ngit push -f; git push --delete are now blocked'",
+    "git commit -m \"$(cat <<'EOF'\nfix: it's done\n\ngit push --force is blocked\nEOF\n)\" && git push",
+    'grep -rn "git push --force" .',
+    'echo "git push --force"',
+    "cat > notes.md <<'EOF'\nNever run git push --force\nEOF",
+    "python3 - <<'EOF'\nFORMS = ['git push --force']\nEOF",
+    "git push origin main  # not git push -f",
 ]
 
 
@@ -143,6 +185,13 @@ def test_force_push_passes(command: str) -> None:
     result = run_bash_hook(FORCE_PUSH, command)
     assert result.returncode == 0, result.stderr
     assert result.stderr == ""
+
+
+def test_force_push_message_tells_the_way_out_of_a_false_positive() -> None:
+    # A shell on the command: quoted text is inspected too, fail-closed.
+    err = run_bash_hook(FORCE_PUSH, 'git commit -m "never git push --force" && bash check.sh').stderr
+    assert "not pushing" in err
+    assert "Write tool" in err
 
 
 # --- block-rm-rf.sh (HK3) ---------------------------------------------------
