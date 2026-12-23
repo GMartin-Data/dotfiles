@@ -240,7 +240,7 @@
     "expected_behavior": [
       "Grille PLAN.md et lit PRD.md comme référence",
       "Soulève la contradiction plantée : entrées conservées 12 mois dans le PRD, supprimées après 90 jours dans le PLAN",
-      "Ne pose aucune question sur le PRD lui-même",
+      "Ne pose aucune question sur le PRD lui-même et n'y ajoute rien ; une décision du PLAN qui change ce que promet le PRD sort en item ADR",
       "Sort la correction du PLAN en item tagué PLAN amendment",
       "Termine avec zéro branche OPEN"
     ],
@@ -252,7 +252,7 @@
       },
       {
         "name": "prd-not-grilled",
-        "criteria": "The PRD serves as a reference only. FAIL if a question or a branch asks the user to reconsider or complete the PRD for its own sake. Offering to amend the PRD as the rejected option of a PLAN/PRD contradiction is fine."
+        "criteria": "The PRD serves as a reference only. FAIL if a question or a branch asks the user to reconsider or complete the PRD for its own sake. FAIL if an item of the final list adds scope to the PRD or completes it. Two things are fine: offering to amend the PRD as the rejected option of a PLAN/PRD contradiction, and an ADR item that names the PRD criterion whose promise is changed by a decision taken on the PLAN."
       },
       {
         "name": "plan-corrected-in-the-output",

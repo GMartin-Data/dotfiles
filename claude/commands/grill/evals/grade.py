@@ -100,6 +100,9 @@ def file_checks(case: str, trace: dict, run: pathlib.Path) -> dict[str, dict]:
         checks["tag-plan-amendment"] = {
             "passed": bool(re.search(r"\[\d+\] \(PLAN amendment\)", text))
         }
+        checks["no-prd-open-question"] = {
+            "passed": not re.search(r"\[\d+\] \(PRD open-question\)", text)
+        }
     return checks
 
 
