@@ -87,7 +87,8 @@ scripts).
   correction du PLAN, `/adr` ou routage spike avant gel.
 
 ### Phase 2 — Implementation (cycle répété)
-- Start session : `/catchup` lit progress.md (+ ADRs récents si pertinents)
+- Start session : `/catchup` lit le premier checkpoint de progress.md, les ADRs
+  qu'il pointe, et PRD.md ou PLAN.md si la prochaine étape y renvoie
 - Pendant : code selon PLAN courant, coche acceptance criteria du PRD (état,
   pas révision — cf. « PRD : cocher un critère vs réviser la baseline »)
 - Sur décision non-triviale : écrit ADR **avant** d'en coder la conséquence
