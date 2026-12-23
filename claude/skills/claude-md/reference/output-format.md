@@ -58,7 +58,7 @@ Générer avec ces sections (omettre si N/A) :
 ### Commandes fréquentes
 
 ## Fichiers à ignorer
-[permissions.deny rules in settings.json]
+[`Read` rules of `permissions.deny`, in settings.json]
 
 ## Points d'attention
 [Warnings, secrets, pitfalls]

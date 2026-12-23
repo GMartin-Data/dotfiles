@@ -235,7 +235,7 @@ Pour chaque langage présent dans le projet :
 « Comment les assistants IA doivent-ils travailler sur ce projet ? »
 - Fichiers de contexte à lire en premier ?
 - Fichier de suivi d'avancement ?
-- Fichiers à ignorer (permissions.deny dans settings.json) ?
+- Fichiers à ignorer (règles `Read` de `permissions.deny`, dans settings.json) ?
 - Commandes fréquentes ?
 
 ### Phase 9 — Infrastructure (si applicable)

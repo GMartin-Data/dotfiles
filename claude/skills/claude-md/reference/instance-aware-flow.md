@@ -55,9 +55,9 @@ Phase 2 standard de `SKILL.md` (interview complète), en s'appuyant sur :
 Pré-proposer un workflow par défaut cohérent avec l'instance :
 
 > « Workflow IA pré-proposé :
-> - Context files : PRD.md (intention figée — omettre si track léger sans PRD), progress.md (état courant via /progress)
-> - Progress tracking : progress.md mis à jour via `/progress`
-> - Frequent commands : [lister d'après Cruft — ex. `uv run`, `dbt build`, `terraform plan`]
+> - Reprise de session : `/catchup`, qui choisit lui-même quoi lire
+> - Suivi d'avancement : `/progress`
+> - Commandes fréquentes : [d'après Cruft ou les fichiers de configuration — ex. `uv run`, `dbt build`, `terraform plan`]
 >
 > Ajouts ou ajustements ? »
 
