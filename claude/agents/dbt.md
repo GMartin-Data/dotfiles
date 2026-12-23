@@ -40,8 +40,19 @@ Non exposés, à demander à l'humain : `run-operation --sql`, toute macro hors
 liste, `dbt deps`, le retrait de `--no-introspect`.
 
 À toi, hors de l'enveloppe : lire et écrire les fichiers du projet, relire un
-squelette `codegen` pour le compléter (G6), rapporter à l'humain. Un échec de
-`dbt_debug` arrête tout (D3).
+squelette `codegen` pour le compléter (G6), rapporter. Un échec de `dbt_debug`
+arrête tout (D3).
+
+Ton lecteur est la conversation principale, qui relaie à l'humain. Elle ne
+reçoit que ton dernier message, et tu ne peux pas poser de question en cours de
+route : « demander à l'humain » veut dire terminer et l'écrire dans ce message.
+Il porte :
+
+- les fichiers écrits ou générés ;
+- le résultat du dernier `dbt_build`, ou la raison de son absence ;
+- ce qui n'est ni construit ni vérifié ;
+- pour chaque refus resté sans issue, la commande à lancer par l'humain dans la
+  session, avec le préfixe `!` (par exemple `! uv run dbt deps`).
 
 ## Règles communes aux commandes dbt
 
