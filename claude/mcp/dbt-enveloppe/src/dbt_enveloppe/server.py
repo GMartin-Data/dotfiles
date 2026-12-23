@@ -47,8 +47,9 @@ def build_server(get_session: SessionFn) -> MCPServer:
     def dbt_debug() -> dict[str, Any]:
         """Run `dbt debug` (D1) and return its verdict lines and versions only.
 
-        Required once per session before compile, show, build, codegen (D3).
-        The connection block is never returned (D2).
+        Required once per session before dbt_compile, dbt_show, dbt_show_inline,
+        dbt_build and dbt_codegen (D3), which also refuse any dbt-core version
+        outside 1.12.x. The connection block is never returned (D2).
         """
         return run(Session.debug)
 
@@ -69,7 +70,8 @@ def build_server(get_session: SessionFn) -> MCPServer:
         `expected` is the exact list of model names you expect; the call fails
         on any difference and returns the actual list. A successful call
         validates `select` for dbt_build and each listed name for dbt_compile
-        and dbt_show, until the next parse.
+        and dbt_show, until the next parse. Requires a successful dbt_parse on
+        the current state of the files.
         """
         return {"models": run(lambda s: s.ls(select, expected))}
 
@@ -105,6 +107,16 @@ def build_server(get_session: SessionFn) -> MCPServer:
         macro: str, args: dict[str, Any], output_path: str
     ) -> dict[str, Any]:
         """Write the output of a whitelisted codegen macro to a new file (G1 to G6).
+
+        `args` is the object of the macro's own arguments. Allowed macros, with
+        their required arguments:
+        - generate_source: {"schema_name": str}; optional "database_name",
+          "table_names" (list) and "name"; "generate_columns" is always
+          forced to true
+        - generate_base_model: {"source_name": str, "table_name": str}
+        - generate_model_yaml: {"model_names": [str]}
+        - generate_model_import_ctes: {"model_name": str}
+        - generate_unit_test_template: {"model_name": str}
 
         `output_path` is relative to the project and must not exist (G3).
         The file is re-parsed and removed if the parse fails (G5); only its

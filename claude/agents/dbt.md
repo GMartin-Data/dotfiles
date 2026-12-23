@@ -34,10 +34,10 @@ s'applique : lis le motif, corrige, ne contourne pas.
 
 Préconditions tenues par le serveur : `dbt_compile`, `dbt_show`, `dbt_build`,
 `dbt_codegen` et `dbt_show_inline` exigent un `dbt_debug` réussi et un
-`dbt_parse` réussi sur l'état courant des fichiers — toute écriture dans le
-projet impose un nouveau `dbt_parse`. Non exposés, à demander à l'humain :
-`run-operation --sql`, toute macro hors liste, `dbt deps`, le retrait de
-`--no-introspect`.
+`dbt_parse` réussi sur l'état courant des fichiers ; `dbt_ls` exige ce
+`dbt_parse` seul. Toute écriture dans le projet impose un nouveau `dbt_parse`.
+Non exposés, à demander à l'humain : `run-operation --sql`, toute macro hors
+liste, `dbt deps`, le retrait de `--no-introspect`.
 
 À toi, hors de l'enveloppe : lire et écrire les fichiers du projet, relire un
 squelette `codegen` pour le compléter (G6), rapporter à l'humain. Un échec de
