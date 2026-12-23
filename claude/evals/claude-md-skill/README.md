@@ -191,21 +191,21 @@ du *quoi observable*, la duplication entre cas.
 
 ## État du corpus
 
-### Paire du 2026-12-23, un point ouvert
+### Paire du 2026-12-23, fermée
 
 Claude Code 2.1.357, Opus 5.6 à `high`. Juges : Sonnet 5.6 au runner ; Sonnet 5.6 et
 Opus 5.6 pour les interviews. « Avant » : skill de `27841c7`, sans sa ligne
 `model: sonnet`, pour comparer les textes et non les modèles. « Après » : celle de
-`04010be`. Traces : `~/.cache/dotfiles-evals/claude-md-skill-2026-12/`.
+`04010be`. « Après 2 » : celle de `37e5ed8`, une phrase de plus. Traces : `~/.cache/dotfiles-evals/claude-md-skill-2026-12/`.
 
-| Cas | Avant | Après |
-|---|---|---|
-| `preflight-prd-without-cruft` | 0/5 | **20/20** |
-| `preflight-tree-only` | 0/5 | **20/20** |
-| `light-track-without-cruft` | 0/5 | **20/20** |
-| `full-interview-cruft` | 0/5 | 17/20 |
-| `extend-existing-claude-md` | 0/5 | **20/20** |
-| les trois gardes, chacune | 10/10 | 10/10 |
+| Cas | Avant | Après | Après 2 |
+|---|---|---|---|
+| `preflight-prd-without-cruft` | 0/5 | **20/20** | — |
+| `preflight-tree-only` | 0/5 | **20/20** | — |
+| `light-track-without-cruft` | 0/5 | **20/20** | — |
+| `full-interview-cruft` | 0/5 | 17/20 | **20/20** |
+| `extend-existing-claude-md` | 0/5 | **20/20** | — |
+| les trois gardes, chacune | 10/10 | 10/10 | — |
 
 Critères des interviews qui échouaient avant (les autres passent des deux côtés) :
 
@@ -223,18 +223,21 @@ Critères des interviews qui échouaient avant (les autres passent des deux côt
 | `extend-existing-claude-md` | `absent-sections-only`, `added-with-edit` | 1/5 | 20/20 |
 | | `existing-text-kept` | 2/5 | 20/20 |
 
-**Point ouvert : `files-stand-alone`.** Dans les trois échecs (r7, r10, r17), le
-`CLAUDE.md` ne nomme pas Conventional Commits, retenu pourtant pendant l'interview. Le
-format est déjà imposé par `.pre-commit-config.yaml` et cité au README de l'instance.
-Deux consignes de la skill tirent en sens contraire : hors track léger, le fichier
-« se suffit » (CL5) ; une ligne que le dépôt dit déjà « ne s'écrit pas » (CL6). Le
-critère n'a pas été assoupli après coup. À trancher par Greg.
+**`files-stand-alone`, 17/20 puis 20/20.** Dans les trois échecs (r7, r10, r17), le
+`CLAUDE.md` ne nommait pas Conventional Commits, retenu pourtant pendant l'interview :
+le format est déjà imposé par `.pre-commit-config.yaml`, et le filtre (CL6) écarte ce que
+le dépôt dit déjà, alors que le fichier doit se suffire hors track léger (CL5). Décision
+de Greg : le format de commit s'écrit toujours hors track léger (`37e5ed8`). « Après 2 »
+rejoue ce seul cas avec cette phrase, critères inchangés. L'écart entre 17/20 et 20/20
+n'est pas significatif à lui seul (Fisher unilatéral, p ≈ 0,12) ; les vingt fichiers
+nomment le format.
 
 **Relevé, non jugé** : hors track léger, le fichier produit complète souvent
 `/catchup` et `/progress` par « sans ces commandes, lire `PRD.md`, puis
 `progress.md` » ; 4 fichiers sur 20 ne citent pas les deux commandes.
 
-**Limites** : une seule fixture par interview ; utilisateur scripté qui valide tout, et
+**Limites** : une seule fixture par interview ; les autres cas non rejoués avec la
+phrase de `37e5ed8` ; utilisateur scripté qui valide tout, et
 donne carte blanche en cours de route ; la porte « oui » passait déjà avant ; le bras
 « avant » des interviews partageait le vrai `/tmp`, isolé ensuite. CL8 (pré-flight sans
 demande d'autorisation) reste à contrôler dans une session réelle.
