@@ -1179,4 +1179,6 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   - **Textes** écrits par Claude d'après les verdicts, non relus par Greg avant
     application.
   - **Coût total** : environ 120 USD (runs 99,2, juges 20,8) pour 216 runs valides, essais
-    compris, contre 54 estimés sans les juges. Usage hebdomadaire non relevé.
+    compris, contre 54 estimés sans les juges. Usage hebdomadaire :
+    35 % à la fin (relevé de Greg), contre 24 % à la fin de l'item 18, soit 11 points pour
+    les items 19 et 20.
