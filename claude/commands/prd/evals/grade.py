@@ -116,12 +116,14 @@ def file_checks(
     outline = re.sub(r"^(`{3,}|~{3,}).*?^\1\s*$", "", prd, flags=re.M | re.S)
     sections = re.findall(r"^## (.+?)\s*$", outline, re.M)
     subsections = re.findall(r"^### (.+?)\s*$", outline, re.M)
+    # The heading of the block, not a sentence that announces it.
+    heading = r"^[\W_]*(?:validation\W+)?bloc {}\s*/\s*3"
     blocks = [
         next(
             (
                 i
                 for i, t in enumerate(texts)
-                if re.search(rf"bloc {n}\s*/\s*3", t, re.I)
+                if re.search(heading.format(n), t, re.I | re.M)
             ),
             None,
         )
@@ -147,7 +149,6 @@ def file_checks(
         "block-1-has-the-workflow": {
             "passed": blocks[0] is not None
             and bool(re.search(r"workflow|déroulé", texts[blocks[0]], re.I)),
-            "informative": True,
         },
     }
     if "error_section" in expected:
@@ -209,7 +210,11 @@ def grade(run: pathlib.Path, judges: list[str]) -> dict:
     case = run.name.rsplit("-r", 1)[0]
     trace = parse(run / "transcript.jsonl")
     turns = trace["turns"]
-    sent_turns = json.loads((CORPUS / CASES[case]["script"]).read_text())
+    # What this run was sent: the script may have grown since.
+    sent_turns = [
+        json.loads(line)["message"]["content"]
+        for line in (run / "input.jsonl").read_text().splitlines()
+    ]
     report = {
         "run": run.name,
         "case": case,

@@ -110,6 +110,10 @@ uv run --script grade.py "$WS" --arm before
 - **Titres dans l'exemple de livrable** : la section Format de sortie peut contenir un
   extrait Markdown avec ses propres titres ; `grade.py` ignore les blocs de code.
 
+- **Script trop court** : si la command prend un tour de plus, le bloc 3 tombe sur le
+  dernier message et le PRD n'est pas écrit. `grade.py` affiche le tour d'écriture ; au
+  2026-12-23, il va jusqu'au 19ᵉ, pour 22 à 23 messages.
+
 ## Doctrine d'étoffage
 
 Ajouter une eval **quand** une régression observée rate un invariant non couvert, ou quand
@@ -129,7 +133,41 @@ observable**, pas le **comment**) et deux evals pour le même invariant.
 
 | Command | Statut | Nombre d'evals | Dernière mise à jour |
 |---|---|---|---|
-| `/prd` | ✅ outillé | 9 | 2026-12-23 |
+| `/prd` | ✅ outillé et exécuté | 9 | 2026-12-23 |
 
 Trace du corpus précédent (4 evals, un run par cas, le 2026-07-28) : 4/4. Sessions
 annoncées « Opus/high », mais l'effort n'était pas établi : la clé passée était sans effet.
+
+## Paire du 2026-12-23, fermée
+
+« Avant » : command de `d3397ee`, pin `model: opus`. « Après » : celle de `01a4fab` (E6,
+P1 à P5). Session Opus 5.6 à `high`, juges Sonnet 5.6 et Opus 5.6. 235 runs valides.
+Traces : `~/.cache/dotfiles-evals/prd-2026-12/`.
+
+| Cas | Avant | Après |
+|---|---|---|
+| `rich-first-answer` | 0/5 | **29/30** |
+| `skip-negation`, `skip-synonym`, `skip-word-absent`, `skip-desktop-app`, chacun | 10/10 | 20/20 |
+| `output-canvas-11-sections` | 10/10 | 10/10 |
+| les trois autres gardes, chacune | 10/10 | 10/10 |
+| workflow nominal au Bloc 1, toutes interviews | 0/55 | **120/120** |
+
+- **P2, gain mesuré.** Avant, l'agent ne reposait pas les questions déjà couvertes : il
+  sautait les phases, sans demander confirmation. Après, chacune est confirmée à son tour.
+  L'échec restant est un désaccord entre juges sur une confirmation un peu longue.
+- **P5, gain mesuré**, attendu par construction : la ligne n'existait pas dans le bloc.
+- **P1, aucun gain mesuré.** Les anciens critères, lus à la lettre, auraient dû échouer ;
+  l'agent les lisait déjà selon le sens. La réécriture aligne le texte sur la convention.
+- **P3 et P4, aucun gain mesuré.** Le problème était déjà reformulé 10 fois sur 10 ; les
+  exemples retirés de la Phase 5 n'étaient repris dans aucune des interviews relues par
+  recherche de mots, avant comme après.
+- **Interview plus longue** : le PRD est écrit 0,2 à 1,8 tour plus tard en moyenne selon le
+  cas (3,3 pour `rich-first-answer`, dont deux tours voulus). L'agent prend plus souvent un
+  tour pour faire valider sa reformulation du problème.
+- **Corrections en cours de route** : trois critères de juges précisés et un tour ajouté à
+  `interview-start-empty-cwd` après un premier passage « avant » (rejoué) ; quatre messages
+  ajoutés aux scripts longs après deux runs « après » arrêtés avant l'écriture (rejoués) ;
+  détection des blocs corrigée après la notation, ce qui ne change que
+  `rich-first-answer-r20` (sa note enregistrée garde l'ancien verdict).
+- **Limites** : à 0 échec sur 20, le taux d'échec réel peut encore atteindre 14 % (26 % pour
+  une garde à 10). Un seul projet par cas ; l'utilisateur scripté valide tout.
