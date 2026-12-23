@@ -9,6 +9,11 @@
     "allow": [
       "mcp__dbt-enveloppe__dbt_parse",
       "mcp__dbt-enveloppe__dbt_ls",
+      "mcp__dbt-enveloppe__dbt_debug",
+      "mcp__dbt-enveloppe__dbt_compile",
+      "mcp__dbt-enveloppe__dbt_show",
+      "mcp__dbt-enveloppe__dbt_show_inline",
+      "mcp__dbt-enveloppe__dbt_codegen",
       "Edit(~/tech-watch/**)"
     ],
     "deny": [
