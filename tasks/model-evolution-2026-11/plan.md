@@ -1155,3 +1155,27 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     Greg avant application.
   - **Coût total** : environ 86 USD (runs 64,44, juges 21,61) pour 168 runs, puis 15,43 USD pour
     les 20 du dernier bras : 101,50 USD pour 188 runs, contre 144 estimés sans les juges. Usage hebdomadaire non relevé.
+- **2026-12-23** — rang 4, item 20, skill `claude-md` : outillage et cinq cas neufs
+  (`783328a`), puis E7 et CL8 (`ef82840`), CL1 et CL2 (`0618799`), CL4 (`d379e33`), CL3
+  et CL5 interview (`56c2d67`), CL5 Phase 11 (`2da442b`), CL6 (`be51100`), CL7 et C12
+  (`04010be`). **Un point ouvert, item non clos.** Détail et limites :
+  `claude/evals/claude-md-skill/README.md`.
+  - **Résultat** : les cinq cas neufs échouent 5 fois sur 5 avant. Après, quatre passent
+    20/20 ; l'interview complète sur Cruft passe 17/20. Trois gardes à 10/10 des deux
+    côtés.
+  - **Point ouvert** : trois fichiers sur vingt ne nomment pas Conventional Commits, déjà
+    imposé par le pre-commit du dépôt. CL5 (« le fichier se suffit ») et CL6 (« ne pas
+    écrire ce que le dépôt dit déjà ») tirent en sens contraire.
+  - **Restes ouverts fermés** : au runner officiel, l'effort passé par
+    `CLAUDE_CODE_EFFORT_LEVEL` est bien appliqué ; `/claude-md` s'y résout sans le
+    préfixe `dotfiles:`.
+  - **Écarts aux verdicts** : bras « avant » joué sans le pin `sonnet` ; « étendre » joué
+    jusqu'à l'écriture au lieu de deux tours, sans quoi le texte intact et l'ajout par
+    `Edit` ne se voient pas ; interviews en mode `auto`, `acceptEdits` refusant toute
+    écriture sous `.claude/` ; dans le Bloc 2, la ligne « Principe » ne cite plus
+    Cookiecutter, fausse sans Cruft.
+  - **Runs perdus** : 7 runs de garde « avant », scaffold trop lent, rejoués.
+  - **Textes** écrits par Claude d'après les verdicts, non relus par Greg avant
+    application.
+  - **Coût total** : environ 98 USD (runs 81,5, juges 16,3) pour 196 runs valides, essais
+    compris, contre 54 estimés sans les juges. Usage hebdomadaire non relevé.

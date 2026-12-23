@@ -123,7 +123,7 @@ runs croissant (T3, retenu le 2026-12-22).
 | 17 | `/planning` | XN2, XN3, XN4, XN5 | PN1 (3/2/2), PN2 (2/1/1), PN4 (2/1/1), PN3 (2/1/2), PN6, E6 ; A/B PN5 | 380 |
 | 18 | `/adr` | XA2, XA3, XA4 | A1 (3/1/1), A2 (2/1/1), convention ADR, E6 | 400 |
 | 19 | `/grill` | XG1, XG4, XG2, XG3 | G1 (3/1/1), G2 (3/2/2), G3 (2/2/2), XG5, E5 | 480 longs |
-| 20 | skill `claude-md` | XL1, XL2 | CL1 (3/2/2), CL6 (3/2/2), CL5 (3/3/2), CL3, CL4, CL2, CL8, skill:C12, E7, CL7 (après CA1) | 720 |
+| 20 | skill `claude-md` | XL1, XL2 — **faits** | CL1 (3/2/2), CL6 (3/2/2), CL5 (3/3/2), CL3, CL4, CL2, CL8, skill:C12, E7, CL7 — **faits le 2026-12-23, cinq cas à 0 sur 5 avant ; après, quatre à 20 sur 20 et un à 17 sur 20 ; gardes sans échec ; un point ouvert** | 185 |
 | 21 | `/prd` | prd:X1, X2, X3, X4 | P1 (2/2/2), P2 (2/2/2), P3, P4, P5, E6 | 760 |
 
 ### Rang 5 — Agents (L4)
