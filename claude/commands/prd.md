@@ -242,6 +242,7 @@ Validation bloc 1/3 — Cadrage
 2. Objectifs : [liste courte]
 3. Utilisateurs : [type + persona si applicable]
 4. Interface : [choix]
+5. Workflow nominal : [résumé]
 
 Confirmes-tu ce bloc ? (oui / corrections)
 ```
@@ -253,9 +254,9 @@ Attendre "oui" ou équivalent. Sur corrections, reformuler et revalider ce bloc 
 ```
 Validation bloc 2/3 — Scope
 
-5. Fonctionnalités cibles : [items clés]
-6. Non-goals : [exclusions] / Au-delà de la cible : [différés]
-7. Format de sortie : [résumé, "skippé (UI)" ou "aucun livrable"]
+6. Fonctionnalités cibles : [items clés]
+7. Non-goals : [exclusions] / Au-delà de la cible : [différés]
+8. Format de sortie : [résumé, "skippé (UI)" ou "aucun livrable"]
 
 Confirmes-tu ce bloc ? (oui / corrections)
 ```
@@ -267,10 +268,10 @@ Attendre validation.
 ```
 Validation bloc 3/3 — Contrat & inconnues
 
-8. Contraintes : [liste, ou "aucune"]
-9. Acceptance criteria : [N] scénarios nominaux, [N] comportements d'erreur
-   (ou "skippé"), [N] indicateurs
-10. Open questions : [liste, ou "aucune"]
+9. Contraintes : [liste, ou "aucune"]
+10. Acceptance criteria : [N] scénarios nominaux, [N] comportements d'erreur
+    (ou "skippé"), [N] indicateurs
+11. Open questions : [liste, ou "aucune"]
 
 Confirmes-tu ce bloc ? (oui / corrections)
 ```
