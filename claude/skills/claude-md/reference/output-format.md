@@ -25,8 +25,8 @@ Générer avec ces sections (omettre si N/A) :
 
 ## Conventions [Language] ([component])
 ### Environnement
+[Cruft instance: a pointer to `.cruft.json`, then only the additions confirmed in Phase 2]
 ### Style de code
-### Exemple
 
 ## Tests
 ### Approche

@@ -6,7 +6,7 @@ allowed-tools: Read, Write, Edit, Glob, Bash(ls:*), Bash(find:*)
 
 # Interview Conventions
 
-Processus d'interview structurée pour produire un CLAUDE.md complet (avec structure hiérarchique optionnelle) par questionnement incrémental.
+Processus d'interview structurée pour produire un CLAUDE.md (avec structure hiérarchique optionnelle) par questionnement incrémental.
 
 Les blocs `#### Test` sont des contrats observables (situation → comportement attendu) : ils servent de graines au corpus d'evals et ne s'affichent jamais à l'utilisateur.
 
@@ -333,4 +333,5 @@ Après avoir créé le(s) fichier(s) CLAUDE.md :
 
 #### Test
 - Fichiers écrits → chemins confirmés ; structure hiérarchique ou hybride → liste complète des fichiers créés.
+- CLAUDE.md racine → ni arborescence du projet ni exemple de code ; sur instance Cruft, la stack est un renvoi à `.cruft.json`.
 - `permissions.deny` ou serveurs MCP discutés en interview → rappel correspondant présent ; non discutés → rappel absent.

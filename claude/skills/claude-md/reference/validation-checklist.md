@@ -2,6 +2,7 @@
 
 ## Table des matières
 - [Checklist](#checklist) — sections obligatoires vs conditionnelles à confirmer
+- [Filtre](#filtre) — ce qui ne s'écrit pas
 - [Format du récapitulatif](#format-du-récapitulatif) — template présenté à l'utilisateur
 - [Porte de génération](#porte-de-génération) — pas d'écriture sans « oui » explicite
 
@@ -36,7 +37,18 @@ Inclure si discuté :
 
 - [ ] **Structure diagnostiquée** — Mono / Hiérarchique / Hybride
 - [ ] **Liste des CLAUDE.md composants** — Si hiérarchique ou hybride
-- [ ] **Liste des docs de référence** — Si hybride, avec triggers « When to read »
+- [ ] **Liste des règles `.claude/rules/`** — Chacune avec son `paths:`
+
+---
+
+## Filtre
+
+Avant le récapitulatif, passer chaque ligne prévue à deux questions :
+
+1. Le modèle la trouverait-il en lisant le code ou sa configuration ?
+2. Irait-il regarder de lui-même ?
+
+Deux « oui » : la ligne ne s'écrit pas.
 
 ---
 
