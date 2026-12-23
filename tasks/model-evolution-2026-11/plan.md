@@ -1214,3 +1214,8 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     application.
   - **Coût total** : environ 16 USD pour 32 runs, sans juge (correction par programme),
     contre 16 estimés pour 25. Usage hebdomadaire non relevé.
+- **2026-12-23** — item 0.5 fait, item 23 (agent `dbt`) préparé : compte Snowflake neuf,
+  corpus `claude/evals/dbt/` (trois cas, lanceur, correcteur). Un run d'essai de
+  `build-loop`, compté dans le bras « avant » : réussi, 0,40 USD et 0,25 USD de juges.
+  À ce coût, les 65 runs prévus demandent plutôt 35 à 40 USD, juges compris, que les 13
+  estimés sans les juges. Aucun changement de `dbt.md` avant la fin du bras « avant ».
