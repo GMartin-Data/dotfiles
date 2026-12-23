@@ -69,7 +69,7 @@ Impact / Coût / Risque sont celles des tableaux de départage des rapports ;
 | 0.3 | Soumettre à Greg : six attentes de `triage-complet` ; texte des amorces de `/adr` — **fait le 2026-12-22 : validés, consignés en `L3-immunize.md` §7.2 et `L3-adr.md` §7.2** | imm:XM2, XA3 |
 | 0.4 | ADR qui raffine la décision D6 de l'ADR-0015 — **fait le 2026-12-22 : ADR-0018, `Accepted` le même jour à la fermeture de la paire de `/immunize`** | imm:M1 |
 | 0.5 | Compte Snowflake d'essai neuf — **fait le 2026-12-23 ; droits et lecture seule vérifiés** | DX1 |
-| 0.6 | Coup d'œil de Greg à la note hors dépôt, avant ME6 | ME6 |
+| 0.6 | Coup d'œil de Greg à la note hors dépôt, avant ME6 — **fait le 2026-12-23** | ME6 |
 
 ### Rang 1 — Hooks (L6)
 
@@ -141,12 +141,12 @@ attendre la fin des rangs 4 et 5.
 
 | # | Id | Changement | I / C / R |
 |---|---|---|---|
-| 24 | ME1 | deux fiches fondues en une | 2 / 1 / 1 |
-| 25 | ME5 | instantanés de statut retirés | 2 / 1 / 1 |
-| 26 | ME4 | `feedback_insights_protocol` réduite au hors-issue | 2 / 1 / 2 |
-| 27 | ME2, ME8 | deux phrases réécrites ; deux liens corrigés | 1 / 1 / 1 |
-| 28 | ME6 | fiche de concept retirée (après 0.6) | 1 / 1 / 1 |
-| 29 | PH4 | fiche `project_f4_sql_style_pending` retirée | 1 / 1 / 1 |
+| 24 | ME1 | deux fiches fondues en une — **fait le 2026-12-23** (`project_python_template`) | 2 / 1 / 1 |
+| 25 | ME5 | instantanés de statut retirés — **fait le 2026-12-23** | 2 / 1 / 1 |
+| 26 | ME4 | `feedback_insights_protocol` réduite au hors-issue — **après le cycle du 2026-12-26**, joué avec la fiche actuelle | 2 / 1 / 2 |
+| 27 | ME2, ME8 | deux phrases réécrites ; deux liens corrigés — **fait le 2026-12-23** | 1 / 1 / 1 |
+| 28 | ME6 | fiche de concept retirée (après 0.6) — **fait le 2026-12-23** | 1 / 1 / 1 |
+| 29 | PH4 | fiche `project_f4_sql_style_pending` retirée — **fait le 2026-12-23** | 1 / 1 / 1 |
 
 ### Rang 7 — En dernier
 

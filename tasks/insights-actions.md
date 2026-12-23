@@ -93,6 +93,9 @@ un verdict, pas un oubli.
      2026-10-26 (ADR-0008, workspace teach en CWD) a dépassé les 7 jours ;
      son déclencheur de réouverture doit survivre dans l'archive
      (`tasks/model-evolution-2026-11/L5-memoire.md`, LI1) ;
+   - **après le cycle, réduire la fiche de mémoire** `feedback_insights_protocol`
+     à ce que l'issue ne porte pas (`L5-memoire.md`, ME4, verdict rendu) ; le
+     cycle lui-même se joue avec la fiche actuelle ;
    - remesurer le ratio méta/produit (1 % au cycle du 26/11 ; chantier mods
      en suspens) ;
    - en observation, à ressortir si répétés : pronoms ambigus et vocabulaire

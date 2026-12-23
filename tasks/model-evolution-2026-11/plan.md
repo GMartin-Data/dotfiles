@@ -1219,3 +1219,17 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   `build-loop`, compté dans le bras « avant » : réussi, 0,40 USD et 0,25 USD de juges.
   À ce coût, les 65 runs prévus demandent plutôt 35 à 40 USD, juges compris, que les 13
   estimés sans les juges. Aucun changement de `dbt.md` avant la fin du bras « avant ».
+- **2026-12-23** — rang 6, mémoire : ME1, ME2, ME5, ME6, ME8 et PH4 appliqués, sans
+  aucun run. Copie datée faite avant la première modification :
+  `~/claude-audit-notes/memory-backup-2026-12-23/`.
+  - **Contrôle** : 13 lignes d'index pour 13 fiches, aucun lien `[[…]]` sans cible.
+  - **ME5** : la roadmap hors dépôt a été lue cette fois ; son §6 porte déjà tous les
+    statuts retirés des fiches. Le déclencheur reformulé de R1 passe dans le corps de
+    la fiche AIDD.
+  - **ME6** : fiche retirée après lecture de la note hors dépôt par Greg (0.6).
+  - **Reste** : ME4, après le cycle `/insights` du 2026-12-26 (contrainte du verdict,
+    inscrite à l'ordre du jour de `tasks/insights-actions.md`).
+  - **Pour L7** : la phrase sur `claude/templates/` est désormais dans
+    `project_python_template` (dernière puce).
+  - **Textes** écrits par Claude d'après les verdicts, non relus par Greg avant
+    application.
