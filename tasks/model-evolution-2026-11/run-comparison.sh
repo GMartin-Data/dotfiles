@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# DATED SCRIPT, kept as the record of the runs of 2026-12-04, not maintained. Since
+# 2026-12-22 `code-review` fails: its corpus has a new layout and no variant B2 (use
+# claude/evals/code-review/run-campaign.sh). To replay it as it was, export commit
+# e47e6d6: git archive e47e6d6 | tar -x -C <dir>. The other corpora still start.
+#
 # Run one (corpus, model) arm of the default-model comparison defined in
 # L1-evaluation.md (workflow audit 2026-11), or sum the reported costs.
 #

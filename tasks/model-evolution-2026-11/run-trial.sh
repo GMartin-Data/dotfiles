@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# DATED SCRIPT, kept as the record of the trial runs of 2026-12-22, not maintained.
+# Since 2026-12-23 `prd` and `grill` fail: their corpora have new fixtures (use the
+# run-campaign.sh of each corpus). To replay them as they were, export commit
+# f522f0b: git archive f522f0b | tar -x -C <dir>. The other case types still start.
+#
 # Phase 2 trial runs (workflow audit 2026-11, P2-hierarchisation.md §6): one run
 # per case type, on existing cases, to measure cost and duration before the
 # replay sample sizes are fixed.
