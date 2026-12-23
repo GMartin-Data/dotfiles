@@ -303,6 +303,20 @@ def main() -> None:
         f"runs {sum(r['cost'] for r in reports):.2f} USD, "
         f"judges {sum(r['judge_cost'] for r in reports):.2f} USD"
     )
+    # A crash or a timeout may come from the tested version: say it, never hide it.
+    launched = [p for p in (args.workspace / args.arm).iterdir() if p.is_dir()]
+    unfinished = [
+        f"{p.name} (exit {(p / 'failed').read_text().strip()})"
+        if (p / "failed").exists()
+        else f"{p.name} (cut or still running)"
+        for p in sorted(launched)
+        if not (p / "done").exists()
+    ]
+    if unfinished:
+        print(
+            f"WARNING: {len(unfinished)} unfinished run(s) out of {len(launched)} launched, "
+            f"in none of the counts above: {', '.join(unfinished)}"
+        )
 
 
 if __name__ == "__main__":
