@@ -23,6 +23,11 @@ link "$DOTFILES_DIR/zsh/.zshrc"             "$HOME/.zshrc"
 # --- Git ---
 link "$DOTFILES_DIR/git/.gitconfig"         "$HOME/.gitconfig"
 
+# --- GnuPG ---
+# gpg avertit si son dossier est lisible par d'autres : droits posés ici.
+link "$DOTFILES_DIR/gnupg/gpg-agent.conf"   "$HOME/.gnupg/gpg-agent.conf"
+chmod 700 "$HOME/.gnupg"
+
 # --- Scripts ---
 link "$DOTFILES_DIR/scripts/maintenance.sh" "$HOME/scripts/maintenance.sh"
 

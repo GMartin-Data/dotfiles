@@ -11,6 +11,7 @@ Optimisé pour **Crostini (ChromeOS, Debian 12 bookworm)** et **Ubuntu 22.04**.
 |---|---|---|
 | `zsh/.zshrc` | `~/.zshrc` | Shell Zsh + Oh My Zsh, plugins, aliases |
 | `git/.gitconfig` | `~/.gitconfig` | Identité Git, GPG signing, aliases |
+| `gnupg/gpg-agent.conf` | `~/.gnupg/gpg-agent.conf` | Clé de signature déverrouillée 8 h |
 | `scripts/maintenance.sh` | `~/scripts/maintenance.sh` | Maintenance automatisée du conteneur |
 | `vscode/settings.json` | `~/.config/Code/User/settings.json` | Configuration VS Code |
 | `vscode/extensions.txt` | — | Liste des extensions VS Code (installées par `bootstrap.sh`) |
