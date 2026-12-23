@@ -162,7 +162,7 @@ attendre la fin des rangs 4 et 5.
 | 32 | `claude/README.md` l. 133, 136, 137, 143-146 — **fait le 2026-12-23 (`2fc53b1`)** | L4, L6 |
 | 33 | Recette de purge de la fiche `project_converting_temperatures_keep` — **fait le 2026-12-23** | HK3 |
 | 34 | `grep` : aucune mention d'une règle ou d'un réglage retiré — **fait le 2026-12-23, hors historique (`tasks/`, `adr/`, `progress.md`, evals)** | `plan.md` §5.2 |
-| 35 | `/code-review` sur le diff, avant de sortir la PR du brouillon | `plan.md` §0 bis |
+| 35 | `/code-review` sur le diff, avant de sortir la PR du brouillon — **fait le 2026-12-23, 8 constats traités** | `plan.md` §0 bis |
 
 ## 4. Hors liste
 
