@@ -268,14 +268,13 @@ Skipper les sous-sections qui ne s'appliquent pas, une ligne `skip:` par sous-se
 
 ### Phase 11 — Structure documentaire (diagnostic)
 
-(Si pré-flight a détecté une instance, suivre `reference/instance-aware-flow.md` pour cette phase — le diagnostic se fait alors directement depuis l'arborescence réelle.)
-
-**Ne pas demander la préférence de l'utilisateur. Diagnostiquer automatiquement depuis les réponses des Phases 1-2 :**
+**Ne pas demander la préférence de l'utilisateur. Diagnostiquer automatiquement depuis l'arborescence relevée au pré-flight, complétée par les réponses des Phases 1-2 :**
 
 ```
 Multi-composants avec stacks différentes ?
     │
-    ├── NON → CLAUDE.md seul (+ .claude/reference/ si docs volumineuses)
+    ├── NON → CLAUDE.md seul (+ .claude/rules/ si des conventions
+    │         ne valent que pour un langage ou un dossier)
     │
     └── OUI → Conventions partagées entre composants ?
                   │
@@ -283,28 +282,26 @@ Multi-composants avec stacks différentes ?
                   │         (component/CLAUDE.md par composant)
                   │
                   └── OUI → Hybride
-                            (hiérarchique + .claude/reference/)
+                            (hiérarchique + .claude/rules/)
 ```
 
 **Si approche hybride diagnostiquée :**
 
-Identifier quelles conventions sont :
-- **Spécifiques à un composant** → iront dans `component/CLAUDE.md`
-- **Transverses** → iront dans `.claude/reference/`
+Répartir les conventions, chacune à un seul endroit :
+- **Communes à tout le projet** → CLAUDE.md racine
+- **Propres à un langage ou à un dossier** → `.claude/rules/[sujet].md`, avec un `paths:` : la règle se charge quand Claude touche un fichier concerné
+- **Environnement et commandes d'un composant** → `[component]/CLAUDE.md`
 
 Présenter le diagnostic :
 > « D'après la structure du projet, je vais générer :
 > - Root CLAUDE.md avec les conventions globales
-> - [component]/CLAUDE.md pour les conventions propres à [langage]
-> - .claude/reference/ pour les patterns partagés : [liste]
+> - [component]/CLAUDE.md pour l'environnement et les commandes de [component]
+> - .claude/rules/ pour les conventions propres à un langage ou à un dossier : [fichier → `paths:`]
 >
 > Cette structure te convient-elle ? »
 
-**Conventions transverses typiques à chercher :**
-- Stratégie de test (si même philosophie entre composants)
-- Standards de logging (si format unifié)
-- Patterns de déploiement
-- Conventions de design d'API (si consommée entre composants)
+#### Test
+- Composants à stacks différentes → conventions propres à un langage écrites dans `.claude/rules/`, chaque fichier avec son `paths:` ; jamais de `.claude/reference/`.
 
 ---
 
@@ -321,7 +318,7 @@ Avant d'écrire le moindre fichier, appliquer la checklist et présenter le réc
 
 ## Format de sortie
 
-Une fois la validation obtenue, écrire les fichiers selon les templates de **`reference/output-format.md`** (Root CLAUDE.md, Child CLAUDE.md par composant, fichiers `.claude/reference/` si structure hybride).
+Une fois la validation obtenue, écrire les fichiers selon les templates de **`reference/output-format.md`** (Root CLAUDE.md, Child CLAUDE.md par composant, règles `.claude/rules/`).
 
 ---
 

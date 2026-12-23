@@ -3,7 +3,7 @@
 ## Table des matières
 - [Root CLAUDE.md](#root-claudemd) — conventions projet au niveau racine
 - [Child CLAUDE.md (composants)](#child-claudemd-composants) — delta par composant
-- [Reference Documentation (si hybride)](#reference-documentation-si-hybride) — sujets transverses sous `.claude/reference/`
+- [Règle à `paths:`](#règle-à-paths) — conventions propres à un langage ou à un dossier, sous `.claude/rules/`
 
 ## Quand lire ce fichier
 À lire après validation de la checklist finale, au moment d'écrire les fichiers. Choisir le(s) template(s) correspondant à la structure documentaire diagnostiquée en Phase 11.
@@ -85,15 +85,16 @@ Plus court, focalisé sur le delta par rapport au root :
 
 ---
 
-## Reference Documentation (si hybride)
+## Règle à `paths:`
 
-Pour chaque sujet transverse, créer `.claude/reference/[topic].md` :
+Pour les conventions propres à un langage ou à un dossier, créer `.claude/rules/[sujet].md` :
 
 ```markdown
-# [Topic] — Best Practices
+---
+paths:
+  - "[glob, ex. dbt/**/*.sql]"
+---
+# [Sujet]
 
-## When to Read
-[Explicit trigger: "Read this when working on X"]
-
-## [Content organized by subtopic]
+[Conventions, sans reprendre celles du CLAUDE.md racine]
 ```

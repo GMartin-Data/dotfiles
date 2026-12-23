@@ -73,9 +73,9 @@ project/
 ├── [component 2]/
 │   └── CLAUDE.md
 └── .claude/
-    └── reference/
-        ├── [topic-1].md — "When [trigger]"
-        └── [topic-2].md — "When [trigger]"
+    └── rules/
+        ├── [sujet-1].md — paths: [glob]
+        └── [sujet-2].md — paths: [glob]
 
 Confirmez-vous ces éléments ? (oui / corrections)
 ```
