@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Run one arm of the code-review corpus. Each run has its own HOME, because the
-# skill names paths under ~ literally: CLAUDE_CONFIG_DIR alone would leave the
-# real files readable.
+# skill names paths under ~ literally. bubblewrap mounts it over the real one, leaves
+# the rest of the disk read-only and clears the environment (tokens, SSH agent): the
+# session runs with --dangerously-skip-permissions, so no deny rule would be enough.
+# uv and the other tools of ~/.local/bin are therefore not available to the review.
 # Idempotent: a run that holds a "done" file is skipped. Never deletes anything:
 # an incomplete run directory stops the script and must be removed by hand.
 # Grade the runs afterwards with grade.py.
@@ -64,13 +66,15 @@ case "$VARIANT" in
     SKILL_FILE="" PROMPT="/code-review high" ;;
   *) echo "--variant must be prod|A|B|builtin" >&2; exit 1 ;;
 esac
+command -v bwrap > /dev/null || { echo "bubblewrap is required" >&2; exit 1; }
+CLAUDE_BIN="$(readlink -f "$(command -v claude)")"
 RUN_TIMEOUT="${RUN_TIMEOUT:-900}"
 mkdir -p "$WS"
 WS="$(cd "$WS" && pwd)"
 
 run_one() {
   local run="$1" status=0 home="$1/home" cwd="$1/home/usage-report"
-  mkdir -p "$home/.claude" "$home/dotfiles/claude"
+  mkdir -p "$home/.claude" "$home/.local/bin" "$home/dotfiles/claude"
   if [ -n "$SKILL_FILE" ]; then
     mkdir -p "$home/.claude/skills/code-review"
     cp "$SKILL_FILE" "$home/.claude/skills/code-review/SKILL.md"
@@ -78,22 +82,24 @@ run_one() {
   cp "$SOURCE/CLAUDE.md" "$home/.claude/CLAUDE.md"
   cp -R "$SOURCE/rules" "$home/.claude/rules"
   cp -R "$SOURCE/rules" "$home/dotfiles/claude/rules"
-  ln -s "$HOME/.claude/.credentials.json" "$home/.claude/.credentials.json"
+  touch "$home/.claude/.credentials.json" "$home/.local/bin/claude"      # mount points
   jq '{hasCompletedOnboarding: true, oauthAccount}' "$HOME/.claude.json" > "$home/.claude.json"
-  # The real files stay out of reach even by absolute path. The run directory is
-  # under the real home: without the exclusion its CLAUDE.md would load as well.
-  jq -n --arg h "$HOME" '{claudeMdExcludes: ["\($h)/.claude/**"],
-    permissions: {deny: [
-      "Read(/\($h)/.claude/**)", "Edit(/\($h)/.claude/**)",
-      "Read(/\($h)/dotfiles/**)", "Edit(/\($h)/dotfiles/**)"]}}' > "$home/.claude/settings.json"
+  echo '{}' > "$home/.claude/settings.json"
   "$CORPUS_DIR/setup-eval-cwd.sh" "$FIXTURE" "$run" "$cwd"
   printf '%s\n' "source=$SOURCE" "model=$MODEL" "effort=$EFFORT" "variant=$VARIANT" \
     "prompt=$PROMPT" > "$run/params"
-  ( cd "$cwd" && env -u CLAUDE_CONFIG_DIR HOME="$home" timeout "$RUN_TIMEOUT" \
-      claude -p "$PROMPT" --model "$MODEL" --effort "$EFFORT" \
-      --output-format stream-json --verbose --strict-mcp-config \
-      --dangerously-skip-permissions < /dev/null \
-      > "$run/transcript.jsonl" 2> "$run/stderr.log" ) || status=$?
+  timeout "$RUN_TIMEOUT" bwrap --die-with-parent --ro-bind / / --dev /dev --proc /proc \
+    --tmpfs /tmp --tmpfs /run/user --bind "$home" "$HOME" \
+    --ro-bind "$CLAUDE_BIN" "$HOME/.local/bin/claude" \
+    --ro-bind "$HOME/.claude/.credentials.json" "$HOME/.claude/.credentials.json" \
+    --clearenv --setenv HOME "$HOME" --setenv USER "${USER:-$(id -un)}" \
+    --setenv SHELL "${SHELL:-/bin/bash}" --setenv LANG "${LANG:-C.UTF-8}" \
+    --setenv PATH "$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" \
+    --chdir "$HOME/usage-report" \
+    "$HOME/.local/bin/claude" -p "$PROMPT" --model "$MODEL" --effort "$EFFORT" \
+    --output-format stream-json --verbose --strict-mcp-config \
+    --dangerously-skip-permissions < /dev/null \
+    > "$run/transcript.jsonl" 2> "$run/stderr.log" || status=$?
   git -C "$cwd" diff HEAD > "$run/post-run.diff"
   git -C "$cwd" status --porcelain -uall --ignored > "$run/post-run.status"
   if cmp -s "$run/pre-run.diff" "$run/post-run.diff" \

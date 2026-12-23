@@ -186,7 +186,8 @@ def grade(run: pathlib.Path, judges: list[str]) -> dict:
         ]
     if not report["valid"]:
         return report
-    cwd = str(run / "home/usage-report")
+    # Path of the project inside the sandbox, then in the runs made before it.
+    cwd = (str(pathlib.Path.home() / "usage-report"), str(run / "home/usage-report"))
     edits = [
         a.get("file_path", "")
         for n, a in trace["calls"]

@@ -70,8 +70,10 @@ historiques.
   [--model <id>] [--effort <niveau>] [--variant prod|A|B|builtin] [--source <claude-dir>]` :
   runs parallèles, idempotents, 900 s au plus par run. Un `HOME` jetable par run
   (skill, `CLAUDE.md` et `rules/` de `--source`), car la skill cite des chemins
-  sous `~` en toutes lettres ; les vrais `~/.claude` et `~/dotfiles` sont refusés
-  en lecture. Ne supprime rien : un dossier de run incomplet arrête le script.
+  sous `~` en toutes lettres ; `bwrap` le monte à la place du vrai, laisse le reste du
+  disque en lecture seule et vide l'environnement (jetons, agent SSH). `uv` n'y est donc
+  pas disponible. Les runs de décembre 2026 ont tourné sans `bwrap`, avec de simples
+  refus sur `~/.claude` et `~/dotfiles`. Ne supprime rien : un dossier de run incomplet arrête le script.
   Pendant la skill, le `effort:` de son frontmatter l'emporte sur `--effort`.
 - `setup-eval-cwd.sh <enriched|benign> <run-dir> <cwd>` : monte la fixture git.
 - `grade.py <workspace> --arm <nom>` : état du dépôt par programme, le reste par
