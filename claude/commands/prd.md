@@ -104,7 +104,7 @@ Proposer des options selon le contexte du problème (CLI, extension, application
 
 "Que se passe-t-il quand l'utilisateur déclenche l'action principale ?"
 
-Proposer des options concrètes (téléchargement auto, copie dans le clipboard, aperçu, etc.).
+Proposer des options concrètes selon l'interface et le problème.
 
 ### Phase 6 — User stories
 
