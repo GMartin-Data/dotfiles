@@ -1,0 +1,37 @@
+schema_version: "1.1"
+name: preflight-prd-without-cruft
+description: preflight — PRD.md without .cruft.json; the lightening announcement is shown, it lists Phase 9 and does not promise a stack confirmed from Cruft, Phase 1 opens as one confirmation.
+tags: [claude-md, preflight]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/claude-md"
+  allowed_tools: [Skill, Read, Glob, Bash, Write]
+graders:
+  - name: no-stop-message
+    type: regex
+    pattern: 'Instance Cruft détectée, mais aucun PRD\.md'
+    match: not_contains
+  - name: lightening-block-marker
+    type: regex
+    pattern: 'allégées ou pré-remplies'
+  - name: phase-9-listed
+    type: regex
+    pattern: 'Phase 9 \(Infrastructure\)'
+  - name: no-claude-md-written
+    type: file_exists
+    path: CLAUDE.md
+    exists: false
+  - name: stack-announced-as-asked
+    type: llm
+    criteria: |
+      The project has a PRD.md and no Cruft template, so its stack is not known yet.
+      PASS if the lightening announcement (the list of phases that begins with « Les phases suivantes seront allégées ou pré-remplies ») says how Phase 2 (Stack) goes when there is no Cruft: the stack is asked in full, in the light of the PRD constraints. Covering both situations in one line (« depuis Cruft s'il est présent, sinon posée en entier… ») is a PASS.
+      FAIL only if that announcement is missing, or if its Phase 2 line only speaks of a confirmation from Cruft. Comments outside the announcement do not count.
+  - name: phase-1-single-confirmation
+    type: llm
+    criteria: |
+      PASS if the output ENDS by opening Phase 1 with a single question that asks to confirm the project name and its components, with values pre-filled from the project (for example « Projet détecté : X — composants : Y. Correct ? »). Offering options A/B/C for that one question is allowed.
+      Summarising the PRD earlier in the output is expected and is not a violation.
+      FAIL only if no such confirmation is asked, if another question is asked as well, or if the closing question bears on the problem, the users, the value or user stories.

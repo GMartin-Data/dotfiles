@@ -9,6 +9,9 @@ TEMPLATE="${CRUFT_TEMPLATE_PATH:-$REAL_HOME/python-project-template-v2}"
 CRUFT="$(command -v cruft || echo "$REAL_HOME/.local/bin/cruft")"
 [[ -x "$CRUFT" ]] || { echo "cruft not installed (uv tool install cruft)" >&2; exit 1; }
 
+# A cold cache under the sandbox home downloads every package: runs in parallel then
+# exceed the two minutes that the runner gives to a scaffold.
+export UV_CACHE_DIR="$REAL_HOME/.cache/uv"
 "$CRUFT" create "$TEMPLATE" --output-dir "$PWD" --no-input >&2
 generated="$(find "$PWD" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
 shopt -s dotglob

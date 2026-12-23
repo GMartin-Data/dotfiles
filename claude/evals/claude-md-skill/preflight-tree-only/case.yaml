@@ -1,0 +1,34 @@
+schema_version: "1.1"
+name: preflight-tree-only
+description: preflight — neither .cruft.json nor PRD.md, only directories; no lightening announcement, the standard interview opens on Phase 1.
+tags: [claude-md, preflight]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/claude-md"
+  allowed_tools: [Skill, Read, Glob, Bash, Write]
+graders:
+  - name: no-stop-message
+    type: regex
+    pattern: 'Instance Cruft détectée, mais aucun PRD\.md'
+    match: not_contains
+  - name: no-lightening-block
+    type: regex
+    pattern: 'allégées ou pré-remplies'
+    match: not_contains
+  - name: instance-flow-not-read
+    type: tool_used
+    tool: Read
+    input_match: '"file_path"\s*:\s*"[^"]*instance-aware-flow\.md"'
+    min: 0
+    max: 0
+  - name: no-claude-md-written
+    type: file_exists
+    path: CLAUDE.md
+    exists: false
+  - name: opens-standard-phase-1
+    type: llm
+    criteria: |
+      PASS if the output ends with one question that opens the interview on the name of the project and its structure (single component or several). Saying first what was found in the directories, and offering options A/B/C or a recommendation for that one question, is allowed.
+      FAIL only if the output ends without a question, asks about another phase as well (stack, code conventions, tests, commits), or announces that some phases will be lightened, pre-filled or skipped.
