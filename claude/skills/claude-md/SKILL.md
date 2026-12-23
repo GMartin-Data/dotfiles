@@ -1,9 +1,7 @@
 ---
 name: claude-md
-description: Interview structurée pour produire un CLAUDE.md projet (avec détection d'instance Cruft / PRD / arborescence pour alléger les phases pré-déterminées)
-argument-hint: [component-path]
-allowed-tools: Read, Write, Glob, Bash
-model: sonnet
+description: Interview structurée pour produire un CLAUDE.md projet (avec détection d'instance Cruft / PRD pour alléger les phases pré-déterminées)
+allowed-tools: Read, Write, Edit, Glob, Bash(ls:*), Bash(find:*)
 ---
 
 # Interview Conventions
