@@ -55,6 +55,9 @@ le type se déduit du fichier, jamais d'un argument redondant.
 **Pour un PLAN, lire aussi le PRD dont il dérive** (même recherche que ci-dessus), comme
 référence : soulever toute contradiction entre les deux, sans griller le PRD lui-même.
 PRD introuvable : le signaler et continuer sur le PLAN seul.
+À ce stade le PRD est gelé : si une décision du PLAN change ce qu'il promet, elle sort en
+item `ADR` qui nomme le critère touché, jamais en `PRD open-question`. N'ajouter au PRD
+ni périmètre ni précision.
 
 ---
 
