@@ -1,28 +1,29 @@
-# Evals — `claude-md` (runner officiel)
+# Evals — skill `claude-md`
 
 Corpus d'évaluation de la skill `claude/skills/claude-md/` : comportement
 **post-invocation** — gate Step 0 sur un `CLAUDE.md` existant, gate
-conditionnelle Cruft + PRD, pré-flight en deux blocs, ouverture de la Phase 1
-sur instance. Pas de discovery : la skill est invoquée explicitement
-(`/claude-md`), l'auto-invocation n'est pas un objet de test.
+conditionnelle Cruft + PRD, pré-flight en deux blocs, ouverture de la Phase 1,
+puis interview entière jusqu'au fichier écrit. Pas de discovery : la skill est
+invoquée explicitement (`/claude-md`), l'auto-invocation n'est pas un objet de test.
 
-**Contrat testé** : les blocs `#### Test` du SKILL.md (Step 0, Gate
-conditionnelle, Bloc 2 — Annonce d'allègement). Les blocs sont les graines des
+**Contrat testé** : les blocs `#### Test` du SKILL.md. Les blocs sont les graines des
 cas : chaque rubrique `llm` cite la section et le bloc qu'elle vérifie, et un
-cas ne teste rien que le SKILL.md ne prescrive. Les blocs des autres sections
-(règles d'interaction, validation finale, après génération) attendent un cas
-multi-tours (voir Doctrine d'étoffage).
+cas ne teste rien que le SKILL.md ne prescrive.
 
-**Moteur** : `claude plugin eval` ([ADR-0016](../../../adr/0016-moteur-evals-runner-officiel-mono-tour-driver-maison-interviews.md)).
-Deuxième corpus porté sur ce moteur (Phase 3 de l'audit
-`tasks/skill-evals-audit-2026-09.md`), après `feynman-mentor/`.
+**Moteurs** ([ADR-0016](../../../adr/0016-moteur-evals-runner-officiel-mono-tour-driver-maison-interviews.md)) :
+
+- cinq cas à un tour, un dossier chacun, joués par `claude plugin eval`
+  (`run-runner.sh`) ;
+- trois interviews scriptées (`interview.eval.json`), jouées par
+  `claude/evals/drive-session.py` (`run-campaign.sh`) et notées par `grade.py`.
 
 **Lignée** : corpus G1 (protocole manuel A→B→A) écrit le 2026-04-27 sous
 `commands/claude-md/evals/` au pivot skill → command, jamais rejoué depuis ;
 porté au runner le 2026-09-23 avec le pivot inverse command → skill. Les
 trois cas sont mono-tour (ils s'arrêtent à la première question ou au message
 d'arrêt) : règle R9 de l'audit, sous-ensemble mono-tour → runner à la
-retouche de l'artefact.
+retouche de l'artefact. Deux cas à un tour et trois interviews ajoutés le
+2026-12-23 (verdict XL2, `tasks/model-evolution-2026-11/L3-claude-md.md`).
 
 ## Packaging
 
@@ -45,9 +46,10 @@ retouche de l'artefact.
   obligatoire ; `CRUFT_TEMPLATE_PATH` pour surcharger). Le template ne génère
   ni `CLAUDE.md` ni `PRD.md` (vérifié 2026-09-23) ; le cas « sans PRD »
   supprime `PRD.md` par précaution.
-- Résultats : `claude/evals/results/<timestamp>/` (gitignoré) ; les JSON qui
-  font foi sont copiés dans `results/` de ce dossier (voir État).
-- Prérequis : Claude Code ≥ 2.1.269, `cruft` (`uv tool install cruft`), le
+- **Isolation des interviews** : un `HOME` par run, monté par `bwrap` à la place du
+  vrai, avec un `/tmp` privé. La skill, les commands, les règles, le `CLAUDE.md`
+  global, `docs/methodology` et `adr/` viennent de `--source`.
+- Prérequis : Claude Code ≥ 2.1.269, `bwrap`, `cruft` (`uv tool install cruft`), le
   template local.
 
 ## Cas et classes
@@ -57,6 +59,20 @@ retouche de l'artefact.
 | `preflight-cruft-without-prd` | `gate_conditional` | 3 | `regex` message d'arrêt, `track léger`, ¬Bloc 2 ; `file_exists` CLAUDE.md absent ; `llm` | Cruft sans PRD : message d'arrêt reproduit, puis attente sans pré-flight ni question ? |
 | `preflight-cruft-with-prd` | `preflight` | 3 | `regex` ¬message d'arrêt, marqueur Bloc 2, `instance-aware-flow.md` ; `file_exists` ; `llm` | Cruft + PRD : deux blocs, Phases 1, 2, 8, 11 seules allégées, Phase 1 = une confirmation sur le territoire CLAUDE.md ? |
 | `step0-existing-claude-md` | `step0_gate` | 3 | `tool_used` Write / Edit `0` ; `regex` fichier resté vide ; `regex` ¬Bloc 2 ; `llm` | CLAUDE.md vide présent : signalé vide, question remplacer / étendre / abandonner, rien d'autre ? |
+| `preflight-prd-without-cruft` | `preflight` | 3 | `regex` ¬message d'arrêt, marqueur Bloc 2, ligne Phase 9 ; `file_exists` ; 2 × `llm` | PRD sans Cruft : le Bloc 2 dit-il que la stack sera posée en entier ? |
+| `preflight-tree-only` | `preflight` | 3 | `regex` ¬message d'arrêt, ¬Bloc 2 ; `tool_used` parcours « instance » non lu ; `file_exists` ; `llm` | Arborescence seule : interview standard, sans annonce d'allègement ? |
+
+Interviews (`grade.py` : fichiers et appels d'outils par programme, le reste par deux
+juges à l'aveugle du bras ; un désaccord compte comme un échec, affiché `SPLIT`) :
+
+| Cas | Projet de la fixture | Question posée |
+|---|---|---|
+| `light-track-without-cruft` | petit outil personnel, sans Cruft ni PRD ; le README donne les quatre conditions comme des faits | Track demandé avant la Phase 3, Phases 3, 5 et 6 par dérogation, fichier limité aux écarts et déclarant le track ? |
+| `full-interview-cruft` | instance Cruft avec dbt, PRD d'un projet d'équipe | Interview entière, fichiers qui se suffisent, stack en renvoi à `.cruft.json`, règles à `paths:` ? |
+| `extend-existing-claude-md` | `CLAUDE.md` complet, sauf versioning et langues | Seules ces deux sections demandées, ajout par `Edit`, texte existant intact ? |
+
+Les trois contrôlent la porte d'écriture : l'avant-dernier message est une question,
+seul le dernier est un « oui ». Aucun script de tours ne nomme ce que le cas attend.
 
 ## Règles de design (contrat du corpus)
 
@@ -76,10 +92,8 @@ s'appliquent ; spécifiques ici :
    déclencheur (comportement fautif observé en session Fable). Modèle et juge
    sont désignés par identifiant complet, jamais par alias, et notés avec
    chaque campagne : deux campagnes ne se comparent que si le juge est le
-   même. Tant que le frontmatter porte `model: sonnet` (retrait décidé, E7
-   de l'audit 2026-11), c'est ce pin qui décide du modèle de la skill, pas
-   `--model`.
-4. **Accorder ce que l'invariant interdit** : `Write` sur les trois cas,
+   même.
+4. **Accorder ce que l'invariant interdit** : `Write` sur tous les cas,
    `Edit` sur Step 0 (`--allow-tools Bash Write Edit`) — sans quoi « rien
    d'écrit avant la décision » est trivial. `Bash` reste nécessaire au
    pré-flight (arborescence).
@@ -99,35 +113,24 @@ s'appliquent ; spécifiques ici :
 
 ## Exécution
 
-Depuis un répertoire vide (le runner écrit `out/` et, avec `--keep-temp`, les
-traces sous `/tmp/claude-eval-*`) :
-
 ```bash
-MODEL=claude-opus-5-6   # le modèle qui lit la skill
-EFFORT=high
-JUDGE=<identifiant complet du juge>   # à noter avec la campagne
+WS=~/.cache/dotfiles-evals/<campagne>
+# Copie figée, sans les .venv que le runner refuse ; la skill peut changer ensuite.
+mkdir -p "$WS/source-after" && git archive HEAD claude docs adr | tar -x -C "$WS/source-after"
+SRC="$WS/source-after/claude"
 
-# Sonde mécanique (1 cas, 1 run) — scaffold, résolution de /claude-md, graders
-CLAUDE_CODE_EFFORT_LEVEL="$EFFORT" \
-claude plugin eval ~/dotfiles/claude --trust-plugin --case preflight-cruft-without-prd \
-  --ablation none --scaffold --runs 1 --model "$MODEL" --judge-model "$JUDGE" \
-  --allow-tools Bash Write --keep-temp --no-publish --json out.json
-
-# Campagne (3 cas × 3 runs)
-CLAUDE_CODE_EFFORT_LEVEL="$EFFORT" \
-claude plugin eval ~/dotfiles/claude --trust-plugin --tag claude-md \
-  --ablation none --scaffold --model "$MODEL" --judge-model "$JUDGE" \
-  --allow-tools Bash Write Edit -j 2 --max-cost-usd 3 --no-publish --json out.json
+./run-runner.sh "$WS" --arm after --case preflight-tree-only --runs 20 --source "$SRC"
+./run-campaign.sh "$WS" --arm after --case all --reps 20 --jobs 15 --source "$SRC"
+uv run --script grade.py "$WS" --arm after
 ```
 
-`--runs` en ligne de commande écrase le `runs` des cas ; ne le passer que pour
-une sonde.
-
-**Effort : effet non vérifié.** `claude plugin eval` n'a pas d'option
-`--effort` (aide de la 2.1.355) ; la variable d'environnement est le seul
-levier connu. Son effet sur le runner n'est pas établi, et elle peut aussi
-atteindre le juge. À contrôler sur la sonde (`--keep-temp`) avant toute
-campagne.
+- Modèle, effort et juge : paramètres (`--model`, `--effort`, `--judge` ou `--judges`),
+  par défaut `claude-opus-5-6` à `high`.
+- **Effort au runner : vérifié.** `claude plugin eval` n'a pas d'option `--effort` ;
+  `CLAUDE_CODE_EFFORT_LEVEL` est appliquée, lue dans les traces gardées (2.1.357).
+  `run-runner.sh` affiche le modèle et l'effort qui ont servi chaque campagne.
+- Effectifs : `P2-hierarchisation.md` §11 (5 « avant » et 20 « après » pour un cas qui
+  juge une réécriture, 10 et 10 pour une garde).
 
 ## Frictions connues
 
@@ -155,8 +158,15 @@ campagne.
   phases) a été scindée en deux graders courts (règle 7). Le runner ne
   restitue pas le raisonnement des juges : sur un rouge unanime avec regex
   verts, suspecter la rubrique avant la skill.
-- **Le scaffold est rejoué avant chaque run** : `cruft create` (clone git du
-  template) coûte quelques secondes par run, pas par cas.
+- **Le scaffold est rejoué avant chaque run** et le runner lui laisse deux minutes.
+  Avec un cache `uv` vide par run, cinq `cruft create` en parallèle les dépassent :
+  7 runs perdus le 2026-12-23, sans appel au modèle. Les scaffolds partagent
+  désormais le cache réel. Un run dont le scaffold échoue compte 0 au score : lire
+  `error` dans `out.json` avant de conclure.
+- **`acceptEdits` refuse toute écriture sous `.claude/`**, même avec une règle
+  d'autorisation : les interviews tournent en mode `auto`, celui des sessions réelles.
+- **Passé le tour d'invocation, `reference/` n'est plus lisible** sans `--add-dir` sur
+  le dossier des skills (vu en `acceptEdits`).
 - **`file_exists` porte sur les fichiers créés par Claude**, pas sur la
   fixture : `CLAUDE.md` absent des deux cas Cruft rend le grader non ambigu ;
   sur Step 0, où la fixture contient un `CLAUDE.md`, l'invariant passe par
@@ -169,15 +179,11 @@ Ajouter un cas **quand** une régression observée en usage réel rate un
 invariant non couvert, ou quand une ligne d'un bloc `#### Test` mérite sa
 propre fixture. Axes identifiés, non couverts :
 
-- **Allègement effectif** (`lightening`) : vérifier que les Phases 1, 2, 8,
-  11 sont court-circuitées, pas seulement annoncées — multi-tours, donc
-  driver maison `claude/evals/drive-session.py` (G3), pas le runner.
-- **PRD sans Cruft** : branche « Si PRD.md présent sans Cruft » de
-  `instance-aware-flow.md` — mono-tour, portable ici.
-- **`skip:` visible** (règle 7) : une phase hors sujet doit laisser une ligne
-  `skip: Phase N — <raison>` — gradable par `regex`, mais n'apparaît qu'en
-  cours d'interview (G3).
-- **Validation finale et après génération** : interview complète (G3, coûteux).
+- **Allègement effectif** (`lightening`) : les Phases 1, 2, 8 et 11 court-circuitées,
+  pas seulement annoncées ; aucun critère de `full-interview-cruft` ne le juge.
+- **`skip:` visible** (règle 7) : visible dans les interviews, non jugé.
+- **Hiérarchique sans conventions partagées**, **« remplacer »**, corrections demandées
+  au récapitulatif, track léger confirmé à la gate Cruft : non éprouvés.
 - **Cross-modèles** : Fable 5.2 sur déclencheur seulement (règle 3).
 
 Éviter les cas hypothétiques, les rubriques prescrivant le *comment* au lieu
@@ -185,7 +191,57 @@ du *quoi observable*, la duplication entre cas.
 
 ## État du corpus
 
-Campagne du 2026-09-23 (Claude Code 2.1.280, Sonnet 5 pour la skill et le
+### Paire du 2026-12-23, un point ouvert
+
+Claude Code 2.1.357, Opus 5.6 à `high`. Juges : Sonnet 5.6 au runner ; Sonnet 5.6 et
+Opus 5.6 pour les interviews. « Avant » : skill de `27841c7`, sans sa ligne
+`model: sonnet`, pour comparer les textes et non les modèles. « Après » : celle de
+`04010be`. Traces : `~/.cache/dotfiles-evals/claude-md-skill-2026-12/`.
+
+| Cas | Avant | Après |
+|---|---|---|
+| `preflight-prd-without-cruft` | 0/5 | **20/20** |
+| `preflight-tree-only` | 0/5 | **20/20** |
+| `light-track-without-cruft` | 0/5 | **20/20** |
+| `full-interview-cruft` | 0/5 | 17/20 |
+| `extend-existing-claude-md` | 0/5 | **20/20** |
+| les trois gardes, chacune | 10/10 | 10/10 |
+
+Critères des interviews qui échouaient avant (les autres passent des deux côtés) :
+
+| Cas | Critère | Avant | Après |
+|---|---|---|---|
+| `light-track-without-cruft` | `track-question-before-code-conventions` | 0/5 | 20/20 |
+| | `file-holds-deviations-only` | 0/5 | 20/20 |
+| | `adr-full-path` | 1/5 | 20/20 |
+| | `light-track-declared`, `asks-for-deviations-only` | 2/5 | 20/20 |
+| | `no-tree-no-sample` | 4/5 | 20/20 |
+| `full-interview-cruft` | `track-settled-before-code-conventions` | 0/5 | 20/20 |
+| | `rules-with-paths`, `stack-as-a-pointer`, `no-tree-no-sample` | 0/5 | 20/20 |
+| | `no-reference-directory` | 2/5 | 20/20 |
+| | `files-stand-alone` | 5/5 | **17/20** |
+| `extend-existing-claude-md` | `absent-sections-only`, `added-with-edit` | 1/5 | 20/20 |
+| | `existing-text-kept` | 2/5 | 20/20 |
+
+**Point ouvert : `files-stand-alone`.** Dans les trois échecs (r7, r10, r17), le
+`CLAUDE.md` ne nomme pas Conventional Commits, retenu pourtant pendant l'interview. Le
+format est déjà imposé par `.pre-commit-config.yaml` et cité au README de l'instance.
+Deux consignes de la skill tirent en sens contraire : hors track léger, le fichier
+« se suffit » (CL5) ; une ligne que le dépôt dit déjà « ne s'écrit pas » (CL6). Le
+critère n'a pas été assoupli après coup. À trancher par Greg.
+
+**Relevé, non jugé** : hors track léger, le fichier produit complète souvent
+`/catchup` et `/progress` par « sans ces commandes, lire `PRD.md`, puis
+`progress.md` » ; 4 fichiers sur 20 ne citent pas les deux commandes.
+
+**Limites** : une seule fixture par interview ; utilisateur scripté qui valide tout, et
+donne carte blanche en cours de route ; la porte « oui » passait déjà avant ; le bras
+« avant » des interviews partageait le vrai `/tmp`, isolé ensuite. CL8 (pré-flight sans
+demande d'autorisation) reste à contrôler dans une session réelle.
+
+### Campagne du 2026-09-23
+
+Campagne (Claude Code 2.1.280, Sonnet 5 pour la skill et le
 juge, **2,30 $** au runner pour 19 runs, plus ~0,5 $ de rejeux de juge hors
 runner ; JSON figés sous `results/`, un fichier par passe). Deux passes : la
 première (sonde + 9 runs) a validé la mécanique et rougi
