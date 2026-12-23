@@ -40,7 +40,8 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/block-force-push.sh",
-            "if": "Bash(git push*)"
+            "if": "Bash(git push*)",
+            "onFailure": "block"
           }
         ]
       },
@@ -50,7 +51,8 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/block-rm-rf.sh",
-            "if": "Bash(rm *)"
+            "if": "Bash(rm *)",
+            "onFailure": "block"
           }
         ]
       },
@@ -59,7 +61,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/block-dbt.sh"
+            "command": "~/.claude/hooks/block-dbt.sh",
+            "onFailure": "block"
           }
         ]
       },
@@ -68,7 +71,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ~/.claude/hooks/protect_env.py"
+            "command": "python3 ~/.claude/hooks/protect_env.py",
+            "onFailure": "block"
           }
         ]
       }

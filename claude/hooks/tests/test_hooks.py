@@ -20,6 +20,7 @@ HOOKS = Path(__file__).resolve().parents[1]
 FORCE_PUSH = HOOKS / "block-force-push.sh"
 RM_RF = HOOKS / "block-rm-rf.sh"
 RUFF_CHECK = HOOKS / "ruff-check.sh"
+SETTINGS = HOOKS.parent / "settings.json"
 
 
 def run_hook(hook: Path, tool_name: str, tool_input: dict[str, str]) -> subprocess.CompletedProcess[str]:
@@ -173,3 +174,13 @@ def test_ruff_check_ignores_a_non_python_file(tmp_path: Path) -> None:
     result = run_ruff_hook(target)
     assert result.returncode == 0, result.stderr
     assert result.stderr == ""
+
+
+# --- settings.json ------------------------------------------------------------
+
+
+def test_blocking_hooks_block_when_they_fail() -> None:
+    groups = json.loads(SETTINGS.read_text())["hooks"]["PreToolUse"]
+    policies = {hook["command"]: hook.get("onFailure") for group in groups for hook in group["hooks"]}
+    assert len(policies) == 4
+    assert set(policies.values()) == {"block"}

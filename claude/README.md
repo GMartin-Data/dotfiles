@@ -140,7 +140,7 @@ Veille :
 
 **Templates** (4) : `python-uv.md`, `dbt-uv.md`, `terraform.md`, `pro-banking.md` (overlay)
 
-**Hooks** (5) :
+**Hooks** (5) — les quatre PreToolUse portent `onFailure: "block"` (Claude Code 2.1.295 ou plus) : si l'un plante, manque ou expire, l'appel est refusé. Si `protect_env.py` casse, Claude ne peut plus rien lire ni modifier : réparer à la main :
 - `block-force-push.sh` — PreToolUse sur `git push*`
 - `block-rm-rf.sh` — PreToolUse sur `rm *`
 - `block-dbt.sh` — PreToolUse sur **tout** Bash (sans `if`, qui manquerait `uv run dbt`) : bloque dbt en position de commande (y compris derrière `if`/`do`/`!` ou une redirection), derrière un lanceur (`uv run`, `python -m`, `sh -c`, `timeout`…) ou par chemin (`…/dbt`) ; laisse passer le texte cité (`git commit -m "… dbt …"`, `grep "ls|dbt"`), `dbt-enveloppe`, et les arguments d'un programme inerte derrière un lanceur (`uv run pytest -k dbt`, `ruff`, `mypy`, `pyright`, `pre-commit`) — derrière `python`/`sh`, tout jeton reste inspecté (fail-closed). Message renvoyé à Claude : déléguer au subagent `dbt`, ou demander à l'utilisateur un `! uv run dbt deps`. Doublé par `"Bash(dbt *)"` dans `permissions.deny`. Tests : `mcp/dbt-enveloppe/tests/test_block_dbt_hook.py`
