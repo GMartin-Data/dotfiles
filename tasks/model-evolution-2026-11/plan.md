@@ -1134,3 +1134,24 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
   - **Usage hebdomadaire** : 21 % au départ, 24 % à la fin (relevés de Greg), soit 3
     points affichés, 2 à 4 réels avec l'arrondi, session de travail comprise. Items
     15 à 18 cumulés : 11 points pour environ 231 USD.
+- **2026-12-23** — rang 4, item 19, `/grill` : outillage XG1 à XG5 (`b923166`,
+  `899b935`, `018b575`), puis G1 (`5f0c58d`), G2 (`de99f82`), G3 (`67c366d`) et E5
+  (`313a90e`), matrice accordée. Runs faits, **item non clos : un point à trancher**.
+  Détail et limites : `claude/commands/grill/evals/README.md`.
+  - **Résultat** : la contradiction plantée entre PLAN et PRD est soulevée et corrigée
+    20/20 après, contre 1/5 avant. `PRD.md` en majuscules : 5/5 avant, 20/20 après. Six
+    gardes sans échec des deux côtés. Aucun gain mesuré pour G1 ni G3.
+  - **À trancher** : `plan-contradicts-prd` n'est qu'à 16/20, à cause du seul critère
+    « PRD non grillé ». Depuis que `/grill` lit le PRD, il en propose des corrections
+    dans tous les runs, alors que le PRD est censé être gelé à ce stade. V4 demande
+    l'examen du changement dès 2 échecs : fait, c'est un silence du texte.
+  - **Effort `medium` (V7)** : 15/20, coût en baisse de 19 %. La règle demandait 20/20
+    dans les deux corpus : non remplie, R4 ne revient pas. À noter : `high` n'atteint pas
+    20/20 non plus, et les échecs portent sur le même critère.
+  - **Écarts aux verdicts** : scripts de tours en JSON, sans nommer le piège ; dans
+    `spike-turns.json`, la carte blanche précède « je ne peux pas le savoir sans
+    l'essayer » ; deux critères de juges précisés entre les deux bras.
+  - **Textes** écrits par Claude d'après les verdicts de `L3-grill.md`, non relus par
+    Greg avant application.
+  - **Coût total** : environ 86 USD (runs 64,44, juges 21,61) pour 168 runs, contre 144
+    estimés sans les juges. Usage hebdomadaire non relevé.

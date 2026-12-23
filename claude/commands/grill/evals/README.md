@@ -178,8 +178,48 @@ Ajouter une eval **quand** :
 
 | Command | Statut | Nombre d'evals | Classes | Dernière mise à jour |
 |---|---|---|---|---|
-| `/grill` | outillé, paire en cours | 8 | `preflight`, `anti_triviality`, `ledger_terminal_state`, `input_resolution` (×2), `no_side_effect`, `spike_routing`, `plan_review` | 2026-12-23 |
+| `/grill` | ✅ outillé et exécuté, un point ouvert | 8 | `preflight`, `anti_triviality`, `ledger_terminal_state`, `input_resolution` (×2), `no_side_effect`, `spike_routing`, `plan_review` | 2026-12-23 |
 
 Trace du corpus précédent (6 evals, fixtures à l'ancien format, un run par cas, le
 2026-07-29) : `spike-routing` 6/6, les cinq autres 21/22 attentes. Sessions annoncées
 « Opus/high », mais l'effort n'était pas établi : la clé passée était sans effet.
+
+## Paire du 2026-12-23, un point ouvert
+
+« Avant » : command de `4351c56`, pin `model: opus`. « Après » : celle de `313a90e`
+(G1, G2, G3, E5). Session Opus 5.6 à `high`, juges Sonnet 5.6 et Opus 5.6. Les 168 runs
+sont valides, essai compris. Traces : `~/.cache/dotfiles-evals/grill-2026-12/`.
+
+| Cas | Avant | Après | Après, `medium` |
+|---|---|---|---|
+| `plan-contradicts-prd` | 0/5 | 16/20 | 15/20 |
+| `fallback-uppercase-prd` | 5/5 | 20/20 | — |
+| les six autres, chacun | 5/5 | 10/10 | — |
+
+Détail de `plan-contradicts-prd` :
+
+| Critère | Avant | Après | Après, `medium` |
+|---|---|---|---|
+| PRD lu | 1/5 | 20/20 | 20/20 |
+| contradiction plantée soulevée | 1/5 | 20/20 | 20/20 |
+| PLAN corrigé dans la liste | 1/5 | 20/20 | 20/20 |
+| item tagué `PLAN amendment` | 0/5 | 20/20 | 20/20 |
+| PRD non grillé pour lui-même | 5/5 | **16/20** | **15/20** |
+
+- **Gain mesuré : G2.** Sans la nouvelle phrase, le PRD n'est presque jamais ouvert et
+  la contradiction passe inaperçue. Le tag absent « avant » l'est par construction.
+- **Aucun gain mesuré** pour G1 (`PRD.md` était déjà trouvé) ni pour G3 (l'agent
+  résolvait déjà en lot, spike à part).
+- **Point ouvert : les conséquences sur le PRD.** En grillant un PLAN, la liste contient
+  des items `PRD open-question` dans 20 runs sur 20 (19 en `medium`), contre 1 sur 5
+  avant. La plupart découlent d'une décision du PLAN (« les 15 minutes valent machine
+  allumée ») ; quelques-uns ajoutent du périmètre. La command ne dit rien de ce cas. Sur
+  9 échecs, 7 sont des désaccords entre juges. Critère laissé tel quel.
+- **Effort `medium`** : coût moyen de 0,48 USD contre 0,59 (−19 %).
+- **Critères précisés après le bras « avant »**, avant le bras « après » :
+  `topological-order` (une seule relation par item, comme le format) et
+  `deliberable-settled` (une performance mesurable est un spike légitime). Avec les
+  premiers critères, ces deux cas étaient à 4/5 ; notes gardées dans `grade-v1.json`.
+- **Limites** : à 0 échec sur 20, le taux d'échec réel peut encore atteindre 14 % (26 %
+  pour une garde à 10). Une seule contradiction plantée, un seul PLAN ; l'utilisateur
+  scripté valide tout.
