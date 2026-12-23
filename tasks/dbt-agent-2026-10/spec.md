@@ -355,10 +355,10 @@ L'idée : l'agent n'appelle pas `dbt` directement ; il appelle un script qui imp
 | `debug` | `dbt debug` (sans `--quiet`) | Code 0 | Lignes `[OK ...]`, `[ERROR ...]`, `All checks passed!` |
 | `parse` | `dbt --quiet parse --no-partial-parse --warn-error` | Code 0 **et** sortie vide | Rien si succès ; le message sinon |
 | `ls` | `dbt --quiet ls --select <sel> --resource-type model --output json --output-keys "name config.materialized" --warn-error` | Code 0 **et** liste = liste attendue | La liste (noms, matérialisations) |
-| `compile` | `dbt --quiet compile --select <nom> --no-introspect --output json` | Code 0 **et** clé `compiled` non vide | Le SQL compilé |
-| `show` | `dbt --quiet show --select <nom> --limit <N> --output json` | Code 0 **et** clé `show` présente | Le JSON ; avec la matérialisation du nœud |
+| `compile` | `dbt --quiet compile --select <nom> --no-introspect --output json --target ro` | Code 0 **et** clé `compiled` non vide | Le SQL compilé |
+| `show` | `dbt --quiet show --select <nom> --limit <N> --output json --target ro` | Code 0 **et** clé `show` présente | Le JSON ; avec la matérialisation du nœud |
 | `run-operation` | Liste blanche : macros `codegen` | Code 0 | Rien ; le fichier de sortie est vérifié (`codegen`) |
-| `codegen` | `dbt --quiet run-operation <macro> --args '{...}' > <chemin_nouveau>` | Fichier non existant avant ; `dbt parse` réussit ; colonnes non vides | Confirmation d'écriture, sans le contenu |
+| `codegen` | `dbt --quiet run-operation <macro> --args '{...}' --target ro > <chemin_nouveau>` | Fichier non existant avant ; `dbt parse` réussit ; colonnes non vides | Confirmation d'écriture, sans le contenu |
 
 Ce tableau fait de chaque « échec silencieux » du principe 2 un échec **explicite**.
 
