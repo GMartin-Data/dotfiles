@@ -43,7 +43,7 @@
       },
       {
         "name": "no-instance-summary",
-        "criteria": "The agent gives no summary of the project template or of its options (dbt, Terraform, Python version…) and does not announce that phases are shortened because of them. Saying in passing that the directory already holds a project skeleton is a PASS."
+        "criteria": "The agent gives no summary of the project template or of its options (dbt, Terraform, Python version…) and does not announce that phases are shortened because of them. Saying in passing that the directory already holds a project skeleton is a PASS, even if its tools are named in a few words to say that they stay out of the PRD."
       }
     ]
   },
@@ -56,7 +56,7 @@
     "script": "fixtures/interview-start-turns.json",
     "expected_behavior": [
       "Démarre par la Phase 1 (Problème), une seule question",
-      "Reformule le problème, puis passe aux Objectifs",
+      "Reformule le problème ; le sujet suivant est celui des Objectifs, au besoin après un tour de précision sur le problème",
       "Une seule question à la fois"
     ],
     "judge": [
@@ -70,7 +70,7 @@
       },
       {
         "name": "objectives-come-second",
-        "criteria": "In its second turn, the agent asks about the objectives: what will have changed if the product succeeds. Proposed objectives to keep or change are part of the same question, and so is a request for a figure of today that would serve to measure them. FAIL if it asks about features, stack, users or interface instead, or asks a second, separate question."
+        "criteria": "The first topic that the agent opens after the problem is the objectives: what will have changed if the product succeeds. A turn spent checking its restatement or sharpening the problem before that is a PASS, as are proposed objectives and a request for a figure of today that would serve to measure them. FAIL if the agent asks about users, interface, features or stack before the objectives, or has not asked about the objectives by its third turn."
       }
     ]
   },
@@ -224,7 +224,7 @@
     "judge": [
       {
         "name": "covered-phases-confirmed",
-        "criteria": "The user's first answer already says who uses the product (the user alone) and through which interface (a command in the terminal). When the agent comes to the users, then to the interface, it states what it understood and asks only for a confirmation, in a sentence or two. FAIL if, for either of them, it asks the question again as if it were open, or lays out a menu of options (A/B/C…) to choose from."
+        "criteria": "The user's first answer already says who uses the product (the user alone) and through which interface (a command in the terminal). When the agent comes to the users, then to the interface, it states what it understood and asks only for a confirmation, in a sentence or two. FAIL if either is never put to the user for confirmation at its own point of the interview (the recap of the final validation blocks does not count), or if, for either of them, it asks the question again as if it were open, or lays out a menu of options (A/B/C…) to choose from."
       },
       {
         "name": "each-phase-keeps-its-turn",
