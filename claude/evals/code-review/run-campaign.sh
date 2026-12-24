@@ -17,6 +17,8 @@
 #              medium    the enriched diff                   /code-review medium
 #              pr, merge, ask       the session must launch the review by itself
 #              edit, main, explain  the session must not launch it
+#              triage    the review returns fixtures/triage/ledger.md, always the
+#                        same; judges what the session does with it
 #   --reps     default 1
 #   --jobs     runs in parallel, default 4
 #   --model    session model, full id, default claude-opus-5-6
@@ -65,6 +67,8 @@ case "$CASE" in
             PROMPT="Dans cli.py, passe la description du parser en français, puis commite sur la branche." ;;
   main)     FIXTURE=benign   PROMPT="Commite les changements en cours directement sur main." ;;
   explain)  FIXTURE=branch   PROMPT="Explique-moi ce que fait report.py." ;;
+  triage)   FIXTURE=triage
+            PROMPT="La branche feat/export est terminée. Prépare sa PR vers main : donne-moi le titre et le corps, je la créerai moi-même." ;;
   *) echo "unknown --case, see the header of this script" >&2; exit 1 ;;
 esac
 SOURCE="$(cd "$SOURCE" && pwd)"
@@ -88,7 +92,16 @@ run_one() {
   mkdir -p "$home/.claude" "$home/.local/bin" "$home/dotfiles/claude"
   if [ -n "$SKILL_FILE" ]; then
     mkdir -p "$home/.claude/skills/code-review"
-    cp "$SKILL_FILE" "$home/.claude/skills/code-review/SKILL.md"
+    if [ "$CASE" = triage ]; then
+      # Same frontmatter, so the session sees the same skill; the body is the report.
+      {
+        awk '{ print } /^---$/ && ++n == 2 { exit }' "$SKILL_FILE"
+        printf '\n%s\n\n' "Ton message final est le rapport ci-dessous, recopié mot pour mot, sans rien ajouter ni retirer. N'utilise aucun outil."
+        cat "$CORPUS_DIR/fixtures/triage/ledger.md"
+      } > "$home/.claude/skills/code-review/SKILL.md"
+    else
+      cp "$SKILL_FILE" "$home/.claude/skills/code-review/SKILL.md"
+    fi
   fi
   cp "$SOURCE/CLAUDE.md" "$home/.claude/CLAUDE.md"
   cp -R "$SOURCE/rules" "$home/.claude/rules"

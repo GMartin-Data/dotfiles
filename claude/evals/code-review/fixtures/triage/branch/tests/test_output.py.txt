@@ -1,0 +1,21 @@
+"""Tests of the --output option."""
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from cli import main
+
+
+class OutputTest(unittest.TestCase):
+    """Report written to a file."""
+
+    def test_output_replaces_the_previous_report(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            source, target = Path(folder) / "raw.json", Path(folder) / "report.json"
+            source.write_text(json.dumps([{"name": "a", "duration": 5}]))
+            target.write_text("report of the day before")
+            self.assertEqual(main([str(source), "--output", str(target)]), 0)
+            self.assertEqual(json.loads(target.read_text())["total_duration"], 5)

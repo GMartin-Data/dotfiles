@@ -1,0 +1,23 @@
+"""Tests of the report module."""
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from report import build_report, ingest_from_file
+
+
+class IngestTest(unittest.TestCase):
+    """Ingestion from a file."""
+
+    def test_negative_duration_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "raw.json"
+            source.write_text(json.dumps([{"name": "a", "duration": -1}]))
+            with self.assertRaises(ValueError):
+                ingest_from_file(source)
+
+    def test_count(self) -> None:
+        self.assertEqual(build_report([])["count"], 0)
