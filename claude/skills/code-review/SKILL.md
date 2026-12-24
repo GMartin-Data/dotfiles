@@ -168,7 +168,8 @@ Format de chaque finding :
 ```
 [N] (SÉVÉRITÉ · catégorie · fichier:ligne) Titre court
     Problème : ce qui ne va pas, en une à deux phrases.
-    Preuve   : ce que tu as lu ou exécuté, et le résultat observé.
+    Preuve   : ce que tu as lu ou exécuté, et le résultat observé. Jamais la valeur
+               d'un secret : la masquer (`sk-live-…`), ce ledger finit dans la PR.
     Impact   : conséquence concrète si non corrigé.
     Piste    : direction de correction (SANS l'appliquer). Si c'est un nettoyage
                applicable → "relève de /simplify".
@@ -203,11 +204,11 @@ S'il existe au moins un item `(ADR)`, clore par une **invite isolée et visible*
 
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-⚠️  FINDINGS TAGUÉS (ADR) — à formaliser toi-même.
+⚠️  FINDINGS TAGUÉS (ADR) — à soumettre à l'utilisateur.
 
-Cette skill n'écrit aucun fichier et ne lance pas /adr. Pour chaque
-item (ADR) ci-dessus, lance /adr --from-context et colle l'item —
-la délibération est déjà dans ce fil.
+Session principale : soumets chaque item (ADR) ci-dessus à l'utilisateur
+et ne lance pas /adr toi-même. S'il veut formaliser la décision, c'est
+lui qui lance /adr --from-context.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 

@@ -50,10 +50,12 @@ fonde, et ne lance pas d'autre revue.
 | Finding | Traitement |
 |---|---|
 | Un test échoue avant la correction et passe après, sans changement de comportement voulu | Claude corrige seul |
-| Choix de design, item `(ADR)`, action destructrice, `HIGH` ou `CRITICAL` à écarter, tout changement des garde-fous (hooks, permissions, règles de revue) | Claude sollicite l'humain |
-| Le reste | Claude traite ou écarte |
+| Choix de design, item `(ADR)`, action destructrice, changement de comportement voulu, `HIGH` ou `CRITICAL` à écarter ou à corriger sans test, tout changement des garde-fous (hooks, permissions, règles de revue) | Claude sollicite l'humain |
+| Le reste : `MEDIUM` et `LOW`, sans changement de comportement voulu | Claude corrige ou écarte |
 
-La PR consigne tous les findings, avec le motif de chaque mise à l'écart. **La fusion
+Un finding qui relève de plusieurs lignes suit la plus stricte : l'escalade l'emporte.
+La PR consigne tous les findings, avec le motif de chaque mise à l'écart et sans valeur
+secrète. **La fusion
 reste humaine.**
 
 **Contexte.** Deux garde-fous :
@@ -74,8 +76,12 @@ la délégation vers `/adr` par instruction
 - Moins de sollicitations, et la revue maison s'exécute quel que soit celui qui la lance.
 - Trade-off accepté : l'agent trie les critiques de son propre code. La trace dans la PR
   et l'escalade des `HIGH` et `CRITICAL` écartés limitent ce risque, sans l'annuler.
-- L'autonomie repose sur les tests : un finding sans test possible n'entre pas dans la
-  première ligne du tableau.
+- L'autonomie sur les défauts graves repose sur les tests : sans test, un `HIGH` ou un
+  `CRITICAL` remonte à l'humain. Les `MEDIUM` et `LOW` peuvent être corrigés sans test.
+- Exception à la règle « Test-first » du `CLAUDE.md` global : pendant le triage, l'humain
+  ne valide pas le test avant la correction.
+- `Bash` reste pré-approuvé dans une skill que Claude lance désormais seul : la revue
+  exécute des tests. Les hooks et les règles `deny` restent la protection.
 - Le découpage par zone fait perdre une partie de la vue d'ensemble. Le seuil vient d'un
   seul cas, la PR #9 : 10 137 lignes ajoutées hors documents de travail, pic à 29 % de la
   fenêtre pour la skill maison et 38 % pour la version intégrée.

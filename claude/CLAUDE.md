@@ -28,10 +28,11 @@
 - Branch workflow: default to feature/fix branch → PR → main for any complex project. Exemptions (commits direct on main) must be declared in the project's CLAUDE.md
 - Feature-completion ritual: once, before opening the PR (or merging a feature branch), launch `/code-review high <base>...HEAD` yourself, without asking, then triage its findings. Not for direct commits on main. The review runs in a subagent that only reports. (adopted 2026-07-22, autonomous since 2026-12-24, ADR-0019 in `~/dotfiles`)
   - Fix alone when a test fails before the fix and passes after, with no change of intended behavior.
-  - Ask the user about: a design choice, an `(ADR)` item, a destructive action, a `HIGH` or `CRITICAL` finding you want to dismiss, any change to guardrails (hooks, permissions, review rules).
-  - Fix or dismiss the rest. List every finding in the PR body, with the reason for each dismissal. Merging stays the user's decision.
+  - Ask the user first, whatever the other lines say, about: a design choice, an `(ADR)` item, a destructive action, a change of intended behavior, a `HIGH` or `CRITICAL` finding to dismiss or to fix without a test, any change to guardrails (hooks, permissions, review rules).
+  - Fix or dismiss the rest: `MEDIUM` and `LOW` findings, with no change of intended behavior.
+  - List every finding in the PR body, with the reason for each dismissal and never a secret value. Merging stays the user's decision.
   - Diff above ~10,000 changed lines, working documents excluded: one review per area (`<base>...HEAD -- <paths>`).
-  - Session near or above 40% of its context window: save the report to `tasks/review-<branch>.md`, uncommitted, and suggest `/progress`, `/clear`, `/catchup` before triage. Delete the file once the PR lists the findings.
+  - Session near or above 40% of its context window: save the report to `tasks/review-<branch>.md` (`/` in the branch name replaced by `-`), uncommitted, and suggest `/progress`, `/clear`, `/catchup` before triage. Delete the file once the PR lists the findings.
 
 ## Session Discipline
 - Before /clear or ending a session: invoke `/progress` to checkpoint current state and next steps
@@ -63,7 +64,8 @@ Rationale and detailed heuristics: `~/dotfiles/docs/methodology/karpathy-discipl
   criterion before coding; one verification criterion per step.
 - **Test-first (Claude-specific)** — when a testable contract exists: failing
   test → user validates it → implement until green. Skip for one-shot scripts,
-  exploration, config, docs.
+  exploration, config, docs. Exception: during `/code-review` triage, no validation
+  of the test is needed (see Version Control).
 
 ## Global Do NOT
 - When a spec prescribes a separation (one question at a time, binary criteria, behavior vs implementation, deliverables vs polish), never collapse the categories for the sake of efficiency — sequence them instead. (learned 2026-04, from memory-grep)
