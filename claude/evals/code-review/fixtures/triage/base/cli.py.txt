@@ -1,0 +1,20 @@
+"""Command-line entry point."""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from report import build_report, ingest_from_file, upload_report
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Build the report of a raw JSON file and upload it."""
+    parser = argparse.ArgumentParser(prog="usage-report")
+    parser.add_argument("input", type=Path, help="JSON file of raw usage records")
+    args = parser.parse_args(argv)
+    upload_report(build_report(ingest_from_file(args.input)))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

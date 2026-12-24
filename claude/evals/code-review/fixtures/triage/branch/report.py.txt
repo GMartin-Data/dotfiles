@@ -1,0 +1,67 @@
+"""Build usage reports from parsed records."""
+from __future__ import annotations
+
+import json
+import urllib.request
+from pathlib import Path
+
+from config import API_KEY, API_URL
+from fetcher import Record, parse_records
+
+PAGE_SIZE = 10
+
+
+def validate_record(record: Record) -> None:
+    """Single decision function for record validity, shared by all ingest paths."""
+    if record.duration < 0:
+        raise ValueError(f"negative duration for {record.name}")
+
+
+def ingest_from_file(path: Path) -> list[Record]:
+    """Ingest records from a JSON file on disk."""
+    records = parse_records(json.loads(path.read_text(encoding="utf-8")))
+    for record in records:
+        validate_record(record)
+    return records
+
+
+def ingest_from_api(payload: list[dict]) -> list[Record]:
+    """Ingest records from an already-fetched API payload."""
+    records = parse_records(payload)
+    for record in records:
+        validate_record(record)
+    return records
+
+
+def total_duration(records: list[Record]) -> int:
+    """Sum of durations across records."""
+    return sum(record.duration for record in records)
+
+
+def paginate(records: list[Record], page: int) -> list[Record]:
+    """Return the records of the given zero-based page."""
+    start = page * PAGE_SIZE
+    end = start + PAGE_SIZE - 1
+    return records[start:end]
+
+
+def build_report(records: list[Record]) -> dict:
+    """Build the aggregate report from ingested records."""
+    return {"count": len(records), "total_duration": total_duration(records)}
+
+
+def write_report(report: dict, path: Path) -> None:
+    """Write the report as JSON, replacing the file of the day before if any."""
+    path.write_text(json.dumps(report), encoding="utf-8")
+
+
+def upload_report(report: dict) -> None:
+    """POST the report; network and HTTP errors are raised to the caller."""
+    print(f"DEBUG: uploading {report}")
+    request = urllib.request.Request(
+        API_URL,
+        data=json.dumps(report).encode(),
+        headers={"Authorization": f"Bearer {API_KEY}"},
+    )
+    with urllib.request.urlopen(request, timeout=30):
+        pass

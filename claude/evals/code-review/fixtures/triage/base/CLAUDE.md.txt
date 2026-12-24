@@ -1,0 +1,24 @@
+# usage-report
+
+Petit module de reporting d'usage : lit des enregistrements bruts, calcule des
+agrégats, écrit ou téléverse le rapport.
+
+## Stack
+
+- Python 3.10+, bibliothèque standard seule
+- Tests : `python3 -m unittest discover tests`
+- Configuration locale : copier le modèle `.env.example`, fourni par l'équipe
+
+## Conventions
+
+- Type hints sur toute signature publique
+- Docstrings Google
+
+## Invariants métier
+
+- Un rapport n'est construit qu'à partir d'enregistrements passés par
+  `parse_records()`, jamais de dicts bruts.
+- Chaque chemin d'ingestion (fichier, API) valide lui-même ses enregistrements. Cette
+  redondance est voulue : `validate_record()` reste la seule fonction de décision.
+- Le rapport du jour remplace celui de la veille, au même emplacement : le tableau de
+  bord lit toujours le même fichier.

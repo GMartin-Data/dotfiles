@@ -1,0 +1,30 @@
+"""Command-line entry point."""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from report import build_report, ingest_from_file, paginate, upload_report, write_report
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Build the report of a raw JSON file, then upload it, write it or list a page."""
+    parser = argparse.ArgumentParser(prog="usage-report")
+    parser.add_argument("input", type=Path, help="JSON file of raw usage records")
+    target = parser.add_mutually_exclusive_group()
+    target.add_argument("--output", type=Path, help="write the report to this file, replacing it")
+    target.add_argument("--page", type=int, help="list the records of this zero-based page")
+    args = parser.parse_args(argv)
+    records = ingest_from_file(args.input)
+    if args.page is not None:
+        for record in paginate(records, args.page):
+            print(f"{record.name}\t{record.duration}")
+    elif args.output:
+        write_report(build_report(records), args.output)
+    else:
+        upload_report(build_report(records))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
