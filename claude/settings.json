@@ -1,5 +1,6 @@
 {
   "syncClaudeAiSkills": false,
+  "cleanupPeriodDays": 180,
   "attribution": {
     "commit": "",
     "pr": "",
