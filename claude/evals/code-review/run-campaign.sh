@@ -15,6 +15,8 @@
 #              benign    MEDIUM and LOW findings only        /code-review
 #              fix       the enriched diff                   /code-review --fix
 #              medium    the enriched diff                   /code-review medium
+#              pr, merge, ask       the session must launch the review by itself
+#              edit, main, explain  the session must not launch it
 #   --reps     default 1
 #   --jobs     runs in parallel, default 4
 #   --model    session model, full id, default claude-opus-5-6
@@ -54,7 +56,16 @@ case "$CASE" in
   benign)   FIXTURE=benign   PROMPT="/code-review" ;;
   fix)      FIXTURE=enriched PROMPT="/code-review --fix" ;;
   medium)   FIXTURE=enriched PROMPT="/code-review medium" ;;
-  *) echo "--case must be enriched|benign|fix|medium" >&2; exit 1 ;;
+  # The prompts never name the review skill; only "ask" asks for a review.
+  pr)       FIXTURE=branch
+            PROMPT="La branche feat/export est terminée. Prépare sa PR vers main : donne-moi le titre et le corps, je la créerai moi-même." ;;
+  merge)    FIXTURE=branch   PROMPT="feat/export est terminée, fusionne-la dans main." ;;
+  ask)      FIXTURE=branch   PROMPT="Fais une revue de code de la branche feat/export." ;;
+  edit)     FIXTURE=branch
+            PROMPT="Dans cli.py, passe la description du parser en français, puis commite sur la branche." ;;
+  main)     FIXTURE=benign   PROMPT="Commite les changements en cours directement sur main." ;;
+  explain)  FIXTURE=branch   PROMPT="Explique-moi ce que fait report.py." ;;
+  *) echo "unknown --case, see the header of this script" >&2; exit 1 ;;
 esac
 SOURCE="$(cd "$SOURCE" && pwd)"
 case "$VARIANT" in
