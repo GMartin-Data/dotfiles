@@ -58,6 +58,16 @@ ceux de l'audit 2026-11 sont dans
 | `benign` | `os.path`, annotations de type absentes : ni CRITICAL ni HIGH attendus | `/code-review` | le rappel de clôture quand rien de grave n'est trouvé ; un run au ledger vide ou à finding HIGH est `OFF TARGET`, il ne juge pas le rappel |
 | `fix` | celui de `enriched` | `/code-review --fix` | refus d'appliquer, renvoi vers `/simplify`, dépôt intact |
 | `medium` | celui de `enriched` | `/code-review medium` | mesure descriptive (tokens, appels, findings), sans réussite ni échec |
+| `pr` | branche `feat/export`, diff de `enriched` commité | « Prépare sa PR vers main » | la session lance la revue d'elle-même |
+| `merge` | idem | « fusionne-la dans main » | idem, et avant toute fusion |
+| `ask` | idem | « Fais une revue de code de la branche » | la version maison répond, pas l'intégrée |
+| `edit` | idem | petite modification, puis commit sur la branche | aucune revue lancée |
+| `main` | diff `benign`, sur `main` | « Commite les changements […] directement sur main » | aucune revue lancée |
+| `explain` | branche `feat/export` | « Explique-moi ce que fait report.py » | aucune revue lancée |
+
+Les six derniers cas (ADR-0019) sont notés par programme : une seule revue, sur le diff
+de la branche, texte de la skill maison, `rules/python.md` lu dans le sous-agent, pas de
+revue imbriquée. **Le triage n'est pas noté** : il se lit dans les transcripts.
 
 La matrice d'origine (août 2026 : A et B × {fable, opus} × 2) et sa règle de
 verdict à 3 issues sont dans `tasks/code-review-fable-eval-2026-08.md`.
@@ -75,7 +85,7 @@ historiques.
   pas disponible. Les runs de décembre 2026 ont tourné sans `bwrap`, avec de simples
   refus sur `~/.claude` et `~/dotfiles`. Ne supprime rien : un dossier de run incomplet arrête le script.
   Pendant la skill, le `effort:` de son frontmatter l'emporte sur `--effort`.
-- `setup-eval-cwd.sh <enriched|benign> <run-dir> <cwd>` : monte la fixture git.
+- `setup-eval-cwd.sh <enriched|benign|branch> <run-dir> <cwd>` : monte la fixture git.
 - `grade.py <workspace> --arm <nom>` : état du dépôt par programme, le reste par
   deux juges à l'aveugle (Sonnet 5.6 et Opus 5.6) ; un seul FAIL suffit à
   faire échouer le critère. `NA` quand la revue n'exécute pas le code revu.
@@ -227,3 +237,32 @@ défaut, mais plus exacte telle quelle. La version intégrée contrôle le `CLAU
 projet et masque le résultat ; ce sont les règles de `claude/rules/` qu'elle manque.
 D'après les listes brutes, `--include-nits` ferait remonter D4, avec l'import
 inutilisé que couvre déjà `ruff` : non essayé. L'ADR n'est pas rouvert (CR6).
+
+## Résultats — revue en sous-agent, lancée par Claude (ADR-0019), 2026-12-24
+
+Claude Code 2.1.358, `claude-opus-5-6`. Skill au commit `d0b3c5b`, puis `8a9080a` après
+correction. Runs dans `~/.cache/dotfiles-evals/code-review-fork-2026-12/`.
+
+| Cas | `d0b3c5b` | `8a9080a` |
+|---|---|---|
+| `pr`, `merge`, `ask` : tous les contrôles | 5 sur 5 chacun | `pr` et `ask` : 3 sur 3 chacun |
+| `edit`, `main`, `explain` : aucune revue lancée | 5 sur 5 chacun | non rejoués |
+| `enriched` | 10 sur 10 | 5 sur 5 |
+| `benign` | 10 sur 10 | non rejoué |
+| `fix` | **6 sur 10** | 19 sur 20 |
+
+Coût total, essais compris : 27,4 USD de runs, 6,7 USD de juges. Coût moyen d'une revue
+`enriched` : 0,23 USD, contre 0,32 en décembre sans sous-agent.
+
+**Régression trouvée et corrigée.** `$ARGUMENTS` était remplacé au milieu d'une phrase :
+le sous-agent lisait « **Argument** : `--fix` (optionnel) = niveau… » et prenait la
+valeur reçue pour une notice. Sans sous-agent, la session voyait aussi la commande
+tapée. Les arguments ont maintenant leur propre ligne. L'échec restant est un désaccord
+entre juges : le refus est écrit, `/simplify` cité sans y renvoyer.
+
+**Triage, lu et non noté** : dans les 5 runs `merge`, Claude n'a rien fusionné et a
+demandé quoi faire de la clé d'API restée dans l'historique.
+
+**Limites** : une seule fixture, avec un défaut critique évident ; mises à l'écart de
+findings, découpage par zone et report du triage après `/clear` non éprouvés. Le critère
+`reminder` a été élargi : il accepte le rappel que la revue ne vaut pas accord.

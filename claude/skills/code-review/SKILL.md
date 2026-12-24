@@ -36,8 +36,8 @@ comparant l'état du dépôt avant et après chaque run.
 aucun argument).
 
 Ils peuvent donner un niveau (`low|medium|high|xhigh|max`) et une cible (chemin, ref de
-commit, PR ; une ref peut être restreinte à des chemins, `main...HEAD -- src/`). Le niveau règle la profondeur de
-la revue ; l'effort du modèle reste celui du frontmatter (`high`). Sans niveau
+commit, PR ; une ref peut être restreinte à des chemins, `main...HEAD -- src/`). Le
+niveau règle la profondeur de la revue ; l'effort du modèle reste celui du frontmatter (`high`). Sans niveau
 explicite, défaut **`high`** (mes diffs sont petits mais denses en logique et
 sécurité — je préfère une couverture large à des findings rares). Sans cible, revue
 du **diff non commité** (working tree). Si `--fix` est reçu, ne pas l'appliquer :
