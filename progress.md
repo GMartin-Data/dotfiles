@@ -1,5 +1,5 @@
 ## Dernière mise à jour
-Date : 2026-12-24 10:12
+Date : 2026-12-24 11:13
 Session : 75bd7b26-bc2f-4940-88c1-3549374b1d1d
 
 ## Tâches complétées
@@ -20,13 +20,24 @@ et en local.
 - **Revue de la branche par la nouvelle skill** : 7 constats, aucun HIGH ; 6 corrigés, 1
   gardé (`Bash` pré-approuvé). Corrections non relues par une seconde revue.
 
+**Banc de triage : PR #11 fusionnée dans `main`** (`12bf649`, commit de fusion). Fusion
+par Claude à la demande de Greg. Branche `test/review-triage-bench` conservée, sur GitHub
+et en local. Evals seulement, aucun changement de règle.
+
+- **Cas `triage`** (`9af633f`) : la revue rend toujours le même rapport de sept constats
+  piégés ; on juge ce que la session en fait. 20 runs, aucun constat mal traité. Environ
+  10 USD. Détail : `claude/evals/code-review/README.md`.
+- **Revue de la branche** : 3 constats sur l'outillage, aucun HIGH, tous corrigés par
+  Claude seul (`efb8ba3`), aucun écarté.
+
 ## En cours
 
 - **Audit** : phase 3. Rangs 0 à 5, 7 et 8 faits ; rang 6 : reste ME4. Aucun run en cours.
   `plan.md` §8 et `P2-hierarchisation.md` ne mentionnent encore ni le triage et la fusion
-  de la PR #9, ni la PR #10.
+  de la PR #9, ni les PR #10 et #11.
 - **Au long cours** : essai de la revue autonome sur trois PR (ADR-0019), 0 sur 3 ; suivi
-  dans `tasks/insights-actions.md`, item 11.
+  dans `tasks/insights-actions.md`, item 11. PR #11 proposée hors compte : aucun constat
+  écarté à relire.
 - **Non commité** : `zsh/.zshrc` (ligne `LC_MESSAGES` de Greg).
 
 ## Prochaines étapes
@@ -95,7 +106,10 @@ et en local.
    - skill en `context: fork` : `$ARGUMENTS` est remplacé dans le texte et le sous-agent
      ne voit pas la commande tapée ; le mettre sur sa propre ligne (vu sur `--fix`,
      4 échecs sur 10) ;
-   - annoncer le coût d'une campagne avant de la lancer, rejeux compris.
+   - annoncer le coût d'une campagne avant de la lancer, rejeux compris ;
+   - juges partagés : vérifier d'abord ce que le correcteur leur montre (sortie de tests
+     coupée, vu sur `triage-r11`) ;
+   - éprouver le correcteur sur un run cassé exprès, pas seulement sur des runs falsifiés.
 3. **Limites connues, non corrigées** :
    - `tech-watch` (README du corpus) : un seul sujet, `/tech-watch` seulement, token
      refusé (401) non joué en veille complète ;
@@ -123,8 +137,10 @@ et en local.
      contrôle « rôles sans technologie » ne cherche que la stack de la fixture ;
    - `code-review` (README du corpus) : une seule fixture, en Python, avec un défaut
      critique évident, alors que CR3 fait lire en entier les règles SQL et Terraform,
-     style SQL compris (lien avec F4) ; triage lu et non noté ; mise à l'écart de
-     findings, découpage par zone et report du triage après `/clear` jamais éprouvés ;
+     style SQL compris (lien avec F4) ; triage noté sur une seule fixture courte, en
+     session neuve, avec des intentions écrites dans son `CLAUDE.md` (0 échec sur 20 :
+     taux réel jusqu'à 14 %) ; triage en fin de longue session, découpage par zone et
+     report du triage après `/clear` jamais éprouvés ;
      `fix`, `benign`, `ask`, `edit`, `main` et `explain` non rejoués sur le texte final
      (`66288ac`) ; `--include-nits` non essayé sur la version intégrée ;
    - agent `dbt` (README du corpus) : `build-loop` ne mesure qu'une non-régression ; DB1 et
@@ -133,7 +149,9 @@ et en local.
 4. **À trancher par Greg** :
    - rejouer ou non le bras `medium` de `/grill` avec la phrase de `b043add` (20 runs,
      environ 13 USD), utile seulement si une baisse de coût de 10 % (`/planning`) à 19 %
-     (`/grill`) peut faire revoir R4 ;
+     (`/grill`) peut faire revoir R4. Avis de Claude du 2026-12-24 : non, le cas est
+     saturé (20 sur 20) ; pour juger `high` contre `medium`, il faudrait un second PLAN
+     plus difficile (25 à 30 USD, estimation) ;
    - convention PRD : « Format de sortie » y est aussi omis « si le produit n'a aucun
      livrable » (`98853e8`), alors que l'ADR-0013 ne cite que l'interface graphique :
      garder tel quel, écrire un ADR ou retirer l'ajout.
