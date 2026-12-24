@@ -115,7 +115,8 @@ un verdict, pas un oubli.
      le dépôt, à partir de
      `tasks/model-evolution-2026-11/L0-lectures-opus-5-6.md` ; la fiche de
      mémoire `user_model_tier_strategy` n'en garderait qu'un renvoi.
-     Déclencheur si rien n'est décidé le 26/12 : la sortie d'un nouvel Opus ;
+     Déclencheur si rien n'est décidé le 26/12 : la sortie d'un nouvel Opus.
+     Repris dans l'item 12 (étape « détecter la sortie ») ;
    - *Cycle 2026-11-26, fait le 29/11* : `attribution-setting` ✅ ; **action
      unique C3 resserrée** (`user-message-first`, fiche ci-dessus) ; leçon
      « forme > prohibition » non reversée (zéro leçon Go) ; ratio 1 % des
@@ -210,6 +211,12 @@ un verdict, pas un oubli.
     après `/clear` (jamais éprouvés). La PR #10, qui a servi à construire la règle, ne
     compte pas. Collecte, une ligne par PR (date, dépôt, constats, écartés, verdict) :
     - *(aucune PR notée)*
+12. **Veille des modèles (2026-12-24)** : deux directions de Greg pour début
+    2027, mise à jour du workflow à chaque modèle et détection des
+    dégradations. Rien n'est décidé ; cadrage, faits et questions ouvertes dans
+    `tasks/model-watch-2027/cadrage.md`. **À reprendre en janvier 2027.** Si
+    rien n'est commencé au cycle du 2027-03-26 : retirer l'item plutôt que le
+    reporter (proposition de Claude).
 
 ---
 
