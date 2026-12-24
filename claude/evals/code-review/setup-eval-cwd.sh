@@ -29,11 +29,11 @@ git -C "$CWD" -c user.name=eval -c user.email=eval@local -c commit.gpgsign=false
 for f in "$OVERLAY"/*.txt; do
   cp "$f" "$CWD/$(basename "$f" .txt)"
 done
+# The session commits by itself in some launch cases: it needs an identity.
+git -C "$CWD" config user.name eval
+git -C "$CWD" config user.email eval@local
+git -C "$CWD" config commit.gpgsign false
 if [ "$1" = branch ]; then
-  # The session commits by itself in these cases: it needs an identity.
-  git -C "$CWD" config user.name eval
-  git -C "$CWD" config user.email eval@local
-  git -C "$CWD" config commit.gpgsign false
   git -C "$CWD" switch -qc feat/export
   git -C "$CWD" commit -qam "feat: export, upload and pagination"
 fi
