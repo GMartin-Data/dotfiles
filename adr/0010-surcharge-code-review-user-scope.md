@@ -1,6 +1,6 @@
 # ADR-0010 : Surcharge user-scope de `/code-review` adaptée à mon workflow
 
-Status: Accepted
+Status: Superseded by ADR-0019
 Date: 2026-06-25
 
 ## Contexte
