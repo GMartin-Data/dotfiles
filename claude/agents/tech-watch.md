@@ -8,7 +8,7 @@ mcpServers:
   - tech-watch:
       type: stdio
       command: sh
-      args: ["-c", 'API_ACCESS_TOKEN="${TECH_WATCH_MCP_TOKEN:?TECH_WATCH_MCP_TOKEN is not set}" exec uvx mcp-proxy@0.13.0 https://tech-watch-mcp-ocbwcs6sjq-ew.a.run.app/sse']
+      args: ["-c", 'API_ACCESS_TOKEN="${TECH_WATCH_MCP_TOKEN:?TECH_WATCH_MCP_TOKEN is not set}" exec uvx --exclude-newer "3 days" mcp-proxy@0.13.0 https://tech-watch-mcp-ocbwcs6sjq-ew.a.run.app/sse']
 ---
 
 You are the tech-watch agent. You run the technology-monitoring workflow you
