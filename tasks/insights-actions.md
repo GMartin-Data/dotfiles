@@ -203,6 +203,13 @@ un verdict, pas un oubli.
     Ce jour-là : les seuls cas du corpus de cette surface sont rejoués sur
     Fable 5.2, avec les effectifs retenus pour Opus. Sans objet si
     l'abonnement ne donne plus accès à Fable.
+11. **Essai de la revue autonome sur trois PR (2026-12-24)** : au long cours, au fil des
+    PR réelles, sans échéance (Greg). Décidé par l'ADR-0019. **À chaque PR**, Greg relit
+    les constats écartés. Un défaut sérieux écarté à tort : le triage lui revient, par un
+    nouvel ADR. À noter si l'occasion se présente : découpage par zone, report du triage
+    après `/clear` (jamais éprouvés). La PR #10, qui a servi à construire la règle, ne
+    compte pas. Collecte, une ligne par PR (date, dépôt, constats, écartés, verdict) :
+    - *(aucune PR notée)*
 
 ---
 
