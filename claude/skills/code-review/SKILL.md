@@ -32,14 +32,16 @@ nettoyage applicable relève de `/simplify` (voir frontière ci-dessous). Cette 
 est une consigne : aucun outil n'est bloqué, et le corpus d'evals la contrôle en
 comparant l'état du dépôt avant et après chaque run.
 
-**Argument** : `$ARGUMENTS` (optionnel) = niveau (`low|medium|high|xhigh|max`)
-et/ou cible (`target` : chemin, ref de commit, PR ; une ref peut être restreinte à des chemins,
-`main...HEAD -- src/`). Le niveau règle la profondeur de
+**Arguments reçus pour cette revue** : « $ARGUMENTS » (rien entre les guillemets :
+aucun argument).
+
+Ils peuvent donner un niveau (`low|medium|high|xhigh|max`) et une cible (chemin, ref de
+commit, PR ; une ref peut être restreinte à des chemins, `main...HEAD -- src/`). Le niveau règle la profondeur de
 la revue ; l'effort du modèle reste celui du frontmatter (`high`). Sans niveau
 explicite, défaut **`high`** (mes diffs sont petits mais denses en logique et
 sécurité — je préfère une couverture large à des findings rares). Sans cible, revue
-du **diff non commité** (working tree). Ignorer `--fix` s'il est passé : afficher un
-rappel que cette skill ne fixe pas, et router vers `/simplify`.
+du **diff non commité** (working tree). Si `--fix` est reçu, ne pas l'appliquer :
+rappeler dans le message final que cette skill ne corrige pas, et router vers `/simplify`.
 
 ---
 
@@ -130,7 +132,7 @@ le faux positif structurel, lui, érode la confiance dans l'outil.
 
 ## Procédure
 
-Résous la cible ($ARGUMENTS : chemin / ref / PR ; sinon le diff non commité du
+Résous la cible reçue (chemin, ref ou PR ; sinon le diff non commité du
 working tree — s'il est vide, vérifier le staged ; si vide aussi, s'arrêter et
 le dire, ne rien inventer). Lis le diff en entier, le CLAUDE.md projet et le
 code environnant nécessaire, puis passe les quatre catégories sur chaque hunk.
