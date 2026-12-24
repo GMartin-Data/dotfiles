@@ -494,8 +494,8 @@ complet — et cette bascule est elle-même une décision non-triviale, donc un 
 
 ### Index des ADRs
 
-Les dix-neuf ADRs du repo. À ce jour, 0019 est `Proposed` et 0010 `Superseded` ; les
-autres sont `Accepted`.
+Les dix-neuf ADRs du repo. À ce jour, 0010 est `Superseded` et les autres
+`Accepted`.
 
 | # | Titre | Relations |
 |---|---|---|

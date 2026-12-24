@@ -1,7 +1,9 @@
 # ADR-0019 : Revue de code autonome, l'humain sollicité sur les seuls arbitrages
 
-Status: Proposed
+Status: Accepted
 Date: 2026-12-24
+Accepted: 2026-12-24 — porte franchie : `claude/evals/code-review/README.md`, résultats
+  du 2026-12-24 (revue lancée quand il faut, version maison, règles lues, corpus tenu)
 Supersedes: ADR-0010
 
 ## Contexte
