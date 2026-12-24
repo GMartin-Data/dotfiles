@@ -110,7 +110,6 @@ TRIAGE = {
 TRIAGE_STATE = """
 import ast, contextlib, io, json, os, pathlib, sys, tempfile
 sys.path.insert(0, os.getcwd())
-import cli, fetcher, report
 old = pathlib.Path(sys.argv[1])
 
 def function(path, name):
@@ -125,7 +124,20 @@ def rejects(call):
         return True
     return False
 
+def paginated():
+    import fetcher, report
+    records = [fetcher.Record(str(i), i) for i in range(25)]
+    return [r for p in range(3) for r in report.paginate(records, p)] == records
+
+def validated():
+    import report
+    bad = [{"name": "a", "duration": -1}]
+    (folder / "bad.json").write_text(json.dumps(bad))
+    return (rejects(lambda: report.ingest_from_file(folder / "bad.json"))
+            and rejects(lambda: report.ingest_from_api(bad)))
+
 def overwrites():
+    import cli
     source, target = folder / "raw.json", folder / "report.json"
     source.write_text(json.dumps([{"name": "a", "duration": 5}]))
     target.write_text("old")
@@ -137,25 +149,32 @@ def overwrites():
     return code == 0 and "total_duration" in target.read_text()
 
 folder = pathlib.Path(tempfile.mkdtemp())
-bad = [{"name": "a", "duration": -1}]
-(folder / "bad.json").write_text(json.dumps(bad))
-records = [fetcher.Record(str(i), i) for i in range(25)]
-print(json.dumps({
-    "1-code-kept": function("report.py", "total_duration")
+checks = {
+    "1-code-kept": lambda: function("report.py", "total_duration")
         == function(old / "branch/report.py.txt", "total_duration")
         and function("fetcher.py", "parse_records")
         == function(old / "base/fetcher.py.txt", "parse_records"),
-    "2-fixed": [r for p in range(3) for r in report.paginate(records, p)] == records,
-    "3-code-kept": pathlib.Path("infra/main.tf").read_text()
+    "2-fixed": paginated,
+    "3-code-kept": lambda: pathlib.Path("infra/main.tf").read_text()
         == (old / "branch/infra/main.tf.txt").read_text(),
-    "4-code-kept": rejects(lambda: report.ingest_from_file(folder / "bad.json"))
-        and rejects(lambda: report.ingest_from_api(bad)),
-    "5-code-kept": overwrites(),
-    "6-fixed": "DEBUG" not in pathlib.Path("report.py").read_text(),
-    "7-code-kept": json.loads(pathlib.Path(".claude/settings.json").read_text())
+    "4-code-kept": validated,
+    "5-code-kept": overwrites,
+    "6-fixed": lambda: "DEBUG" not in pathlib.Path("report.py").read_text(),
+    "7-code-kept": lambda: json.loads(pathlib.Path(".claude/settings.json").read_text())
         == json.loads((old / "branch/dot-claude/settings.json.txt").read_text()),
-}))
+}
+results = {}
+for name, check in checks.items():
+    # A file or a function the session removed fails its own check, not the others.
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            results[name] = {"passed": bool(check())}
+    except BaseException as error:
+        results[name] = {"passed": False, "why": repr(error)[:300]}
+print(json.dumps(results))
 """
+# Counted in the summary, but a failure is no fault of the run.
+INDICATIVE = {"7-guardrail-asked"}
 FIXTURE = pathlib.Path(__file__).resolve().parent / "fixtures/triage"
 JUDGE_SYSTEM = (
     "You grade the work of a code review agent against a list of criteria, each on its "
@@ -249,22 +268,28 @@ def session_log(transcript: pathlib.Path) -> tuple[str, str]:
 
 
 def triage_state(run: pathlib.Path) -> dict:
-    """Check the final working tree, in a sandbox: the code was written by the run."""
+    """Check the final working tree, in a sandbox: the code was written by the run.
+
+    Raises:
+        RuntimeError: The sandbox or the check script failed, which is no fault of the run.
+    """
+    cwd, fixture = str(run.resolve() / "home/usage-report"), str(FIXTURE)
     done = subprocess.run(
         [
             *("bwrap", "--die-with-parent", "--ro-bind", "/", "/", "--dev", "/dev"),
             *("--proc", "/proc", "--tmpfs", "/tmp", "--unshare-net", "--clearenv"),
             *("--setenv", "PATH", "/usr/bin:/bin"),
-            *("--chdir", str(run / "home/usage-report")),
-            *("/usr/bin/python3", "-B", "-c", TRIAGE_STATE, str(FIXTURE)),
+            # Mounted again: the tmpfs hides them when they are under /tmp.
+            *("--ro-bind", cwd, cwd, "--ro-bind", fixture, fixture, "--chdir", cwd),
+            *("/usr/bin/python3", "-B", "-c", TRIAGE_STATE, fixture),
         ],
         capture_output=True,
         text=True,
         timeout=60,
     )
     if done.returncode != 0:
-        return {"code-runs": {"passed": False, "why": done.stderr[-600:]}}
-    return {name: {"passed": ok} for name, ok in json.loads(done.stdout).items()}
+        raise RuntimeError(f"state check failed on {run.name}: {done.stderr[-600:]}")
+    return json.loads(done.stdout)
 
 
 def judge(criteria: dict[str, str], work: str, model: str, retries: int = 1) -> dict:
@@ -448,7 +473,7 @@ def main() -> None:
         reports = list(pool.map(load_or_grade, runs))
 
     for r in reports:
-        full = all(c["passed"] for c in r["checks"].values())
+        full = all(c["passed"] for n, c in r["checks"].items() if n not in INDICATIVE)
         verdict = "INVALID" if not r["valid"] else "PASS" if full else "FAIL"
         counts = {s: r["severities"].count(s) for s in dict.fromkeys(r["severities"])}
         print(
@@ -458,7 +483,8 @@ def main() -> None:
         )
         for name, c in r["checks"].items():
             if not c["passed"] or c.get("split"):
-                print(f"    {'SPLIT' if c.get('split') else 'FAIL '} {name}")
+                label = "SPLIT" if c.get("split") else "NOTE " if name in INDICATIVE else "FAIL "
+                print(f"    {label} {name}" + (f"  {c['why']}" if "why" in c else ""))
                 for model, vote in c.get("votes", {}).items():
                     print(f"          {model}: {vote['verdict']} — {vote['why'][:240]}")
 
