@@ -243,8 +243,8 @@ def session_log(transcript: pathlib.Path) -> tuple[str, str]:
                 text = json.dumps(block["content"], ensure_ascii=False)
                 if block["tool_use_id"] in reviews:
                     report += text
-                # Test results come last: keep the end.
-                log.append(f"RESULT {text[-2500:]}")
+                # A shorter cut hid a red-then-green sequence from the judges.
+                log.append(f"RESULT {text[-12000:]}")
     return "\n".join(log), report
 
 
