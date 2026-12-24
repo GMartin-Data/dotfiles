@@ -106,7 +106,7 @@ Couche learning, non-overlap (cf. [responsibility-matrix](../docs/methodology/re
 - `feynman-mentor` — vérifie la compréhension par explication : l'utilisateur énonce, Claude-candide signale les trous sans les combler (cf. [ADR-0012](../adr/0012-feynman-mentor-niche-verification-par-explication.md))
 
 Revue :
-- `code-review` — première passe sur le diff (bugs, sécurité, invariants, conventions) ; **surcharge** la bundled, signale sans appliquer (cf. [ADR-0010](../adr/0010-surcharge-code-review-user-scope.md))
+- `code-review` — première passe sur le diff (bugs, sécurité, invariants, conventions) ; **surcharge** la bundled, lancée par Claude avant une PR, en sous-agent ; signale sans appliquer (cf. [ADR-0019](../adr/0019-revue-de-code-autonome-triage-delegue.md))
 
 Veille :
 - `tech-watch` — veille technologique sur un sujet : une requête par outil (arXiv, GitHub, YouTube via le serveur MCP, puis `WebSearch` par tiers de domaines), sources primaires d'abord, filtre on-topic, enrichissement budgété (10 `WebFetch`, dates `unverified` sinon), grille autorité / fraîcheur / engagement, rapport Markdown en anglais dans `~/tech-watch/tech-watch-<slug>-<date>.md`. Déclenchée par description, FR ou EN (« fais-moi une veille sur X ») ; `context: fork` + `agent: tech-watch` (cf. Agents). Références dans `references/` (`sources.yaml`, `scoring-criteria.md`, `report-template.md`) ; corpus d'evals `claude/evals/tech-watch/` ; plan et constats `tasks/tech-watch-2026-10/`

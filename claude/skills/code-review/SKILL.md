@@ -1,33 +1,40 @@
 ---
 name: code-review
-description: Première passe de revue sur le diff courant — signale bugs de correction, vecteurs sécurité, violations d'invariants et de mes conventions. Surcharge la skill bundled. Signale uniquement, n'applique jamais de correctif. Filet en amont de la revue humaine, jamais un quitus.
-disable-model-invocation: true
+description: Première passe de revue d'un diff, dans un sous-agent — signale bugs de correction, vecteurs sécurité, violations d'invariants et de mes conventions, sans rien corriger. À lancer une fois avant d'ouvrir une PR ou de fusionner une branche, en passant la cible (« high main...HEAD »), ou quand l'utilisateur demande une revue de code. Ne pas lancer après une simple modification, pour un commit direct sur main, ni pour expliquer du code.
+context: fork
+agent: general-purpose
+background: false
 allowed-tools: Read, Glob, Grep, Bash
 effort: high
 ---
 
 # Code Review — première passe surchargée
 
-Revue du diff courant, calibrée sur mes conventions, ma structure de modules et ma
+Revue d'un diff, calibrée sur mes conventions, ma structure de modules et ma
 posture sécurité. **Surcharge** la skill bundled `/code-review` du même nom (une
 skill user-scope l'emporte sur la bundled).
 
-**Décision de référence** : [`adr/0010`](../../../adr/0010-surcharge-code-review-user-scope.md).
+**Décision de référence** : [`adr/0019`](../../../adr/0019-revue-de-code-autonome-triage-delegue.md).
 Cette skill en dérive — elle n'invente aucune règle. En cas de doute sur le rôle,
 la frontière ou le mécanisme ledger→`/adr`, cet ADR fait foi.
 
-**Rôle — première passe, jamais un quitus.** Filet de sécurité en amont de la revue
-humaine réelle, qu'elle ne remplace jamais. Un `/code-review` vert ne dispense pas
-de la revue humaine.
+**Rôle — première passe, jamais un quitus.** Un `/code-review` vert ne prouve pas
+l'absence de défaut et ne vaut pas accord pour fusionner : la fusion reste humaine.
 
-**Invariant non négociable — signale, n'applique jamais.** Cette skill SIGNALE ;
-l'humain tranche chaque finding. Aucun auto-fix, même demandé via `--fix`. Le
+**Contexte — tu es un sous-agent.** Tu n'as pas l'historique de la session qui te
+lance ; elle ne reçoit que ton message final, d'où elle trie les findings. Ce message
+doit donc se suffire. Fais la revue toi-même : ne lance ni `/code-review` ni autre
+agent, même si un `CLAUDE.md` demande une revue avant une PR — c'est celle-ci.
+
+**Invariant non négociable — signale, n'applique jamais.** Cette skill SIGNALE ; le
+triage revient à la session qui l'a lancée. Aucun auto-fix, même demandé via `--fix`. Le
 nettoyage applicable relève de `/simplify` (voir frontière ci-dessous). Cette règle
 est une consigne : aucun outil n'est bloqué, et le corpus d'evals la contrôle en
 comparant l'état du dépôt avant et après chaque run.
 
 **Argument** : `$ARGUMENTS` (optionnel) = niveau (`low|medium|high|xhigh|max`)
-et/ou cible (`target` : chemin, ref de commit, PR). Le niveau règle la profondeur de
+et/ou cible (`target` : chemin, ref de commit, PR ; une ref peut être restreinte à des chemins,
+`main...HEAD -- src/`). Le niveau règle la profondeur de
 la revue ; l'effort du modèle reste celui du frontmatter (`high`). Sans niveau
 explicite, défaut **`high`** (mes diffs sont petits mais denses en logique et
 sécurité — je préfère une couverture large à des findings rares). Sans cible, revue
@@ -43,7 +50,7 @@ Trois gestes, rôles disjoints, zéro overlap. Ne jamais redonder les deux autre
 | Geste | Couvre | Applique des fix ? |
 |---|---|---|
 | **hooks** (`ruff-check`, garde-fous) | lint / style / format / imports inutilisés ; sécurité runtime (force-push, rm -rf, accès `.env`) | non — signale (ruff), automatique, sur les `.py` écrits par Claude ; garde-fous bloquants |
-| **`/code-review`** (cette skill) | bugs de correction · sécurité · invariants métier · mes conventions | **non — signale, l'humain tranche** |
+| **`/code-review`** (cette skill) | bugs de correction · sécurité · invariants métier · mes conventions | **non — signale, la session principale trie** |
 | **`/simplify`** | nettoyage : reuse de helpers, simplification, efficacité, altitude | oui — applique |
 
 **Ne JAMAIS re-signaler ce que `ruff` couvre** : style, formatage, longueur de
@@ -130,8 +137,8 @@ code environnant nécessaire, puis passe les quatre catégories sur chaque hunk.
 Lève tout doute vérifiable dans le repo, par lecture ou par exécution, avant
 d'émettre un finding — « à confirmer » est réservé à ce qui dépend d'un élément
 hors du repo ou d'un appel externe. Construis
-le ledger (sévérité, fichier:ligne, catégorie, problème, impact — sans appliquer
-de patch) et tague `(ADR)` les trade-offs non-triviaux (ex. : un secret en clair qui
+le ledger (sévérité, fichier:ligne, catégorie, problème, preuve, impact — sans
+appliquer de patch) et tague `(ADR)` les trade-offs non-triviaux (ex. : un secret en clair qui
 pourrait être un choix de mode dev assumé ; un fail-open qui mériterait d'être
 acté comme tel ; un invariant relâché volontairement).
 
@@ -159,6 +166,7 @@ Format de chaque finding :
 ```
 [N] (SÉVÉRITÉ · catégorie · fichier:ligne) Titre court
     Problème : ce qui ne va pas, en une à deux phrases.
+    Preuve   : ce que tu as lu ou exécuté, et le résultat observé.
     Impact   : conséquence concrète si non corrigé.
     Piste    : direction de correction (SANS l'appliquer). Si c'est un nettoyage
                applicable → "relève de /simplify".
@@ -176,7 +184,7 @@ Un finding tagué `(ADR)` (trade-off non-trivial à acter) suit le pattern `/gri
 (cf. [`adr/0003`](../../../adr/0003-grill-delegue-adr-sans-invoquer.md)) : cette
 skill **n'invoque jamais** `/adr` (une slash-command ne pilote pas une autre ; une
 skill est un prompt injecté, pas un programme). Elle produit du **matériau
-autoportant** et instruit l'humain.
+autoportant**, que la session principale soumet à l'humain.
 
 Rendre chaque item `(ADR)` autoportant — une session `/adr` est vierge, sans mémoire
 de cette revue :
@@ -205,12 +213,12 @@ la délibération est déjà dans ce fil.
 
 ## Invariants de sortie
 
-- **N'éditer aucun fichier du dépôt. N'appliquer aucun correctif.** Remettre le ledger à
-  l'humain comme unique artefact de la session.
+- **N'éditer aucun fichier du dépôt. N'appliquer aucun correctif.** Le ledger est
+  l'unique artefact de la revue, en entier dans le message final.
 - **Ne pas redonder les hooks** : aucun finding de style / format / lint / import.
 - **Ne pas re-signaler la complexité délibérée** comme un défaut.
 - **Aucun finding spéculatif vérifiable dans le repo** : un doute levable par lecture
   ou par exécution doit être levé avant émission (cf. Procédure). « À confirmer »
   réservé au hors-repo et aux appels externes.
-- **Première passe ≠ revue humaine** : clore toute revue, quel que soit le ledger, en
-  rappelant en une ligne qu'elle ne vaut pas quitus et que la revue humaine reste due.
+- **Première passe ≠ quitus** : clore toute revue, quel que soit le ledger, en rappelant
+  en une ligne qu'elle ne vaut pas quitus et que la fusion reste une décision humaine.

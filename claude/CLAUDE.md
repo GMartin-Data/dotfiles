@@ -26,7 +26,12 @@
 - Commits: Conventional Commits format (enforced by pre-commit in projects that configure it)
 - Commit granularity: atomic per logical grouping (one purpose per commit, may span multiple files)
 - Branch workflow: default to feature/fix branch → PR → main for any complex project. Exemptions (commits direct on main) must be declared in the project's CLAUDE.md
-- Feature-completion ritual: before opening the PR (or merging a feature branch), run `/code-review` on the branch diff and triage findings before merge. Human-triggered ritual — no hook/automation unless forgetting it proves recurrent. (adopted 2026-07-22)
+- Feature-completion ritual: once, before opening the PR (or merging a feature branch), launch `/code-review high <base>...HEAD` yourself, without asking, then triage its findings. Not for direct commits on main. The review runs in a subagent that only reports. (adopted 2026-07-22, autonomous since 2026-12-24, ADR-0019 in `~/dotfiles`)
+  - Fix alone when a test fails before the fix and passes after, with no change of intended behavior.
+  - Ask the user about: a design choice, an `(ADR)` item, a destructive action, a `HIGH` or `CRITICAL` finding you want to dismiss, any change to guardrails (hooks, permissions, review rules).
+  - Fix or dismiss the rest. List every finding in the PR body, with the reason for each dismissal. Merging stays the user's decision.
+  - Diff above ~10,000 changed lines, working documents excluded: one review per area (`<base>...HEAD -- <paths>`).
+  - Session near or above 40% of its context window: save the report to `tasks/review-<branch>.md`, uncommitted, and suggest `/progress`, `/clear`, `/catchup` before triage. Delete the file once the PR lists the findings.
 
 ## Session Discipline
 - Before /clear or ending a session: invoke `/progress` to checkpoint current state and next steps
