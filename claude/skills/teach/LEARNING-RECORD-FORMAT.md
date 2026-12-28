@@ -4,7 +4,7 @@ Learning records live in `./learning-records/` and use sequential numbering: `00
 
 They are the teaching equivalent of ADRs: they capture non-obvious lessons, key insights, and stated prior knowledge that will steer future sessions. They are used to calculate the zone of proximal development.
 
-**In this workspace, learning-records are the _single source of truth_ for learning-progress state** (cf. [`adr/0006`](../../../adr/0006-pont-etat-learning-records.md)). No parallel progress tracker exists. The sibling learning tools write _into_ this directory — see [Records emitted by sibling tools](#records-emitted-by-sibling-tools).
+**In this workspace, learning-records are the _single source of truth_ for learning-progress state**. No parallel progress tracker exists. The sibling learning tools write _into_ this directory — see [Records emitted by sibling tools](#records-emitted-by-sibling-tools).
 
 ## Template
 
@@ -52,7 +52,7 @@ When a later record contradicts an earlier one (the user's understanding deepene
 
 Three sibling tools feed this directory, in a **strictly one-way flow** (tool → learning-records). They never read each other's state; the only shared state is here.
 
-- **`code-mentor`** (Socratic reading of _existing_ code) — at the end of a session, emits a record for any non-trivial insight the user demonstrated. Long-term retention of that insight is handled separately by Anki (cf. [`adr/0005`](../../../adr/0005-retention-unifiee-anki.md)); the record captures _that_ it was understood and why it matters next.
+- **`code-mentor`** (Socratic reading of _existing_ code) — at the end of a session, emits a record for any non-trivial insight the user demonstrated. Long-term retention of that insight is handled separately by Anki; the record captures _that_ it was understood and why it matters next.
 - **`dp-coach`** (calibrated drills, executed and analysed) — at the end of a drill series, emits a record when a sub-skill crossed a threshold (e.g. "now solves window-function drills unaided"). This resolves dp-coach's cross-session amnesia.
 - **`coach-pedagogique`** (scaffolded delivery of a real artefact) — keeps its own `PROGRESS.md` at the _real project's_ root (scaffolding state, intra-delivery, volatile). At the end of a coaching session it emits a **synthesis** record here ("demonstrated mastery of X at level N by shipping Y"). The `PROGRESS.md` and these records hold _different kinds of state_ and must not duplicate each other.
 

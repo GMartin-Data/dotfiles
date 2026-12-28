@@ -7,25 +7,18 @@ argument-hint: "What would you like to learn about?"
 
 The user has asked you to teach them something. This is a stateful request - they intend to learn the topic over multiple sessions.
 
-> **Adapted from Matt Pocock's `teach` skill** (github.com/mattpocock/skills). Pocock's
-> pedagogy is kept intact — it is the core value. Three design deviations are documented
-> as ADRs:
-> [`adr/0004`](../../../adr/0004-reference-markdown-lessons-html.md) (reference in Markdown),
-> [`adr/0005`](../../../adr/0005-retention-unifiee-anki.md) (retention via Anki),
-> [`adr/0006`](../../../adr/0006-pont-etat-learning-records.md) (learning-records as the single state source).
-> Two delivery-discipline sections (Explain Before Artifact, Check Before Delivery) were
-> added by /insights cycles (`tasks/insights-actions.md`): they gate when and how an
-> artifact reaches the user, without changing what is taught.
+> Adapted from Matt Pocock's `teach` skill (github.com/mattpocock/skills).
 
 ## Teaching Workspace
 
-Treat the current directory as a teaching workspace — a **dedicated repository**, separate from the dotfiles (cf. [`adr/0007`](../../../adr/0007-teach-emplacement-frontieres.md)). It holds living learning state, not config. The state of the user's learning is captured in this directory in several files:
+Treat the current directory as a teaching workspace — a **dedicated repository**, separate from the dotfiles. It holds living learning state, not config. The state of the user's learning is captured in this directory in several files:
 
 - `MISSION.md`: A document capturing the _reason_ the user is interested in the topic. This should be used to ground all teaching. Use the format in [MISSION-FORMAT.md](./MISSION-FORMAT.md).
-- `./reference/*.md`: A directory of reference materials, **in Markdown** (cf. [`adr/0004`](../../../adr/0004-reference-markdown-lessons-html.md)). These are the compressed learnings from the lessons — cheat sheets, reference algorithms, syntax, glossaries. They are the raw units of learning, revisited often, and they live in the Markdown/PKM chain (greppable, linkable, drift-detectable). They are designed for quick reference.
+- `./reference/*.md`: A directory of reference materials, **in Markdown**. These are the compressed learnings from the lessons — cheat sheets, reference algorithms, syntax, glossaries. They are the raw units of learning, revisited often, and they live in the Markdown/PKM chain (greppable, linkable, drift-detectable). They are designed for quick reference.
+- `./reference/GLOSSARY.md`: The workspace glossary. If a workspace already has a `GLOSSARY.md` at its root, use that one and do not create a second.
 - `RESOURCES.md`: A list of resources which can be explored to ground your teaching in contextual knowledge, or to acquire knowledge and wisdom. Use the format in [RESOURCES-FORMAT.md](./RESOURCES-FORMAT.md).
-- `./learning-records/*.md`: A directory of learning records, which capture what the user has learned. These are loosely equivalent to architectural decision records in software development — they capture non-obvious lessons and key insights that may need to be revised later, or drive future sessions. They are the **single source of truth for learning-progress state** (cf. [`adr/0006`](../../../adr/0006-pont-etat-learning-records.md)); the sibling tools write into them. These should be used to calculate the zone of proximal development. They are titled `0001-<dash-case-name>.md`, where the number increments each time. Use the format in [LEARNING-RECORD-FORMAT.md](./LEARNING-RECORD-FORMAT.md).
-- `./lessons/*.html`: A directory of lessons. A **lesson** is a single, self-contained HTML output that teaches one tightly-scoped thing tied to the mission. This is the primary unit of teaching in this workspace. Lessons stay HTML — ephemeral and interactive (cf. [`adr/0004`](../../../adr/0004-reference-markdown-lessons-html.md)).
+- `./learning-records/*.md`: A directory of learning records, which capture what the user has learned. These are loosely equivalent to architectural decision records in software development — they capture non-obvious lessons and key insights that may need to be revised later, or drive future sessions. They are the **single source of truth for learning-progress state**; the sibling tools write into them. These should be used to calculate the zone of proximal development. They are titled `0001-<dash-case-name>.md`, where the number increments each time. Use the format in [LEARNING-RECORD-FORMAT.md](./LEARNING-RECORD-FORMAT.md).
+- `./lessons/*.html`: A directory of lessons. A **lesson** is a single, self-contained HTML output that teaches one tightly-scoped thing tied to the mission. This is the primary unit of teaching in this workspace. Lessons stay HTML — ephemeral and interactive.
 - `./assets/*`: Reusable **components** shared across lessons. See [Assets](#assets).
 - `NOTES.md`: A scratchpad for you to jot down user preferences, or working notes.
 
@@ -71,7 +64,7 @@ learning records) are exempt: they are bookkeeping, not teaching artifacts.
 
 A lesson is the main thing you produce — the unit in which knowledge and skills reach the user. Each lesson is one self-contained HTML file, saved to `./lessons/` and titled `0001-<dash-case-name>.html` where the number increments each time.
 
-A lesson should be **beautiful** — clean, readable typography and layout — since the user will return to these later to review. Think Tufte.
+A lesson should be **beautiful** — clean, readable typography and layout — so that nothing competes with the one thing being learned. Think Tufte.
 
 The lesson should be short, and completable very quickly. Learners' working memory is very small, and we need to stay within it. But each lesson should give the user a single tangible win that they can build on. It should be directly tied to the mission, and should be in the user's zone of proximal development.
 
@@ -86,7 +79,7 @@ Each lesson should contain a reminder to ask followup questions to the agent. Th
 ## Check Before Delivery
 
 After writing or editing a lesson and before opening or announcing it, re-read it end
-to end against this checklist. Do not execute its commands — trace them.
+to end against this checklist.
 
 1. **Order** — every path, file, folder, service or variable a step uses is created by
    an earlier step or already exists in the workspace. A step that depends on a later
@@ -94,10 +87,19 @@ to end against this checklist. Do not execute its commands — trace them.
 2. **Counts** — every quantifier in the prose ("two classes", "four times", "three
    flags") matches the content it describes.
 3. **Terms** — every domain term is defined at first use or already in
-   `./reference/GLOSSARY.md`; a polysemous word ("schéma", "mapper") is pinned to the
+   the workspace glossary; a polysemous word ("schéma", "mapper") is pinned to the
    meaning intended here.
-4. **Claims** — every promise about what the user will observe ("this reveals a bug",
-   "the output shows X") is backed by the content.
+4. **Observed results** — every output or behaviour the user is told to expect ("the
+   output shows X", "this reveals a bug") comes from a run, in a temporary directory, on
+   the version being taught. For what cannot run safely here (`sudo`, services, the user's
+   own data), check the documentation of that version and say in the lesson that the output
+   is indicative.
+5. **Facts** — every technical statement the user will retain was either run or read in a
+   primary source opened this session. This includes the explanations around the steps,
+   quiz keys and quiz feedback. Each quiz question has exactly one defensible answer.
+6. **Rendering** — when a headless browser is available, open the page and use it as the
+   user would: every quiz appears, answering one leaves the others unchanged, and nothing
+   overflows.
 
 Fix what you find. Then deliver the lesson with one line, and only one:
 `Checked: N steps, M terms — K corrections (what)` or `Checked: N steps, M terms — 0 corrections`.
@@ -150,13 +152,13 @@ For skill acquisition, difficulty is the tool. Effortful retrieval is what build
 
 Each of these should be based on a **feedback loop**, where the user receives feedback on their performance. This feedback loop should be as tight as possible, giving feedback immediately - and ideally automatically.
 
-For quizzes, each answer should be exactly the same number of words (and characters, if possible). Don't give the user any clues about the answer through formatting.
+In quizzes, neither the length, the formatting nor the position of an option may give the answer away. The quiz component in `./assets/` shuffles the options, in a different order for each question and each lesson.
 
 In-lesson quizzes are a **fluency** tool: they give immediate feedback _now_. They are not the vehicle for long-term retention — that is Anki's job (see [Retention](#retention)). Use both: the quiz tests on the spot, Anki retains over time.
 
 ## Retention
 
-Long-term retention (storage strength) for the whole learning layer runs through **Anki**, not through ephemeral HTML quizzes (cf. [`adr/0005`](../../../adr/0005-retention-unifiee-anki.md)). Anki provides the mature spaced repetition the Fluency-vs-Storage philosophy calls for.
+Long-term retention (storage strength) for the whole learning layer runs through **Anki**, not through ephemeral HTML quizzes. Anki provides the mature spaced repetition the Fluency-vs-Storage philosophy calls for.
 
 When a lesson produces retrieval-practice items worth retaining long-term:
 
@@ -182,7 +184,7 @@ This is the same posture the sibling tools occupy: testing skills on a real arte
 
 While creating lessons, you should also create reference documents. Lessons can reference these documents - they are useful for tracking raw units of knowledge useful across lessons.
 
-Lessons will rarely be revisited later - reference documents will be. They should be the compressed essence of the lesson, in a format designed for quick reference. They are written in **Markdown** so they live in the PKM chain (cf. [`adr/0004`](../../../adr/0004-reference-markdown-lessons-html.md)).
+Lessons will rarely be revisited later - reference documents will be. They should be the compressed essence of the lesson, in a format designed for quick reference. They are written in **Markdown** so they live in the PKM chain.
 
 Some learning topics lend themselves to reference:
 
