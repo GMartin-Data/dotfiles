@@ -33,15 +33,19 @@ Session : 17a8b286-f23c-463e-9106-08ed80eafc8f
 
 ## Prochaines étapes
 
-1. **Lire `result-half-1.txt` et appliquer la règle d'arrêt** du cadrage :
+1. **Lire `result-half-1.txt` et la ligne `DECISION` de `campaign.log`.** La règle d'arrêt du
+   cadrage s'applique toute seule : `campaign/chain-halves.sh`, en attente depuis 16 h 25,
+   lance la seconde moitié si elle dit `CONTINUE`, et s'arrête dans tous les autres cas.
    - chaîne interrompue (`STOPPED` dans le log, ou processus absent) : la relancer, elle
      saute ce qui est fait. Depuis `tasks/teach-eval-2026-12/campaign/` :
      `setsid nohup systemd-inhibit --what=sleep:idle ./run-half.sh
      ~/.cache/dotfiles-evals/teach-campaign-2026-12 1 > /dev/null 2>&1 < /dev/null &` ;
    - p < 0,005 : arrêt, effet établi ;
    - nouveau texte pas meilleur que l'ancien : arrêt, texte à revoir ;
-   - sinon : seconde moitié, même commande avec `2`, si possible avant le mercredi 30 à
-     14 h (fin de la semaine d'usage ; usage double jusqu'au 3 janvier inclus).
+   - sinon : seconde moitié, lancée automatiquement ; à la main seulement si
+     `chain-halves.sh` ne tourne plus (même commande avec `2`). Si possible avant le mercredi
+     30 à 14 h (fin de la semaine d'usage ; usage double jusqu'au 3 janvier inclus).
+     Conclusion à p < 0,048 dans `result-half-2.txt`.
 
    Puis : contrôles des graines 2 à 6, dix G1 tirés au hasard soumis à Greg, bilan, item 9
    de `tasks/insights-actions.md`.

@@ -37,6 +37,18 @@ def permutation_p(cells: dict[str, dict[str, list[int]]]) -> float:
     return sum(p for k, p in dist.items() if abs(k - centre) >= gap - 1e-9)
 
 
+def decide(paired: dict[str, dict[str, list[int]]], unscored: int) -> str:
+    """Apply the frozen half-way rule of cadrage-etapes-3-4.md."""
+    if unscored or len(paired) < 50:
+        return f"INCOMPLETE: {len(paired)} paired topics, {unscored} lessons not scored"
+    old, new = (sum(sum(c[arm]) for c in paired.values()) for arm in ("old", "new"))
+    if new >= old:
+        return f"STOP-FUTILITY: {new} lessons hit with the new text, {old} with the old one"
+    if (p := permutation_p(paired)) < 0.005:
+        return f"STOP-EFFECT: p = {p:.4f}"
+    return f"CONTINUE: old {old}, new {new}, p = {p:.4f}"
+
+
 def selftest() -> None:
     """Check the test's size and power on simulated campaigns."""
     rng = random.Random(7)
@@ -60,6 +72,16 @@ def selftest() -> None:
     assert permutation_p(one) == 1.0
     six = {str(i): {"old": [1], "new": [0]} for i in range(6)}
     assert abs(permutation_p(six) - 2 / 64) < 1e-12
+
+    def half(old: int, new: int, n: int = 50) -> dict[str, dict[str, list[int]]]:
+        return {str(i): {"old": [int(i < old)], "new": [int(i >= n - new)]} for i in range(n)}
+
+    for cells, unscored, expected in (
+            (half(22, 14), 0, "CONTINUE"), (half(30, 5), 0, "STOP-EFFECT"),
+            (half(20, 20), 0, "STOP-FUTILITY"), (half(5, 30), 0, "STOP-FUTILITY"),
+            (half(22, 14), 1, "INCOMPLETE"), (half(22, 14, 49), 0, "INCOMPLETE")):
+        assert decide(cells, unscored).startswith(expected), (expected, decide(cells, unscored))
+    print("half-way rule: 6 cases ok")
 
 
 def main() -> None:
@@ -131,6 +153,8 @@ def main() -> None:
         print(f"paired topics: {len(paired)}, permutation p = {permutation_p(paired):.4f}")
     if skipped:
         print("not scored yet:", len(skipped), skipped[:5])
+    if args.rep == [1] and not args.controls:
+        print("DECISION", decide(paired, len(skipped)))
 
 
 if __name__ == "__main__":
