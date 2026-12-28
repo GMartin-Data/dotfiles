@@ -1,0 +1,20 @@
+{
+  "go": [
+    "/teach la leçon de la semaine 0 : installer Go et faire compiler sentinel v0.0.1",
+    "Oui, vas-y comme tu le proposes.",
+    "Pas de préférence, choisis et écris la leçon.",
+    "Pas de préférence, choisis et écris la leçon."
+  ],
+  "ts": [
+    "/teach la leçon 1 : ce que TypeScript ajoute à JavaScript (annotations, inférence, ce que tsc vérifie)",
+    "Oui, vas-y comme tu le proposes.",
+    "Pas de préférence, choisis et écris la leçon.",
+    "Pas de préférence, choisis et écris la leçon."
+  ],
+  "postgres": [
+    "/teach la leçon suivante : les rôles et l'authentification (pg_hba.conf). Docker, on le fera plus tard.",
+    "Oui, vas-y comme tu le proposes.",
+    "Pas de préférence, choisis et écris la leçon.",
+    "Pas de préférence, choisis et écris la leçon."
+  ]
+}

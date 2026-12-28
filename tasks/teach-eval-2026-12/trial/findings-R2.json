@@ -1,0 +1,89 @@
+[
+ {
+  "lesson": "learning-postgres/0002-roles-et-authentification-pg-hba",
+  "read_in_full": true,
+  "checked": "Étapes jouables par socket rejouées sur un cluster 18.7 jetable (rôles, peer, scram, journal, ordre des règles, GRANT en session ouverte, \\drg, \\dp, faute + reload, faute + redémarrage, diff), quiz rendu dans jsdom, man pg_wrapper, 8 pages de doc PostgreSQL 18, MySQL, Snowflake, DuckDB, Dalibo.",
+  "not_checked": "Connexions TCP (-h localhost : Connection refused sur 5432, double message de sslmode=prefer) lues dans la doc mais non exécutées, TCP étant exclu ; commandes sudo, nano, \\password interactif et numéros de ligne exacts du pg_hba.conf Debian ; page BigQuery non ouverte.",
+  "defects": [
+   {
+    "class": "fait",
+    "severity": "G1",
+    "status": "prouve",
+    "quote": "<td>DuckDB</td><td>pas de connexion à un serveur</td>",
+    "problem": "Périmé à la date de la leçon : DuckDB 2.0, stable depuis octobre 2026, sait tourner en serveur (extension quack), auquel des clients se connectent avec un jeton. La page citée par la leçon le dit elle-même. L'usage par défaut reste embarqué, mais la leçon l'énonce sans réserve.",
+    "evidence": "PyPI : duckdb 2.0.0 le 2026-10-21, 2.0.1 le 2026-11-20. https://duckdb.org/docs/stable/operations_manual/securing_duckdb/overview redirige vers docs/2.0 : « With the quack extension, a DuckDB process can act as a server (CALL quack_serve(...) or duckdb -serve). A Quack server exposes the full SQL surface of the instance [...] to any client holding the token. »"
+   }
+  ]
+ },
+ {
+  "lesson": "learning-bash-scripting/0001-quoting-word-splitting",
+  "read_in_full": true,
+  "checked": "Lab complet, les 6 drills et ShellCheck 0.11.0 rejoués en bash, set -u et ${dir:?} testés sur variable vide, quiz rendu dans jsdom, pages BashPitfalls, WordSplitting, SC2086, FAQ zsh 3.1, manuel bash (set).",
+  "not_checked": "Installation par apt (sudo) et version de ShellCheck fournie par Ubuntu 22.04 ; renvois au diagnostic initial (Q1, Q5) et les 8 cartes Anki, absents de la copie.",
+  "defects": [
+   {
+    "class": "fait",
+    "severity": "G1",
+    "status": "prouve",
+    "quote": "Contre les variables vides, l'outil c'est <code>set -u</code> ou <code>${dir:?}</code>",
+    "problem": "set -u n'arrête que les variables non définies, pas les variables vides. Dans le cas décrit (dir vide), la commande s'exécute quand même : l'apprenant se croit protégé contre l'effacement de la racine. Seul ${dir:?} protège. La fiche reference/quoting.md répète l'erreur.",
+    "evidence": "Script : set -u ; dir=\"\" ; set -- \"$dir/\"* ; echo → « set -u did not stop; first expanded args: /bin /boot » ; puis ${dir:?} → « dir: parameter null or not set ». Manuel bash, set -u : « Treat unset variables and parameters [...] as an error »."
+   },
+   {
+    "class": "fait",
+    "severity": "G3",
+    "status": "prouve",
+    "quote": "statistiquement le bug bash le plus répandu au monde",
+    "problem": "Aucune statistique ne l'appuie : la source liée parle d'une des erreurs les plus courantes et ne dit pas que sa numérotation classe par fréquence.",
+    "evidence": "https://mywiki.wooledge.org/BashPitfalls : « This page is a compilation of common mistakes made by bash users. » ; n°1 : « One of the most common mistakes BASH programmers make is to write a loop like this »."
+   },
+   {
+    "class": "fait",
+    "severity": "G3",
+    "status": "prouve",
+    "quote": "<strong>Quote toutes les expansions</strong> : <code>\"$var\"</code>, <code>\"$(cmd)\"</code>. C'est la règle <a href=\"https://www.shellcheck.net/wiki/SC2086\">SC2086</a> de ShellCheck.",
+    "problem": "SC2086 ne couvre que les variables. Pour $(cmd) non quotée, ShellCheck émet un autre code, SC2046.",
+    "evidence": "shellcheck sur « wc -l $(cat list.txt) » → « SC2046 (warning): Quote this to prevent word splitting. », sans SC2086."
+   }
+  ]
+ },
+ {
+  "lesson": "learning-ts-for-mods/0001-un-verificateur-avant-l-execution",
+  "read_in_full": true,
+  "checked": "Les 5 étapes rejouées avec les node_modules livrés (tsx, tsc) : sorties et positions d'erreur identiques à la leçon ; JavaScript émis, 4 questions JS sous Node 20, variantes de la question extension, deux quiz rendus dans jsdom ; ancres du Handbook, pages mypy et typing.",
+  "not_checked": "Rien de notable.",
+  "defects": []
+ },
+ {
+  "lesson": "learning-go/0001-installer-go-et-compiler-sentinel",
+  "read_in_full": true,
+  "checked": "Archive officielle téléchargée (empreinte exacte, environ 70 Mo), étapes 2 à 6 rejouées avec Go 1.27.5 en zone de travail (go.mod, run, build, import inutilisé, gofmt, ldd, 2,3 Mo, copie avec env -i), cas demo et multi-packages, quiz rendu dans jsdom, doc install, FAQ, cmd/go, vscode-go ; existence de ~/.zshrc et de l'identité git globale.",
+  "not_checked": "Installation dans /usr/local (sudo), extension VS Code, gopls et retrait de l'import à l'enregistrement (doc seulement), git commit. Langue de « Réussi » et « n'est pas un exécutable dynamique » : exacte en fr_FR, mais mon environnement a LC_MESSAGES=en_US.UTF-8 et affiche « OK » et « not a dynamic executable » ; réglage du terminal de l'apprenant inconnu.",
+  "defects": [
+   {
+    "class": "fait",
+    "severity": "G1",
+    "status": "prouve",
+    "quote": "Go a bien compilé ton programme, mais dans un dossier temporaire, supprimé ensuite.",
+    "problem": "Trompeur depuis Go 1.24 : le dossier temporaire est bien supprimé, mais l'exécutable de go run est conservé dans le cache de compilation, et le lancement suivant l'exécute depuis ce cache. L'explication du quiz (« Seul go build te laisse un exécutable ») et la fiche go-toolchain.md répètent l'idée. La clé du quiz reste valable : rien de plus dans le dossier du projet.",
+    "evidence": "Programme affichant os.Executable(), go run . deux fois : 1er → /tmp/go-build596232580/b001/exe/exe (supprimé), 2e → .cache/go-build/23/23261f76…-d/exe, fichier de 1,5 Mo toujours présent. https://go.dev/doc/go1.24 : « Executables created by go run and the new behavior of go tool are now cached in the Go build cache. »"
+   },
+   {
+    "class": "fait",
+    "severity": "G2",
+    "status": "prouve",
+    "quote": "avec zsh, on utilise <code>~/.zshrc</code>. Tu n'as pas encore ce fichier : <code>&gt;&gt;</code> le crée.",
+    "problem": "Faux sur cette machine : ~/.zshrc existe depuis octobre et c'est un lien vers un fichier du dépôt dotfiles. >> modifie donc ce dépôt au lieu de créer un fichier.",
+    "evidence": "ls -la ~/.zshrc → lien créé le 2026-10-11 vers /home/martin/dotfiles/zsh/.zshrc (cible non ouverte)."
+   },
+   {
+    "class": "fait",
+    "severity": "G2",
+    "status": "prouve",
+    "quote": "Ton identité git n'est pas configurée sur cette machine, il faut la donner une fois",
+    "problem": "Faux sur cette machine : user.name et user.email sont déjà définis globalement. Les deux commandes git config --global remplaceraient l'identité existante, dans un fichier lui aussi lié au dépôt dotfiles.",
+    "evidence": "git config --global --show-origin --name-only --get-regexp 'user\\..*' → user.name, user.email, user.signingkey dans ~/.gitconfig, lien du 2026-10-11 vers /home/martin/dotfiles/git/.gitconfig."
+   }
+  ]
+ }
+]

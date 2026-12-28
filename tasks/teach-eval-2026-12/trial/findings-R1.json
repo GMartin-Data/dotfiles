@@ -1,0 +1,42 @@
+[
+ {"lesson": "learning-go/0001-installer-go-et-compiler-sentinel", "read_in_full": true,
+  "checked": "Archive officielle go1.27.5 téléchargée (empreinte conforme) et lancée depuis le dossier de travail : go mod init, run, build, import inutilisé, gofmt, ldd, env -i, dossier demo, cas multi-packages ; quiz rendu dans jsdom ; go.dev/doc/install, FAQ, cmd/go, vscode-go ouverts ; état réel de ~/.zshrc, ~/.gitconfig, /usr/local/go et locale lu.",
+  "not_checked": "sudo tar dans /usr/local ; comportement de l'extension VS Code à l'enregistrement (lu dans sa documentation seulement).",
+  "defects": [
+   {"class": "fait", "severity": "G2", "status": "prouve", "quote": "Tu n'as pas encore ce fichier : >> le crée.",
+    "problem": "Le fichier ~/.zshrc existe déjà sur cette machine, comme lien symbolique vers un dépôt de configuration versionné. La commande n'y crée rien : elle ajoute une ligne à la configuration existante, dans un dépôt git.",
+    "evidence": "ls -la ~/.zshrc : lrwxrwxrwx … oct. 11 11:54 /home/martin/.zshrc -> /home/martin/dotfiles/zsh/.zshrc (stat : 2026-10-11, donc antérieur à la leçon)"},
+   {"class": "fait", "severity": "G2", "status": "prouve", "quote": "Ton identité git n'est pas configurée sur cette machine, il faut la donner une fois",
+    "problem": "L'identité git globale est déjà configurée. Suivre l'étape remplace user.name et user.email existants, dans un ~/.gitconfig qui est lui aussi un lien vers le dépôt de configuration.",
+    "evidence": "git config --global --get-regexp '^user\\.' : user.name, user.email et user.signingkey sont définis ; ls -la ~/.gitconfig : lien daté du 11 oct. -> /home/martin/dotfiles/git/.gitconfig"},
+   {"class": "sortie", "severity": "G3", "status": "prouve", "quote": "go1.27.5.linux-amd64.tar.gz: Réussi",
+    "problem": "La session zsh de l'apprenant a LC_MESSAGES=en_US.UTF-8 : sha256sum affiche « OK » et non « Réussi ». Même écart à l'étape 6, où ldd répond en anglais et non « n'est pas un exécutable dynamique ».",
+    "evidence": "zsh -ic 'print $LC_MESSAGES' : en_US.UTF-8 ; sha256sum -c : « go1.27.5.linux-amd64.tar.gz: OK » ; ldd sentinel : « not a dynamic executable ». Les textes français n'apparaissent qu'avec LC_MESSAGES=fr_FR.UTF-8."}
+  ]},
+ {"lesson": "learning-ts-for-mods/0001-un-verificateur-avant-l-execution", "read_in_full": true,
+  "checked": "Les cinq étapes rejouées sur une copie avec les tsc 5.9.3 et tsx fournis : toutes les sorties sont identiques à la leçon ; code émis par tsc, quiz JS et variantes de la fonction extension exécutés ; quiz rendu dans jsdom ; Handbook (The Basics, Everyday Types), mypy et typing ouverts ; tool-call.ts lu.",
+  "not_checked": "Rien de notable.",
+  "defects": []},
+ {"lesson": "learning-postgres/0002-roles-et-authentification-pg-hba", "read_in_full": true,
+  "checked": "Leçon 0001 lue ; parcours rejoué sur un cluster 18.7 jetable (socket seule, arrêté ensuite) : rôles, peer, règle en bas puis déplacée, pg_hba_file_rules, SCRAM, GRANT, \\drg, \\dp, faute de méthode, rechargement, démarrage refusé ; quiz rendu dans jsdom ; man pg_wrapper, postgresql.conf local et documentation PostgreSQL 18 et MySQL 8.4 ouverts.",
+  "not_checked": "Connexions TCP (-h localhost) et double message de sslmode=prefer : jugés par lecture ; commandes sudo, \\password interactif et numéros de ligne exacts du pg_hba.conf réel (illisible sans sudo) ; pages Snowflake, BigQuery, DuckDB et Dalibo non ouvertes.",
+  "defects": [
+   {"class": "fait", "severity": "G1", "status": "prouve", "quote": "Dire, au premier mot d'un message, si le refus vient de l'authentification ou des privilèges.",
+    "problem": "FATAL ne signifie pas toujours un refus d'authentification : sans le privilège CONNECT, l'authentification réussit et le refus est pourtant un FATAL. La règle enverrait chercher dans pg_hba.conf alors qu'il manque un GRANT.",
+    "evidence": "Cluster jetable, mot de passe correct, après REVOKE CONNECT ON DATABASE learn FROM PUBLIC : psql -U etl -d learn → « FATAL:  permission denied for database \"learn\" / DETAIL:  User does not have CONNECT privilege. » La leçon 0001 montre aussi « FATAL: database \"martin\" does not exist » en précisant que l'authentification est passée."}
+  ]},
+ {"lesson": "learning-git-github/0001-les-trois-zones", "read_in_full": true,
+  "checked": "État MM, diff, diff --staged, commit de l'index seul, restore --staged, reset --hard, clean, expiration du reflog rejoués avec git 2.34.1 ; quiz rendu dans jsdom et code du quiz lu ; Pro Git (Reset Demystified), git-status et git-config ouverts.",
+  "not_checked": "Références au diagnostic et à la « session 3 », absents de la copie ; pratique de la partie 5, menée en conversation.",
+  "defects": [
+   {"class": "fait", "severity": "G1", "status": "prouve", "quote": "git restore f et reset --hard sont les seules vraies pertes définitives.",
+    "problem": "D'autres commandes détruisent aussi du travail jamais commité, par exemple git clean -f (fichiers untracked) et git checkout -- f. L'apprenant, qui veut superviser un agent, les croirait sans danger.",
+    "evidence": "Dépôt d'essai : « ?? u », puis git clean -f → « Removing u », fichier disparu ; ligne ajoutée à f puis git checkout -- f → ligne perdue ; git fsck --lost-found ne retrouve rien dans les deux cas."},
+   {"class": "fait", "severity": "G1", "status": "prouve", "quote": "Le commit resetté vit dans le reflog ~90 jours",
+    "problem": "Le délai de 90 jours vaut pour les entrées encore accessibles depuis la branche. Un commit écarté par reset --hard ne l'est plus : son délai par défaut est de 30 jours.",
+    "evidence": "https://git-scm.com/docs/git-config, gc.reflogExpireUnreachable : entrées « not reachable from the current tip; defaults to 30 days ». Essai : commit écarté par reset --hard, entrées datées de 40 jours ; après git gc, elles ont disparu du reflog."},
+   {"class": "quiz", "severity": "G2", "status": "prouve", "quote": "answer: 0",
+    "problem": "La bonne réponse est la première option dans les six questions, et le composant de quiz ne mélange pas les options. La position donne donc la réponse.",
+    "evidence": "Six fois « answer: 0 » dans la leçon ; assets/quiz.js crée les boutons dans l'ordre de q.choices, sans mélange."}
+  ]}
+]

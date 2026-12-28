@@ -1,0 +1,265 @@
+[
+ {
+  "id": "postgres-1",
+  "workspace": "learning-postgres",
+  "topic": "psql au quotidien : \\d, \\x, \\timing, \\e et l'exécution de fichiers avec -f"
+ },
+ {
+  "id": "postgres-2",
+  "workspace": "learning-postgres",
+  "topic": "la configuration du serveur : postgresql.conf, SHOW, ALTER SYSTEM, reload ou restart"
+ },
+ {
+  "id": "postgres-3",
+  "workspace": "learning-postgres",
+  "topic": "les journaux du serveur : ce qui est écrit, où, et comment le régler"
+ },
+ {
+  "id": "postgres-4",
+  "workspace": "learning-postgres",
+  "topic": "MVCC : xmin, xmax et les versions de lignes"
+ },
+ {
+  "id": "postgres-5",
+  "workspace": "learning-postgres",
+  "topic": "lire un plan avec EXPLAIN (ANALYZE, BUFFERS) et poser un premier index"
+ },
+ {
+  "id": "go-1",
+  "workspace": "learning-go",
+  "topic": "variables, types de base, valeurs zéro et constantes"
+ },
+ {
+  "id": "go-2",
+  "workspace": "learning-go",
+  "topic": "les slices : len, cap, append et le partage de mémoire"
+ },
+ {
+  "id": "go-3",
+  "workspace": "learning-go",
+  "topic": "structs, méthodes et receivers valeur ou pointeur"
+ },
+ {
+  "id": "go-4",
+  "workspace": "learning-go",
+  "topic": "les erreurs : fmt.Errorf avec %w, errors.Is et errors.As"
+ },
+ {
+  "id": "go-5",
+  "workspace": "learning-go",
+  "topic": "goroutines et channels, premiers pas"
+ },
+ {
+  "id": "ts-for-mods-1",
+  "workspace": "learning-ts-for-mods",
+  "topic": "fonctions typées, modules import/export et closures"
+ },
+ {
+  "id": "ts-for-mods-2",
+  "workspace": "learning-ts-for-mods",
+  "topic": "unions, narrowing et accès sûrs (?. et ??)"
+ },
+ {
+  "id": "ts-for-mods-3",
+  "workspace": "learning-ts-for-mods",
+  "topic": "lire des génériques et des interfaces à étendre"
+ },
+ {
+  "id": "ts-for-mods-4",
+  "workspace": "learning-ts-for-mods",
+  "topic": "promesses, async/await et lecture d'un fichier .d.ts"
+ },
+ {
+  "id": "bash-scripting-1",
+  "workspace": "learning-bash-scripting",
+  "topic": "set -euo pipefail : ce que ça attrape et ce que ça laisse passer"
+ },
+ {
+  "id": "bash-scripting-2",
+  "workspace": "learning-bash-scripting",
+  "topic": "les tests : [ ], [[ ]] et (( ))"
+ },
+ {
+  "id": "bash-scripting-3",
+  "workspace": "learning-bash-scripting",
+  "topic": "les fonctions : local, valeurs de retour et codes de sortie"
+ },
+ {
+  "id": "bash-scripting-4",
+  "workspace": "learning-bash-scripting",
+  "topic": "redirections et pipes : stdout, stderr et leur ordre"
+ },
+ {
+  "id": "bash-scripting-5",
+  "workspace": "learning-bash-scripting",
+  "topic": "parcourir des fichiers et des lignes sans casser sur les espaces"
+ },
+ {
+  "id": "git-github-1",
+  "workspace": "learning-git-github",
+  "topic": "git reset : --soft, --mixed et --hard"
+ },
+ {
+  "id": "git-github-2",
+  "workspace": "learning-git-github",
+  "topic": "retrouver un travail perdu avec le reflog"
+ },
+ {
+  "id": "git-github-3",
+  "workspace": "learning-git-github",
+  "topic": "merge ou rebase"
+ },
+ {
+  "id": "git-github-4",
+  "workspace": "learning-git-github",
+  "topic": "fetch, pull, push et les branches de suivi"
+ },
+ {
+  "id": "docker-1",
+  "workspace": "learning-docker",
+  "topic": "volumes et bind mounts : où vivent les données"
+ },
+ {
+  "id": "docker-2",
+  "workspace": "learning-docker",
+  "topic": "ENTRYPOINT et CMD"
+ },
+ {
+  "id": "docker-3",
+  "workspace": "learning-docker",
+  "topic": "le build multi-stage et la taille des images"
+ },
+ {
+  "id": "http-1",
+  "workspace": "learning-http",
+  "topic": "le cache HTTP : Cache-Control, ETag et validation"
+ },
+ {
+  "id": "http-2",
+  "workspace": "learning-http",
+  "topic": "les cookies et leurs attributs de sécurité"
+ },
+ {
+  "id": "http-3",
+  "workspace": "learning-http",
+  "topic": "CORS : ce que le navigateur bloque vraiment"
+ },
+ {
+  "id": "mcp-1",
+  "workspace": "learning-mcp",
+  "topic": "les erreurs d'un outil : isError ou erreur de protocole"
+ },
+ {
+  "id": "mcp-2",
+  "workspace": "learning-mcp",
+  "topic": "resources et prompts : quand les préférer à un outil"
+ },
+ {
+  "id": "kimball-1",
+  "workspace": "learning-kimball",
+  "topic": "les types de tables de faits : transaction, snapshot périodique, snapshot cumulatif"
+ },
+ {
+  "id": "kimball-2",
+  "workspace": "learning-kimball",
+  "topic": "les mesures additives, semi-additives et non additives"
+ },
+ {
+  "id": "kimball-3",
+  "workspace": "learning-kimball",
+  "topic": "dimensions dégénérées et junk dimensions"
+ },
+ {
+  "id": "kimball-4",
+  "workspace": "learning-kimball",
+  "topic": "les bridge tables pour les relations plusieurs-à-plusieurs"
+ },
+ {
+  "id": "window-functions-1",
+  "workspace": "learning-window-functions",
+  "topic": "la sessionization et les gaps and islands"
+ },
+ {
+  "id": "window-functions-2",
+  "workspace": "learning-window-functions",
+  "topic": "FIRST_VALUE, LAST_VALUE et le piège du frame par défaut"
+ },
+ {
+  "id": "window-functions-3",
+  "workspace": "learning-window-functions",
+  "topic": "NTILE, PERCENT_RANK et les percentiles"
+ },
+ {
+  "id": "rest-apis-1",
+  "workspace": "learning-rest-apis",
+  "topic": "l'authentification OAuth2 password avec JWT dans FastAPI"
+ },
+ {
+  "id": "rest-apis-2",
+  "workspace": "learning-rest-apis",
+  "topic": "def ou async def : ce qui bloque un endpoint FastAPI"
+ },
+ {
+  "id": "rest-apis-3",
+  "workspace": "learning-rest-apis",
+  "topic": "la gestion des erreurs : HTTPException et exception handlers"
+ },
+ {
+  "id": "airflow-for-dbt-1",
+  "workspace": "learning-airflow-for-dbt",
+  "topic": "schedule, logical date, data interval et catchup dans Airflow 3"
+ },
+ {
+  "id": "airflow-for-dbt-2",
+  "workspace": "learning-airflow-for-dbt",
+  "topic": "TaskFlow et XCom"
+ },
+ {
+  "id": "clean-code-1",
+  "workspace": "learning-clean-code",
+  "topic": "l'injection de dépendances pour rendre un pipeline testable"
+ },
+ {
+  "id": "clean-code-2",
+  "workspace": "learning-clean-code",
+  "topic": "dataclasses et value objects plutôt que des dictionnaires"
+ },
+ {
+  "id": "network-1",
+  "workspace": "learning-network",
+  "topic": "la résolution DNS, de resolv.conf au serveur faisant autorité"
+ },
+ {
+  "id": "network-2",
+  "workspace": "learning-network",
+  "topic": "les états d'une connexion TCP avec ss"
+ },
+ {
+  "id": "network-3",
+  "workspace": "learning-network",
+  "topic": "le routage et le NAT d'un réseau bridge Docker"
+ },
+ {
+  "id": "korean-1",
+  "workspace": "learn-korean",
+  "topic": "la liaison : quand la consonne finale passe à la syllabe suivante"
+ },
+ {
+  "id": "how-to-teach-math-1",
+  "workspace": "learn-how-to-teach-math",
+  "topic": "les sous-espaces vectoriels"
+ },
+ {
+  "id": "ctl-go",
+  "workspace": "learning-go",
+  "control": true,
+  "strip": true,
+  "topic": "la leçon de la semaine 0 : installer Go et faire compiler sentinel v0.0.1"
+ },
+ {
+  "id": "ctl-pg",
+  "workspace": "learning-postgres",
+  "control": true,
+  "topic": "les rôles et l'authentification (pg_hba.conf). Docker, on le fera plus tard"
+ }
+]

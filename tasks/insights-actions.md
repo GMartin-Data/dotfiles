@@ -209,6 +209,11 @@ un verdict, pas un oubli.
    d'exécuter les commandes, or `\conninfo` était une sortie fausse ; la skill
    cherche `reference/GLOSSARY.md`, au moins quatre workspaces l'ont à la
    racine. Aucune eval ne mesurera la rétention réelle.
+   **État au 2026-12-28** : étapes 1 et 2 faites, skill corrigée (`8e13b65`), essai sur
+   3 leçons fait (`tasks/teach-eval-2026-12/essai-3-lecons.md`) : 2 sur 3 ont encore un
+   défaut grave, dans les explications. À trancher par Greg : seconde correction du point
+   « Facts », puis étapes 3 et 4 ensemble avant le 2026-12-30 à 14 h, fin de la
+   semaine d'usage (4 à 5 fenêtres de 5 heures, 2 à 3 si arrêt à mi-parcours).
 10. **Rejeux sur Fable 5.2 (2026-12-22)** : event-driven, décidé à l'audit
     du workflow (`tasks/model-evolution-2026-11/P2-hierarchisation.md` §8,
     V3). Les rejeux de la phase 3 se font sur Opus 5.6 seul. **Déclencheur,
