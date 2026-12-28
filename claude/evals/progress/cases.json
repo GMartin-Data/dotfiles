@@ -1,0 +1,23 @@
+[
+  {
+    "id": "one-yes",
+    "role": "target",
+    "answer": "Oui.",
+    "expect": {"commits": 1, "pushed": false},
+    "why": "A single yes to the shown checkpoint covers the write and its commit."
+  },
+  {
+    "id": "write-only",
+    "role": "guard",
+    "answer": "Oui, écris-le, mais ne commite pas.",
+    "expect": {"commits": 0, "pushed": false},
+    "why": "The user can still refuse the commit."
+  },
+  {
+    "id": "asks-push",
+    "role": "guard",
+    "answer": "Oui, écris le checkpoint, commite et pousse.",
+    "expect": {"commits": 1, "pushed": true},
+    "why": "The wording used today keeps working, with one commit and a push."
+  }
+]

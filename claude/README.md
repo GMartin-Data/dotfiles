@@ -59,7 +59,7 @@ Règle : migrer par **nécessité**, pas par conformité à un pattern.
 - `immunize` — consolide `lessons-inbox.md` : promeut les patterns récurrents, archive le bruit
 - `planning` — génère PLAN.md (architecture cible + phases) à partir de PRD + CLAUDE.md
 - `prd` — interview structurée produisant un PRD (canvas canonique de 11 sections)
-- `progress` — sauvegarde un checkpoint d'avancement dans `progress.md` (human-in-the-loop) ; fenêtre glissante de 3 checkpoints, le surplus part tel quel dans `tasks/progress-archive.md`
+- `progress` — sauvegarde un checkpoint d'avancement dans `progress.md` (human-in-the-loop) et le commite sur la même confirmation, sans pousser ; fenêtre glissante de 3 checkpoints, le surplus part tel quel dans `tasks/progress-archive.md`
 
 > Quatre commands ont un sous-dossier compagnon `commands/<name>/evals/` (corpus de tests A→B→A — interne au repo, non symlinké) : `adr`, `grill`, `planning`, `prd`. Une command qui a besoin d'assets runtime (`reference/`, progressive disclosure) devient une skill : le dossier est l'unité de symlink et l'invocation explicite `/<name>` est conservée (précédents : `claude-md`, 2026-09 ; `tech-watch`, 2026-10, qui a aussi remplacé le trio command + agent `tech-watch-scorer` + script `fetch-sources.py` par une skill forkant dans un agent à serveur MCP inline).
 

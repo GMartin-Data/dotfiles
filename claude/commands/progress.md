@@ -43,8 +43,9 @@ Session : [CLAUDE_SESSION_ID]
 - [si existants, sinon "Aucun"]
 ```
 
-5. **Montre-moi la mise à jour AVANT d'écrire** — attends ma confirmation explicite
+5. **Montre-moi la mise à jour AVANT d'écrire**, suivie d'une ligne « Commit : `docs(progress): …` sur `[branche]` » — attends ma confirmation explicite. Elle vaut pour l'écriture et pour ce commit, sauf si je dis le contraire
 6. Écris dans `progress.md` (crée le fichier s'il n'existe pas)
+7. Commite aussitôt, sans redemander, en nommant les fichiers pour laisser de côté tout ce qui est déjà indexé : `git commit -m "…" -- progress.md`, plus `tasks/progress-archive.md` s'il a changé (`git add` d'abord un fichier que git ne suit pas encore). Ne pousse que si je le demande. Sans dépôt git, ou si `progress.md` est ignoré par git : écris sans commiter, et dis-le à l'étape 5 à la place de la ligne « Commit »
 
 Ne supprime pas l'historique existant — ajoute en tête du fichier, puis tiens la
 **fenêtre glissante** : `progress.md` ne garde que 3 checkpoints (le courant et

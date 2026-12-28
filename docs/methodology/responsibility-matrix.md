@@ -92,7 +92,7 @@ scripts).
 - Pendant : code selon PLAN courant, coche acceptance criteria du PRD (état,
   pas révision — cf. « PRD : cocher un critère vs réviser la baseline »)
 - Sur décision non-triviale : écrit ADR **avant** d'en coder la conséquence
-- End session : `/progress` met à jour progress.md → `/clear`
+- End session : `/progress` met à jour progress.md et le commite → `/clear`
 
 ### Phase 3 — Replanning (déclenchée par drift ou inflexion)
 Trois types de déclencheurs, trois cibles d'amendement :
