@@ -130,8 +130,8 @@ def session(run: Path, messages: list[str], cwd: str, budget: float) -> bool:
              "--add-dir", str(HOME / ".claude/skills"), "--strict-mcp-config"],
             env=env, stderr=err, check=False).returncode
     read_usage(transcript)
-    results = [json.loads(x) for x in transcript.read_text().splitlines()
-               if x.startswith('{"type":"result"')]
+    lines = [x for x in transcript.read_text().splitlines() if '"type":"result"' in x]
+    results = [e for e in map(json.loads, lines) if e.get("type") == "result"]
     return code == 0 and bool(results) and not any(r.get("is_error") for r in results)
 
 
