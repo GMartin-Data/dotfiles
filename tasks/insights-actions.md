@@ -66,6 +66,16 @@ mono-population).
 - **Action engagée** : une règle en tête de `## Response Style` du CLAUDE.md global — la première ligne de la réponse traite le dernier message (réponse à la question directe, chaque remarque après interruption, résultat de la vérification demandée) ; plan en cours, blocs de checkpoint et commentaires viennent après. Les quatre règles du rapport resserrées en une seule, prescrite comme forme (un emplacement vérifiable) plutôt que comme prohibition. Hors périmètre, explicitement : pronoms ambigus et vocabulaire imprécis en français (`3aeb99fc`, `e8c8fe85`, `e2aecdf4`), en observation.
 - **Critère de succès vérifiable** : au prochain /insights (≈2026-12-26), zéro session de la fenêtre où l'utilisateur doit reposer une question ou répéter une remarque déjà faite ; contrôle de non-vacuité : la fenêtre contient au moins une interruption utilisateur et une question directe en cours de tâche.
 - **Date de revue** : 2026-12-26
+- **Verdict (2026-12-28, revue tardive — cycle exécuté le 28/12)** : ❌ non atteint à la lettre, 1 session — rapport du 2026-12-28, sessions depuis le 29/11 hors evals. Dans `401e4538` (21/12), Greg doit reformuler sa question (« En fait, ma question était… ») : réponse donnée tout de suite, mais à côté (« lancer les runs » compris sans la création des jeux). **Cause** : le critère mêlait l'ordre de la réponse, visé par la règle et corrigé, et la compréhension de la question, non visée. Non-vacuité : 11 interruptions dans 9 sessions, aucun message suivant ignoré ; 344 messages contenant une question ; environ 36 réponses directes sur 40 tirées au hasard (jugement de Claude). Limite : 45 sessions avec facet, les autres (surtout `explain` et `nova_shop`) cherchées par formules seulement. **Suite** : règle conservée telle quelle ; questions mal comprises en observation.
+
+---
+
+## [INSIGHTS 2026-12-26] checkpoint-commit
+
+- **Problème observé** : le commit du checkpoint se demande à part — depuis le 29/11, dans 10 sessions Greg a envoyé un message de plus pour l'obtenir, dans 6 autres il l'a ajouté à sa confirmation, sans aucun refus relevé (candidat C2 du cycle précédent, alors à n = 1).
+- **Action engagée** : `/progress` montre le checkpoint, la branche et le message de commit ; une seule confirmation vaut pour l'écriture et le commit, limité à `progress.md` et `tasks/progress-archive.md`. Push seulement sur demande. Evals écrites d'abord (`claude/evals/progress/`) : cible 0/3 avant, 20/20 après ; deux gardes 3/3 avant, 20/20 après.
+- **Critère de succès vérifiable** : au prochain /insights (≈2027-01-26), aucun message de Greg servant seulement à faire commiter un checkpoint, et aucun commit de checkpoint contenant un autre fichier ; contrôle de non-vacuité : au moins trois `/progress` confirmés dans la fenêtre.
+- **Date de revue** : 2027-01-26
 
 ---
 
