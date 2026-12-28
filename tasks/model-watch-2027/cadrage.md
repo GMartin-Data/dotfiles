@@ -43,10 +43,17 @@ une alerte (D2). La mesure s'automatise, la décision reste à Greg.
 
 | Étape | Qui |
 |---|---|
-| Détecter la sortie d'un modèle | routine mensuelle (piste déjà notée, item 1) |
+| Détecter la sortie d'un modèle | à trouver : la routine mensuelle ne suffit pas (ci-dessous) |
 | Rejouer une douzaine de cas clés, ancien modèle contre nouveau | script, coût plafonné ; 20 à 30 USD, estimation hors juges |
 | Résumer les écarts et les nouveautés de la doc | Claude |
 | Changer le modèle, réécrire ou supprimer une règle | Greg |
+
+**Détection** (2026-12-28) : la routine mensuelle peut prévenir avec presque un
+mois de retard, or Opus 5.5 n'est resté le modèle par défaut que 18 jours.
+
+**Quoi lire ce jour-là** : les cinq pages du §1 de
+`tasks/model-evolution-2026-11/L0-lectures-opus-5-6.md`, adresses adaptées au
+nouveau modèle.
 
 Sans écart, seul l'identifiant change. Refaire un audit complet à chaque
 sortie est exclu : il a duré près d'un mois.

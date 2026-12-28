@@ -87,46 +87,33 @@ depuis `progress.md` le 2026-10-04 (dernier état complet : checkpoint du
 ne les reporte plus par référence. Chaque item est daté ; en retirer un demande
 un verdict, pas un oubli.
 
-1. **Cycle /insights 2026-12-26** :
+1. **Cycle /insights 2027-01-26** :
    - **lire d'abord le corps de l'issue de rappel** (`gh issue view <N>`) :
      elle porte le gabarit de fiche et le `Closes #N` du commit ;
-   - revue de la fiche `user-message-first` (critère : zéro question reposée
-     ou remarque répétée ; non-vacuité : au moins une interruption et une
-     question directe en cours de tâche dans la fenêtre) ;
-   - **reverser la leçon « forme > prohibition »** par `/immunize "<leçon>"`
-     — déclencheur élargi le 2026-11-29 : deux leçons `/teach` exercées, tous
-     sujets (Go n'a pas avancé). **Troisième et dernière reconduction** : sans
-     cas le 26/12, retirer l'item plutôt que le reporter. État : n = 1 net
-     (Go 0001), plus un cas mitigé (PostgreSQL 0001, voir la fiche
-     `check-before-delivery`) ;
-   - **trier l'inbox par `/immunize`** (sans argument) : l'entrée du
-     2026-10-26 (ADR-0008, workspace teach en CWD) a dépassé les 7 jours ;
-     son déclencheur de réouverture doit survivre dans l'archive
-     (`tasks/model-evolution-2026-11/L5-memoire.md`, LI1) ;
-   - **après le cycle, réduire la fiche de mémoire** `feedback_insights_protocol`
-     à ce que l'issue ne porte pas (`L5-memoire.md`, ME4, verdict rendu) ; le
-     cycle lui-même se joue avec la fiche actuelle ;
-   - remesurer le ratio méta/produit (1 % au cycle du 26/11 ; chantier mods
-     en suspens) ;
-   - en observation, à ressortir si répétés : pronoms ambigus et vocabulaire
-     imprécis en français (3 sessions le 26/11) ; question en suspens perdue
-     après `/clear` faute d'être dans le checkpoint (`3aeb99fc`, n = 1) ;
-     candidats scorés non retenus le 26/11 — C1 `/catchup` lit les fichiers
-     désignés par `progress.md` (2/2/2, n = 1), C2 commit du checkpoint
-     enchaîné dans `/progress` (1/1/2, n = 1).
-   - **sourcing à la sortie d'un modèle** (question de Greg du 2026-12-22,
-     hors liste de l'audit, à trancher) : deux besoins distincts. Savoir
-     qu'un modèle est sorti : piste, la routine mensuelle compare la
-     dernière version d'Opus à la clé `model` de `claude/settings.json`
-     (désigné par identifiant depuis le 2026-12-22, un nouvel Opus n'entre
-     plus seul) et le signale dans son issue ; un hook n'y est pas adapté
-     (il ne sait rien des sorties, sauf à interroger le réseau à chaque
-     session). Savoir quoi lire ce jour-là : piste, une liste de pages dans
-     le dépôt, à partir de
-     `tasks/model-evolution-2026-11/L0-lectures-opus-5-6.md` ; la fiche de
-     mémoire `user_model_tier_strategy` n'en garderait qu'un renvoi.
-     Déclencheur si rien n'est décidé le 26/12 : la sortie d'un nouvel Opus.
-     Repris dans l'item 12 (étape « détecter la sortie ») ;
+   - revue de la fiche `checkpoint-commit` (critère : aucun message servant
+     seulement à faire commiter un checkpoint, aucun fichier étranger dans le
+     commit ; non-vacuité : au moins trois `/progress` confirmés) ;
+   - remesurer le ratio méta/produit et remettre à jour le §6 de la roadmap ;
+   - en observation, à ressortir si répétés : question mal comprise
+     (`401e4538`, n = 1) ; question en suspens perdue après `/clear`
+     (`3aeb99fc`, n = 1) ; candidats scorés non retenus le 28/12 — **S2**
+     définir un terme nouveau à son premier emploi (2/1/2, explications
+     floues dans au moins 4 sessions, reprend le « vocabulaire imprécis » du
+     26/11), **S3** créer un dossier temporaire neuf au lieu d'en vider un par
+     `rm -r` (2/1/1, une vingtaine de blocages par `block-rm-rf.sh`).
+   - *Cycle 2026-12-26, fait le 28/12* : `user-message-first` ❌ à la lettre
+     (une session), règle conservée ; **action unique S1** (`/progress`
+     commite sur la même confirmation, fiche `checkpoint-commit`) ; leçon
+     « forme > prohibition » retirée de l'agenda (aucune leçon `/teach`
+     trouvée depuis le 29/11 ; elle reste dans `tasks/lessons-archive.md`,
+     réouverture sur un cas net) ; inbox triée et vide (ADR-0008 archivée
+     avec son déclencheur) ; sortie d'un nouveau modèle regroupée dans
+     l'item 12 ; ratio 39 % ; roadmap §6 : T2 armé, A3 fait pour trois
+     corpus, R2+P3 occasion manquée. Scorés et non retenus : « vérifier avant
+     d'affirmer » (couvert par State Verification), skill `/verdict` (le
+     fonctionnement tient sans elle), runner d'evals reprenable (existe),
+     filtre du hook dbt proposé par le rapport (laisserait passer
+     `uv run dbt` ; HK2 déjà tranché le 22/12).
    - *Cycle 2026-11-26, fait le 29/11* : `attribution-setting` ✅ ; **action
      unique C3 resserrée** (`user-message-first`, fiche ci-dessus) ; leçon
      « forme > prohibition » non reversée (zéro leçon Go) ; ratio 1 % des
@@ -187,7 +174,7 @@ un verdict, pas un oubli.
    (bloque `rm -f` sur un fichier unique).
 6. Hors repo, à la main de Greg : pin `known-first-party` ; learning record
    `0004`.
-7. Revisites : Pocock ~2026-11/12 ; pstack ~2026-12/2027-01.
+7. Revisites : Pocock avec l'évaluation de `teach` (item 9) ; pstack ~2026-12/2027-01.
 8. **Corpus de travail délégué (2026-12-04)** : event-driven, décidé à
    l'audit du workflow (`tasks/model-evolution-2026-11/L1-evaluation.md`,
    règle P4). **Déclencheur : cinq tâches réellement déléguées de bout en
@@ -207,6 +194,21 @@ un verdict, pas un oubli.
    enregistré puis contrôlé (`L0-lectures.md` §13). Matière déjà disponible
    pour `code-mentor` : `essai-doctor-prompt-audit.md` (C1, C2, C3, S1, S2,
    sans verdict).
+   **`teach` ouvert le 2026-12-28** (Greg), en évaluation complète et non en
+   audit léger. Déclencheur atteint : deux défauts trouvés par Greg dans la
+   leçon PostgreSQL du 09/11, malgré la relecture. À lancer dans une session
+   neuve, avec arrêt possible après chaque étape :
+   1. audit du texte ; 2. relecture des 49 leçons existantes (défauts réels
+   et fréquence) ; 3. evals de comportement ; 4. evals de qualité des leçons,
+   juges étalonnés sur une dizaine de leçons notées par Greg. Arrêt à
+   l'étape 3 si l'étape 2 montre peu de défauts de contenu. Première session :
+   cadrage écrit, puis étapes 1 et 2, **plafond 40 USD pour les deux**,
+   nouvelle estimation ensuite (première estimation, étapes 3 et 4 : 180 à
+   460 USD, peu fiable). Y joindre la revisite du dépôt Pocock, d'où vient la
+   skill, et les blocs `## Test` (R2 de la roadmap). Pistes : la relecture interdit
+   d'exécuter les commandes, or `\conninfo` était une sortie fausse ; la skill
+   cherche `reference/GLOSSARY.md`, au moins quatre workspaces l'ont à la
+   racine. Aucune eval ne mesurera la rétention réelle.
 10. **Rejeux sur Fable 5.2 (2026-12-22)** : event-driven, décidé à l'audit
     du workflow (`tasks/model-evolution-2026-11/P2-hierarchisation.md` §8,
     V3). Les rejeux de la phase 3 se font sur Opus 5.6 seul. **Déclencheur,
@@ -225,6 +227,8 @@ un verdict, pas un oubli.
     2027, mise à jour du workflow à chaque modèle et détection des
     dégradations. Rien n'est décidé ; cadrage, faits et questions ouvertes dans
     `tasks/model-watch-2027/cadrage.md`. **À reprendre en janvier 2027.** Si
+    un nouvel Opus sort avant : lire les pages listées au §3 du cadrage et
+    dérouler la mise à jour à la main, sans attendre. Si
     rien n'est commencé au cycle du 2027-03-26 : retirer l'item plutôt que le
     reporter (proposition de Claude).
 
@@ -244,3 +248,4 @@ chantier méta n'est ouvert (> 1/3 deux cycles de suite).
 | 2026-09-26 | 60 sessions depuis le 31/07 | 19/60 = 32 % | 4,55 M / 16,29 M = 28 % | oui — evals Phases 1-3, 3 revues de repos, roadmap (baseline = plafond de période active) |
 | 2026-10-26 | 64 sessions depuis le 25/09 (48 analysées) | 23/64 = 36 % (21/48 = 44 % sur les analysées) | 5,74 M / 12,40 M = 46 % | oui — tech-watch Phases 0-3 + serveur MCP Cloud Run (26/09 → 12/10), outillage dbt (02 → 04/10), étude des mods (13-14/10), context-ledger déclaré ouvert le 14/10. Lecture : les 16 sessions `dbt-agent-testbed` sont des micro-tests de délégation (3-8 messages, 0,02 M tokens) qui gonflent le compte produit ; la lecture en tokens est la fiable. Signal « > 1/3 sans chantier ouvert » muet, car un chantier méta a été ouvert à chaque cycle. |
 | 2026-11-29 (cycle du 26/11) | 26 sessions depuis le 28/10 (24 analysées) | 2/26 = 8 % | 0,11 M / 7,98 M = 1 % | en suspens, zéro activité — chantier mods ouvert sur le papier (attente TypeScript), aucun token consommé. Mois de produit : `hudson_cab_gouvernance` 4,03 M et `compare-assets` 3,30 M portent 92 % des tokens de sortie. Les deux sessions méta sont `dotfiles` (30/10 et celle du cycle, en cours donc sous-comptée). Source : session-meta régénérés par `/insights` le 29/11 (`usage-data/` trouvé vide, daté du 25/11). Signal très en dessous du seuil. |
+| 2026-12-28 (cycle du 26/12) | 80 sessions depuis le 29/11, 12 sessions d'evals et d'essais exclues (45 des 80 analysées) | 31/80 = 39 % | 6,87 M / 17,57 M = 39 % | oui — audit du workflow (PR #9), revue autonome (PR #10), banc de triage (PR #11). Hausse expliquée par l'audit. À surveiller : l'évaluation de `teach` ouvrirait un nouveau chantier méta en janvier. |

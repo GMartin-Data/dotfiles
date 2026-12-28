@@ -129,3 +129,13 @@ Citer un principe (Karpathy ou autre) = nommer la décision qu'il a changée ; u
 Une validation humaine en attente ne doit pas geler les déclencheurs event-driven qu'elle recouvre : la roadmap d'adoption, suspendue « à la validation de Greg » du 2026-09-12 au 2026-09-23, a laissé passer deux triages /immunize (matin et après-midi du 23/09) sans verser la candidate P4 que son déclencheur « prochain triage » armait. Cause : la validation a été routée vers un cycle mensuel (/insights du 26/09) au lieu d'une session courte dans la semaine ; ni progress.md ni la mémoire n'ont signalé le déclencheur franchi pendant le gel. Règle candidate : dater toute validation humaine bloquante dans la semaine, ou noter explicitement quels déclencheurs le gel suspend. n = 1 (dotfiles, roadmap d'adoption).
 
 *Note d'archivage (2026-10-02) : entrée unique > 7 jours (9 j), archivée. Test d'ancrage négatif : comportement de session (routage d'une validation vers un cycle mensuel), roadmap hors repo. n = 1 — le dépassement de l'échéance du 2026-09-30 par ce triage n'est pas compté comme seconde occurrence (échéance datée et signalée par `progress.md`, défaut « archiver à n = 1 » appliqué ; aucun déclencheur gelé par une validation en attente). Formulation candidate à reprendre si le gel se reproduit (n = 2 → promotion projet) : « dater toute validation humaine bloquante dans la semaine, ou noter explicitement quels déclencheurs le gel suspend ».*
+
+---
+
+## Archivé le 2026-12-28
+
+### [2026-10-26] ADR-0008 ne couvre pas un workspace teach qui est aussi le CWD
+
+ADR-0008 (record proposé, jamais écrit par l'outil) ne couvre pas le cas où le workspace teach est le CWD : learning-dlt y déroge (le coach écrit les learning records directement), écart déclaré dans son CLAUDE.md le 2026-10-26. Refondre 0008 si un second workspace hybride coaching + teach apparaît.
+
+*Note d'archivage (2026-12-28) : entrée unique > 7 jours (63 j), archivée (verdict LI1 de `tasks/model-evolution-2026-11/L5-memoire.md`). Test d'ancrage négatif : aucun artefact fautif, l'écart est voulu et déclaré dans le CLAUDE.md de `learning-dlt`. n = 1 : sur 19 workspaces trouvés, `learning-dlt` est le seul à porter aussi le `PROGRESS.md` du coaching. Réouverture : un second workspace hybride coaching + teach apparaît → refondre l'ADR-0008.*
