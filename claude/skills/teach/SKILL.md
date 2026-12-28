@@ -97,6 +97,11 @@ to end against this checklist.
 5. **Facts** — every technical statement the user will retain was either run or read in a
    primary source opened this session. This includes the explanations around the steps,
    quiz keys and quiz feedback. Each quiz question has exactly one defensible answer.
+   - A general rule ("only", "always", "never", "X means Y") is not proven by the example
+     that works: look for a case that breaks it. If you find one, or cannot check, limit the
+     sentence to the case you tested.
+   - A page read by a subagent does not count as opened: read the passage behind the final
+     sentence yourself.
 6. **Rendering** — when a headless browser is available, open the page and use it as the
    user would: every quiz appears, answering one leaves the others unchanged, and nothing
    overflows.
