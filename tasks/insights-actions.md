@@ -169,9 +169,11 @@ un verdict, pas un oubli.
    test du subagent (reporté le 2026-10-08, pas de projet tangible —
    déclencheur : un projet dbt réel)** et révision de l'effort à ce moment-là
    (la précondition `./install.sh` est acquise, vérifiée le 2026-10-08) ;
-   faiblesses de
-   `block-force-push.sh` (mot « force » non ancré) et `block-rm-rf.sh`
-   (bloque `rm -f` sur un fichier unique).
+   **`block-force-push.sh`,
+   trou vu le 2026-12-29** : un push forcé lancé à travers une fonction shell
+   (`G() { git "$@"; }; G push --force-with-lease`) n'est pas bloqué ; à trancher par
+   Greg, corriger ou ajouter aux limites écrites en tête du hook. (Les deux
+   faiblesses notées ici avant l'audit sont corrigées, HK3 et HK4, 2026-12-22.)
 6. Hors repo, à la main de Greg : pin `known-first-party` ; learning record
    `0004`.
 7. Revisites : Pocock avec l'évaluation de `teach` (item 9) ; pstack ~2026-12/2027-01.
@@ -221,6 +223,9 @@ un verdict, pas un oubli.
    Évaluation de `teach` close.
    **`dp-coach`, essai du 2026-12-29** (Greg, sans déclencheur) : 20 séances simulées,
    aucun échec sur quatre règles, skill inchangée (`tasks/dp-coach-eval-2026-12/bilan.md`).
+   **`feynman-mentor`, au prochain rejeu** : dans `claude/evals/feynman-mentor/README.md`,
+   remplacer `--judge-model sonnet` par un identifiant précis et les modèles testés
+   (Fable 5.1, Opus 5.5) par ceux en service (Greg, 2026-12-29).
 10. **Rejeux sur Fable 5.2 (2026-12-22)** : event-driven, décidé à l'audit
     du workflow (`tasks/model-evolution-2026-11/P2-hierarchisation.md` §8,
     V3). Les rejeux de la phase 3 se font sur Opus 5.6 seul. **Déclencheur,
@@ -243,6 +248,20 @@ un verdict, pas un oubli.
     dérouler la mise à jour à la main, sans attendre. Si
     rien n'est commencé au cycle du 2027-03-26 : retirer l'item plutôt que le
     reporter (proposition de Claude).
+13. **Restes reconduits de `progress.md` (déplacés le 2026-12-29)**, sans lien avec l'audit. **Au cycle
+    du 2027-01-26 : pour chacun, faire, dater ou retirer** (proposition de Claude, pour ne plus les
+    reconduire).
+    - Chantier mods : `tasks/mods-2026-10/synthese.md` §7-8.
+    - Autre machine : `git pull` de dotfiles et d'explain ; `rm ~/.claude/templates` (lien mort que
+      `install.sh` ne purge pas) ; `install.sh`, qui remplace un éventuel `gpg-agent.conf` ;
+      `~/.zshrc.local` en 600 avec `TECH_WATCH_MCP_TOKEN`.
+    - `~/explain` : `origine` manquante dans `concepts/shell/env-et-shebang.md` ; `/progress` du repo ;
+      lien mort vers `cloud-run-job-command-passing.md`.
+    - `CLAUDE.md` local de `datatalent`.
+    - Points ouverts de `tech-watch` : `tasks/tech-watch-2026-10/plan.md` §5, Phase 4.
+    - Purge des logs qui ont exposé `YOUTUBE_API_KEY` (révisions jusqu'à `00008`).
+    - Crontab horaire de `~/Documents/de/valid_tva` (`exploration/06_vies_load_probe.py`), toujours
+      active le 2026-12-29 : à garder ou non.
 
 ---
 

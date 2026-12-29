@@ -1,5 +1,9 @@
 # Audit du workflow — plan
 
+> **Statut au 2026-12-29 : phase 3 appliquée et fusionnée (PR #9, 2026-12-23), dernier item le
+> 2026-12-28.** Restent des décisions et des relectures de Greg (`progress.md`) et la revue du mode auto
+> du 2027-01-26. Le paragraphe suivant décrit l'état du 2026-12-22.
+
 > Ouvert le 2026-11-29. **Statut au 2026-12-22 : plan validé le 2026-11-29
 > (D1 à D5 tranchées, D6 et D7 le 2026-12-03). Phase 1 : L0 clos
 > le 2026-12-03, L1 et L2 clos le 2026-12-21, L3 clos le 2026-12-22 (les
@@ -1295,3 +1299,24 @@ résumé. Après L0, `sources.md` §2 est mis à jour (colonne « Lu »).
     complets. Banc `/immunize` : la contamination signalée n'a pas eu lieu, sonde à l'appui ;
     deux protections ajoutées par précaution.
   - **Textes** écrits par Claude, non relus par Greg.
+- **2026-12-23** — rang 8, item 35, fin : revue par la skill maison passée et triée
+  (`119fc93` à `0536e7b` : hooks, bancs d'evals, documents), puis **PR #9 fusionnée** (`94b1401`).
+  L'item 35 est clos ; le « Restent » de l'entrée précédente ne vaut plus que pour ME4.
+- **2026-12-24** — suites de la revue, hors liste : **PR #10** (`e5e22a5`), revue de code lancée par Claude
+  dans un sous-agent et triage délégué, ADR-0019 ; **PR #11** (`12bf649`), banc du triage. L'essai sur
+  trois PR réelles est suivi dans `tasks/insights-actions.md`, item 11.
+- **2026-12-28** — rang 6, item 26, ME4 : fiche `feedback_insights_protocol` réduite à ce que l'issue du
+  mois ne dit pas, après le cycle du 26/12. **Rang 6 clos, liste de la phase 3 épuisée.**
+- **2026-12-29** — mise au propre : comptes d'evals corrigés dans `L1-epinglages.md` (E4, E5), mémo de
+  `L1-effort.md` §5 sorti vers `~/explain`, items reconduits déplacés vers `tasks/insights-actions.md`
+  (item 13), statuts de `P2-hierarchisation.md` complétés.
+  - **Verdict de Greg** : pas de rejeu de `/grill` en `medium` avec le texte actuel (V7) ; le cas est saturé
+    et l'économie faible. `/grill` reste à l'effort de session.
+  - **Verdict de Greg** : « Format de sortie » reste omise d'un PRD sans livrable ; tracé par l'ADR-0020.
+  - **Verdict de Greg** : la fréquence « ~80 % Supersedes et Refines » sort de la convention ADR (constat de
+    `L3-adr.md` A1), remplacée par une consigne de choix par la sémantique.
+  - **Verdict de Greg** : alias `sonnet` des juges, un seul corpus concerné (`feynman-mentor`) ; corrigé à
+    son prochain rejeu (`tasks/insights-actions.md`, item 9). Les alias des agents et de `/catchup` restent à
+    la veille des modèles (item 12).
+  - **Décisions en suspens de l'audit : toutes tranchées.** Restent les relectures de Greg et la revue du
+    2027-01-26.

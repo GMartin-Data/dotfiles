@@ -220,8 +220,8 @@ Verdicts :
 | E1 | **accepté** (version reformulée) — modèle épinglé seulement sur conversation vide ou en sous-agent ; interviews sur le modèle de session ; moyen A ; pas de sous-agent relayé | 2026-12-04 |
 | E3 | **accepté** — retirer `model: sonnet` de `progress`, garder `effort: medium` | 2026-12-04 |
 | E2 | **accepté** — `catchup` garde `model: haiku`, ajout de `effort: medium` | 2026-12-04 |
-| E4 | **accepté** — retirer `model: sonnet` de `immunize`, pas de ligne `effort` ; en phase 3, rejouer d'abord ses 12 evals sur le modèle par défaut | 2026-12-04 |
-| E5 | **accepté** — retirer `model: opus` de `grill`, pas de ligne `effort` ; si Fable est retenu par défaut, rejouer d'abord ses 8 evals sur Fable | 2026-12-04 |
+| E4 | **accepté** — retirer `model: sonnet` de `immunize`, pas de ligne `effort` ; en phase 3, rejouer d'abord ses 5 evals (12 fichiers ; compte corrigé le 2026-12-29) sur le modèle par défaut | 2026-12-04 |
+| E5 | **accepté** — retirer `model: opus` de `grill`, pas de ligne `effort` ; si Fable est retenu par défaut, rejouer d'abord ses 6 evals (8 fichiers ; compte corrigé le 2026-12-29) sur Fable | 2026-12-04 |
 | E10 | **accepté** — une surface s'évalue sur les modèles qui la lisent réellement ; modèle et effort deviennent des paramètres des commandes d'eval. Correction du réglage d'effort sans effet demandée par Greg : `plan.md` §3.7 | 2026-12-04 |
 | E6 | **accepté** — retirer `model: opus` de `prd`, `planning` et `adr`, pas de ligne `effort` ; si Fable est retenu par défaut, rejouer d'abord leurs evals sur Fable | 2026-12-04 |
 | E7 | **accepté** — retirer `model: sonnet` de la skill `claude-md`, pas de ligne `effort` ; en phase 3, rejouer d'abord ses evals sur le modèle par défaut (elles lancent aujourd'hui `claude-sonnet-5`, modèle qui n'est plus celui de l'alias) | 2026-12-04 |

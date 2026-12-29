@@ -1,5 +1,8 @@
 # Phase 2 — hiérarchisation
 
+> **Liste épuisée le 2026-12-28 : les 35 items sont appliqués** (`plan.md` §8). Restent des contrôles et
+> des relectures à la main de Greg, suivis dans `progress.md`.
+
 > Ouvert le 2026-12-22. **Statut : phase 2 instruite. Ordre de la liste
 > arrêté (T1 à T5, §5) ; huit runs d'essai faits (§6.3) ; Opus 5.6 retenu
 > comme modèle par défaut et comme seule cible des rejeux, Fable 5.2 sur
@@ -120,9 +123,9 @@ runs croissant (T3, retenu le 2026-12-22).
 | 14 | `/catchup`, `/progress` | PC1 — **fait** | `/catchup` : CA1 (3/1/2), CA3 (2/1/1), CA2, E2 — **faits le 2026-12-22, 0 réussite sur 10 avant, 20 sur 20 après, paire fermée** ; `/progress` : PR2 (2/1/1), PR1, E3 — **faits et contrôlés le 2026-12-22 sur un checkpoint réel, item clos** | 60 courts |
 | 15 | `/immunize` | XM1, XM2, XM3, XM4 — **faits** | imm:M1 (3/2/2) avec la matrice, imm:M2 (3/2/1), imm:M3 (2/1/1), imm:M4, E4 — **faits le 2026-12-22, porte globale 0 sur 5 avant, 20 sur 20 après, gardes sans échec, paire fermée** | 125 |
 | 16 | skill `code-review` | XR1, XR2, CR6 — **faits** | CR2 (3/1/2), CR3 avec L2:R1 (2/1/2), CR1, CR5, CR4, PH6 — **faits le 2026-12-22, 30 sur 30 avant, 30 sur 30 après : aucune régression, aucun gain mesurable, paire fermée** | 106 |
-| 17 | `/planning` | XN2, XN3, XN4, XN5 | PN1 (3/2/2), PN2 (2/1/1), PN4 (2/1/1), PN3 (2/1/2), PN6, E6 ; A/B PN5 | 380 |
-| 18 | `/adr` | XA2, XA3, XA4 | A1 (3/1/1), A2 (2/1/1), convention ADR, E6 | 400 |
-| 19 | `/grill` | XG1, XG4, XG2, XG3 | G1 (3/1/1), G2 (3/2/2), G3 (2/2/2), XG5, E5 | 480 longs |
+| 17 | `/planning` | XN2, XN3, XN4, XN5 — **faits** | PN1 (3/2/2), PN2 (2/1/1), PN4 (2/1/1), PN3 (2/1/2), PN6, E6 ; A/B PN5 — **clos le 2026-12-22, paire fermée** | 380 |
+| 18 | `/adr` | XA2, XA3, XA4 — **faits** | A1 (3/1/1), A2 (2/1/1), convention ADR, E6 — **clos le 2026-12-23, paire fermée** | 400 |
+| 19 | `/grill` | XG1, XG4, XG2, XG3 — **faits** | G1 (3/1/1), G2 (3/2/2), G3 (2/2/2), XG5, E5 — **clos le 2026-12-23** | 480 longs |
 | 20 | skill `claude-md` | XL1, XL2 — **faits** | CL1 (3/2/2), CL6 (3/2/2), CL5 (3/3/2), CL3, CL4, CL2, CL8, skill:C12, E7, CL7 — **faits le 2026-12-23, cinq cas à 0 sur 5 avant ; 20 sur 20 après, l'interview complète au second passage (17 sur 20 au premier) ; gardes sans échec, paire fermée** | 185 |
 | 21 | `/prd` | prd:X1, X2, X3, X4 — **faits** | P1 (2/2/2), P2 (2/2/2), P3, P4, P5, E6 — **faits le 2026-12-23 ; phases déjà couvertes : 0 sur 5 avant, 29 sur 30 après ; critères de saut : 10 sur 10 avant, 20 sur 20 après, aucun gain ; gardes sans échec, paire fermée** | 235 |
 
@@ -131,7 +134,7 @@ runs croissant (T3, retenu le 2026-12-22).
 | # | Surface | Outillage et cas | Changements | Runs |
 |---|---|---|---|---|
 | 22 | agent `tech-watch` | TWX (a), (c) — **faits** ; (b) sorti par V3 | TW1 (2/1/1), TW2 (1/1/1) — **faits le 2026-12-23 ; 10 sur 10 avant, 20 sur 20 après, aucun gain ; E1 et E3 conformes, paire fermée** | 32 |
-| 23 | agent `dbt` | DX1 (bras « avant » sur compte neuf) | DB2 (2/1/1), DB1 (1/1/1), DE1 (1/1/1) ; observation DB4 | une centaine |
+| 23 | agent `dbt` | DX1 (bras « avant » sur compte neuf) — **fait** | DB2 (2/1/1), DB1 (1/1/1), DE1 (1/1/1) ; observation DB4 — **clos le 2026-12-23, paire fermée** | une centaine |
 
 ### Rang 6 — Mémoire (L5)
 
@@ -143,7 +146,7 @@ attendre la fin des rangs 4 et 5.
 |---|---|---|---|
 | 24 | ME1 | deux fiches fondues en une — **fait le 2026-12-23** (`project_python_template`) | 2 / 1 / 1 |
 | 25 | ME5 | instantanés de statut retirés — **fait le 2026-12-23** | 2 / 1 / 1 |
-| 26 | ME4 | `feedback_insights_protocol` réduite au hors-issue — **après le cycle du 2026-12-26**, joué avec la fiche actuelle | 2 / 1 / 2 |
+| 26 | ME4 | `feedback_insights_protocol` réduite au hors-issue — **fait le 2026-12-28**, après le cycle du 26/12 | 2 / 1 / 2 |
 | 27 | ME2, ME8 | deux phrases réécrites ; deux liens corrigés — **fait le 2026-12-23** | 1 / 1 / 1 |
 | 28 | ME6 | fiche de concept retirée (après 0.6) — **fait le 2026-12-23** | 1 / 1 / 1 |
 | 29 | PH4 | fiche `project_f4_sql_style_pending` retirée — **fait le 2026-12-23** | 1 / 1 / 1 |
@@ -162,19 +165,21 @@ attendre la fin des rangs 4 et 5.
 | 32 | `claude/README.md` l. 133, 136, 137, 143-146 — **fait le 2026-12-23 (`2fc53b1`)** | L4, L6 |
 | 33 | Recette de purge de la fiche `project_converting_temperatures_keep` — **fait le 2026-12-23** | HK3 |
 | 34 | `grep` : aucune mention d'une règle ou d'un réglage retiré — **fait le 2026-12-23, hors historique (`tasks/`, `adr/`, `progress.md`, evals)** | `plan.md` §5.2 |
-| 35 | `/code-review` sur le diff, avant de sortir la PR du brouillon — **revue intégrée de Claude Code faite le 2026-12-23, 8 constats traités ; skill maison à lancer par Greg avant la fusion** | `plan.md` §0 bis |
+| 35 | `/code-review` sur le diff, avant de sortir la PR du brouillon — **revue intégrée de Claude Code faite le 2026-12-23, 8 constats traités ; skill maison passée et triée ensuite, PR #9 fusionnée le même jour (`94b1401`)** | `plan.md` §0 bis |
 
 ## 4. Hors liste
 
 - **Revue du mode auto, cycle du 2027-01-26** : L2:C2, L2:C3, perm:M1,
   perm:M3 ; question du bac à sable ; quatre renforts de la couche 1 non
   retenus.
-- **Cycle du 2026-12-26** : triage de l'inbox (LI1) ; items reconduits.
+- **Cycle du 2026-12-26** : triage de l'inbox (LI1) — fait le 2026-12-28 ; items reconduits — déplacés le
+  2026-12-29 dans `tasks/insights-actions.md`, item 13.
 - **Dormants, sans date** : hook à seuils de contexte (PH1) ; essai de
-  `tech-watch` sur Sonnet 5.5 (E8) ; les six skills sorties par D9.
+  `tech-watch` sur Sonnet 5.5 (E8) ; les six skills sorties par D9 (`teach` et `dp-coach`
+  évaluées le 2026-12-29, `tasks/insights-actions.md`, item 9).
 - **Corrections du dossier d'audit** : « 12 evals » et « 8 evals » de
   `L1-epinglages.md` ; mémo de `L1-effort.md` §5 à sortir vers
-  `~/explain/concepts/`.
+  `~/explain/concepts/`. Les deux sont faits le 2026-12-29.
 
 ## 5. Points à trancher
 
