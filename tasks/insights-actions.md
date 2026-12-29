@@ -216,6 +216,8 @@ un verdict, pas un oubli.
    (`3cfe469`) gardé, décision de Greg.** Essai d'une relecture par un sous-agent neuf
    le même jour : 28 défauts graves connus sur 30 corrigés, mais 3 introduits ; étape
    **abandonnée** selon le critère figé (`fresh-reader/bilan.md`, même dossier).
+   Section « Say Less » **adoptée par choix de Greg, sans mesure** (`lean/bilan.md`) ; à
+   revoir si une explication lui manque souvent ou si une erreur grave passe.
    Évaluation de `teach` close.
 10. **Rejeux sur Fable 5.2 (2026-12-22)** : event-driven, décidé à l'audit
     du workflow (`tasks/model-evolution-2026-11/P2-hierarchisation.md` §8,
