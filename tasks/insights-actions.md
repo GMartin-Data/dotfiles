@@ -184,7 +184,8 @@ un verdict, pas un oubli.
    bâtit le corpus d'eval à partir d'elles. D'ici là, tout verdict de l'audit
    sur la délégation porte la mention « documentaire ». Collecte, une ligne
    par tâche (date, demande, résultat, ce qui a dû être rattrapé) :
-   - *(aucune tâche notée)*
+   - *(en cours)* 2026-12-29 — `nova_shop`, phases 3 à 8, par mandat :
+     `tasks/delegation-2027/nova-shop.md`. Bilan après le 2027-01-06.
 9. **Audit léger des six skills d'apprentissage et de veille (2026-12-22)** :
    event-driven, décidé à l'audit du workflow
    (`tasks/model-evolution-2026-11/plan.md` §0, D9). `teach`,

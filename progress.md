@@ -29,6 +29,10 @@ simulées sans échec sur quatre règles ; lit les fiches de progression 3 fois 
 
 ## Prochaines étapes
 
+**Avant tout le reste : livrer `nova_shop` pour le mercredi 6 janvier 2027**, premier essai de délégation par
+mandat. Finalité, points à régler et déroulé : `tasks/delegation-2027/nova-shop.md`. La prochaine session
+s'ouvre dans `~/Documents/de/nova_shop`, pas ici ; retour dans `dotfiles` pour le bilan, après le 6 janvier.
+
 1. **À trancher par Greg** : `block-force-push.sh` laisse passer un push forcé lancé à travers une
    fonction shell (`tasks/insights-actions.md`, item 5). Avis de Claude : l'écrire dans les limites en
    tête du hook, sans le corriger.
