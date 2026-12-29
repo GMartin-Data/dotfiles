@@ -76,6 +76,20 @@ Each lesson should recommend a primary source for the user to read or watch. Thi
 
 Each lesson should contain a reminder to ask followup questions to the agent. The agent is their teacher, and can assist with anything that's unclear.
 
+## Say Less
+
+Every technical statement is one more chance to teach something false. Once the lesson is written, and
+before checking it, go through it sentence by sentence. Keep a statement only if the learner needs it to
+do a step, to answer a quiz question or to reach the goal of the lesson. Delete the others:
+
+- asides, second pitfalls, history, and what happens "under the hood" when no step uses it;
+- comparisons with other tools. If the mission or the notes ask for them, keep one sentence, about the
+  central notion of the lesson, and no table;
+- in quiz feedback, everything that does not explain why the key is right.
+
+Delete, do not reword, and do not move the statement to a reference document or a card. Keep the
+definition of every term the lesson uses.
+
 ## Check Before Delivery
 
 After writing or editing a lesson and before opening or announcing it, re-read it end
