@@ -94,8 +94,8 @@ def helper(run: Path, name: str, prompt: str, wanted: str, files: dict[str, str]
 class Coach:
     """A multi-turn /dp-coach session."""
 
-    def __init__(self, run: Path) -> None:
-        wrapper = teach.sandbox(run, "drills") / "claude"
+    def __init__(self, run: Path, cwd: str = "drills") -> None:
+        wrapper = teach.sandbox(run, cwd) / "claude"
         self.path, self.done, self.turn = run / "coach.jsonl", threading.Event(), 0
         self.log: list[tuple[int, dict]] = []
         self.proc = subprocess.Popen(

@@ -30,3 +30,13 @@
 Le texte ne demande pas d'exécuter une solution de référence avant d'afficher la sortie attendue. La session le
 fait d'elle-même presque toujours, et la sortie était juste même sans cela. Déclencheur pour y revenir : une
 sortie attendue fausse dans une vraie séance.
+
+## Ajout du même jour : la skill lit-elle les fiches de progression ?
+
+Son texte ne le demande pas. Trois premiers tours dans une copie de `~/learning-window-functions`, avec trois
+demandes différentes, dont `/dp-coach` seul (`records.py`, 0,99 USD). Critère fixé avant : proposer une
+modification si au moins deux séances sur trois n'ouvrent aucune fiche.
+
+**Trois sur trois les lisent**, avec les notes et la mission, et choisissent la même cible : les frames, seul palier
+vu en leçon mais pas encore exercé. Aucune modification. Condition : lancer la skill depuis le dossier de
+l'espace de travail ; ailleurs, elle n'a pas de fiches à lire.
