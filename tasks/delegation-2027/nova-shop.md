@@ -50,7 +50,10 @@ Remplacer à la source, sans ajouter d'exception à côté : une seule règle en
 4. Mémoire de Claude pour le projet (`~/.claude/projects/-home-martin-Documents-de-nova-shop/memory/`) :
    `learning-over-deadline` et `greg-learning-pace` ne s'appliquent pas à `nova_shop` jusqu'au rendu, index
    `MEMORY.md` compris. Elles restent valables ailleurs.
-5. Contrôle : chercher « go », « valide », « triage », « tuteur » dans ces fichiers et dans `progress.md` ; aucune
+5. `CLAUDE.md` global, **à ne pas modifier** : deux de ses règles imposent un arrêt. Le `CLAUDE.md` du projet y déroge
+   nommément jusqu'au rendu : un test écrit d'abord n'attend pas la validation de Greg (« user validates it ») ; une
+   exploration utile au mandat n'attend pas de feu vert (« wait for the go-ahead »). Le reste s'applique.
+6. Contrôle : chercher « go », « valide », « triage », « tuteur » dans ces fichiers et dans `progress.md` ; aucune
    règle contraire au mandat ne reste.
 
 ## Déroulé
