@@ -35,9 +35,23 @@ Fichier : `notes/04_mandat.md`, **deux pages au plus**. Les critères existent :
   `docs generate`) ; définition SLA/SLO/SLI en 5 à 10 lignes, que le brief demande « avec ses mots ».
 - **Retour vers Greg** seulement si : écart au brief, critère inatteignable, action hors périmètre, information que lui
   seul possède. Le point est noté et le reste avance. Après trois échecs sur un même critère : noter, passer à la suite.
-- **PR empilées**, une par phase ou par groupe de phases, avec `/code-review` avant chacune ; Greg fusionne dans l'ordre.
+- **PR empilées**, une par phase ; Greg fusionne dans l'ordre. `/code-review` avant chacune, comparée à la **branche de la
+  phase précédente**, pas à `main`. Triage selon la règle globale (ADR-0019) : ses cas réservés à Greg le restent.
 - **Narratif** : un chapitre par phase (`notes/narratif/`) : problème, notions, choix et compromis, erreurs
   rencontrées, 3 à 5 questions avec réponses repliées. Une décision va au journal, pas dans un ADR (track léger).
+
+## Règles contraires à remplacer pendant le cadrage
+
+Remplacer à la source, sans ajouter d'exception à côté : une seule règle en vigueur.
+
+1. `CLAUDE.md` du projet : cycle tuteur/producteur, « go » obligatoire, merge et triage → renvoi au mandat.
+2. `01_mode_de_travail.md` : statut « remplacé par `04_mandat.md` depuis la phase 3 », texte gardé comme historique.
+3. `02_plan_execution.md` : le bilan de phase avec Greg devient un chapitre du narratif.
+4. Mémoire de Claude pour le projet (`~/.claude/projects/-home-martin-Documents-de-nova-shop/memory/`) :
+   `learning-over-deadline` et `greg-learning-pace` ne s'appliquent pas à `nova_shop` jusqu'au rendu, index
+   `MEMORY.md` compris. Elles restent valables ailleurs.
+5. Contrôle : chercher « go », « valide », « triage », « tuteur » dans ces fichiers et dans `progress.md` ; aucune
+   règle contraire au mandat ne reste.
 
 ## Déroulé
 
