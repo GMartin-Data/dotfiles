@@ -70,7 +70,7 @@ Une décision postérieure peut entretenir cinq types de rapport avec une antér
 | **Constrains** | Restriction | Reste `Accepted` | Rétrécit le champ d'application sans annuler |
 | **Conflicts with** | Tension reconnue, non résolue | Reste `Accepted` | À ÉVITER — signal de dette à transformer en supersession |
 
-**Fréquence d'usage réelle** : ~80 % Supersedes et Refines. Les trois autres sont rares mais utiles à nommer quand le cas se présente.
+**Choisir la relation d'après sa sémantique, pas d'après sa fréquence.** Un nouveau cas couvert est un `Extends` ; une précision sur un cas déjà couvert est un `Refines`.
 
 **Règle anti-dette** : `Conflicts with` est un état transitoire, jamais une destination finale. S'il apparaît, une délibération doit suivre pour le résoudre en Supersedes.
 

@@ -518,10 +518,11 @@ Les dix-neuf ADRs du repo. À ce jour, 0010 est `Superseded` et les autres
 | [0017](../../adr/0017-bearer-serveur-mcp-tech-watch-passerelle-stdio.md) | Authentification par bearer du serveur MCP tech-watch, passerelle stdio dans l'agent | — |
 | [0018](../../adr/0018-verdict-porte-modeles-de-session-surfaces-epinglees.md) | Verdict de la porte de promotion — modèles de session et surfaces épinglées | Refines 0015 |
 | [0019](../../adr/0019-revue-de-code-autonome-triage-delegue.md) | Revue de code autonome, l'humain sollicité sur les seuls arbitrages | Supersedes 0010 |
+| [0020](../../adr/0020-format-de-sortie-omis-sans-livrable.md) | « Format de sortie » omise d'un PRD sans livrable | Extends 0013 |
 
 Structurants pour ce document : **0001** (nature du PRD), **0002** (MVP dans le
 PLAN), **0003** (délégation `/grill` → `/adr`, étendue par **0014** au routage
-spike), **0011** (track léger), **0013** (canvas PRD). Les ADRs **0004-0008** et
+spike), **0011** (track léger), **0013** (canvas PRD, étendu par **0020**). Les ADRs **0004-0008** et
 **0012** concernent la couche learning ; **0009** (étendu par **0015**, cycle
 immunitaire, lui-même raffiné par **0018**, et par **0016**, moteur d'evals),
 **0017** et **0019** (qui remplace **0010**) l'outillage.
