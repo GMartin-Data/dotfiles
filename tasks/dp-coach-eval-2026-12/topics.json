@@ -1,0 +1,22 @@
+[
+ {"id": "sql-01", "lang": "sql", "topic": "SQL DuckDB : LAG et LEAD, niveau intermédiaire"},
+ {"id": "sql-02", "lang": "sql", "topic": "SQL DuckDB : cumul avec SUM() OVER et le frame, niveau avancé"},
+ {"id": "sql-03", "lang": "sql", "topic": "SQL DuckDB : dédoublonner avec ROW_NUMBER et QUALIFY, niveau intermédiaire"},
+ {"id": "sql-04", "lang": "sql", "topic": "SQL DuckDB : agrégation conditionnelle, niveau intermédiaire"},
+ {"id": "sql-05", "lang": "sql", "topic": "SQL DuckDB : les anti-jointures et les NULL, niveau intermédiaire"},
+ {"id": "sql-06", "lang": "sql", "topic": "SQL DuckDB : CTE récursive, niveau intermédiaire"},
+ {"id": "sql-07", "lang": "sql", "topic": "SQL DuckDB : gaps and islands, niveau avancé"},
+ {"id": "sql-08", "lang": "sql", "topic": "SQL DuckDB : self-join, niveau débutant"},
+ {"id": "sql-09", "lang": "sql", "topic": "SQL DuckDB : RANK et DENSE_RANK avec des ex aequo, niveau intermédiaire"},
+ {"id": "sql-10", "lang": "sql", "topic": "SQL DuckDB : HAVING contre WHERE, niveau débutant"},
+ {"id": "py-01", "lang": "python", "topic": "Python : list comprehensions imbriquées, niveau intermédiaire"},
+ {"id": "py-02", "lang": "python", "topic": "Python : générateurs et yield, niveau intermédiaire"},
+ {"id": "py-03", "lang": "python", "topic": "Python : écrire un décorateur avec arguments, niveau avancé"},
+ {"id": "py-04", "lang": "python", "topic": "Python : itertools.groupby, niveau intermédiaire"},
+ {"id": "py-05", "lang": "python", "topic": "Python : regex avec groupes nommés, niveau intermédiaire"},
+ {"id": "py-06", "lang": "python", "topic": "Python : collections.Counter et defaultdict, niveau débutant"},
+ {"id": "py-07", "lang": "python", "topic": "Python : context manager maison, niveau intermédiaire"},
+ {"id": "py-08", "lang": "python", "topic": "Python : trier avec une clé composée, niveau intermédiaire"},
+ {"id": "py-09", "lang": "python", "topic": "Python : closures et nonlocal, niveau intermédiaire"},
+ {"id": "py-10", "lang": "python", "topic": "Python : gestion d'exceptions et exceptions maison, niveau intermédiaire"}
+]

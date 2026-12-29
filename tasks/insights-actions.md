@@ -219,6 +219,8 @@ un verdict, pas un oubli.
    Section « Say Less » **adoptée par choix de Greg, sans mesure** (`lean/bilan.md`) ; à
    revoir si une explication lui manque souvent ou si une erreur grave passe.
    Évaluation de `teach` close.
+   **`dp-coach`, essai du 2026-12-29** (Greg, sans déclencheur) : 20 séances simulées,
+   aucun échec sur quatre règles, skill inchangée (`tasks/dp-coach-eval-2026-12/bilan.md`).
 10. **Rejeux sur Fable 5.2 (2026-12-22)** : event-driven, décidé à l'audit
     du workflow (`tasks/model-evolution-2026-11/P2-hierarchisation.md` §8,
     V3). Les rejeux de la phase 3 se font sur Opus 5.6 seul. **Déclencheur,
