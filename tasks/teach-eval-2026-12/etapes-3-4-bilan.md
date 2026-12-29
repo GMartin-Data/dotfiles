@@ -82,3 +82,5 @@ visait le premier groupe et ne l'a pas supprimé : les cas 3 et 8 viennent de ce
 
 **Greg, 2026-12-29 : le nouveau texte (`3cfe469`, déjà en place) est gardé**, sans être présenté comme
 une amélioration prouvée. Pas d'autre campagne prévue (avis de Claude).
+
+Suite le même jour : relecture par un sous-agent neuf, essayée puis abandonnée (`fresh-reader/bilan.md`).

@@ -117,14 +117,15 @@ def sandbox(run: Path, cwd: str) -> Path:
     return wrapper.parent
 
 
-def session(run: Path, messages: list[str], cwd: str, budget: float) -> bool:
+def session(run: Path, messages: list[str], cwd: str, budget: float,
+            driver: Path = HERE.parent / "trial/drive.py") -> bool:
     """Drive one session; true when it ended normally."""
     (run / "messages.json").write_text(json.dumps(messages, ensure_ascii=False))
     env = dict(os.environ, PATH=f"{sandbox(run, cwd)}:{os.environ['PATH']}")
     transcript = run / "transcript.jsonl"
     with (run / "driver.log").open("w") as err:
         code = subprocess.run(
-            ["python3", "-B", str(HERE.parent / "trial/drive.py"), str(run / "messages.json"),
+            ["python3", "-B", str(driver), str(run / "messages.json"),
              str(transcript), str(run / "home" / cwd), "--model", MODEL, "--effort", "high",
              "--permission-mode", "auto", "--max-budget-usd", str(budget),
              "--add-dir", str(HOME / ".claude/skills"), "--strict-mcp-config"],

@@ -213,7 +213,10 @@ un verdict, pas un oubli.
    `tasks/teach-eval-2026-12/etapes-3-4-bilan.md`. Sur 100 leçons par bras, 15 ont un
    défaut grave avec l'ancien texte et 11 avec le nouveau (p = 0,49) : effet non
    démontré, aucun comportement cassé, coût en hausse de 23 %. **Nouveau texte
-   (`3cfe469`) gardé, décision de Greg.** Évaluation de `teach` close.
+   (`3cfe469`) gardé, décision de Greg.** Essai d'une relecture par un sous-agent neuf
+   le même jour : 28 défauts graves connus sur 30 corrigés, mais 3 introduits ; étape
+   **abandonnée** selon le critère figé (`fresh-reader/bilan.md`, même dossier).
+   Évaluation de `teach` close.
 10. **Rejeux sur Fable 5.2 (2026-12-22)** : event-driven, décidé à l'audit
     du workflow (`tasks/model-evolution-2026-11/P2-hierarchisation.md` §8,
     V3). Les rejeux de la phase 3 se font sur Opus 5.6 seul. **Déclencheur,
