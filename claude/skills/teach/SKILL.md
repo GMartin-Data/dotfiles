@@ -105,7 +105,9 @@ to end against this checklist.
    meaning intended here.
 4. **Observed results** — every output or behaviour the user is told to expect ("the
    output shows X", "this reveals a bug") comes from a run, in a temporary directory, on
-   the version being taught. For what cannot run safely here (`sudo`, services, the user's
+   the version being taught. Run each block the way the user will enter it: pasted whole, in
+   their interactive shell. Split a block that opens another shell or program, or that reads a
+   value before it is updated. For what cannot run safely here (`sudo`, services, the user's
    own data), check the documentation of that version and say in the lesson that the output
    is indicative.
 5. **Facts** — every technical statement the user will retain was either run or read in a
