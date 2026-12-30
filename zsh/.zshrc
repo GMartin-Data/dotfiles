@@ -35,6 +35,11 @@ if [ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/google-cloud-sdk/
 if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/google-cloud-sdk/completion.zsh.inc"; fi
 
 # ============================================================
+# SBX - Docker Sandboxes (agents dans une microVM)
+# ============================================================
+export PATH="$HOME/.docker/sbx/bin:$PATH"
+
+# ============================================================
 # ALIASES PERSONNELS
 # ============================================================
 alias maintain='bash ~/scripts/maintenance.sh'
