@@ -171,8 +171,11 @@ un verdict, pas un oubli.
    (la précondition `./install.sh` est acquise, vérifiée le 2026-10-08) ;
    **`block-force-push.sh`,
    trou vu le 2026-12-29** : un push forcé lancé à travers une fonction shell
-   (`G() { git "$@"; }; G push --force-with-lease`) n'est pas bloqué ; à trancher par
-   Greg, corriger ou ajouter aux limites écrites en tête du hook. (Les deux
+   (`G() { git "$@"; }; G push --force-with-lease`) n'est pas bloqué. **Tranché par
+   Greg le 2026-12-30** : code inchangé, limites écrites en tête du hook (22 formes sur
+   25 essayées passent, la fonction n'en est qu'une ; la vraie barrière est la protection
+   de branche côté GitHub). Commit sur `fix/post-nova-shop`, worktree
+   `~/dotfiles-post-nova`, **à fusionner après le 2027-01-06**. (Les deux
    faiblesses notées ici avant l'audit sont corrigées, HK3 et HK4, 2026-12-22.)
 6. Hors repo, à la main de Greg : pin `known-first-party` ; learning record
    `0004`.
