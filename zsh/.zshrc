@@ -13,8 +13,11 @@ source $ZSH/oh-my-zsh.sh
 # ============================================================
 # SSH AGENT - Retient la passphrase en mémoire pour la session
 # ============================================================
-eval "$(ssh-agent -s)" > /dev/null 2>&1
-ssh-add ~/.ssh/id_github_chromebook > /dev/null 2>&1
+# Chromebook seulement : sous Ubuntu, le bureau fournit déjà un agent (SSH_AUTH_SOCK).
+if [ -z "$SSH_AUTH_SOCK" ] && [ -f "$HOME/.ssh/id_github_chromebook" ]; then
+  eval "$(ssh-agent -s)" > /dev/null
+  ssh-add "$HOME/.ssh/id_github_chromebook"
+fi
 
 # ============================================================
 # NVM - Node Version Manager
