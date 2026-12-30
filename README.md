@@ -13,6 +13,7 @@ Optimisé pour **Crostini (ChromeOS, Debian 12 bookworm)** et **Ubuntu 22.04**.
 | `git/.gitconfig` | `~/.gitconfig` | Identité Git, GPG signing, aliases |
 | `gnupg/gpg-agent.conf` | `~/.gnupg/gpg-agent.conf` | Clé de signature déverrouillée 10 h après la saisie |
 | `scripts/maintenance.sh` | `~/scripts/maintenance.sh` | Maintenance automatisée du conteneur |
+| `scripts/protect-main.sh` | `~/scripts/protect-main.sh` | Protection de `main` sur GitHub (alias `protect-main`) |
 | `vscode/settings.json` | `~/.config/Code/User/settings.json` | Configuration VS Code |
 | `vscode/extensions.txt` | — | Liste des extensions VS Code (installées par `bootstrap.sh`) |
 | `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | Conventions universelles Claude Code |
@@ -110,6 +111,10 @@ ni un lien fait à la main vers un autre emplacement.
 - `gpg-unlock` : à lancer avant de laisser Claude Code committer seul. Demande la
   passphrase, vérifie qu'une signature passe et repart pour 10 h (sinon, le délai court
   depuis la dernière saisie). Un redémarrage reverrouille la clé.
+- `protect-main` : à lancer dans un clone après la création du dépôt sur GitHub. Interdit le
+  push forcé et la suppression de la branche par défaut, sans contournement ; relançable sans
+  risque, réactive la règle si elle a été désactivée. Dépôts publics seulement (sauf GitHub Pro).
+  Un projet issu du template Python utilise plutôt son `scripts/apply-ruleset.sh`, plus strict.
 - SSH GitHub (`id_github_chromebook`)
 
 ---

@@ -38,6 +38,7 @@ if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/google-clou
 # ALIASES PERSONNELS
 # ============================================================
 alias maintain='bash ~/scripts/maintenance.sh'
+alias protect-main='bash ~/scripts/protect-main.sh'   # à lancer après la création d'un dépôt GitHub public
 alias git='LC_ALL=C.UTF-8 git'   # git output in English (reading Claude Code transcripts)
 
 # ============================================================
