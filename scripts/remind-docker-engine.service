@@ -1,0 +1,8 @@
+[Unit]
+Description=Reminder: finish the move to Docker Engine
+
+[Service]
+Type=oneshot
+ExecStart=%h/dotfiles/scripts/remind-docker-engine.sh
+Restart=on-failure
+RestartSec=60

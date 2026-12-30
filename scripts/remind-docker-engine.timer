@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily reminder to finish the move to Docker Engine
+
+[Timer]
+OnCalendar=*-*-* 09:30
+# Missed because the machine was off: run at the next login.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
