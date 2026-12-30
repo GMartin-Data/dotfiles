@@ -68,3 +68,4 @@ gpg-unlock() {
 # (ex. TECH_WATCH_MCP_TOKEN pour l'agent tech-watch) — fichier en 600
 # ============================================================
 [ -f "$HOME/.zshrc.local" ] && . "$HOME/.zshrc.local"
+export LC_MESSAGES=en_US.UTF-8
