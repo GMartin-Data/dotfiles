@@ -45,6 +45,18 @@ alias git='LC_ALL=C.UTF-8 git'   # git output in English (reading Claude Code tr
 # ============================================================
 export GPG_TTY=$(tty)
 
+# Déverrouille la clé de signature pour une durée complète (gnupg/gpg-agent.conf) :
+# à lancer avant de laisser une session Claude Code committer seule.
+gpg-unlock() {
+  gpgconf --reload gpg-agent   # vide le cache : la durée repart de zéro
+  if echo test | gpg --local-user "$(git config user.signingkey)" --clearsign > /dev/null; then
+    echo "Clé de signature déverrouillée jusqu'à $(date -d '+10 hours' '+%H:%M')."
+  else
+    echo "Clé de signature toujours verrouillée : les commits signés échoueront." >&2
+    return 1
+  fi
+}
+
 # ============================================================
 # LOCAL - Secrets et réglages propres à la machine, hors dotfiles
 # (ex. TECH_WATCH_MCP_TOKEN pour l'agent tech-watch) — fichier en 600

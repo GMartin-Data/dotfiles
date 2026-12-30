@@ -11,7 +11,7 @@ Optimisé pour **Crostini (ChromeOS, Debian 12 bookworm)** et **Ubuntu 22.04**.
 |---|---|---|
 | `zsh/.zshrc` | `~/.zshrc` | Shell Zsh + Oh My Zsh, plugins, aliases |
 | `git/.gitconfig` | `~/.gitconfig` | Identité Git, GPG signing, aliases |
-| `gnupg/gpg-agent.conf` | `~/.gnupg/gpg-agent.conf` | Clé de signature déverrouillée 8 h |
+| `gnupg/gpg-agent.conf` | `~/.gnupg/gpg-agent.conf` | Clé de signature déverrouillée 10 h après la saisie |
 | `scripts/maintenance.sh` | `~/scripts/maintenance.sh` | Maintenance automatisée du conteneur |
 | `vscode/settings.json` | `~/.config/Code/User/settings.json` | Configuration VS Code |
 | `vscode/extensions.txt` | — | Liste des extensions VS Code (installées par `bootstrap.sh`) |
@@ -107,6 +107,9 @@ ni un lien fait à la main vers un autre emplacement.
 
 **Git**
 - GPG signing actif (clé RSA 4096)
+- `gpg-unlock` : à lancer avant de laisser Claude Code committer seul. Demande la
+  passphrase, vérifie qu'une signature passe et repart pour 10 h (sinon, le délai court
+  depuis la dernière saisie). Un redémarrage reverrouille la clé.
 - SSH GitHub (`id_github_chromebook`)
 
 ---
