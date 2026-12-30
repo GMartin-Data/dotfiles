@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily backup of the home directory
+
+[Timer]
+OnCalendar=*-*-* 13:00
+# Missed because the machine was off: run at the next login.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

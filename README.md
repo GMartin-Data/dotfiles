@@ -14,6 +14,7 @@ Optimisé pour **Crostini (ChromeOS, Debian 12 bookworm)** et **Ubuntu 22.04**.
 | `gnupg/gpg-agent.conf` | `~/.gnupg/gpg-agent.conf` | Clé de signature déverrouillée 10 h après la saisie |
 | `scripts/maintenance.sh` | `~/scripts/maintenance.sh` | Maintenance automatisée du conteneur |
 | `scripts/protect-main.sh` | `~/scripts/protect-main.sh` | Protection de `main` sur GitHub (alias `protect-main`) |
+| `backup/` | `~/.config/systemd/user/` (unités) | Sauvegarde chiffrée quotidienne du dossier personnel |
 | `vscode/settings.json` | `~/.config/Code/User/settings.json` | Configuration VS Code |
 | `vscode/extensions.txt` | — | Liste des extensions VS Code (installées par `bootstrap.sh`) |
 | `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | Conventions universelles Claude Code |
@@ -189,6 +190,28 @@ Ces outils ne sont pas couverts par `bootstrap.sh` — leur installation impliqu
 ---
 
 ## Sauvegardes
+
+`backup/backup-home.sh` envoie chaque jour à 13 h (ou à la connexion suivante) une
+sauvegarde chiffrée du dossier personnel sur Google Drive, avec `restic` et `rclone`.
+Versions gardées : 7 jours, 4 semaines, 6 mois. Exclusions : `backup/excludes.txt`
+(caches, environnements, disque Docker Desktop, profil Chrome). Un échec affiche une
+notification.
+
+| Besoin | Commande |
+|---|---|
+| Dernier passage, prochain passage | `systemctl --user status backup-home.service`, `systemctl --user list-timers` |
+| Journal | `journalctl --user -u backup-home.service` |
+| Lancer maintenant | `systemctl --user start backup-home.service` |
+| Charger l'accès avant une commande `restic` | `set -a; . ~/.config/restic/home.conf; set +a` |
+| Lister les versions | `restic snapshots` |
+| Restaurer un dossier | `restic restore latest --target ~/restauration --include /home/martin/Documents/x` |
+
+**Sur une autre machine**, ou après la perte de celle-ci : installer `restic` et `rclone` (versions
+officielles, celles d'Ubuntu 22.04 sont trop anciennes), recréer l'accès avec
+`rclone config` (type `drive`, scope `drive.file`, **même projet Google** `sauvegarde-pc`, sinon les
+fichiers restent invisibles), écrire `~/.config/restic/home.conf` et
+`~/.config/restic/password` en 600, puis `systemctl --user enable --now backup-home.timer`.
+Le mot de passe est conservé hors du PC : sans lui, rien n'est récupérable.
 
 Les éléments suivants ne sont **pas** dans ce dépôt et doivent être sauvegardés séparément :
 

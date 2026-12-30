@@ -32,6 +32,11 @@ chmod 700 "$HOME/.gnupg"
 link "$DOTFILES_DIR/scripts/maintenance.sh" "$HOME/scripts/maintenance.sh"
 link "$DOTFILES_DIR/scripts/protect-main.sh" "$HOME/scripts/protect-main.sh"
 
+# --- Sauvegarde ---
+# Unités liées, pas activées : il faut d'abord configurer l'accès (README, « Sauvegardes »).
+link "$DOTFILES_DIR/backup/backup-home.service" "$HOME/.config/systemd/user/backup-home.service"
+link "$DOTFILES_DIR/backup/backup-home.timer"   "$HOME/.config/systemd/user/backup-home.timer"
+
 # --- VS Code ---
 link "$DOTFILES_DIR/vscode/settings.json"   "$HOME/.config/Code/User/settings.json"
 

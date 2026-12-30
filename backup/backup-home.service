@@ -1,0 +1,11 @@
+[Unit]
+Description=Encrypted backup of the home directory (restic)
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# After a resume, the timer can fire before the Wi-Fi is back.
+ExecStartPre=/usr/bin/nm-online -q -t 300
+ExecStart=%h/dotfiles/backup/backup-home.sh
+Nice=15
+IOSchedulingClass=idle
