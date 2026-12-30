@@ -1,0 +1,44 @@
+# What backup-home.sh leaves out: anything that can be reinstalled or rebuilt.
+# restic syntax: a bare name matches at any depth, $HOME is expanded.
+# Python environments are excluded by the script, by their pyvenv.cfg file.
+
+# Caches and dependencies, at any depth
+.cache
+node_modules
+__pycache__
+.mypy_cache
+.ruff_cache
+.pytest_cache
+.ipynb_checkpoints
+.terraform
+
+# Tools and their packages
+$HOME/.npm
+$HOME/.nvm
+$HOME/.local/share/claude
+$HOME/.local/share/uv
+$HOME/.vscode/extensions
+$HOME/.cursor/extensions
+$HOME/snap/*/common/.cache
+$HOME/.var/app/*/cache
+
+# Docker Desktop virtual disk (images and volumes): dump a database you want to keep
+$HOME/.docker/desktop
+
+# Browser profile: bookmarks and passwords rely on the browser's own sync
+$HOME/.config/google-chrome
+
+# Editors: keep the User folder only, without its bulky state
+$HOME/.config/Code/*
+!$HOME/.config/Code/User
+$HOME/.config/Code/User/workspaceStorage
+$HOME/.config/Code/User/globalStorage
+$HOME/.config/Cursor/*
+!$HOME/.config/Cursor/User
+$HOME/.config/Cursor/User/workspaceStorage
+$HOME/.config/Cursor/User/globalStorage
+
+$HOME/.local/share/Trash
+
+# Unreadable on purpose (sed exercise): it would report every backup as incomplete
+$HOME/nuit-tutoriels/labo/10-sed-tutoriel-contre/b1/nr
